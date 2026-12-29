@@ -1,0 +1,166 @@
+{
+  "id": "oshkosh-go-transit",
+  "name": "Oshkosh GO Transit",
+  "shortName": "GO Transit",
+  "serviceArea": "Oshkosh, Wisconsin",
+  "brandColor": "#14558F",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "wi"
+  },
+  "bounds": [
+    {
+      "minLat": 43.978,
+      "maxLat": 44.072,
+      "minLon": -88.607,
+      "maxLon": -88.516
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "GO Transit (City of Oshkosh), data via TripShot",
+    "url": "https://www.oshkoshwi.gov/Transit/",
+    "license": "Published by GO Transit (City of Oshkosh) through TripShot's keyless feeds. No explicit terms of reuse were found.",
+    "licenseIsStatement": true
+  },
+  "cityPresets": [
+    {
+      "name": "Downtown Transit Center",
+      "lat": 44.0174,
+      "lon": -88.54
+    }
+  ],
+  "popularSurfaceRoutes": [
+    "f42a9496-bbbb-4268-9e44-8b17b155b9fb",
+    "77e2738e-0c4a-47b0-af14-15b3326a8d6d",
+    "f789043b-161d-4b3b-ad0a-d9d60efd7a3a",
+    "f65b988e-5cec-4eea-ad30-1ccfda7f301b",
+    "2c5a5a8b-6989-4798-a3d8-c08996219cdc"
+  ],
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Oshkosh GO Transit GTFS",
+        "url": "https://oshkoshgotransit.tripshot.com/v1/gtfs.zip",
+        "cacheFileName": "oshkosh-go-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#14558F",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://oshkoshgotransit.tripshot.com/v1/gtfs/realtime/vehiclePosition",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://oshkoshgotransit.tripshot.com/v1/gtfs/realtime/tripUpdate",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://oshkoshgotransit.tripshot.com/v1/gtfs/realtime/serviceAlert",
+      "format": "protobuf",
+      "language": "en",
+      "coverage": "partial"
+    },
+    {
+      "type": "json",
+      "parser": "tripshot-rider-notices",
+      "url": "https://oshkoshgotransit.tripshot.com/u/riderNotices",
+      "language": "en",
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/Chicago",
+    "lineIds": [
+      "f42a9496-bbbb-4268-9e44-8b17b155b9fb",
+      "77e2738e-0c4a-47b0-af14-15b3326a8d6d",
+      "f789043b-161d-4b3b-ad0a-d9d60efd7a3a",
+      "f65b988e-5cec-4eea-ad30-1ccfda7f301b",
+      "2c5a5a8b-6989-4798-a3d8-c08996219cdc",
+      "65e36796-7b9f-48ad-883e-3a42553c591f",
+      "fca50250-01b6-4d81-9110-f040e736e1c3",
+      "ed07d799-054a-4841-8e59-a7349affbb5c"
+    ],
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\bno (?:bus |transit )?service\\b",
+            "\\b(?:service|services|buses|routes?) (?:is|are|has been|have been|will be) (?:currently |temporarily )?(?:suspended|cancell?ed)\\b",
+            "\\bsuspended until further notice\\b",
+            "\\bnot (?:be )?(?:operating|running)\\b",
+            "\\bwill not (?:run|operate|provide (?:bus )?service)\\b(?! via)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "textIncludes": ["detour", "reroute"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "textPatterns": [
+            "\\b(?:clos(?:ed|ures?|ing)|relocat\\w*|reduced|delay(?:s|ed)?|cancell?ed|cancellations?)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ],
+    "statedClosures": [
+      {
+        "date": "2027-01-01",
+        "text": "There will be no bus service on January 1st.",
+        "url": "https://oshkoshgotransit.tripshot.com/"
+      }
+    ]
+  }
+}

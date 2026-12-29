@@ -1235,6 +1235,8 @@ import schuylkillTransitManifestRaw from "./us/pa/schuylkill-transportation-syst
 import schuylkillTransitSchematicRaw from "./us/pa/schuylkill-transportation-system/schematic.json";
 import harrisCountyTransitManifestRaw from "./us/tx/harris-county-transit/manifest.json";
 import harrisCountyTransitSchematicRaw from "./us/tx/harris-county-transit/schematic.json";
+import oshkoshGoManifestRaw from "./us/wi/oshkosh-go-transit/manifest.json";
+import oshkoshGoSchematicRaw from "./us/wi/oshkosh-go-transit/schematic.json";
 
 export interface AgencyDefinition {
   /** The manifest's id and status, readable without decoding the manifest. */
@@ -1886,4 +1888,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(schuylkillTransitManifestRaw, schuylkillTransitSchematicRaw),
   lazyDefinition(harrisCountyTransitManifestRaw, harrisCountyTransitSchematicRaw),
   lazyDefinition(avonTransitManifestRaw, avonTransitSchematicRaw),
+  lazyDefinition(oshkoshGoManifestRaw, oshkoshGoSchematicRaw),
 ];

@@ -5218,6 +5218,17 @@
       },
       "tripBuckets": 1
     },
+    "oshkosh-go-transit": {
+      "sourceHash": "9fce47662ba3a76c16ed5d0f5f972eff9d4fdd3dc931d28e9941babe8ac2cde3",
+      "generation": "cfea460f2502f3cdda5480b176ad404f6ee2d36f0bec7ad21ae6ba288eaf288f",
+      "trips": {
+        "0": {
+          "hash": "bdc52edb1a232197a076d161340ee21981b81d02421a66b611d1ba7551793a97",
+          "bytes": 14894
+        }
+      },
+      "tripBuckets": 1
+    },
     "ozark-regional-transit": {
       "sourceHash": "e8671bde8d1ae5dd949e4e78e96867732e5a600a6b16508dfd7a616563284bca",
       "generation": "6db221d49604090dc257c2aead4b7795073f7de89a7e1b4913b84fe839fdaf1f",
