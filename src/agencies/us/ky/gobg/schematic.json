@@ -1,0 +1,463 @@
+{
+  "viewBoxWidth": 1300,
+  "viewBoxHeight": 960,
+  "lines": [
+    {
+      "id": "TL-1",
+      "name": "Route 1/Red",
+      "color": "#DB1F35",
+      "points": [
+        {
+          "x": 700,
+          "y": 500
+        },
+        {
+          "x": 700,
+          "y": 360
+        },
+        {
+          "x": 820,
+          "y": 240
+        },
+        {
+          "x": 900,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "TL-8",
+      "name": "Route 2/Blue",
+      "color": "#2735D1",
+      "points": [
+        {
+          "x": 700,
+          "y": 500
+        },
+        {
+          "x": 620,
+          "y": 500
+        },
+        {
+          "x": 500,
+          "y": 380
+        },
+        {
+          "x": 340,
+          "y": 380
+        }
+      ]
+    },
+    {
+      "id": "TL-3",
+      "name": "Route 3/Green",
+      "color": "#347028",
+      "points": [
+        {
+          "x": 700,
+          "y": 500
+        },
+        {
+          "x": 780,
+          "y": 580
+        },
+        {
+          "x": 780,
+          "y": 840
+        }
+      ]
+    },
+    {
+      "id": "TL-4",
+      "name": "Route 4/Yellow",
+      "color": "#E6D733",
+      "points": [
+        {
+          "x": 700,
+          "y": 500
+        },
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 440,
+          "y": 600
+        },
+        {
+          "x": 340,
+          "y": 700
+        },
+        {
+          "x": 340,
+          "y": 760
+        },
+        {
+          "x": 420,
+          "y": 840
+        },
+        {
+          "x": 660,
+          "y": 840
+        }
+      ]
+    },
+    {
+      "id": "TL-5",
+      "name": "Route 6/Pink (6:35AM-5:25PM)",
+      "color": "#D763E6",
+      "points": [
+        {
+          "x": 780,
+          "y": 840
+        },
+        {
+          "x": 960,
+          "y": 840
+        },
+        {
+          "x": 1040,
+          "y": 760
+        },
+        {
+          "x": 1040,
+          "y": 640
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "downtown",
+      "name": "Downtown Transit Center",
+      "x": 700,
+      "y": 500,
+      "lines": ["TL-1", "TL-8", "TL-3", "TL-4"],
+      "label": {
+        "x": 728,
+        "y": 506,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "medical-center",
+      "name": "Medical Center",
+      "x": 700,
+      "y": 360,
+      "lines": ["TL-1"],
+      "label": {
+        "x": 672,
+        "y": 366,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "river-street",
+      "name": "River Street",
+      "x": 900,
+      "y": 240,
+      "lines": ["TL-1"],
+      "label": {
+        "x": 928,
+        "y": 246,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "angora-court",
+      "name": "Angora Court",
+      "x": 500,
+      "y": 380,
+      "lines": ["TL-8"],
+      "label": {
+        "x": 500,
+        "y": 348,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "western-gateway",
+      "name": "Western Gateway",
+      "x": 340,
+      "y": 380,
+      "lines": ["TL-8"],
+      "label": {
+        "x": 312,
+        "y": 386,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "greenwood-mall",
+      "name": "Greenwood Mall",
+      "x": 780,
+      "y": 840,
+      "lines": ["TL-3", "TL-5"],
+      "label": {
+        "x": 780,
+        "y": 886,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "wku",
+      "name": "WKU Supply",
+      "x": 560,
+      "y": 600,
+      "lines": ["TL-4"],
+      "label": {
+        "x": 560,
+        "y": 646,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "creekwood",
+      "name": "Creekwood",
+      "x": 340,
+      "y": 720,
+      "lines": ["TL-4"],
+      "label": {
+        "x": 312,
+        "y": 726,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "walmart",
+      "name": "Walmart",
+      "x": 660,
+      "y": 840,
+      "lines": ["TL-4"],
+      "label": {
+        "x": 660,
+        "y": 808,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "mel-browning",
+      "name": "Mel Browning Street",
+      "x": 960,
+      "y": 840,
+      "lines": ["TL-5"],
+      "label": {
+        "x": 960,
+        "y": 886,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "natchez",
+      "name": "Natchez Trace",
+      "x": 1040,
+      "y": 640,
+      "lines": ["TL-5"],
+      "label": {
+        "x": 1068,
+        "y": 646,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "TL-1": ["downtown", "medical-center", "river-street"],
+    "TL-8": ["downtown", "angora-court", "western-gateway"],
+    "TL-3": ["downtown", "greenwood-mall"],
+    "TL-4": ["downtown", "wku", "creekwood", "walmart"],
+    "TL-5": ["greenwood-mall", "mel-browning", "natchez"]
+  },
+  "stationAliases": {
+    "id:TL-1": "downtown",
+    "id:TL-173": "downtown",
+    "id:TL-20": "medical-center",
+    "id:TL-24": "river-street",
+    "id:TL-54": "angora-court",
+    "id:TL-66": "western-gateway",
+    "id:TL-97": "greenwood-mall",
+    "id:TL-111": "wku",
+    "id:TL-119": "creekwood",
+    "id:TL-95": "walmart",
+    "id:TL-152": "mel-browning",
+    "id:TL-163": "natchez"
+  },
+  "badges": [
+    {
+      "line": "TL-1",
+      "num": "1",
+      "x": 735,
+      "y": 390,
+      "color": "#DB1F35",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "TL-8",
+      "num": "2",
+      "x": 560,
+      "y": 405,
+      "color": "#2735D1",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "TL-3",
+      "num": "3",
+      "x": 815,
+      "y": 700,
+      "color": "#347028",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "TL-4",
+      "num": "4",
+      "x": 520,
+      "y": 875,
+      "color": "#E6D733",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TL-5",
+      "num": "6",
+      "x": 1075,
+      "y": 720,
+      "color": "#D763E6",
+      "textColor": "#000000"
+    }
+  ],
+  "cornerInsertions": [],
+  "viewport": {
+    "bounds": {
+      "minX": 150,
+      "maxX": 1150,
+      "minY": 150,
+      "maxY": 900
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -86.4855,
+    "refLonEast": -86.4016,
+    "refXWest": 302,
+    "refXEast": 1030,
+    "refLatNorth": 37.0058,
+    "refLatSouth": 36.9309,
+    "refYNorth": 327,
+    "refYSouth": 937
+  },
+  "stationIndex": [
+    {
+      "id": "TL-54",
+      "schematicId": "angora-court",
+      "name": "Angora Court",
+      "lat": 37.0051944702,
+      "lon": -86.4659035607,
+      "lines": ["TL-8"],
+      "platformIds": ["TL-54"],
+      "departureRouteIds": ["TL-8"]
+    },
+    {
+      "id": "TL-119",
+      "schematicId": "creekwood",
+      "name": "Creekwood",
+      "lat": 36.9650980939,
+      "lon": -86.4854956718,
+      "lines": ["TL-4"],
+      "platformIds": ["TL-119"],
+      "departureRouteIds": ["TL-4", "TL-6"]
+    },
+    {
+      "id": "downtown",
+      "schematicId": "downtown",
+      "name": "Downtown Transit Center",
+      "lat": 36.993536,
+      "lon": -86.444756,
+      "lines": ["TL-1", "TL-3", "TL-4", "TL-8"],
+      "platformIds": ["TL-1", "TL-173"],
+      "departureRouteIds": ["TL-1", "TL-3", "TL-4", "TL-6", "TL-7", "TL-8"]
+    },
+    {
+      "id": "TL-97",
+      "schematicId": "greenwood-mall",
+      "name": "Greenwood Mall",
+      "lat": 36.949169,
+      "lon": -86.430117,
+      "lines": ["TL-3", "TL-5"],
+      "platformIds": ["TL-97"],
+      "departureRouteIds": ["TL-3", "TL-4", "TL-5", "TL-6"]
+    },
+    {
+      "id": "TL-20",
+      "schematicId": "medical-center",
+      "name": "Medical Center",
+      "lat": 36.9964750137,
+      "lon": -86.4298987055,
+      "lines": ["TL-1"],
+      "platformIds": ["TL-20"],
+      "departureRouteIds": ["TL-1"]
+    },
+    {
+      "id": "TL-152",
+      "schematicId": "mel-browning",
+      "name": "Mel Browning Street",
+      "lat": 36.9309352213,
+      "lon": -86.4178340227,
+      "lines": ["TL-5"],
+      "platformIds": ["TL-152"],
+      "departureRouteIds": ["TL-5"]
+    },
+    {
+      "id": "TL-163",
+      "schematicId": "natchez",
+      "name": "Natchez Trace",
+      "lat": 36.9673375949,
+      "lon": -86.4015708738,
+      "lines": ["TL-5"],
+      "platformIds": ["TL-163"],
+      "departureRouteIds": ["TL-5"]
+    },
+    {
+      "id": "TL-24",
+      "schematicId": "river-street",
+      "name": "River Street",
+      "lat": 37.0057846906,
+      "lon": -86.4177856528,
+      "lines": ["TL-1"],
+      "platformIds": ["TL-24"],
+      "departureRouteIds": ["TL-1"]
+    },
+    {
+      "id": "TL-95",
+      "schematicId": "walmart",
+      "name": "Walmart",
+      "lat": 36.950504,
+      "lon": -86.435517,
+      "lines": ["TL-4"],
+      "platformIds": ["TL-95"],
+      "departureRouteIds": ["TL-3", "TL-4", "TL-5", "TL-6"]
+    },
+    {
+      "id": "TL-66",
+      "schematicId": "western-gateway",
+      "name": "Western Gateway",
+      "lat": 36.9797523838,
+      "lon": -86.4704662466,
+      "lines": ["TL-8"],
+      "platformIds": ["TL-66"],
+      "departureRouteIds": ["TL-8"]
+    },
+    {
+      "id": "TL-111",
+      "schematicId": "wku",
+      "name": "WKU Supply",
+      "lat": 36.9831330908,
+      "lon": -86.4619349575,
+      "lines": ["TL-4"],
+      "platformIds": ["TL-111"],
+      "departureRouteIds": ["TL-4", "TL-6"]
+    }
+  ]
+}

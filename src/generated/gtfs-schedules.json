@@ -2448,6 +2448,42 @@
         ]
       }
     },
+    "gobg": {
+      "sourceHash": "7d09b877cd2e61a3db62dfc30e1c36087930cbf7065c37d0cf4362c56581a2e3",
+      "serviceDates": {
+        "from": "20210628",
+        "to": "20501223"
+      },
+      "packs": [
+        {
+          "hash": "b7d66d0fbe63293a8924e7f01d91350365ca725e51b515aa86e864cfde7b89ed",
+          "bytes": 7423
+        }
+      ],
+      "routes": {
+        "TL-1": [
+          0
+        ],
+        "TL-3": [
+          0
+        ],
+        "TL-4": [
+          0
+        ],
+        "TL-5": [
+          0
+        ],
+        "TL-6": [
+          0
+        ],
+        "TL-7": [
+          0
+        ],
+        "TL-8": [
+          0
+        ]
+      }
+    },
     "golden-empire-transit": {
       "sourceHash": "780e97a235b5865420024fb6b12fbe95ca0599093f812ec3c42b784a59488881",
       "serviceDates": {
