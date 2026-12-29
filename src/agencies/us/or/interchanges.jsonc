@@ -1659,5 +1659,74 @@
         "dy": 0
       }
     }
+  },
+  {
+    "id": "lincoln-county-transit-tillamook-county-transportation-lincolncitysafeway",
+    "endpoints": [
+      {
+        "agencyId": "lincoln-county-transit",
+        "stationName": "Safeway",
+        "feedStopIds": [
+          "16080",
+          "759421"
+        ]
+      },
+      {
+        "agencyId": "tillamook-county-transportation",
+        "stationName": "Lincoln City Safeway",
+        "stationId": "lincoln-city"
+      }
+    ]
+  },
+  {
+    "id": "sunset-empire-tillamook-county-transportation-cannonbeachmidtown",
+    "endpoints": [
+      {
+        "agencyId": "sunset-empire",
+        "stationName": "Cannon Beach Midtown",
+        "stationId": "cannon-beach-midtown",
+        "feedStopIds": [
+          "781006",
+          "781014"
+        ]
+      },
+      {
+        "agencyId": "tillamook-county-transportation",
+        "stationName": "Cannon Beach Midtown",
+        "feedStopIds": [
+          "761247"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sunset-empire-tillamook-county-transportation-cannonbeachvisitorcenter",
+    "endpoints": [
+      {
+        "agencyId": "sunset-empire",
+        "stationName": "Cannon Beach Visitor Center",
+        "stationId": "cannon-beach",
+        "feedStopIds": [
+          "781004",
+          "781005",
+          "781015"
+        ]
+      },
+      {
+        "agencyId": "tillamook-county-transportation",
+        "stationName": "Cannon Beach Visitor Center",
+        "stationId": "cannon-beach"
+      }
+    ],
+    "badgeOffsets": {
+      "sunset-empire": {
+        "dx": -68.9,
+        "dy": 0
+      },
+      "tillamook-county-transportation": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
   }
 ]
