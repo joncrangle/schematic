@@ -26,11 +26,13 @@ import {
   TRANSIT_SEED_SCHEMA_STATEMENTS,
 } from "./lib/gtfs-seeder-core";
 import { findOutdatedTimetables, type LiveTrip } from "./lib/live-timetable-check";
+import { feedLoginFetch, remoteFeedLogins, useFeedLogins } from "./lib/feed-logins";
 import { createRemoteSeedSyncStore } from "./lib/remote-seed-store";
 
 const d1Config = process.argv
   .find((arg) => arg.startsWith("--d1-config="))
   ?.slice("--d1-config=".length);
+if (d1Config) useFeedLogins(remoteFeedLogins(resolve(d1Config)));
 /** Each agency's live trips at its stations, by the IDs its timetable should hold. */
 const liveTrips = new Map<string, readonly LiveTrip[]>();
 
@@ -91,7 +93,11 @@ async function checkAgency(provider: AgencyProvider): Promise<readonly string[] 
             mapError: (cause: unknown) => cause,
           },
         ],
-        { fetch, getSecret: (name) => process.env[name], timeoutMs: 20_000 },
+        {
+          fetch: feedLoginFetch([feed]),
+          getSecret: (name) => process.env[name],
+          timeoutMs: 20_000,
+        },
       ),
     );
     calls.push(...read.usable.flat());

@@ -126,6 +126,44 @@ it("reports a change only when a feed changes what gets published", async () => 
   expect(extended.agencies.find((a) => a.agencyId === "timetabled")?.expiry).toBeUndefined();
 });
 
+it("skips a feed behind a limited login unless its logins are counted for everyone", async () => {
+  const plain = provider("timetabled", true);
+  const auth = {
+    type: "token_login",
+    loginUrl: "https://example.test/login",
+    usernameSecretName: "FEED_EXAMPLE_USERNAME",
+    secretName: "FEED_EXAMPLE_PASSWORD",
+    responseTokenField: "UserToken",
+    tokenField: "token",
+    maxLoginsPerDay: 8,
+  } as const;
+  const behindLogin = {
+    ...plain,
+    staticTopology: {
+      ...plain.staticTopology,
+      feeds: [{ name: "GTFS", url: "https://example.test/gtfs", cacheFileName: "gtfs.zip", auth }],
+    },
+  };
+  const read: string[] = [];
+  const run = (sharesFeedLogins?: boolean) =>
+    refreshScheduleAssets({
+      root,
+      providers: [behindLogin],
+      now: NOW,
+      stationData: applied,
+      sharesFeedLogins,
+      fetchArchives: async ({ id }) => {
+        read.push(id);
+        return { buffers: [Buffer.from(feed("20261220"))], failures: [] };
+      },
+    });
+
+  expect((await run()).needsD1).toEqual(["timetabled"]);
+  expect(read).toEqual([]);
+  expect((await run(true)).needsD1).toBeUndefined();
+  expect(read).toEqual(["timetabled"]);
+});
+
 it("only warns about an unreadable or cut-off feed and keeps its committed assets", async () => {
   await refresh(both("20261220"));
   const before = committed("timetabled");

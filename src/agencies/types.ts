@@ -251,6 +251,20 @@ export const AgencyJurisdictionSchema = Schema.Struct({
 });
 export type AgencyJurisdiction = Schema.Schema.Type<typeof AgencyJurisdictionSchema>;
 
+export const HttpUrlSchema = Schema.String.check(
+  Schema.makeFilter((value) => {
+    try {
+      const url = new URL(value);
+      return (url.protocol === "http:" || url.protocol === "https:") && url.hostname.length > 0
+        ? undefined
+        : "must be an HTTP or HTTPS URL with a hostname";
+    } catch {
+      return "must be a valid HTTP or HTTPS URL";
+    }
+  }),
+);
+export type HttpUrl = Schema.Schema.Type<typeof HttpUrlSchema>;
+
 export const FeedAuthSchema = Schema.Union([
   Schema.Struct({ type: Schema.Literal("none") }),
   Schema.Struct({
@@ -272,6 +286,22 @@ export const FeedAuthSchema = Schema.Union([
     secretName: NonBlankStringSchema,
     keyParameter: NonBlankStringSchema,
     signatureParameter: NonBlankStringSchema,
+  }),
+  /** Trades a username and password for a temporary token, sent as a form field in a POST. */
+  Schema.Struct({
+    type: Schema.Literal("token_login"),
+    loginUrl: HttpUrlSchema.check(
+      Schema.makeFilter((url) => (url.startsWith("https:") ? undefined : "must use HTTPS")),
+    ),
+    usernameSecretName: NonBlankStringSchema,
+    /** The password's secret. */
+    secretName: NonBlankStringSchema,
+    /** Field of the login's JSON answer that holds the token. */
+    responseTokenField: NonBlankStringSchema,
+    /** Form field that carries the token to the feed. */
+    tokenField: NonBlankStringSchema,
+    /** Most logins any 24 hours may see, across every isolate and refresh job. */
+    maxLoginsPerDay: Schema.Int.check(Schema.isBetween({ minimum: 1, maximum: 100 })),
   }),
 ]);
 export type FeedAuth = Schema.Schema.Type<typeof FeedAuthSchema>;
@@ -387,20 +417,6 @@ export const AnyRideProfileSchema = Schema.Struct({
   display: Schema.optional(AnyRideProfileValueSchema),
 });
 export type AnyRideProfile = Schema.Schema.Type<typeof AnyRideProfileSchema>;
-
-export const HttpUrlSchema = Schema.String.check(
-  Schema.makeFilter((value) => {
-    try {
-      const url = new URL(value);
-      return (url.protocol === "http:" || url.protocol === "https:") && url.hostname.length > 0
-        ? undefined
-        : "must be an HTTP or HTTPS URL with a hostname";
-    } catch {
-      return "must be a valid HTTP or HTTPS URL";
-    }
-  }),
-);
-export type HttpUrl = Schema.Schema.Type<typeof HttpUrlSchema>;
 
 export const JsonAlertParserSchema = Schema.Union([
   Schema.Literal("generic-alert-feed"),
@@ -2560,7 +2576,9 @@ export const StaticGtfsFeedSchema = Schema.Struct({
     !feed.stationTimetables &&
     // The key is added as the request is sent. In the declared URL or curl's arguments it
     // could reach a log or process list.
-    ((feed.auth.type !== "header" && feed.auth.type !== "query_param") ||
+    ((feed.auth.type !== "header" &&
+      feed.auth.type !== "query_param" &&
+      feed.auth.type !== "token_login") ||
       !feed.auth.secretName ||
       (feed.auth.type === "query_param" &&
         new URL(feed.url).searchParams.has(feed.auth.parameterName)) ||
@@ -2572,7 +2590,7 @@ export const StaticGtfsFeedSchema = Schema.Struct({
       ? {
           path: ["auth"],
           issue:
-            "requires stationTimetables, or a header or query_param secret on a plain archive download",
+            "requires stationTimetables, or a header, query_param or token_login secret on a plain archive download",
         }
       : feed.archiveLink &&
           (feed.auth ||
@@ -2912,6 +2930,11 @@ export const AlertInterpretationConfigSchema = Schema.Struct({
   routeLineMap: Schema.optional(Schema.Record(NonBlankStringSchema, NonBlankStringSchema)),
   /** Published route names used only when an alert carries no explicit route scope, on any transport. */
   routeNames: Schema.optional(Schema.Record(NonBlankStringSchema, NonEmptyStringArraySchema)),
+  /**
+   * A notice that opens with one of `routeNames` is about the routes it names, for a feed that
+   * files it under another route or under every stop of the line.
+   */
+  openingRouteNames: Schema.optional(Schema.Literal(true)),
   rules: Schema.optional(Schema.Array(AlertInterpretationRuleSchema)),
   /** Only a `plainImpact` rule rates this agency's notices lower. */
   minimumSeverity: Schema.optional(Schema.Literal("severe")),

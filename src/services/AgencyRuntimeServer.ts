@@ -9,6 +9,7 @@ import { getDevRequestOrigin } from "./devRequestOrigin";
 import { getAlertIdentityLookups } from "./AlertIdentityServer";
 import { createSharedStationReads } from "./sharedStationReads";
 import { lazyAgencySurfaceStore } from "./surface/agencyStore";
+import { withFeedLogins } from "./feedLogins";
 
 /** Owns server defaults for every capability, including snapshots requested by Nearby. */
 export function createServerAgencyRuntime(
@@ -16,7 +17,6 @@ export function createServerAgencyRuntime(
   overrides: Partial<AgencyRuntimeContext> = {},
 ) {
   return createAgencyRuntime(provider, {
-    fetch: upstreamFetch,
     now: () => Date.now(),
     getSecret: getFeedSecret,
     devProxyOrigin: getDevRequestOrigin(),
@@ -36,5 +36,6 @@ export function createServerAgencyRuntime(
       lazyAgencySurfaceStore(provider.manifest.id, provider.schematic?.stationIndex),
     ),
     ...overrides,
+    fetch: withFeedLogins(provider, overrides.fetch ?? upstreamFetch),
   });
 }

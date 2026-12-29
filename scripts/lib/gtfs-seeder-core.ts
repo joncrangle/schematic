@@ -35,6 +35,7 @@ import {
   requestStaticGtfs,
 } from "~/infrastructure/gtfs/download";
 import type { StaticGtfsFeed } from "~/agencies/types";
+import { feedLoginFetch } from "./feed-logins";
 import { createRemoteSeedSyncStore } from "./remote-seed-store";
 export { modesToGtfsRouteTypes, deriveDirectionLabel } from "~/infrastructure/gtfs/staticTopology";
 export { escapeSqlValue } from "./remote-seed-store";
@@ -451,9 +452,14 @@ export async function fetchFeedArchive(
   const cacheMeta = loadCacheMeta();
   const entry = cacheMeta[feed.cacheFileName];
 
-  // A page-load profile is GET only, and a linking page's own headers don't date its archive, so
-  // both download without the HEAD freshness probe.
-  if (!feed.requestProfile && !feed.archiveLink && existsSync(localCachePath)) {
+  // A page-load profile is GET only, a token login POST only, and a linking page's own headers
+  // don't date its archive, so all three download without the HEAD freshness probe.
+  if (
+    !feed.requestProfile &&
+    !feed.archiveLink &&
+    feed.auth?.type !== "token_login" &&
+    existsSync(localCachePath)
+  ) {
     const localStat = statSync(localCachePath);
     assertGtfsArchiveSize(localStat.size);
     let useCache = false;
@@ -547,6 +553,7 @@ export async function fetchFeedArchive(
         archiveLink: feed.archiveLink,
         auth: feed.auth,
         getSecret: getFeedSecret,
+        fetch: feedLoginFetch([feed]),
       }),
     );
   } catch (err) {

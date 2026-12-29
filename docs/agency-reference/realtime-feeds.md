@@ -1092,6 +1092,45 @@ Providers stay environment-free (ADR-0007). `createAgencyRuntime` injects
 parameter. Set the value in Cloudflare Workers secrets or `.env`. A 401 or 403
 logs a warning with key registration steps and fails with `RealtimeError`.
 
+**`token_login`** is for an operator that trades a username and password for a temporary token
+and limits how many it issues:
+
+```json
+"auth": {
+  "type": "token_login",
+  "loginUrl": "https://example.test/api/getToken",
+  "usernameSecretName": "FEED_EXAMPLE_USERNAME",
+  "secretName": "FEED_EXAMPLE_PASSWORD",
+  "responseTokenField": "UserToken",
+  "tokenField": "token",
+  "maxLoginsPerDay": 8
+}
+```
+
+The login is a form POST of `username` and `password`. Each feed is then a form POST with the
+token in `tokenField`. `withFeedLogins` does both beneath the shared poll, which still sees a GET
+of the declared URL, so no cache key, URL or log holds the token. Declare the same `auth` on every
+feed, alert source and static archive of that login, and `pollIntervalSeconds` on each live one.
+
+- One token is shared by every isolate, data centre and refresh job. It sits in the transit
+  database's `feed_logins`, encrypted under the password.
+- One caller logs in at a time, and the others wait for its token.
+- A token refused with HTTP 401 or 403, or with an "invalid token" JSON message, is replaced at most
+  every 10 minutes.
+- One feed's refusal never takes the token from the others. While another feed accepts the token,
+  the refusing feed asks for no login and backs off alone, from 30 seconds to at most 30 minutes.
+  `feed_logins` records this for every isolate.
+- When no feed accepts even a new token, the host may be down. Its feeds are asked again every
+  minute, and the login counts as failed. If the host then changes from refusing the request to
+  calling the token invalid, it is back, and a login follows at once.
+- A failed login waits 10 minutes, then doubles to at most 4 hours. Once half the day's logins are
+  used, the rest are spread over the time left, so tries continue through a long outage.
+- `maxLoginsPerDay` holds in any 24 hours, however the logins end. Set it below the operator's
+  limit.
+- A script without `--d1-config` keeps its own count, so `refresh-schedule-assets.ts` skips these
+  feeds without that flag.
+- Without a reachable database there is no login, because it would go uncounted.
+
 For local `vite dev`, set the secret in the server environment. A feed with
 `devProxyPrefix` goes through the same-origin Vite proxy with the secret applied
 server-side, so the browser never sees it. Never put a key in browser env vars

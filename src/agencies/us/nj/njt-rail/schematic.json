@@ -1,0 +1,4504 @@
+{
+  "viewBoxWidth": 3720,
+  "viewBoxHeight": 3660,
+  "lines": [
+    {
+      "id": "6",
+      "name": "Port Jervis Line",
+      "color": "#FFD411",
+      "points": [
+        {
+          "x": 2988,
+          "y": 120
+        },
+        {
+          "x": 1988,
+          "y": 120
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "Main/Bergen County Line",
+      "color": "#FFD411",
+      "points": [
+        {
+          "x": 3300,
+          "y": 1928
+        },
+        {
+          "x": 3151,
+          "y": 1928
+        },
+        {
+          "x": 2988,
+          "y": 1765
+        },
+        {
+          "x": 2988,
+          "y": 1600
+        },
+        {
+          "x": 2800,
+          "y": 1412
+        },
+        {
+          "x": 2800,
+          "y": 880
+        },
+        {
+          "x": 2988,
+          "y": 692
+        },
+        {
+          "x": 2988,
+          "y": 120
+        },
+        {
+          "x": 2988,
+          "y": 1600
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "name": "Pascack Valley Line",
+      "color": "#94219A",
+      "points": [
+        {
+          "x": 3300,
+          "y": 1916
+        },
+        {
+          "x": 3156,
+          "y": 1916
+        },
+        {
+          "x": 3000,
+          "y": 1760
+        },
+        {
+          "x": 3000,
+          "y": 1600
+        },
+        {
+          "x": 3240,
+          "y": 1360
+        },
+        {
+          "x": 3240,
+          "y": 205
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "name": "Meadowlands Rail Line",
+      "color": "#C1AA72",
+      "points": [
+        {
+          "x": 3300,
+          "y": 1904
+        },
+        {
+          "x": 3161,
+          "y": 1904
+        },
+        {
+          "x": 3012,
+          "y": 1755
+        },
+        {
+          "x": 3012,
+          "y": 1640
+        },
+        {
+          "x": 3132,
+          "y": 1520
+        },
+        {
+          "x": 3240,
+          "y": 1520
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Montclair-Boonton Line",
+      "color": "#E66859",
+      "points": [
+        {
+          "x": 3300,
+          "y": 1676
+        },
+        {
+          "x": 2605,
+          "y": 1676
+        },
+        {
+          "x": 2869,
+          "y": 1940
+        },
+        {
+          "x": 3300,
+          "y": 1940
+        },
+        {
+          "x": 2869,
+          "y": 1940
+        },
+        {
+          "x": 2605,
+          "y": 1676
+        },
+        {
+          "x": 2570,
+          "y": 1676
+        },
+        {
+          "x": 2520,
+          "y": 1626
+        },
+        {
+          "x": 2520,
+          "y": 770
+        },
+        {
+          "x": 2390,
+          "y": 640
+        },
+        {
+          "x": 1640,
+          "y": 640
+        },
+        {
+          "x": 1164,
+          "y": 1116
+        },
+        {
+          "x": 380,
+          "y": 1116
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "name": "Gladstone Branch",
+      "color": "#A4C9AA",
+      "points": [
+        {
+          "x": 1600,
+          "y": 1688
+        },
+        {
+          "x": 400,
+          "y": 1688
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "name": "Morris & Essex Line",
+      "color": "#08A652",
+      "points": [
+        {
+          "x": 3300,
+          "y": 1688
+        },
+        {
+          "x": 2600,
+          "y": 1688
+        },
+        {
+          "x": 2864,
+          "y": 1952
+        },
+        {
+          "x": 3300,
+          "y": 1952
+        },
+        {
+          "x": 2864,
+          "y": 1952
+        },
+        {
+          "x": 2600,
+          "y": 1688
+        },
+        {
+          "x": 1600,
+          "y": 1688
+        },
+        {
+          "x": 1040,
+          "y": 1128
+        },
+        {
+          "x": 380,
+          "y": 1128
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "name": "Raritan Valley Line",
+      "color": "#F2A537",
+      "points": [
+        {
+          "x": 3300,
+          "y": 1700
+        },
+        {
+          "x": 2940,
+          "y": 1700
+        },
+        {
+          "x": 2680,
+          "y": 1960
+        },
+        {
+          "x": 790,
+          "y": 1960
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "name": "Princeton Shuttle",
+      "color": "#DD3439",
+      "points": [
+        {
+          "x": 1700,
+          "y": 2872
+        },
+        {
+          "x": 1600,
+          "y": 2772
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "name": "North Jersey Coast Line",
+      "color": "#03A3DF",
+      "points": [
+        {
+          "x": 3300,
+          "y": 1724
+        },
+        {
+          "x": 2950,
+          "y": 1724
+        },
+        {
+          "x": 2690,
+          "y": 1984
+        },
+        {
+          "x": 2605,
+          "y": 1984
+        },
+        {
+          "x": 2208.5,
+          "y": 2380.5
+        },
+        {
+          "x": 2560,
+          "y": 2732
+        },
+        {
+          "x": 3180,
+          "y": 2732
+        },
+        {
+          "x": 3240,
+          "y": 2792
+        },
+        {
+          "x": 3240,
+          "y": 3532
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "name": "Northeast Corridor",
+      "color": "#DD3439",
+      "points": [
+        {
+          "x": 3300,
+          "y": 1712
+        },
+        {
+          "x": 2945,
+          "y": 1712
+        },
+        {
+          "x": 2685,
+          "y": 1972
+        },
+        {
+          "x": 2600,
+          "y": 1972
+        },
+        {
+          "x": 1540,
+          "y": 3032
+        }
+      ]
+    },
+    {
+      "id": "1",
+      "name": "Atlantic City Rail Line",
+      "color": "#075AAA",
+      "points": [
+        {
+          "x": 900,
+          "y": 3420
+        },
+        {
+          "x": 2020,
+          "y": 3420
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "new-york-penn-station",
+      "name": "New York Penn Station",
+      "x": 3300,
+      "y": 1700,
+      "lines": ["10", "11", "16", "7", "3"],
+      "terminal": true,
+      "label": {
+        "x": 3332,
+        "y": 1700,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "secaucus-junction",
+      "name": "Secaucus Junction",
+      "x": 3000,
+      "y": 1700,
+      "lines": ["10", "11", "16", "7", "3", "5", "14", "9"],
+      "label": {
+        "x": 2966,
+        "y": 1644,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "hoboken",
+      "name": "Hoboken",
+      "x": 3300,
+      "y": 1928,
+      "lines": ["7", "3", "5", "14", "9"],
+      "terminal": true,
+      "label": {
+        "x": 3332,
+        "y": 1928,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "newark-broad-street",
+      "name": "Newark Broad Street",
+      "x": 2600,
+      "y": 1688,
+      "lines": ["7", "3"],
+      "label": {
+        "x": 2590,
+        "y": 1724,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "newark-penn-station",
+      "name": "Newark Penn Station",
+      "x": 2600,
+      "y": 1972,
+      "lines": ["10", "11", "16"],
+      "terminal": true,
+      "label": {
+        "x": 2632,
+        "y": 2006,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "newark-liberty-airport",
+      "name": "Newark Liberty Airport",
+      "x": 2520,
+      "y": 2052,
+      "lines": ["10", "11"],
+      "label": {
+        "x": 2546,
+        "y": 2052,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "north-elizabeth",
+      "name": "North Elizabeth",
+      "x": 2440,
+      "y": 2132,
+      "lines": ["10", "11"],
+      "label": {
+        "x": 2466,
+        "y": 2132,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "elizabeth",
+      "name": "Elizabeth",
+      "x": 2360,
+      "y": 2212,
+      "lines": ["10", "11"],
+      "label": {
+        "x": 2386,
+        "y": 2212,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "linden",
+      "name": "Linden",
+      "x": 2280,
+      "y": 2292,
+      "lines": ["10", "11"],
+      "label": {
+        "x": 2306,
+        "y": 2292,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "rahway",
+      "name": "Rahway",
+      "x": 2200,
+      "y": 2372,
+      "lines": ["10", "11"],
+      "label": {
+        "x": 2166,
+        "y": 2352,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "metropark",
+      "name": "Metropark",
+      "x": 2120,
+      "y": 2452,
+      "lines": ["10"],
+      "label": {
+        "x": 2094,
+        "y": 2452,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "metuchen",
+      "name": "Metuchen",
+      "x": 2040,
+      "y": 2532,
+      "lines": ["10"],
+      "label": {
+        "x": 2014,
+        "y": 2532,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "edison",
+      "name": "Edison",
+      "x": 1960,
+      "y": 2612,
+      "lines": ["10"],
+      "label": {
+        "x": 1934,
+        "y": 2612,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "new-brunswick",
+      "name": "New Brunswick",
+      "x": 1880,
+      "y": 2692,
+      "lines": ["10"],
+      "label": {
+        "x": 1854,
+        "y": 2692,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "jersey-avenue",
+      "name": "Jersey Avenue",
+      "x": 1800,
+      "y": 2772,
+      "lines": ["10"],
+      "label": {
+        "x": 1774,
+        "y": 2772,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "princeton-junction",
+      "name": "Princeton Junction",
+      "x": 1700,
+      "y": 2872,
+      "lines": ["10", "15"],
+      "terminal": true,
+      "label": {
+        "x": 1726,
+        "y": 2872,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hamilton",
+      "name": "Hamilton",
+      "x": 1620,
+      "y": 2952,
+      "lines": ["10"],
+      "label": {
+        "x": 1646,
+        "y": 2952,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "trenton",
+      "name": "Trenton",
+      "x": 1540,
+      "y": 3032,
+      "lines": ["10"],
+      "terminal": true,
+      "label": {
+        "x": 1566,
+        "y": 3032,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "princeton",
+      "name": "Princeton",
+      "x": 1600,
+      "y": 2772,
+      "lines": ["15"],
+      "terminal": true,
+      "label": {
+        "x": 1574,
+        "y": 2772,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "avenel",
+      "name": "Avenel",
+      "x": 2280,
+      "y": 2452,
+      "lines": ["11"],
+      "label": {
+        "x": 2306,
+        "y": 2452,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "woodbridge",
+      "name": "Woodbridge",
+      "x": 2360,
+      "y": 2532,
+      "lines": ["11"],
+      "label": {
+        "x": 2386,
+        "y": 2532,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "perth-amboy",
+      "name": "Perth Amboy",
+      "x": 2440,
+      "y": 2612,
+      "lines": ["11"],
+      "label": {
+        "x": 2466,
+        "y": 2612,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "south-amboy",
+      "name": "South Amboy",
+      "x": 2520,
+      "y": 2692,
+      "lines": ["11"],
+      "label": {
+        "x": 2546,
+        "y": 2692,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "aberdeen-matawan",
+      "name": "Aberdeen-Matawan",
+      "x": 2640,
+      "y": 2732,
+      "lines": ["11"],
+      "label": {
+        "x": 2640,
+        "y": 2764,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "hazlet",
+      "name": "Hazlet",
+      "x": 2760,
+      "y": 2732,
+      "lines": ["11"],
+      "label": {
+        "x": 2760,
+        "y": 2700,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "middletown-nj",
+      "name": "Middletown NJ",
+      "x": 2880,
+      "y": 2732,
+      "lines": ["11"],
+      "label": {
+        "x": 2880,
+        "y": 2764,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "red-bank",
+      "name": "Red Bank",
+      "x": 3000,
+      "y": 2732,
+      "lines": ["11"],
+      "label": {
+        "x": 3000,
+        "y": 2700,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "little-silver",
+      "name": "Little Silver",
+      "x": 3120,
+      "y": 2732,
+      "lines": ["11"],
+      "label": {
+        "x": 3120,
+        "y": 2764,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "long-branch",
+      "name": "Long Branch",
+      "x": 3240,
+      "y": 2812,
+      "lines": ["11"],
+      "label": {
+        "x": 3266,
+        "y": 2812,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "elberon",
+      "name": "Elberon",
+      "x": 3240,
+      "y": 2892,
+      "lines": ["11"],
+      "label": {
+        "x": 3266,
+        "y": 2892,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "allenhurst",
+      "name": "Allenhurst",
+      "x": 3240,
+      "y": 2972,
+      "lines": ["11"],
+      "label": {
+        "x": 3266,
+        "y": 2972,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "asbury-park",
+      "name": "Asbury Park",
+      "x": 3240,
+      "y": 3052,
+      "lines": ["11"],
+      "label": {
+        "x": 3266,
+        "y": 3052,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "bradley-beach",
+      "name": "Bradley Beach",
+      "x": 3240,
+      "y": 3132,
+      "lines": ["11"],
+      "label": {
+        "x": 3266,
+        "y": 3132,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "belmar",
+      "name": "Belmar",
+      "x": 3240,
+      "y": 3212,
+      "lines": ["11"],
+      "label": {
+        "x": 3266,
+        "y": 3212,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "spring-lake",
+      "name": "Spring Lake",
+      "x": 3240,
+      "y": 3292,
+      "lines": ["11"],
+      "label": {
+        "x": 3266,
+        "y": 3292,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "manasquan",
+      "name": "Manasquan",
+      "x": 3240,
+      "y": 3372,
+      "lines": ["11"],
+      "label": {
+        "x": 3266,
+        "y": 3372,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "point-pleasant-beach",
+      "name": "Point Pleasant Beach",
+      "x": 3240,
+      "y": 3452,
+      "lines": ["11"],
+      "label": {
+        "x": 3266,
+        "y": 3452,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "bay-head",
+      "name": "Bay Head",
+      "x": 3240,
+      "y": 3532,
+      "lines": ["11"],
+      "terminal": true,
+      "label": {
+        "x": 3266,
+        "y": 3532,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "union",
+      "name": "Union",
+      "x": 2490,
+      "y": 1960,
+      "lines": ["16"],
+      "label": {
+        "x": 2490,
+        "y": 1928,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "roselle-park",
+      "name": "Roselle Park",
+      "x": 2390,
+      "y": 1960,
+      "lines": ["16"],
+      "label": {
+        "x": 2390,
+        "y": 1992,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "cranford",
+      "name": "Cranford",
+      "x": 2290,
+      "y": 1960,
+      "lines": ["16"],
+      "label": {
+        "x": 2290,
+        "y": 1928,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "garwood",
+      "name": "Garwood",
+      "x": 2190,
+      "y": 1960,
+      "lines": ["16"],
+      "label": {
+        "x": 2190,
+        "y": 1992,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "westfield",
+      "name": "Westfield",
+      "x": 2090,
+      "y": 1960,
+      "lines": ["16"],
+      "label": {
+        "x": 2090,
+        "y": 1928,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "fanwood",
+      "name": "Fanwood",
+      "x": 1990,
+      "y": 1960,
+      "lines": ["16"],
+      "label": {
+        "x": 1990,
+        "y": 1992,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "netherwood",
+      "name": "Netherwood",
+      "x": 1890,
+      "y": 1960,
+      "lines": ["16"],
+      "label": {
+        "x": 1890,
+        "y": 1928,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "plainfield",
+      "name": "Plainfield",
+      "x": 1790,
+      "y": 1960,
+      "lines": ["16"],
+      "label": {
+        "x": 1790,
+        "y": 1992,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "dunellen",
+      "name": "Dunellen",
+      "x": 1690,
+      "y": 1960,
+      "lines": ["16"],
+      "label": {
+        "x": 1690,
+        "y": 1928,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "bound-brook",
+      "name": "Bound Brook",
+      "x": 1590,
+      "y": 1960,
+      "lines": ["16"],
+      "label": {
+        "x": 1590,
+        "y": 1992,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "bridgewater",
+      "name": "Bridgewater",
+      "x": 1490,
+      "y": 1960,
+      "lines": ["16"],
+      "label": {
+        "x": 1490,
+        "y": 1928,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "somerville",
+      "name": "Somerville",
+      "x": 1390,
+      "y": 1960,
+      "lines": ["16"],
+      "label": {
+        "x": 1390,
+        "y": 1992,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "raritan",
+      "name": "Raritan",
+      "x": 1290,
+      "y": 1960,
+      "lines": ["16"],
+      "label": {
+        "x": 1290,
+        "y": 1928,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "north-branch",
+      "name": "North Branch",
+      "x": 1190,
+      "y": 1960,
+      "lines": ["16"],
+      "label": {
+        "x": 1190,
+        "y": 1992,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "white-house",
+      "name": "White House",
+      "x": 1090,
+      "y": 1960,
+      "lines": ["16"],
+      "label": {
+        "x": 1090,
+        "y": 1928,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lebanon",
+      "name": "Lebanon",
+      "x": 990,
+      "y": 1960,
+      "lines": ["16"],
+      "label": {
+        "x": 990,
+        "y": 1992,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "annandale",
+      "name": "Annandale",
+      "x": 890,
+      "y": 1960,
+      "lines": ["16"],
+      "label": {
+        "x": 890,
+        "y": 1928,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "high-bridge",
+      "name": "High Bridge",
+      "x": 790,
+      "y": 1960,
+      "lines": ["16"],
+      "terminal": true,
+      "label": {
+        "x": 790,
+        "y": 1992,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "east-orange",
+      "name": "East Orange",
+      "x": 2500,
+      "y": 1688,
+      "lines": ["7"],
+      "label": {
+        "x": 2500,
+        "y": 1656,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "brick-church",
+      "name": "Brick Church",
+      "x": 2400,
+      "y": 1688,
+      "lines": ["7"],
+      "label": {
+        "x": 2400,
+        "y": 1720,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "orange",
+      "name": "Orange",
+      "x": 2300,
+      "y": 1688,
+      "lines": ["7"],
+      "label": {
+        "x": 2300,
+        "y": 1656,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "highland-avenue",
+      "name": "Highland Avenue",
+      "x": 2200,
+      "y": 1688,
+      "lines": ["7"],
+      "label": {
+        "x": 2200,
+        "y": 1720,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mountain-station",
+      "name": "Mountain Station",
+      "x": 2100,
+      "y": 1688,
+      "lines": ["7"],
+      "label": {
+        "x": 2100,
+        "y": 1656,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "south-orange",
+      "name": "South Orange",
+      "x": 2000,
+      "y": 1688,
+      "lines": ["7"],
+      "label": {
+        "x": 2000,
+        "y": 1720,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "maplewood",
+      "name": "Maplewood",
+      "x": 1900,
+      "y": 1688,
+      "lines": ["7"],
+      "label": {
+        "x": 1900,
+        "y": 1656,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "millburn",
+      "name": "Millburn",
+      "x": 1800,
+      "y": 1688,
+      "lines": ["7"],
+      "label": {
+        "x": 1800,
+        "y": 1720,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "short-hills",
+      "name": "Short Hills",
+      "x": 1700,
+      "y": 1688,
+      "lines": ["7"],
+      "label": {
+        "x": 1700,
+        "y": 1656,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "summit",
+      "name": "Summit",
+      "x": 1600,
+      "y": 1688,
+      "lines": ["7", "8"],
+      "label": {
+        "x": 1600,
+        "y": 1722,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "chatham",
+      "name": "Chatham",
+      "x": 1520,
+      "y": 1608,
+      "lines": ["7"],
+      "label": {
+        "x": 1546,
+        "y": 1608,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "madison",
+      "name": "Madison",
+      "x": 1440,
+      "y": 1528,
+      "lines": ["7"],
+      "label": {
+        "x": 1466,
+        "y": 1528,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "convent-station",
+      "name": "Convent Station",
+      "x": 1360,
+      "y": 1448,
+      "lines": ["7"],
+      "label": {
+        "x": 1386,
+        "y": 1448,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "morristown",
+      "name": "Morristown",
+      "x": 1280,
+      "y": 1368,
+      "lines": ["7"],
+      "label": {
+        "x": 1306,
+        "y": 1368,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "morris-plains",
+      "name": "Morris Plains",
+      "x": 1200,
+      "y": 1288,
+      "lines": ["7"],
+      "label": {
+        "x": 1226,
+        "y": 1288,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mount-tabor",
+      "name": "Mount Tabor",
+      "x": 1120,
+      "y": 1208,
+      "lines": ["7"],
+      "label": {
+        "x": 1146,
+        "y": 1208,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "denville",
+      "name": "Denville",
+      "x": 1040,
+      "y": 1128,
+      "lines": ["7", "3"],
+      "label": {
+        "x": 1040,
+        "y": 1166,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "dover",
+      "name": "Dover",
+      "x": 930,
+      "y": 1128,
+      "lines": ["7", "3"],
+      "label": {
+        "x": 930,
+        "y": 1096,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mount-arlington",
+      "name": "Mount Arlington",
+      "x": 820,
+      "y": 1128,
+      "lines": ["7", "3"],
+      "label": {
+        "x": 820,
+        "y": 1160,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lake-hopatcong",
+      "name": "Lake Hopatcong",
+      "x": 710,
+      "y": 1128,
+      "lines": ["7", "3"],
+      "label": {
+        "x": 710,
+        "y": 1096,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "netcong",
+      "name": "Netcong",
+      "x": 600,
+      "y": 1128,
+      "lines": ["7", "3"],
+      "label": {
+        "x": 600,
+        "y": 1160,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mount-olive",
+      "name": "Mount Olive",
+      "x": 490,
+      "y": 1128,
+      "lines": ["7", "3"],
+      "label": {
+        "x": 490,
+        "y": 1096,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "hackettstown",
+      "name": "Hackettstown",
+      "x": 380,
+      "y": 1128,
+      "lines": ["7", "3"],
+      "terminal": true,
+      "label": {
+        "x": 380,
+        "y": 1160,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "new-providence",
+      "name": "New Providence",
+      "x": 1500,
+      "y": 1688,
+      "lines": ["8"],
+      "label": {
+        "x": 1500,
+        "y": 1656,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "murray-hill",
+      "name": "Murray Hill",
+      "x": 1400,
+      "y": 1688,
+      "lines": ["8"],
+      "label": {
+        "x": 1400,
+        "y": 1720,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "berkeley-heights",
+      "name": "Berkeley Heights",
+      "x": 1300,
+      "y": 1688,
+      "lines": ["8"],
+      "label": {
+        "x": 1300,
+        "y": 1656,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "gillette",
+      "name": "Gillette",
+      "x": 1200,
+      "y": 1688,
+      "lines": ["8"],
+      "label": {
+        "x": 1200,
+        "y": 1720,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "stirling",
+      "name": "Stirling",
+      "x": 1100,
+      "y": 1688,
+      "lines": ["8"],
+      "label": {
+        "x": 1100,
+        "y": 1656,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "millington",
+      "name": "Millington",
+      "x": 1000,
+      "y": 1688,
+      "lines": ["8"],
+      "label": {
+        "x": 1000,
+        "y": 1720,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lyons",
+      "name": "Lyons",
+      "x": 900,
+      "y": 1688,
+      "lines": ["8"],
+      "label": {
+        "x": 900,
+        "y": 1656,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "basking-ridge",
+      "name": "Basking Ridge",
+      "x": 800,
+      "y": 1688,
+      "lines": ["8"],
+      "label": {
+        "x": 800,
+        "y": 1720,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "bernardsville",
+      "name": "Bernardsville",
+      "x": 700,
+      "y": 1688,
+      "lines": ["8"],
+      "label": {
+        "x": 700,
+        "y": 1656,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "far-hills",
+      "name": "Far Hills",
+      "x": 600,
+      "y": 1688,
+      "lines": ["8"],
+      "label": {
+        "x": 600,
+        "y": 1720,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "peapack",
+      "name": "Peapack",
+      "x": 500,
+      "y": 1688,
+      "lines": ["8"],
+      "label": {
+        "x": 500,
+        "y": 1656,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "gladstone",
+      "name": "Gladstone",
+      "x": 400,
+      "y": 1688,
+      "lines": ["8"],
+      "terminal": true,
+      "label": {
+        "x": 400,
+        "y": 1720,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "watsessing-avenue",
+      "name": "Watsessing Avenue",
+      "x": 2520,
+      "y": 1580,
+      "lines": ["3"],
+      "label": {
+        "x": 2494,
+        "y": 1580,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "bloomfield",
+      "name": "Bloomfield",
+      "x": 2520,
+      "y": 1490,
+      "lines": ["3"],
+      "label": {
+        "x": 2494,
+        "y": 1490,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "glen-ridge",
+      "name": "Glen Ridge",
+      "x": 2520,
+      "y": 1400,
+      "lines": ["3"],
+      "label": {
+        "x": 2494,
+        "y": 1400,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "bay-street",
+      "name": "Bay Street",
+      "x": 2520,
+      "y": 1310,
+      "lines": ["3"],
+      "label": {
+        "x": 2494,
+        "y": 1310,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "walnut-street",
+      "name": "Walnut Street",
+      "x": 2520,
+      "y": 1220,
+      "lines": ["3"],
+      "label": {
+        "x": 2494,
+        "y": 1220,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "watchung-avenue",
+      "name": "Watchung Avenue",
+      "x": 2520,
+      "y": 1130,
+      "lines": ["3"],
+      "label": {
+        "x": 2494,
+        "y": 1130,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "upper-montclair",
+      "name": "Upper Montclair",
+      "x": 2520,
+      "y": 1040,
+      "lines": ["3"],
+      "label": {
+        "x": 2494,
+        "y": 1040,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "mountain-avenue",
+      "name": "Mountain Avenue",
+      "x": 2520,
+      "y": 950,
+      "lines": ["3"],
+      "label": {
+        "x": 2494,
+        "y": 950,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "montclair-heights",
+      "name": "Montclair Heights",
+      "x": 2520,
+      "y": 860,
+      "lines": ["3"],
+      "label": {
+        "x": 2494,
+        "y": 860,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "montclair-state-university",
+      "name": "Montclair State University",
+      "x": 2520,
+      "y": 770,
+      "lines": ["3"],
+      "terminal": true,
+      "label": {
+        "x": 2494,
+        "y": 770,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "little-falls",
+      "name": "Little Falls",
+      "x": 2455,
+      "y": 705,
+      "lines": ["3"],
+      "label": {
+        "x": 2429,
+        "y": 712,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "wayne-route-23",
+      "name": "Wayne-Route 23",
+      "x": 2280,
+      "y": 640,
+      "lines": ["3"],
+      "label": {
+        "x": 2280,
+        "y": 608,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mountain-view",
+      "name": "Mountain View",
+      "x": 2160,
+      "y": 640,
+      "lines": ["3"],
+      "label": {
+        "x": 2160,
+        "y": 672,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lincoln-park",
+      "name": "Lincoln Park",
+      "x": 2040,
+      "y": 640,
+      "lines": ["3"],
+      "label": {
+        "x": 2040,
+        "y": 608,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "towaco",
+      "name": "Towaco",
+      "x": 1920,
+      "y": 640,
+      "lines": ["3"],
+      "label": {
+        "x": 1920,
+        "y": 672,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "boonton",
+      "name": "Boonton",
+      "x": 1800,
+      "y": 640,
+      "lines": ["3"],
+      "label": {
+        "x": 1800,
+        "y": 608,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mountain-lakes",
+      "name": "Mountain Lakes",
+      "x": 1680,
+      "y": 640,
+      "lines": ["3"],
+      "label": {
+        "x": 1680,
+        "y": 672,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lyndhurst",
+      "name": "Lyndhurst",
+      "x": 2800,
+      "y": 1390,
+      "lines": ["5"],
+      "label": {
+        "x": 2774,
+        "y": 1390,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "delawanna",
+      "name": "Delawanna",
+      "x": 2800,
+      "y": 1310,
+      "lines": ["5"],
+      "label": {
+        "x": 2774,
+        "y": 1310,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "passaic",
+      "name": "Passaic",
+      "x": 2800,
+      "y": 1230,
+      "lines": ["5"],
+      "label": {
+        "x": 2774,
+        "y": 1230,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "clifton",
+      "name": "Clifton",
+      "x": 2800,
+      "y": 1150,
+      "lines": ["5"],
+      "label": {
+        "x": 2774,
+        "y": 1150,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "paterson",
+      "name": "Paterson",
+      "x": 2800,
+      "y": 1070,
+      "lines": ["5"],
+      "label": {
+        "x": 2774,
+        "y": 1070,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "hawthorne",
+      "name": "Hawthorne",
+      "x": 2800,
+      "y": 990,
+      "lines": ["5"],
+      "label": {
+        "x": 2774,
+        "y": 990,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "glen-rock-main-line",
+      "name": "Glen Rock Main Line",
+      "x": 2800,
+      "y": 910,
+      "lines": ["5"],
+      "label": {
+        "x": 2774,
+        "y": 910,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "rutherford",
+      "name": "Rutherford",
+      "x": 2988,
+      "y": 1480,
+      "lines": ["5"],
+      "label": {
+        "x": 3014,
+        "y": 1480,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "wesmont",
+      "name": "Wesmont",
+      "x": 2988,
+      "y": 1365,
+      "lines": ["5"],
+      "label": {
+        "x": 3014,
+        "y": 1365,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "garfield",
+      "name": "Garfield",
+      "x": 2988,
+      "y": 1250,
+      "lines": ["5"],
+      "label": {
+        "x": 3014,
+        "y": 1250,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "plauderville",
+      "name": "Plauderville",
+      "x": 2988,
+      "y": 1135,
+      "lines": ["5"],
+      "label": {
+        "x": 3014,
+        "y": 1135,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "broadway",
+      "name": "Broadway",
+      "x": 2988,
+      "y": 1020,
+      "lines": ["5"],
+      "label": {
+        "x": 3014,
+        "y": 1020,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "radburn",
+      "name": "Radburn",
+      "x": 2988,
+      "y": 905,
+      "lines": ["5"],
+      "label": {
+        "x": 3014,
+        "y": 905,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "glen-rock-boro-hall",
+      "name": "Glen Rock Boro Hall",
+      "x": 2988,
+      "y": 790,
+      "lines": ["5"],
+      "label": {
+        "x": 3014,
+        "y": 790,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ridgewood",
+      "name": "Ridgewood",
+      "x": 2988,
+      "y": 680,
+      "lines": ["5"],
+      "label": {
+        "x": 3014,
+        "y": 680,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ho-ho-kus",
+      "name": "Ho-Ho-Kus",
+      "x": 2988,
+      "y": 600,
+      "lines": ["5"],
+      "label": {
+        "x": 3014,
+        "y": 600,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "waldwick",
+      "name": "Waldwick",
+      "x": 2988,
+      "y": 520,
+      "lines": ["5"],
+      "label": {
+        "x": 3014,
+        "y": 520,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "allendale",
+      "name": "Allendale",
+      "x": 2988,
+      "y": 440,
+      "lines": ["5"],
+      "label": {
+        "x": 3014,
+        "y": 440,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ramsey",
+      "name": "Ramsey",
+      "x": 2988,
+      "y": 360,
+      "lines": ["5"],
+      "label": {
+        "x": 3014,
+        "y": 360,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ramsey-route-17",
+      "name": "Ramsey Route 17",
+      "x": 2988,
+      "y": 280,
+      "lines": ["5"],
+      "label": {
+        "x": 3014,
+        "y": 280,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mahwah",
+      "name": "Mahwah",
+      "x": 2988,
+      "y": 200,
+      "lines": ["5"],
+      "label": {
+        "x": 3014,
+        "y": 200,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "suffern",
+      "name": "Suffern",
+      "x": 2988,
+      "y": 120,
+      "lines": ["5", "6"],
+      "terminal": true,
+      "label": {
+        "x": 3014,
+        "y": 120,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sloatsburg",
+      "name": "Sloatsburg",
+      "x": 2863,
+      "y": 120,
+      "lines": ["6"],
+      "label": {
+        "x": 2863,
+        "y": 152,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "tuxedo",
+      "name": "Tuxedo",
+      "x": 2738,
+      "y": 120,
+      "lines": ["6"],
+      "label": {
+        "x": 2738,
+        "y": 88,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "harriman",
+      "name": "Harriman",
+      "x": 2613,
+      "y": 120,
+      "lines": ["6"],
+      "label": {
+        "x": 2613,
+        "y": 152,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "salisbury-mills-cornwall",
+      "name": "Salisbury Mills-Cornwall",
+      "x": 2488,
+      "y": 120,
+      "lines": ["6"],
+      "label": {
+        "x": 2488,
+        "y": 88,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "campbell-hall",
+      "name": "Campbell Hall",
+      "x": 2363,
+      "y": 120,
+      "lines": ["6"],
+      "label": {
+        "x": 2363,
+        "y": 152,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "middletown-ny",
+      "name": "Middletown NY",
+      "x": 2238,
+      "y": 120,
+      "lines": ["6"],
+      "label": {
+        "x": 2238,
+        "y": 88,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "otisville",
+      "name": "Otisville",
+      "x": 2113,
+      "y": 120,
+      "lines": ["6"],
+      "label": {
+        "x": 2113,
+        "y": 152,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "port-jervis",
+      "name": "Port Jervis",
+      "x": 1988,
+      "y": 120,
+      "lines": ["6"],
+      "terminal": true,
+      "label": {
+        "x": 1988,
+        "y": 88,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "wood-ridge",
+      "name": "Wood-Ridge",
+      "x": 3240,
+      "y": 1330,
+      "lines": ["14"],
+      "label": {
+        "x": 3266,
+        "y": 1330,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "teterboro",
+      "name": "Teterboro",
+      "x": 3240,
+      "y": 1255,
+      "lines": ["14"],
+      "label": {
+        "x": 3266,
+        "y": 1255,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "essex-street",
+      "name": "Essex Street",
+      "x": 3240,
+      "y": 1180,
+      "lines": ["14"],
+      "label": {
+        "x": 3266,
+        "y": 1180,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "anderson-street",
+      "name": "Anderson Street",
+      "x": 3240,
+      "y": 1105,
+      "lines": ["14"],
+      "label": {
+        "x": 3266,
+        "y": 1105,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "new-bridge-landing",
+      "name": "New Bridge Landing",
+      "x": 3240,
+      "y": 1030,
+      "lines": ["14"],
+      "label": {
+        "x": 3266,
+        "y": 1030,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "river-edge",
+      "name": "River Edge",
+      "x": 3240,
+      "y": 955,
+      "lines": ["14"],
+      "label": {
+        "x": 3266,
+        "y": 955,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "oradell",
+      "name": "Oradell",
+      "x": 3240,
+      "y": 880,
+      "lines": ["14"],
+      "label": {
+        "x": 3266,
+        "y": 880,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "emerson",
+      "name": "Emerson",
+      "x": 3240,
+      "y": 805,
+      "lines": ["14"],
+      "label": {
+        "x": 3266,
+        "y": 805,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "westwood",
+      "name": "Westwood",
+      "x": 3240,
+      "y": 730,
+      "lines": ["14"],
+      "label": {
+        "x": 3266,
+        "y": 730,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hillsdale",
+      "name": "Hillsdale",
+      "x": 3240,
+      "y": 655,
+      "lines": ["14"],
+      "label": {
+        "x": 3266,
+        "y": 655,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "woodcliff-lake",
+      "name": "Woodcliff Lake",
+      "x": 3240,
+      "y": 580,
+      "lines": ["14"],
+      "label": {
+        "x": 3266,
+        "y": 580,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "park-ridge",
+      "name": "Park Ridge",
+      "x": 3240,
+      "y": 505,
+      "lines": ["14"],
+      "label": {
+        "x": 3266,
+        "y": 505,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "montvale",
+      "name": "Montvale",
+      "x": 3240,
+      "y": 430,
+      "lines": ["14"],
+      "label": {
+        "x": 3266,
+        "y": 430,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pearl-river",
+      "name": "Pearl River",
+      "x": 3240,
+      "y": 355,
+      "lines": ["14"],
+      "label": {
+        "x": 3266,
+        "y": 355,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "nanuet",
+      "name": "Nanuet",
+      "x": 3240,
+      "y": 280,
+      "lines": ["14"],
+      "label": {
+        "x": 3266,
+        "y": 280,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "spring-valley",
+      "name": "Spring Valley",
+      "x": 3240,
+      "y": 205,
+      "lines": ["14"],
+      "terminal": true,
+      "label": {
+        "x": 3266,
+        "y": 205,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "meadowlands",
+      "name": "Meadowlands",
+      "x": 3240,
+      "y": 1520,
+      "lines": ["9"],
+      "terminal": true,
+      "label": {
+        "x": 3266,
+        "y": 1520,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "philadelphia-30th-street",
+      "name": "Philadelphia 30th Street",
+      "x": 900,
+      "y": 3420,
+      "lines": ["1"],
+      "terminal": true,
+      "label": {
+        "x": 900,
+        "y": 3388,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "pennsauken",
+      "name": "Pennsauken",
+      "x": 1040,
+      "y": 3420,
+      "lines": ["1"],
+      "label": {
+        "x": 1040,
+        "y": 3452,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "cherry-hill",
+      "name": "Cherry Hill",
+      "x": 1180,
+      "y": 3420,
+      "lines": ["1"],
+      "label": {
+        "x": 1180,
+        "y": 3388,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lindenwold",
+      "name": "Lindenwold",
+      "x": 1320,
+      "y": 3420,
+      "lines": ["1"],
+      "label": {
+        "x": 1320,
+        "y": 3452,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "atco",
+      "name": "Atco",
+      "x": 1460,
+      "y": 3420,
+      "lines": ["1"],
+      "label": {
+        "x": 1460,
+        "y": 3388,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "hammonton",
+      "name": "Hammonton",
+      "x": 1600,
+      "y": 3420,
+      "lines": ["1"],
+      "label": {
+        "x": 1600,
+        "y": 3452,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "egg-harbor-city",
+      "name": "Egg Harbor City",
+      "x": 1740,
+      "y": 3420,
+      "lines": ["1"],
+      "label": {
+        "x": 1740,
+        "y": 3388,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "absecon",
+      "name": "Absecon",
+      "x": 1880,
+      "y": 3420,
+      "lines": ["1"],
+      "label": {
+        "x": 1880,
+        "y": 3452,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "atlantic-city",
+      "name": "Atlantic City",
+      "x": 2020,
+      "y": 3420,
+      "lines": ["1"],
+      "terminal": true,
+      "label": {
+        "x": 2020,
+        "y": 3388,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "10": [
+      "new-york-penn-station",
+      "secaucus-junction",
+      "newark-penn-station",
+      "newark-liberty-airport",
+      "north-elizabeth",
+      "elizabeth",
+      "linden",
+      "rahway",
+      "metropark",
+      "metuchen",
+      "edison",
+      "new-brunswick",
+      "jersey-avenue",
+      "princeton-junction",
+      "hamilton",
+      "trenton"
+    ],
+    "11": [
+      "new-york-penn-station",
+      "secaucus-junction",
+      "newark-penn-station",
+      "newark-liberty-airport",
+      "north-elizabeth",
+      "elizabeth",
+      "linden",
+      "rahway",
+      "avenel",
+      "woodbridge",
+      "perth-amboy",
+      "south-amboy",
+      "aberdeen-matawan",
+      "hazlet",
+      "middletown-nj",
+      "red-bank",
+      "little-silver",
+      "long-branch",
+      "elberon",
+      "allenhurst",
+      "asbury-park",
+      "bradley-beach",
+      "belmar",
+      "spring-lake",
+      "manasquan",
+      "point-pleasant-beach",
+      "bay-head"
+    ],
+    "16": [
+      "new-york-penn-station",
+      "secaucus-junction",
+      "newark-penn-station",
+      "union",
+      "roselle-park",
+      "cranford",
+      "garwood",
+      "westfield",
+      "fanwood",
+      "netherwood",
+      "plainfield",
+      "dunellen",
+      "bound-brook",
+      "bridgewater",
+      "somerville",
+      "raritan",
+      "north-branch",
+      "white-house",
+      "lebanon",
+      "annandale",
+      "high-bridge"
+    ],
+    "7": [
+      "new-york-penn-station",
+      "secaucus-junction",
+      "newark-broad-street",
+      "east-orange",
+      "brick-church",
+      "orange",
+      "highland-avenue",
+      "mountain-station",
+      "south-orange",
+      "maplewood",
+      "millburn",
+      "short-hills",
+      "summit",
+      "chatham",
+      "madison",
+      "convent-station",
+      "morristown",
+      "morris-plains",
+      "mount-tabor",
+      "denville",
+      "dover",
+      "mount-arlington",
+      "lake-hopatcong",
+      "netcong",
+      "mount-olive",
+      "hackettstown"
+    ],
+    "3": [
+      "new-york-penn-station",
+      "secaucus-junction",
+      "newark-broad-street",
+      "watsessing-avenue",
+      "bloomfield",
+      "glen-ridge",
+      "bay-street",
+      "walnut-street",
+      "watchung-avenue",
+      "upper-montclair",
+      "mountain-avenue",
+      "montclair-heights",
+      "montclair-state-university",
+      "little-falls",
+      "wayne-route-23",
+      "mountain-view",
+      "lincoln-park",
+      "towaco",
+      "boonton",
+      "mountain-lakes",
+      "denville",
+      "dover",
+      "mount-arlington",
+      "lake-hopatcong",
+      "netcong",
+      "mount-olive",
+      "hackettstown"
+    ],
+    "8": [
+      "summit",
+      "new-providence",
+      "murray-hill",
+      "berkeley-heights",
+      "gillette",
+      "stirling",
+      "millington",
+      "lyons",
+      "basking-ridge",
+      "bernardsville",
+      "far-hills",
+      "peapack",
+      "gladstone"
+    ],
+    "5": [
+      "hoboken",
+      "secaucus-junction",
+      "lyndhurst",
+      "delawanna",
+      "passaic",
+      "clifton",
+      "paterson",
+      "hawthorne",
+      "glen-rock-main-line",
+      "ridgewood",
+      "ho-ho-kus",
+      "waldwick",
+      "allendale",
+      "ramsey",
+      "ramsey-route-17",
+      "mahwah",
+      "suffern"
+    ],
+    "6": [
+      "suffern",
+      "sloatsburg",
+      "tuxedo",
+      "harriman",
+      "salisbury-mills-cornwall",
+      "campbell-hall",
+      "middletown-ny",
+      "otisville",
+      "port-jervis"
+    ],
+    "14": [
+      "hoboken",
+      "secaucus-junction",
+      "wood-ridge",
+      "teterboro",
+      "essex-street",
+      "anderson-street",
+      "new-bridge-landing",
+      "river-edge",
+      "oradell",
+      "emerson",
+      "westwood",
+      "hillsdale",
+      "woodcliff-lake",
+      "park-ridge",
+      "montvale",
+      "pearl-river",
+      "nanuet",
+      "spring-valley"
+    ],
+    "9": ["hoboken", "secaucus-junction", "meadowlands"],
+    "1": [
+      "philadelphia-30th-street",
+      "pennsauken",
+      "cherry-hill",
+      "lindenwold",
+      "atco",
+      "hammonton",
+      "egg-harbor-city",
+      "absecon",
+      "atlantic-city"
+    ],
+    "15": ["princeton-junction", "princeton"]
+  },
+  "branchSequences": {
+    "7": [["hoboken", "newark-broad-street"]],
+    "3": [["hoboken", "newark-broad-street"]],
+    "5": [
+      [
+        "secaucus-junction",
+        "rutherford",
+        "wesmont",
+        "garfield",
+        "plauderville",
+        "broadway",
+        "radburn",
+        "glen-rock-boro-hall",
+        "ridgewood"
+      ]
+    ]
+  },
+  "stationAliases": {
+    "id:105": "new-york-penn-station",
+    "id:38187": "secaucus-junction",
+    "id:38174": "secaucus-junction",
+    "id:63": "hoboken",
+    "id:106": "newark-broad-street",
+    "id:107": "newark-penn-station",
+    "id:37953": "newark-liberty-airport",
+    "id:109": "north-elizabeth",
+    "id:41": "elizabeth",
+    "id:70": "linden",
+    "id:127": "rahway",
+    "id:83": "metropark",
+    "id:84": "metuchen",
+    "id:38": "edison",
+    "id:103": "new-brunswick",
+    "id:32906": "jersey-avenue",
+    "id:125": "princeton-junction",
+    "id:32905": "hamilton",
+    "id:148": "trenton",
+    "id:124": "princeton",
+    "id:11": "avenel",
+    "id:158": "woodbridge",
+    "id:119": "perth-amboy",
+    "id:139": "south-amboy",
+    "id:37169": "aberdeen-matawan",
+    "id:59": "hazlet",
+    "id:85": "middletown-nj",
+    "id:130": "red-bank",
+    "id:73": "little-silver",
+    "id:74": "long-branch",
+    "id:40": "elberon",
+    "id:4": "allenhurst",
+    "id:8": "asbury-park",
+    "id:22": "bradley-beach",
+    "id:15": "belmar",
+    "id:141": "spring-lake",
+    "id:79": "manasquan",
+    "id:122": "point-pleasant-beach",
+    "id:13": "bay-head",
+    "id:38105": "union",
+    "id:31": "roselle-park",
+    "id:32": "cranford",
+    "id:47": "garwood",
+    "id:155": "westfield",
+    "id:44": "fanwood",
+    "id:102": "netherwood",
+    "id:120": "plainfield",
+    "id:36": "dunellen",
+    "id:21": "bound-brook",
+    "id:24": "bridgewater",
+    "id:138": "somerville",
+    "id:129": "raritan",
+    "id:108": "north-branch",
+    "id:157": "white-house",
+    "id:68": "lebanon",
+    "id:6": "annandale",
+    "id:60": "high-bridge",
+    "id:37": "east-orange",
+    "id:23": "brick-church",
+    "id:112": "orange",
+    "id:61": "highland-avenue",
+    "id:97": "mountain-station",
+    "id:140": "south-orange",
+    "id:81": "maplewood",
+    "id:87": "millburn",
+    "id:136": "short-hills",
+    "id:145": "summit",
+    "id:27": "chatham",
+    "id:77": "madison",
+    "id:30": "convent-station",
+    "id:92": "morristown",
+    "id:91": "morris-plains",
+    "id:94": "mount-tabor",
+    "id:34": "denville",
+    "id:35": "dover",
+    "id:39472": "mount-arlington",
+    "id:67": "lake-hopatcong",
+    "id:101": "netcong",
+    "id:93": "mount-olive",
+    "id:54": "hackettstown",
+    "id:104": "new-providence",
+    "id:99": "murray-hill",
+    "id:17": "berkeley-heights",
+    "id:48": "gillette",
+    "id:143": "stirling",
+    "id:88": "millington",
+    "id:76": "lyons",
+    "id:12": "basking-ridge",
+    "id:18": "bernardsville",
+    "id:45": "far-hills",
+    "id:117": "peapack",
+    "id:49": "gladstone",
+    "id:154": "watsessing-avenue",
+    "id:19": "bloomfield",
+    "id:50": "glen-ridge",
+    "id:14": "bay-street",
+    "id:152": "walnut-street",
+    "id:153": "watchung-avenue",
+    "id:150": "upper-montclair",
+    "id:95": "mountain-avenue",
+    "id:89": "montclair-heights",
+    "id:38081": "montclair-state-university",
+    "id:72": "little-falls",
+    "id:39635": "wayne-route-23",
+    "id:98": "mountain-view",
+    "id:69": "lincoln-park",
+    "id:147": "towaco",
+    "id:20": "boonton",
+    "id:96": "mountain-lakes",
+    "id:75": "lyndhurst",
+    "id:33": "delawanna",
+    "id:115": "passaic",
+    "id:29": "clifton",
+    "id:116": "paterson",
+    "id:58": "hawthorne",
+    "id:52": "glen-rock-main-line",
+    "id:134": "rutherford",
+    "id:43599": "wesmont",
+    "id:46": "garfield",
+    "id:121": "plauderville",
+    "id:25": "broadway",
+    "id:126": "radburn",
+    "id:51": "glen-rock-boro-hall",
+    "id:131": "ridgewood",
+    "id:64": "ho-ho-kus",
+    "id:151": "waldwick",
+    "id:3": "allendale",
+    "id:128": "ramsey",
+    "id:38417": "ramsey-route-17",
+    "id:78": "mahwah",
+    "id:144": "suffern",
+    "id:137": "sloatsburg",
+    "id:149": "tuxedo",
+    "id:57": "harriman",
+    "id:135": "salisbury-mills-cornwall",
+    "id:26": "campbell-hall",
+    "id:86": "middletown-ny",
+    "id:113": "otisville",
+    "id:123": "port-jervis",
+    "id:160": "wood-ridge",
+    "id:146": "teterboro",
+    "id:43": "essex-street",
+    "id:5": "anderson-street",
+    "id:110": "new-bridge-landing",
+    "id:132": "river-edge",
+    "id:111": "oradell",
+    "id:42": "emerson",
+    "id:156": "westwood",
+    "id:62": "hillsdale",
+    "id:159": "woodcliff-lake",
+    "id:114": "park-ridge",
+    "id:90": "montvale",
+    "id:118": "pearl-river",
+    "id:100": "nanuet",
+    "id:142": "spring-valley",
+    "id:40570": "meadowlands",
+    "id:1": "philadelphia-30th-street",
+    "id:43298": "pennsauken",
+    "id:28": "cherry-hill",
+    "id:71": "lindenwold",
+    "id:9": "atco",
+    "id:55": "hammonton",
+    "id:39": "egg-harbor-city",
+    "id:2": "absecon",
+    "id:10": "atlantic-city"
+  },
+  "badges": [
+    {
+      "line": "10",
+      "num": "NEC",
+      "x": 2024,
+      "y": 2596,
+      "color": "#DD3439",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "11",
+      "num": "NJCL",
+      "x": 3206,
+      "y": 3092,
+      "color": "#03A3DF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "16",
+      "num": "RARV",
+      "x": 1590,
+      "y": 1926,
+      "color": "#F2A537",
+      "textColor": "#000000"
+    },
+    {
+      "line": "7",
+      "num": "M&E",
+      "x": 1256,
+      "y": 1392,
+      "color": "#08A652",
+      "textColor": "#000000"
+    },
+    {
+      "line": "3",
+      "num": "MOBO",
+      "x": 2486,
+      "y": 1174,
+      "color": "#E66859",
+      "textColor": "#000000"
+    },
+    {
+      "line": "8",
+      "num": "GLAD",
+      "x": 1000,
+      "y": 1654,
+      "color": "#A4C9AA",
+      "textColor": "#000000"
+    },
+    {
+      "line": "5",
+      "num": "M/B",
+      "x": 2954,
+      "y": 480,
+      "color": "#FFD411",
+      "textColor": "#000000"
+    },
+    {
+      "line": "6",
+      "num": "PJ",
+      "x": 2363,
+      "y": 86,
+      "color": "#FFD411",
+      "textColor": "#000000"
+    },
+    {
+      "line": "14",
+      "num": "PASC",
+      "x": 3206,
+      "y": 880,
+      "color": "#94219A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "9",
+      "num": "MRL",
+      "x": 3186,
+      "y": 1554,
+      "color": "#C1AA72",
+      "textColor": "#000000"
+    },
+    {
+      "line": "1",
+      "num": "ATLC",
+      "x": 1320,
+      "y": 3386,
+      "color": "#075AAA",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "15",
+      "num": "PRIN",
+      "x": 1626,
+      "y": 2846,
+      "color": "#DD3439",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 300,
+      "maxX": 3560,
+      "minY": 50,
+      "maxY": 3600
+    },
+    "minZoom": 0.25,
+    "maxZoom": 30
+  },
+  "geoProjection": {
+    "refLonWest": -74.8959,
+    "refLonEast": -73.9924,
+    "refXWest": 115.2,
+    "refXEast": 3292.5,
+    "refLatNorth": 41.4718,
+    "refLatSouth": 40.0772,
+    "refYNorth": -828.6,
+    "refYSouth": 3745.0
+  },
+  "stationIndex": [
+    {
+      "id": "37169",
+      "schematicId": "aberdeen-matawan",
+      "name": "Aberdeen-Matawan",
+      "lat": 40.420161,
+      "lon": -74.223702,
+      "lines": ["11"],
+      "platformIds": ["37169"],
+      "departureRouteIds": ["11", "12"]
+    },
+    {
+      "id": "2",
+      "schematicId": "absecon",
+      "name": "Absecon",
+      "lat": 39.424333,
+      "lon": -74.502094,
+      "lines": ["1"],
+      "platformIds": ["2"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "3",
+      "schematicId": "allendale",
+      "name": "Allendale",
+      "lat": 41.030902,
+      "lon": -74.130957,
+      "lines": ["5"],
+      "platformIds": ["3"],
+      "departureRouteIds": ["5", "6"]
+    },
+    {
+      "id": "4",
+      "schematicId": "allenhurst",
+      "name": "Allenhurst",
+      "lat": 40.237659,
+      "lon": -74.006769,
+      "lines": ["11"],
+      "platformIds": ["4"],
+      "departureRouteIds": ["11", "12"]
+    },
+    {
+      "id": "5",
+      "schematicId": "anderson-street",
+      "name": "Anderson Street",
+      "lat": 40.894458,
+      "lon": -74.043781,
+      "lines": ["14"],
+      "platformIds": ["5"],
+      "departureRouteIds": ["14"]
+    },
+    {
+      "id": "6",
+      "schematicId": "annandale",
+      "name": "Annandale",
+      "lat": 40.645173,
+      "lon": -74.878569,
+      "lines": ["16"],
+      "platformIds": ["6"],
+      "departureRouteIds": ["16"]
+    },
+    {
+      "id": "8",
+      "schematicId": "asbury-park",
+      "name": "Asbury Park",
+      "lat": 40.215359,
+      "lon": -74.014786,
+      "lines": ["11"],
+      "platformIds": ["8"],
+      "departureRouteIds": ["11", "12"]
+    },
+    {
+      "id": "9",
+      "schematicId": "atco",
+      "name": "Atco",
+      "lat": 39.783547,
+      "lon": -74.907588,
+      "lines": ["1"],
+      "platformIds": ["9"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "10",
+      "schematicId": "atlantic-city",
+      "name": "Atlantic City",
+      "lat": 39.363299,
+      "lon": -74.441486,
+      "lines": ["1"],
+      "platformIds": ["10"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "11",
+      "schematicId": "avenel",
+      "name": "Avenel",
+      "lat": 40.57762,
+      "lon": -74.27753,
+      "lines": ["11"],
+      "platformIds": ["11"],
+      "departureRouteIds": ["11", "12"]
+    },
+    {
+      "id": "12",
+      "schematicId": "basking-ridge",
+      "name": "Basking Ridge",
+      "lat": 40.711378,
+      "lon": -74.55527,
+      "lines": ["8"],
+      "platformIds": ["12"],
+      "departureRouteIds": ["8"]
+    },
+    {
+      "id": "13",
+      "schematicId": "bay-head",
+      "name": "Bay Head",
+      "lat": 40.077178,
+      "lon": -74.046183,
+      "lines": ["11"],
+      "platformIds": ["13"],
+      "departureRouteIds": ["11", "12"]
+    },
+    {
+      "id": "14",
+      "schematicId": "bay-street",
+      "name": "Bay Street",
+      "lat": 40.808178,
+      "lon": -74.208681,
+      "lines": ["3"],
+      "platformIds": ["14"],
+      "departureRouteIds": ["2", "3"]
+    },
+    {
+      "id": "15",
+      "schematicId": "belmar",
+      "name": "Belmar",
+      "lat": 40.18059,
+      "lon": -74.027301,
+      "lines": ["11"],
+      "platformIds": ["15"],
+      "departureRouteIds": ["11", "12"]
+    },
+    {
+      "id": "17",
+      "schematicId": "berkeley-heights",
+      "name": "Berkeley Heights",
+      "lat": 40.682345,
+      "lon": -74.442649,
+      "lines": ["8"],
+      "platformIds": ["17"],
+      "departureRouteIds": ["8"]
+    },
+    {
+      "id": "18",
+      "schematicId": "bernardsville",
+      "name": "Bernardsville",
+      "lat": 40.716845,
+      "lon": -74.571023,
+      "lines": ["8"],
+      "platformIds": ["18"],
+      "departureRouteIds": ["8"]
+    },
+    {
+      "id": "19",
+      "schematicId": "bloomfield",
+      "name": "Bloomfield",
+      "lat": 40.792709,
+      "lon": -74.200043,
+      "lines": ["3"],
+      "platformIds": ["19"],
+      "departureRouteIds": ["2", "3"]
+    },
+    {
+      "id": "20",
+      "schematicId": "boonton",
+      "name": "Boonton",
+      "lat": 40.903378,
+      "lon": -74.407736,
+      "lines": ["3"],
+      "platformIds": ["20"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "21",
+      "schematicId": "bound-brook",
+      "name": "Bound Brook",
+      "lat": 40.560929,
+      "lon": -74.530617,
+      "lines": ["16"],
+      "platformIds": ["21"],
+      "departureRouteIds": ["16"]
+    },
+    {
+      "id": "22",
+      "schematicId": "bradley-beach",
+      "name": "Bradley Beach",
+      "lat": 40.203751,
+      "lon": -74.018891,
+      "lines": ["11"],
+      "platformIds": ["22"],
+      "departureRouteIds": ["11", "12"]
+    },
+    {
+      "id": "23",
+      "schematicId": "brick-church",
+      "name": "Brick Church",
+      "lat": 40.765134,
+      "lon": -74.218612,
+      "lines": ["7"],
+      "platformIds": ["23"],
+      "departureRouteIds": ["7", "8"]
+    },
+    {
+      "id": "24",
+      "schematicId": "bridgewater",
+      "name": "Bridgewater",
+      "lat": 40.559904,
+      "lon": -74.551741,
+      "lines": ["16"],
+      "platformIds": ["24"],
+      "departureRouteIds": ["16"]
+    },
+    {
+      "id": "25",
+      "schematicId": "broadway",
+      "name": "Broadway",
+      "lat": 40.922505,
+      "lon": -74.115236,
+      "lines": ["5"],
+      "platformIds": ["25"],
+      "departureRouteIds": ["5", "6"]
+    },
+    {
+      "id": "26",
+      "schematicId": "campbell-hall",
+      "name": "Campbell Hall",
+      "lat": 41.450917,
+      "lon": -74.266554,
+      "lines": ["6"],
+      "platformIds": ["26"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "27",
+      "schematicId": "chatham",
+      "name": "Chatham",
+      "lat": 40.740137,
+      "lon": -74.384812,
+      "lines": ["7"],
+      "platformIds": ["27"],
+      "departureRouteIds": ["7"]
+    },
+    {
+      "id": "28",
+      "schematicId": "cherry-hill",
+      "name": "Cherry Hill",
+      "lat": 39.928447,
+      "lon": -75.041661,
+      "lines": ["1"],
+      "platformIds": ["28"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "29",
+      "schematicId": "clifton",
+      "name": "Clifton",
+      "lat": 40.867998,
+      "lon": -74.153206,
+      "lines": ["5"],
+      "platformIds": ["29"],
+      "departureRouteIds": ["5", "6"]
+    },
+    {
+      "id": "30",
+      "schematicId": "convent-station",
+      "name": "Convent Station",
+      "lat": 40.779038,
+      "lon": -74.443435,
+      "lines": ["7"],
+      "platformIds": ["30"],
+      "departureRouteIds": ["7"]
+    },
+    {
+      "id": "32",
+      "schematicId": "cranford",
+      "name": "Cranford",
+      "lat": 40.655523,
+      "lon": -74.303226,
+      "lines": ["16"],
+      "platformIds": ["32"],
+      "departureRouteIds": ["16"]
+    },
+    {
+      "id": "33",
+      "schematicId": "delawanna",
+      "name": "Delawanna",
+      "lat": 40.831369,
+      "lon": -74.131262,
+      "lines": ["5"],
+      "platformIds": ["33"],
+      "departureRouteIds": ["5", "6"]
+    },
+    {
+      "id": "34",
+      "schematicId": "denville",
+      "name": "Denville",
+      "lat": 40.8839,
+      "lon": -74.481513,
+      "lines": ["3", "7"],
+      "platformIds": ["34"],
+      "departureRouteIds": ["2", "7"]
+    },
+    {
+      "id": "35",
+      "schematicId": "dover",
+      "name": "Dover",
+      "lat": 40.883415,
+      "lon": -74.555887,
+      "lines": ["3", "7"],
+      "platformIds": ["35"],
+      "departureRouteIds": ["2", "7"]
+    },
+    {
+      "id": "36",
+      "schematicId": "dunellen",
+      "name": "Dunellen",
+      "lat": 40.590869,
+      "lon": -74.463043,
+      "lines": ["16"],
+      "platformIds": ["36"],
+      "departureRouteIds": ["16"]
+    },
+    {
+      "id": "37",
+      "schematicId": "east-orange",
+      "name": "East Orange",
+      "lat": 40.760977,
+      "lon": -74.210464,
+      "lines": ["7"],
+      "platformIds": ["37"],
+      "departureRouteIds": ["7", "8"]
+    },
+    {
+      "id": "38",
+      "schematicId": "edison",
+      "name": "Edison",
+      "lat": 40.519148,
+      "lon": -74.410972,
+      "lines": ["10"],
+      "platformIds": ["38"],
+      "departureRouteIds": ["10"]
+    },
+    {
+      "id": "39",
+      "schematicId": "egg-harbor-city",
+      "name": "Egg Harbor City",
+      "lat": 39.526441,
+      "lon": -74.648028,
+      "lines": ["1"],
+      "platformIds": ["39"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "40",
+      "schematicId": "elberon",
+      "name": "Elberon",
+      "lat": 40.265292,
+      "lon": -73.99762,
+      "lines": ["11"],
+      "platformIds": ["40"],
+      "departureRouteIds": ["11", "12"]
+    },
+    {
+      "id": "41",
+      "schematicId": "elizabeth",
+      "name": "Elizabeth",
+      "lat": 40.667857,
+      "lon": -74.215174,
+      "lines": ["10", "11"],
+      "platformIds": ["41"],
+      "departureRouteIds": ["10", "11"]
+    },
+    {
+      "id": "42",
+      "schematicId": "emerson",
+      "name": "Emerson",
+      "lat": 40.975036,
+      "lon": -74.027474,
+      "lines": ["14"],
+      "platformIds": ["42"],
+      "departureRouteIds": ["14"]
+    },
+    {
+      "id": "43",
+      "schematicId": "essex-street",
+      "name": "Essex Street",
+      "lat": 40.878973,
+      "lon": -74.051893,
+      "lines": ["14"],
+      "platformIds": ["43"],
+      "departureRouteIds": ["14"]
+    },
+    {
+      "id": "44",
+      "schematicId": "fanwood",
+      "name": "Fanwood",
+      "lat": 40.64106,
+      "lon": -74.385003,
+      "lines": ["16"],
+      "platformIds": ["44"],
+      "departureRouteIds": ["16"]
+    },
+    {
+      "id": "45",
+      "schematicId": "far-hills",
+      "name": "Far Hills",
+      "lat": 40.68571,
+      "lon": -74.633734,
+      "lines": ["8"],
+      "platformIds": ["45"],
+      "departureRouteIds": ["8"]
+    },
+    {
+      "id": "46",
+      "schematicId": "garfield",
+      "name": "Garfield",
+      "lat": 40.866669,
+      "lon": -74.10556,
+      "lines": ["5"],
+      "platformIds": ["46"],
+      "departureRouteIds": ["5", "6"]
+    },
+    {
+      "id": "47",
+      "schematicId": "garwood",
+      "name": "Garwood",
+      "lat": 40.652569,
+      "lon": -74.324794,
+      "lines": ["16"],
+      "platformIds": ["47"],
+      "departureRouteIds": ["16"]
+    },
+    {
+      "id": "48",
+      "schematicId": "gillette",
+      "name": "Gillette",
+      "lat": 40.678251,
+      "lon": -74.468317,
+      "lines": ["8"],
+      "platformIds": ["48"],
+      "departureRouteIds": ["8"]
+    },
+    {
+      "id": "49",
+      "schematicId": "gladstone",
+      "name": "Gladstone",
+      "lat": 40.720284,
+      "lon": -74.666371,
+      "lines": ["8"],
+      "platformIds": ["49"],
+      "departureRouteIds": ["8"]
+    },
+    {
+      "id": "50",
+      "schematicId": "glen-ridge",
+      "name": "Glen Ridge",
+      "lat": 40.80059,
+      "lon": -74.204655,
+      "lines": ["3"],
+      "platformIds": ["50"],
+      "departureRouteIds": ["2", "3"]
+    },
+    {
+      "id": "51",
+      "schematicId": "glen-rock-boro-hall",
+      "name": "Glen Rock Boro Hall",
+      "lat": 40.96137,
+      "lon": -74.1293,
+      "lines": ["5"],
+      "platformIds": ["51"],
+      "departureRouteIds": ["5", "6"]
+    },
+    {
+      "id": "52",
+      "schematicId": "glen-rock-main-line",
+      "name": "Glen Rock Main Line",
+      "lat": 40.962206,
+      "lon": -74.133485,
+      "lines": ["5"],
+      "platformIds": ["52"],
+      "departureRouteIds": ["5", "6"]
+    },
+    {
+      "id": "54",
+      "schematicId": "hackettstown",
+      "name": "Hackettstown",
+      "lat": 40.851444,
+      "lon": -74.835352,
+      "lines": ["3", "7"],
+      "platformIds": ["54"],
+      "departureRouteIds": ["2", "7"]
+    },
+    {
+      "id": "32905",
+      "schematicId": "hamilton",
+      "name": "Hamilton",
+      "lat": 40.255309,
+      "lon": -74.70412,
+      "lines": ["10"],
+      "platformIds": ["32905"],
+      "departureRouteIds": ["10"]
+    },
+    {
+      "id": "55",
+      "schematicId": "hammonton",
+      "name": "Hammonton",
+      "lat": 39.631673,
+      "lon": -74.79946,
+      "lines": ["1"],
+      "platformIds": ["55"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "57",
+      "schematicId": "harriman",
+      "name": "Harriman",
+      "lat": 41.293354,
+      "lon": -74.13987,
+      "lines": ["6"],
+      "platformIds": ["57"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "58",
+      "schematicId": "hawthorne",
+      "name": "Hawthorne",
+      "lat": 40.942539,
+      "lon": -74.152411,
+      "lines": ["5"],
+      "platformIds": ["58"],
+      "departureRouteIds": ["5", "6"]
+    },
+    {
+      "id": "59",
+      "schematicId": "hazlet",
+      "name": "Hazlet",
+      "lat": 40.415385,
+      "lon": -74.190393,
+      "lines": ["11"],
+      "platformIds": ["59"],
+      "departureRouteIds": ["11", "12"]
+    },
+    {
+      "id": "60",
+      "schematicId": "high-bridge",
+      "name": "High Bridge",
+      "lat": 40.666884,
+      "lon": -74.895863,
+      "lines": ["16"],
+      "platformIds": ["60"],
+      "departureRouteIds": ["16"]
+    },
+    {
+      "id": "61",
+      "schematicId": "highland-avenue",
+      "name": "Highland Avenue",
+      "lat": 40.766863,
+      "lon": -74.243744,
+      "lines": ["7"],
+      "platformIds": ["61"],
+      "departureRouteIds": ["7", "8"]
+    },
+    {
+      "id": "62",
+      "schematicId": "hillsdale",
+      "name": "Hillsdale",
+      "lat": 41.002414,
+      "lon": -74.041033,
+      "lines": ["14"],
+      "platformIds": ["62"],
+      "departureRouteIds": ["14"]
+    },
+    {
+      "id": "64",
+      "schematicId": "ho-ho-kus",
+      "name": "Ho-Ho-Kus",
+      "lat": 40.997369,
+      "lon": -74.113521,
+      "lines": ["5"],
+      "platformIds": ["64"],
+      "departureRouteIds": ["5", "6"]
+    },
+    {
+      "id": "63",
+      "schematicId": "hoboken",
+      "name": "Hoboken",
+      "lat": 40.734843,
+      "lon": -74.028046,
+      "lines": ["14", "3", "5", "7", "9"],
+      "platformIds": ["63"],
+      "departureRouteIds": ["14", "2", "3", "5", "6", "7", "8", "9"]
+    },
+    {
+      "id": "32906",
+      "schematicId": "jersey-avenue",
+      "name": "Jersey Avenue",
+      "lat": 40.476912,
+      "lon": -74.467363,
+      "lines": ["10"],
+      "platformIds": ["32906"],
+      "departureRouteIds": ["10"]
+    },
+    {
+      "id": "67",
+      "schematicId": "lake-hopatcong",
+      "name": "Lake Hopatcong",
+      "lat": 40.904219,
+      "lon": -74.665697,
+      "lines": ["3", "7"],
+      "platformIds": ["67"],
+      "departureRouteIds": ["2", "7"]
+    },
+    {
+      "id": "68",
+      "schematicId": "lebanon",
+      "name": "Lebanon",
+      "lat": 40.636903,
+      "lon": -74.835766,
+      "lines": ["16"],
+      "platformIds": ["68"],
+      "departureRouteIds": ["16"]
+    },
+    {
+      "id": "69",
+      "schematicId": "lincoln-park",
+      "name": "Lincoln Park",
+      "lat": 40.924138,
+      "lon": -74.301826,
+      "lines": ["3"],
+      "platformIds": ["69"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "70",
+      "schematicId": "linden",
+      "name": "Linden",
+      "lat": 40.629485,
+      "lon": -74.251772,
+      "lines": ["10", "11"],
+      "platformIds": ["70"],
+      "departureRouteIds": ["10", "11"]
+    },
+    {
+      "id": "71",
+      "schematicId": "lindenwold",
+      "name": "Lindenwold",
+      "lat": 39.833809,
+      "lon": -75.000314,
+      "lines": ["1"],
+      "platformIds": ["71"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "72",
+      "schematicId": "little-falls",
+      "name": "Little Falls",
+      "lat": 40.880669,
+      "lon": -74.235372,
+      "lines": ["3"],
+      "platformIds": ["72"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "73",
+      "schematicId": "little-silver",
+      "name": "Little Silver",
+      "lat": 40.326715,
+      "lon": -74.041054,
+      "lines": ["11"],
+      "platformIds": ["73"],
+      "departureRouteIds": ["11", "12"]
+    },
+    {
+      "id": "74",
+      "schematicId": "long-branch",
+      "name": "Long Branch",
+      "lat": 40.297145,
+      "lon": -73.988331,
+      "lines": ["11"],
+      "platformIds": ["74"],
+      "departureRouteIds": ["11", "12"]
+    },
+    {
+      "id": "75",
+      "schematicId": "lyndhurst",
+      "name": "Lyndhurst",
+      "lat": 40.814165,
+      "lon": -74.122696,
+      "lines": ["5"],
+      "platformIds": ["75"],
+      "departureRouteIds": ["5", "6"]
+    },
+    {
+      "id": "76",
+      "schematicId": "lyons",
+      "name": "Lyons",
+      "lat": 40.684844,
+      "lon": -74.54947,
+      "lines": ["8"],
+      "platformIds": ["76"],
+      "departureRouteIds": ["8"]
+    },
+    {
+      "id": "77",
+      "schematicId": "madison",
+      "name": "Madison",
+      "lat": 40.757028,
+      "lon": -74.415105,
+      "lines": ["7"],
+      "platformIds": ["77"],
+      "departureRouteIds": ["7"]
+    },
+    {
+      "id": "78",
+      "schematicId": "mahwah",
+      "name": "Mahwah",
+      "lat": 41.094416,
+      "lon": -74.14662,
+      "lines": ["5"],
+      "platformIds": ["78"],
+      "departureRouteIds": ["5", "6"]
+    },
+    {
+      "id": "79",
+      "schematicId": "manasquan",
+      "name": "Manasquan",
+      "lat": 40.120573,
+      "lon": -74.047688,
+      "lines": ["11"],
+      "platformIds": ["79"],
+      "departureRouteIds": ["11", "12"]
+    },
+    {
+      "id": "81",
+      "schematicId": "maplewood",
+      "name": "Maplewood",
+      "lat": 40.731149,
+      "lon": -74.275427,
+      "lines": ["7"],
+      "platformIds": ["81"],
+      "departureRouteIds": ["7", "8"]
+    },
+    {
+      "id": "40570",
+      "schematicId": "meadowlands",
+      "name": "Meadowlands",
+      "lat": 40.813053,
+      "lon": -74.072114,
+      "lines": ["9"],
+      "platformIds": ["40570"],
+      "departureRouteIds": ["9"]
+    },
+    {
+      "id": "83",
+      "schematicId": "metropark",
+      "name": "Metropark",
+      "lat": 40.56864,
+      "lon": -74.329394,
+      "lines": ["10"],
+      "platformIds": ["83"],
+      "departureRouteIds": ["10"]
+    },
+    {
+      "id": "84",
+      "schematicId": "metuchen",
+      "name": "Metuchen",
+      "lat": 40.540736,
+      "lon": -74.360671,
+      "lines": ["10"],
+      "platformIds": ["84"],
+      "departureRouteIds": ["10"]
+    },
+    {
+      "id": "85",
+      "schematicId": "middletown-nj",
+      "name": "Middletown NJ",
+      "lat": 40.38978,
+      "lon": -74.116131,
+      "lines": ["11"],
+      "platformIds": ["85"],
+      "departureRouteIds": ["11", "12"]
+    },
+    {
+      "id": "86",
+      "schematicId": "middletown-ny",
+      "name": "Middletown NY",
+      "lat": 41.457488,
+      "lon": -74.37039,
+      "lines": ["6"],
+      "platformIds": ["86"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "87",
+      "schematicId": "millburn",
+      "name": "Millburn",
+      "lat": 40.725622,
+      "lon": -74.303755,
+      "lines": ["7"],
+      "platformIds": ["87"],
+      "departureRouteIds": ["7", "8"]
+    },
+    {
+      "id": "88",
+      "schematicId": "millington",
+      "name": "Millington",
+      "lat": 40.673513,
+      "lon": -74.523606,
+      "lines": ["8"],
+      "platformIds": ["88"],
+      "departureRouteIds": ["8"]
+    },
+    {
+      "id": "89",
+      "schematicId": "montclair-heights",
+      "name": "Montclair Heights",
+      "lat": 40.857536,
+      "lon": -74.2025,
+      "lines": ["3"],
+      "platformIds": ["89"],
+      "departureRouteIds": ["2", "3"]
+    },
+    {
+      "id": "38081",
+      "schematicId": "montclair-state-university",
+      "name": "Montclair State University",
+      "lat": 40.869782,
+      "lon": -74.197439,
+      "lines": ["3"],
+      "platformIds": ["38081"],
+      "departureRouteIds": ["2", "3"]
+    },
+    {
+      "id": "90",
+      "schematicId": "montvale",
+      "name": "Montvale",
+      "lat": 41.040879,
+      "lon": -74.029152,
+      "lines": ["14"],
+      "platformIds": ["90"],
+      "departureRouteIds": ["14"]
+    },
+    {
+      "id": "91",
+      "schematicId": "morris-plains",
+      "name": "Morris Plains",
+      "lat": 40.828637,
+      "lon": -74.478197,
+      "lines": ["7"],
+      "platformIds": ["91"],
+      "departureRouteIds": ["7"]
+    },
+    {
+      "id": "92",
+      "schematicId": "morristown",
+      "name": "Morristown",
+      "lat": 40.797113,
+      "lon": -74.474086,
+      "lines": ["7"],
+      "platformIds": ["92"],
+      "departureRouteIds": ["7"]
+    },
+    {
+      "id": "39472",
+      "schematicId": "mount-arlington",
+      "name": "Mount Arlington",
+      "lat": 40.89659,
+      "lon": -74.632731,
+      "lines": ["3", "7"],
+      "platformIds": ["39472"],
+      "departureRouteIds": ["2", "7"]
+    },
+    {
+      "id": "93",
+      "schematicId": "mount-olive",
+      "name": "Mount Olive",
+      "lat": 40.907376,
+      "lon": -74.730653,
+      "lines": ["3", "7"],
+      "platformIds": ["93"],
+      "departureRouteIds": ["2", "7"]
+    },
+    {
+      "id": "94",
+      "schematicId": "mount-tabor",
+      "name": "Mount Tabor",
+      "lat": 40.875904,
+      "lon": -74.481915,
+      "lines": ["7"],
+      "platformIds": ["94"],
+      "departureRouteIds": ["7"]
+    },
+    {
+      "id": "95",
+      "schematicId": "mountain-avenue",
+      "name": "Mountain Avenue",
+      "lat": 40.848715,
+      "lon": -74.205306,
+      "lines": ["3"],
+      "platformIds": ["95"],
+      "departureRouteIds": ["2", "3"]
+    },
+    {
+      "id": "96",
+      "schematicId": "mountain-lakes",
+      "name": "Mountain Lakes",
+      "lat": 40.885947,
+      "lon": -74.433604,
+      "lines": ["3"],
+      "platformIds": ["96"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "97",
+      "schematicId": "mountain-station",
+      "name": "Mountain Station",
+      "lat": 40.755365,
+      "lon": -74.253024,
+      "lines": ["7"],
+      "platformIds": ["97"],
+      "departureRouteIds": ["7", "8"]
+    },
+    {
+      "id": "98",
+      "schematicId": "mountain-view",
+      "name": "Mountain View",
+      "lat": 40.914402,
+      "lon": -74.268158,
+      "lines": ["3"],
+      "platformIds": ["98"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "99",
+      "schematicId": "murray-hill",
+      "name": "Murray Hill",
+      "lat": 40.695068,
+      "lon": -74.403134,
+      "lines": ["8"],
+      "platformIds": ["99"],
+      "departureRouteIds": ["8"]
+    },
+    {
+      "id": "100",
+      "schematicId": "nanuet",
+      "name": "Nanuet",
+      "lat": 41.090015,
+      "lon": -74.014794,
+      "lines": ["14"],
+      "platformIds": ["100"],
+      "departureRouteIds": ["14"]
+    },
+    {
+      "id": "101",
+      "schematicId": "netcong",
+      "name": "Netcong",
+      "lat": 40.897552,
+      "lon": -74.707317,
+      "lines": ["3", "7"],
+      "platformIds": ["101"],
+      "departureRouteIds": ["2", "7"]
+    },
+    {
+      "id": "102",
+      "schematicId": "netherwood",
+      "name": "Netherwood",
+      "lat": 40.629148,
+      "lon": -74.403455,
+      "lines": ["16"],
+      "platformIds": ["102"],
+      "departureRouteIds": ["16"]
+    },
+    {
+      "id": "110",
+      "schematicId": "new-bridge-landing",
+      "name": "New Bridge Landing",
+      "lat": 40.910856,
+      "lon": -74.035044,
+      "lines": ["14"],
+      "platformIds": ["110"],
+      "departureRouteIds": ["14"]
+    },
+    {
+      "id": "103",
+      "schematicId": "new-brunswick",
+      "name": "New Brunswick",
+      "lat": 40.497278,
+      "lon": -74.445751,
+      "lines": ["10"],
+      "platformIds": ["103"],
+      "departureRouteIds": ["10"]
+    },
+    {
+      "id": "104",
+      "schematicId": "new-providence",
+      "name": "New Providence",
+      "lat": 40.712022,
+      "lon": -74.386501,
+      "lines": ["8"],
+      "platformIds": ["104"],
+      "departureRouteIds": ["8"]
+    },
+    {
+      "id": "105",
+      "schematicId": "new-york-penn-station",
+      "name": "New York Penn Station",
+      "lat": 40.750046,
+      "lon": -73.992358,
+      "lines": ["10", "11", "16", "3", "7"],
+      "platformIds": ["105"],
+      "departureRouteIds": ["10", "11", "12", "16", "3", "7", "8"]
+    },
+    {
+      "id": "106",
+      "schematicId": "newark-broad-street",
+      "name": "Newark Broad Street",
+      "lat": 40.747621,
+      "lon": -74.171943,
+      "lines": ["3", "7"],
+      "platformIds": ["106"],
+      "departureRouteIds": ["2", "3", "7", "8"]
+    },
+    {
+      "id": "37953",
+      "schematicId": "newark-liberty-airport",
+      "name": "Newark Liberty Airport",
+      "lat": 40.704415,
+      "lon": -74.190717,
+      "lines": ["10", "11"],
+      "platformIds": ["37953"],
+      "departureRouteIds": ["10", "11"]
+    },
+    {
+      "id": "107",
+      "schematicId": "newark-penn-station",
+      "name": "Newark Penn Station",
+      "lat": 40.734221,
+      "lon": -74.164554,
+      "lines": ["10", "11", "16"],
+      "platformIds": ["107"],
+      "departureRouteIds": ["10", "11", "12", "16"]
+    },
+    {
+      "id": "108",
+      "schematicId": "north-branch",
+      "name": "North Branch",
+      "lat": 40.59202,
+      "lon": -74.683802,
+      "lines": ["16"],
+      "platformIds": ["108"],
+      "departureRouteIds": ["16"]
+    },
+    {
+      "id": "109",
+      "schematicId": "north-elizabeth",
+      "name": "North Elizabeth",
+      "lat": 40.680265,
+      "lon": -74.206165,
+      "lines": ["10", "11"],
+      "platformIds": ["109"],
+      "departureRouteIds": ["10", "11"]
+    },
+    {
+      "id": "111",
+      "schematicId": "oradell",
+      "name": "Oradell",
+      "lat": 40.953478,
+      "lon": -74.029983,
+      "lines": ["14"],
+      "platformIds": ["111"],
+      "departureRouteIds": ["14"]
+    },
+    {
+      "id": "112",
+      "schematicId": "orange",
+      "name": "Orange",
+      "lat": 40.771883,
+      "lon": -74.233103,
+      "lines": ["7"],
+      "platformIds": ["112"],
+      "departureRouteIds": ["7", "8"]
+    },
+    {
+      "id": "113",
+      "schematicId": "otisville",
+      "name": "Otisville",
+      "lat": 41.471784,
+      "lon": -74.529212,
+      "lines": ["6"],
+      "platformIds": ["113"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "114",
+      "schematicId": "park-ridge",
+      "name": "Park Ridge",
+      "lat": 41.032305,
+      "lon": -74.036164,
+      "lines": ["14"],
+      "platformIds": ["114"],
+      "departureRouteIds": ["14"]
+    },
+    {
+      "id": "115",
+      "schematicId": "passaic",
+      "name": "Passaic",
+      "lat": 40.849411,
+      "lon": -74.133933,
+      "lines": ["5"],
+      "platformIds": ["115"],
+      "departureRouteIds": ["5", "6"]
+    },
+    {
+      "id": "116",
+      "schematicId": "paterson",
+      "name": "Paterson",
+      "lat": 40.914887,
+      "lon": -74.16733,
+      "lines": ["5"],
+      "platformIds": ["116"],
+      "departureRouteIds": ["5", "6"]
+    },
+    {
+      "id": "117",
+      "schematicId": "peapack",
+      "name": "Peapack",
+      "lat": 40.708794,
+      "lon": -74.658469,
+      "lines": ["8"],
+      "platformIds": ["117"],
+      "departureRouteIds": ["8"]
+    },
+    {
+      "id": "118",
+      "schematicId": "pearl-river",
+      "name": "Pearl River",
+      "lat": 41.058181,
+      "lon": -74.02232,
+      "lines": ["14"],
+      "platformIds": ["118"],
+      "departureRouteIds": ["14"]
+    },
+    {
+      "id": "43298",
+      "schematicId": "pennsauken",
+      "name": "Pennsauken",
+      "lat": 39.977769,
+      "lon": -75.061796,
+      "lines": ["1"],
+      "platformIds": ["43298"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "119",
+      "schematicId": "perth-amboy",
+      "name": "Perth Amboy",
+      "lat": 40.509398,
+      "lon": -74.273752,
+      "lines": ["11"],
+      "platformIds": ["119"],
+      "departureRouteIds": ["11", "12"]
+    },
+    {
+      "id": "1",
+      "schematicId": "philadelphia-30th-street",
+      "name": "Philadelphia 30th Street",
+      "lat": 39.956565,
+      "lon": -75.182327,
+      "lines": ["1"],
+      "platformIds": ["1"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "120",
+      "schematicId": "plainfield",
+      "name": "Plainfield",
+      "lat": 40.618425,
+      "lon": -74.420163,
+      "lines": ["16"],
+      "platformIds": ["120"],
+      "departureRouteIds": ["16"]
+    },
+    {
+      "id": "121",
+      "schematicId": "plauderville",
+      "name": "Plauderville",
+      "lat": 40.884916,
+      "lon": -74.102695,
+      "lines": ["5"],
+      "platformIds": ["121"],
+      "departureRouteIds": ["5", "6"]
+    },
+    {
+      "id": "122",
+      "schematicId": "point-pleasant-beach",
+      "name": "Point Pleasant Beach",
+      "lat": 40.092718,
+      "lon": -74.048191,
+      "lines": ["11"],
+      "platformIds": ["122"],
+      "departureRouteIds": ["11", "12"]
+    },
+    {
+      "id": "123",
+      "schematicId": "port-jervis",
+      "name": "Port Jervis",
+      "lat": 41.374899,
+      "lon": -74.694622,
+      "lines": ["6"],
+      "platformIds": ["123"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "124",
+      "schematicId": "princeton",
+      "name": "Princeton",
+      "lat": 40.342088,
+      "lon": -74.65887,
+      "lines": ["15"],
+      "platformIds": ["124"],
+      "departureRouteIds": ["15"]
+    },
+    {
+      "id": "125",
+      "schematicId": "princeton-junction",
+      "name": "Princeton Junction",
+      "lat": 40.316316,
+      "lon": -74.623753,
+      "lines": ["10", "15"],
+      "platformIds": ["125"],
+      "departureRouteIds": ["10", "15"]
+    },
+    {
+      "id": "126",
+      "schematicId": "radburn",
+      "name": "Radburn",
+      "lat": 40.939914,
+      "lon": -74.121617,
+      "lines": ["5"],
+      "platformIds": ["126"],
+      "departureRouteIds": ["5", "6"]
+    },
+    {
+      "id": "127",
+      "schematicId": "rahway",
+      "name": "Rahway",
+      "lat": 40.606338,
+      "lon": -74.276692,
+      "lines": ["10", "11"],
+      "platformIds": ["127"],
+      "departureRouteIds": ["10", "11", "12"]
+    },
+    {
+      "id": "128",
+      "schematicId": "ramsey",
+      "name": "Ramsey",
+      "lat": 41.056422,
+      "lon": -74.141877,
+      "lines": ["5"],
+      "platformIds": ["128"],
+      "departureRouteIds": ["5", "6"]
+    },
+    {
+      "id": "38417",
+      "schematicId": "ramsey-route-17",
+      "name": "Ramsey Route 17",
+      "lat": 41.07513,
+      "lon": -74.145485,
+      "lines": ["5"],
+      "platformIds": ["38417"],
+      "departureRouteIds": ["5", "6"]
+    },
+    {
+      "id": "129",
+      "schematicId": "raritan",
+      "name": "Raritan",
+      "lat": 40.571005,
+      "lon": -74.634364,
+      "lines": ["16"],
+      "platformIds": ["129"],
+      "departureRouteIds": ["16"]
+    },
+    {
+      "id": "130",
+      "schematicId": "red-bank",
+      "name": "Red Bank",
+      "lat": 40.348284,
+      "lon": -74.074538,
+      "lines": ["11"],
+      "platformIds": ["130"],
+      "departureRouteIds": ["11", "12"]
+    },
+    {
+      "id": "131",
+      "schematicId": "ridgewood",
+      "name": "Ridgewood",
+      "lat": 40.980629,
+      "lon": -74.120592,
+      "lines": ["5"],
+      "platformIds": ["131"],
+      "departureRouteIds": ["5", "6"]
+    },
+    {
+      "id": "132",
+      "schematicId": "river-edge",
+      "name": "River Edge",
+      "lat": 40.935146,
+      "lon": -74.02914,
+      "lines": ["14"],
+      "platformIds": ["132"],
+      "departureRouteIds": ["14"]
+    },
+    {
+      "id": "31",
+      "schematicId": "roselle-park",
+      "name": "Roselle Park",
+      "lat": 40.66715,
+      "lon": -74.266323,
+      "lines": ["16"],
+      "platformIds": ["31"],
+      "departureRouteIds": ["16"]
+    },
+    {
+      "id": "134",
+      "schematicId": "rutherford",
+      "name": "Rutherford",
+      "lat": 40.828248,
+      "lon": -74.100563,
+      "lines": ["5"],
+      "platformIds": ["134"],
+      "departureRouteIds": ["5", "6"]
+    },
+    {
+      "id": "135",
+      "schematicId": "salisbury-mills-cornwall",
+      "name": "Salisbury Mills-Cornwall",
+      "lat": 41.437073,
+      "lon": -74.101871,
+      "lines": ["6"],
+      "platformIds": ["135"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "secaucus-junction",
+      "schematicId": "secaucus-junction",
+      "name": "Secaucus Junction",
+      "lat": 40.761188,
+      "lon": -74.075821,
+      "lines": ["10", "11", "14", "16", "3", "5", "7", "9"],
+      "platformIds": ["38174", "38187"],
+      "departureRouteIds": ["10", "11", "12", "14", "16", "3", "5", "6", "7", "8", "9"]
+    },
+    {
+      "id": "136",
+      "schematicId": "short-hills",
+      "name": "Short Hills",
+      "lat": 40.725249,
+      "lon": -74.323754,
+      "lines": ["7"],
+      "platformIds": ["136"],
+      "departureRouteIds": ["7", "8"]
+    },
+    {
+      "id": "137",
+      "schematicId": "sloatsburg",
+      "name": "Sloatsburg",
+      "lat": 41.157138,
+      "lon": -74.191307,
+      "lines": ["6"],
+      "platformIds": ["137"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "138",
+      "schematicId": "somerville",
+      "name": "Somerville",
+      "lat": 40.566075,
+      "lon": -74.61397,
+      "lines": ["16"],
+      "platformIds": ["138"],
+      "departureRouteIds": ["16"]
+    },
+    {
+      "id": "139",
+      "schematicId": "south-amboy",
+      "name": "South Amboy",
+      "lat": 40.484308,
+      "lon": -74.28014,
+      "lines": ["11"],
+      "platformIds": ["139"],
+      "departureRouteIds": ["11", "12"]
+    },
+    {
+      "id": "140",
+      "schematicId": "south-orange",
+      "name": "South Orange",
+      "lat": 40.745952,
+      "lon": -74.260538,
+      "lines": ["7"],
+      "platformIds": ["140"],
+      "departureRouteIds": ["7", "8"]
+    },
+    {
+      "id": "141",
+      "schematicId": "spring-lake",
+      "name": "Spring Lake",
+      "lat": 40.150557,
+      "lon": -74.035481,
+      "lines": ["11"],
+      "platformIds": ["141"],
+      "departureRouteIds": ["11", "12"]
+    },
+    {
+      "id": "142",
+      "schematicId": "spring-valley",
+      "name": "Spring Valley",
+      "lat": 41.111978,
+      "lon": -74.043991,
+      "lines": ["14"],
+      "platformIds": ["142"],
+      "departureRouteIds": ["14"]
+    },
+    {
+      "id": "143",
+      "schematicId": "stirling",
+      "name": "Stirling",
+      "lat": 40.674579,
+      "lon": -74.493723,
+      "lines": ["8"],
+      "platformIds": ["143"],
+      "departureRouteIds": ["8"]
+    },
+    {
+      "id": "144",
+      "schematicId": "suffern",
+      "name": "Suffern",
+      "lat": 41.11354,
+      "lon": -74.153442,
+      "lines": ["5", "6"],
+      "platformIds": ["144"],
+      "departureRouteIds": ["5", "6"]
+    },
+    {
+      "id": "145",
+      "schematicId": "summit",
+      "name": "Summit",
+      "lat": 40.716549,
+      "lon": -74.357807,
+      "lines": ["7", "8"],
+      "platformIds": ["145"],
+      "departureRouteIds": ["7", "8"]
+    },
+    {
+      "id": "146",
+      "schematicId": "teterboro",
+      "name": "Teterboro",
+      "lat": 40.864858,
+      "lon": -74.062676,
+      "lines": ["14"],
+      "platformIds": ["146"],
+      "departureRouteIds": ["14"]
+    },
+    {
+      "id": "147",
+      "schematicId": "towaco",
+      "name": "Towaco",
+      "lat": 40.922809,
+      "lon": -74.343842,
+      "lines": ["3"],
+      "platformIds": ["147"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "148",
+      "schematicId": "trenton",
+      "name": "Trenton",
+      "lat": 40.218515,
+      "lon": -74.753926,
+      "lines": ["10"],
+      "platformIds": ["148"],
+      "departureRouteIds": ["10"]
+    },
+    {
+      "id": "149",
+      "schematicId": "tuxedo",
+      "name": "Tuxedo",
+      "lat": 41.194208,
+      "lon": -74.18446,
+      "lines": ["6"],
+      "platformIds": ["149"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "38105",
+      "schematicId": "union",
+      "name": "Union",
+      "lat": 40.683663,
+      "lon": -74.238605,
+      "lines": ["16"],
+      "platformIds": ["38105"],
+      "departureRouteIds": ["16"]
+    },
+    {
+      "id": "150",
+      "schematicId": "upper-montclair",
+      "name": "Upper Montclair",
+      "lat": 40.842004,
+      "lon": -74.209368,
+      "lines": ["3"],
+      "platformIds": ["150"],
+      "departureRouteIds": ["2", "3"]
+    },
+    {
+      "id": "151",
+      "schematicId": "waldwick",
+      "name": "Waldwick",
+      "lat": 41.012734,
+      "lon": -74.123412,
+      "lines": ["5"],
+      "platformIds": ["151"],
+      "departureRouteIds": ["5", "6"]
+    },
+    {
+      "id": "152",
+      "schematicId": "walnut-street",
+      "name": "Walnut Street",
+      "lat": 40.817218,
+      "lon": -74.20963,
+      "lines": ["3"],
+      "platformIds": ["152"],
+      "departureRouteIds": ["2", "3"]
+    },
+    {
+      "id": "153",
+      "schematicId": "watchung-avenue",
+      "name": "Watchung Avenue",
+      "lat": 40.829514,
+      "lon": -74.206934,
+      "lines": ["3"],
+      "platformIds": ["153"],
+      "departureRouteIds": ["2", "3"]
+    },
+    {
+      "id": "154",
+      "schematicId": "watsessing-avenue",
+      "name": "Watsessing Avenue",
+      "lat": 40.782743,
+      "lon": -74.198451,
+      "lines": ["3"],
+      "platformIds": ["154"],
+      "departureRouteIds": ["2", "3"]
+    },
+    {
+      "id": "39635",
+      "schematicId": "wayne-route-23",
+      "name": "Wayne-Route 23",
+      "lat": 40.900254,
+      "lon": -74.256971,
+      "lines": ["3"],
+      "platformIds": ["39635"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "43599",
+      "schematicId": "wesmont",
+      "name": "Wesmont",
+      "lat": 40.854979,
+      "lon": -74.096951,
+      "lines": ["5"],
+      "platformIds": ["43599"],
+      "departureRouteIds": ["5", "6"]
+    },
+    {
+      "id": "155",
+      "schematicId": "westfield",
+      "name": "Westfield",
+      "lat": 40.649448,
+      "lon": -74.347629,
+      "lines": ["16"],
+      "platformIds": ["155"],
+      "departureRouteIds": ["16"]
+    },
+    {
+      "id": "156",
+      "schematicId": "westwood",
+      "name": "Westwood",
+      "lat": 40.990817,
+      "lon": -74.032696,
+      "lines": ["14"],
+      "platformIds": ["156"],
+      "departureRouteIds": ["14"]
+    },
+    {
+      "id": "157",
+      "schematicId": "white-house",
+      "name": "White House",
+      "lat": 40.615611,
+      "lon": -74.77066,
+      "lines": ["16"],
+      "platformIds": ["157"],
+      "departureRouteIds": ["16"]
+    },
+    {
+      "id": "160",
+      "schematicId": "wood-ridge",
+      "name": "Wood-Ridge",
+      "lat": 40.843974,
+      "lon": -74.078719,
+      "lines": ["14"],
+      "platformIds": ["160"],
+      "departureRouteIds": ["14"]
+    },
+    {
+      "id": "158",
+      "schematicId": "woodbridge",
+      "name": "Woodbridge",
+      "lat": 40.55661,
+      "lon": -74.277751,
+      "lines": ["11"],
+      "platformIds": ["158"],
+      "departureRouteIds": ["11", "12"]
+    },
+    {
+      "id": "159",
+      "schematicId": "woodcliff-lake",
+      "name": "Woodcliff Lake",
+      "lat": 41.021078,
+      "lon": -74.040775,
+      "lines": ["14"],
+      "platformIds": ["159"],
+      "departureRouteIds": ["14"]
+    }
+  ]
+}

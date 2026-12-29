@@ -268,7 +268,9 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
     manifest,
     staticTopology,
     realtime: { feeds: realtimeFeeds },
-    ...(socketFeeds.length > 0 ? { feedFetch: (fetch, ctx) => pollingFetch(ctx, fetch) } : {}),
+    ...(socketFeeds.length > 0 || realtimeFeeds.some(({ auth }) => auth?.type === "token_login")
+      ? { feedFetch: (fetch, ctx) => pollingFetch(ctx, fetch) }
+      : {}),
     alerts,
     schematic,
     snapshot: {

@@ -2041,6 +2041,22 @@
     "nctd": {
       "301": "101"
     },
+    "njt-rail": {
+      "1": "ATLC",
+      "2": "BNTN",
+      "3": "BNTNM",
+      "5": "MNBN",
+      "6": "MNBNP",
+      "7": "MNE",
+      "8": "MNEG",
+      "9": "MRL",
+      "10": "NEC",
+      "11": "NJCL",
+      "12": "NJCLL",
+      "14": "PASC",
+      "15": "PRIN",
+      "16": "RARV"
+    },
     "north-okanagan": {
       "1-VER": "1",
       "2-VER": "2",

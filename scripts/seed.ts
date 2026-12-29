@@ -7,6 +7,7 @@ import { compileManifestIndexes, writesManifestIndexes } from "./lib/manifest-in
 import { recordRouteIds } from "./lib/route-id-claims";
 import { recordRouteNames } from "./lib/route-name-catalog";
 import { minAlertTripBuckets } from "./lib/alert-identity-artifacts";
+import { remoteFeedLogins, useFeedLogins } from "./lib/feed-logins";
 import { readSeedFeedHash } from "./lib/gtfs-seeder-core";
 import {
   agencyInventory,
@@ -279,6 +280,7 @@ export async function runSeeder(options: {
   if (zipArg && agencies.length > 1) throw new Error("--zip can only be used with one agency.");
   if (databaseOnly && dbTarget !== "sqlite")
     throw new Error("Database-only initialization requires --db=sqlite.");
+  if (dbTarget === "remote") useFeedLogins(remoteFeedLogins(undefined));
   const fetchAll = fetchArchives ?? fetchAllAgencyArchives;
   const seed =
     seedAgency ??

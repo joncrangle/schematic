@@ -172,7 +172,9 @@ no `auth` or `requestProfile`.
 
 **`auth`** on a feed sends a key with the download, declared as for a
 [realtime feed](realtime-feeds.md). It takes a `header`, or a `query_param` where
-the host refuses headers, always with a `secretName`. The declared `url` never
+the host refuses headers, always with a `secretName`. A `token_login` archive is downloaded by POST,
+without a HEAD probe. The nightly jobs and `--db=remote` use the deployed app's stored login, and a
+local seed keeps its own in `transit.db`. The declared `url` never
 holds the key: it is added as the request is sent, and errors and responses
 leave without it. `requestProfile` is refused, as its curl arguments would show
 the key. Without the key the download fails before any request and the agency is
@@ -335,7 +337,7 @@ what changed. Two versions of a line in one feed become one route, so check that
 distinct. Declare it on the [Swiftly feed](realtime-feeds.md#swiftly) too when its route IDs carry the version. Prefer it to
 `routeIdField: "short_name"` when some routes have no short name.
 `additionalRouteTypes` admits published extended GTFS
-route types alongside the agency's declared modes.
+route types alongside the agency's declared modes. Codes 100 to 117 read as rail.
 
 `stopIdField: "stop_code"` stores each stop under its public `stop_code` instead of its `stop_id`,
 in every file of that feed. Use it when the live source names stops only by the code, so
