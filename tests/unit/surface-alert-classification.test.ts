@@ -112,6 +112,24 @@ describe("matchAlertsForRoute boundary matching and accessibility filtering", ()
     expect(matched.length > 0).toBe(shouldMatch);
   });
 
+  it.each([
+    ["Dec 28 - 10 is suspended", ["28", "10"], ["10"]],
+    ["January 1 and 2 trains are suspended until January 5", ["1", "2", "5"], ["1", "2"]],
+    ["In January 10 will be suspended, from January 7", ["10", "7"], ["10"]],
+    ["10 - 3:30 PM trips suspended, as is the 9:45", ["10", "3", "9"], ["10", "3"]],
+    ["Buses 5, 10 PM suspended until 7 PM", ["5", "10", "7"], ["5", "10"]],
+    ["At this stop 62 has no service. Call 555-123-4567", ["62", "555"], ["62"]],
+    [
+      "Starting January 10 won't run. Routes 101-102-1034 are out until January 5",
+      ["10", "102", "5"],
+      ["10", "102"],
+    ],
+  ])("reads only the routes among the numbers of '%s'", (title, routeIds, named) => {
+    const alerts = [makeAlert({ title, description: title, affectedRouteIds: ["99"] })];
+    const matched = routeIds.filter((id) => matchAlertsForSubscribedRoute(id, alerts).length > 0);
+    expect(matched).toEqual(named);
+  });
+
   it("requires resolved route attribution for trip-scoped cancellation notices", () => {
     const unresolved = makeAlert({
       id: "unresolved-trip-cancel",

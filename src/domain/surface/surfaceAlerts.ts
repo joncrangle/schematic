@@ -6,6 +6,7 @@ import {
 } from "~/domain/alerts/rules";
 import { unnamedSpanRoutes } from "~/domain/alerts/runLines";
 import { isNetworkDisruption } from "~/domain/networkAlerts";
+import { withoutOtherNumbers } from "~/domain/alerts/otherNumbers";
 import { normalizeRouteId } from "~/domain/routeId";
 import { translateRawRouteId } from "~/domain/surface/routeIds";
 import { SEVERITY_RANK } from "~/domain/severity";
@@ -358,6 +359,46 @@ export function matchAlertsForSubscribedRoute(
   return matchRouteAlerts(routeId, alerts, true, routeIdNormalization, routeLineMap);
 }
 
+interface ReadText {
+  readonly text: string;
+  readonly lowered: string;
+  readonly bays: () => ReadonlySet<number>;
+}
+
+function once<T>(read: () => T): () => T {
+  let result: { readonly value: T } | undefined;
+  return () => (result ??= { value: read() }).value;
+}
+
+function readText(text: string): ReadText {
+  const lowered = text.toLowerCase();
+  return { text, lowered, bays: once(() => bayNumberStarts(lowered)) };
+}
+
+function readAlertWords(alert: AgencyAlert) {
+  // A line break keeps a title's last word from labelling the description's first number.
+  const published = readText(`${alert.title}\n${alert.description || ""}`);
+  return {
+    published,
+    aboutEquipment: ["elevator", "escalator", "accessibility alert"].some((word) =>
+      published.lowered.includes(word),
+    ),
+    routesOnly: once(() => {
+      const text = withoutOtherNumbers(published.text);
+      return text === published.text ? published : readText(text);
+    }),
+  };
+}
+
+/** Every route is matched against the same notices, so each notice's text is read once. */
+const wordsByAlert = new WeakMap<AgencyAlert, ReturnType<typeof readAlertWords>>();
+
+function alertWords(alert: AgencyAlert) {
+  let words = wordsByAlert.get(alert);
+  if (!words) wordsByAlert.set(alert, (words = readAlertWords(alert)));
+  return words;
+}
+
 /**
  * Shared matcher core behind both public variants. `rescueAttributionMiss`
  * selects the policy: false = chip/banner strictness (an attribution miss
@@ -431,33 +472,22 @@ function matchRouteAlerts(
       }
     }
 
-    // A line break keeps a title's last word from labelling the description's first number.
-    const published = `${alert.title}\n${alert.description || ""}`;
-    const text = published.toLowerCase();
+    const { published, aboutEquipment, routesOnly } = alertWords(alert);
 
     // Secondary text safety check for elevator/escalator outages
-    if (
-      text.includes("elevator") ||
-      text.includes("escalator") ||
-      text.includes("accessibility alert")
-    ) {
-      continue;
-    }
+    if (aboutEquipment) continue;
 
-    if (routeIdNormalization?.caseSensitiveRouteIds?.includes(routeNum)) {
-      if (caseSensitiveWordPattern(routeNum).test(published)) matching.push(alert);
-      continue;
-    }
-
-    if (routeIdNormalization?.wholeWordRouteIds) {
-      if (namesRouteWord(published, routeNum, routeIdNormalization)) matching.push(alert);
-      continue;
-    }
-
-    const bays = bayNumberStarts(text);
-    if (Array.from(text.matchAll(routeToken)).some((match) => !bays.has(match.index))) {
-      matching.push(alert);
-    }
+    const isNamedIn = ({ text, lowered, bays }: ReadText): boolean => {
+      if (routeIdNormalization?.caseSensitiveRouteIds?.includes(routeNum)) {
+        return caseSensitiveWordPattern(routeNum).test(text);
+      }
+      if (routeIdNormalization?.wholeWordRouteIds) {
+        return namesRouteWord(text, routeNum, routeIdNormalization);
+      }
+      return Array.from(lowered.matchAll(routeToken)).some((match) => !bays().has(match.index));
+    };
+    // Most texts never mention the route, so only one that does is read for what its numbers are.
+    if (isNamedIn(published) && isNamedIn(routesOnly())) matching.push(alert);
   }
 
   return matching;

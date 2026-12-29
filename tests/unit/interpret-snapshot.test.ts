@@ -203,6 +203,19 @@ describe("structured effect outranks prose", () => {
     expect(snapshot.alerts[0]?.severity).toBe("severe");
   });
 
+  it.each([
+    "Harbor Line service, which was suspended earlier, is back on schedule",
+    "Quiet Commute cars are suspended on Harbor Line trains",
+    "Route 62 is back to normal following a suspension",
+  ])("rates a harmless suspension severe only with anything else said: %s", (title) => {
+    const texts = [title, `${title} Monday`, `${title}. Route 10 is out.`];
+    const severities = texts.map((text) => {
+      const alert = { id: "a1", title: text, routeIds: ["R1"] };
+      return interpretFixtureAlert([alert as never]).alerts[0]?.severity;
+    });
+    expect(severities).toEqual(["normal", "severe", "severe"]);
+  });
+
   it("still derives a severe suspension from unstructured prose", () => {
     const snapshot = interpretFixtureAlert([
       { id: "a1", description: "There will be no service tonight.", routeIds: ["R1"] } as never,
@@ -1545,16 +1558,18 @@ describe("transport-independent named route scope", () => {
   });
 
   it.each([
-    ["No service on December 25 and January 1.", undefined],
-    ["No service on January 1 and 2, 2027.", undefined],
-    ["1 will not run on January 2.", ["1"]],
-  ])("does not read a date as a route number: %s", (description, routes) => {
+    ["Holidays", "No service on December 25 and January 1.", undefined],
+    ["Holidays", "No service on January 1 and 2, 2027.", undefined],
+    ["Holidays", "No service January 1 to 2, or after 2 PM.", undefined],
+    ["Holidays", "1 will not run on January 2.", ["1"]],
+    ["Holiday service December 28", "8 is suspended. 7 is suspended", ["7", "8"]],
+  ])("does not read a date or a time as a route number: %s, %s", (title, description, routes) => {
     const { alerts } = interpretSnapshot(
-      feed([{ id: "holiday", title: "Holidays", description, startsAt: NOW, updatedAt: NOW }]),
+      feed([{ id: "holiday", title, description, startsAt: NOW, updatedAt: NOW }]),
       {
         agencyId: "fictional",
         now: NOW,
-        interpretation: { routeNames: { "1": ["1"], "2": ["2"] } },
+        interpretation: { routeNames: { "1": ["1"], "2": ["2"], "7": ["7"], "8": ["8"] } },
       },
     );
     expect(alerts[0]?.affectedRouteIds).toEqual(routes);

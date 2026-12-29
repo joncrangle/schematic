@@ -17,6 +17,8 @@ import type {
   SchematicStationId,
   SchematicStationIndexEntry,
 } from "~/agencies/types";
+import { harmlessSuspensionRemover } from "~/domain/alerts/endedLosses";
+import { withoutOtherNumbers } from "~/domain/alerts/otherNumbers";
 import { frenchPartialLoss, namedLines } from "~/domain/alerts/frenchPartialLoss";
 import { frenchRouteLossDays } from "~/domain/alerts/frenchWording";
 import { reconcilePublishedRestorations } from "~/domain/alerts/publishedRestorations";
@@ -540,7 +542,10 @@ function ratesTextSevere(
   return Boolean(textPatterns ?? textIncludes ?? titleIncludes);
 }
 
-/** Returns the alert itself when it denies nothing, so texts read for its rules are reused. */
+/**
+ * Leaves out losses a notice denies or says are over. Returns the alert itself when it has none,
+ * so texts read for its rules are reused.
+ */
 function withoutDenials(source: GenericAlert): GenericAlert {
   const texts = [
     source.title,
@@ -548,7 +553,9 @@ function withoutDenials(source: GenericAlert): GenericAlert {
     ...(source.sourceTranslations ?? []).map(({ text }) => text),
   ];
   const withoutMore = addedServiceDenialRemover(texts);
-  const strip = (text: string) => withoutMore(text.replace(NO_SERVICE_CHANGE, "."));
+  const withoutHarmless = harmlessSuspensionRemover(texts) ?? ((text: string) => text);
+  const strip = (text: string) =>
+    withoutMore(withoutHarmless(text).replace(NO_SERVICE_CHANGE, "."));
   if (texts.every((text) => !text || strip(text) === text)) return source;
   return {
     ...source,
@@ -901,14 +908,23 @@ function routesNamedIn(
   alert: AlertWording,
   routeNames: AlertInterpretationConfig["routeNames"] = {},
 ): string[] {
-  // The day in "January 1" is not Route 1.
+  // The day in "January 1" is not Route 1, nor is the "26" of "December 24 to 26".
   const dates = new RegExp(
-    String.raw` ${MONTH} \d{1,2}(?: (?:and|to|through) \d{1,2})*(?= )`,
+    String.raw` ${MONTH} (?:\d{1,2}|x+)(?: (?:and|to|through) \d{1,2})*(?= )`,
     "gu",
   );
-  const text = ` ${nameTokens(`${alert.title} ${alert.description ?? ""}`)} `.replace(dates, " ");
+  const read = (words: string) => ` ${nameTokens(words)} `.replace(dates, " ");
+  const published = `${alert.title}\n${alert.description ?? ""}`;
+  const text = read(published);
+  // Only a name that is a bare number can be mistaken for a time. An "x" stands where each digit
+  // was, or "Dec 28 - 8" would leave "Dec 8".
+  const numbers = read(withoutOtherNumbers(published).replaceAll("\u0000", "x"));
   return Object.entries(routeNames)
-    .filter(([, names]) => names.some((name) => text.includes(` ${nameTokens(name)} `)))
+    .filter(([, names]) =>
+      names.some((name) =>
+        (/^\d+$/u.test(name) ? numbers : text).includes(` ${nameTokens(name)} `),
+      ),
+    )
     .map(([id]) => id);
 }
 
