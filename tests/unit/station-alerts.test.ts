@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import type { AgencyAlert } from "~/agencies/types";
 import {
   alertStationRouteImpact,
   filterStationAlerts,
@@ -6,9 +7,11 @@ import {
   getStationServiceAlertGroups,
   getStationOverallStatus,
   getUniqueServiceAlerts,
+  readStationCard,
   resolveAgencyStationReference,
   resolveSchematicStationIdFromFeedId,
   resolveStationNameFromId,
+  stationRoutes,
 } from "~/domain/stationAlerts";
 
 const stationIndex = [
@@ -261,6 +264,31 @@ describe("station alert filtering", () => {
 
     const result = filterStationAlerts(alerts, "union", "Union", ["1"]);
     expect(result.map((alert) => alert.id)).toEqual(["subway-delay", "station-elevator"]);
+  });
+
+  it("shows a suspension that names the station, though its route is not drawn there", () => {
+    const closure: AgencyAlert = {
+      id: "closure",
+      scope: "route",
+      kind: "suspension",
+      severity: "severe",
+      lifecycle: "active",
+      affectedRouteIds: ["510"],
+      title: "Service is suspended at Union Station.",
+      startsAt: 0,
+      updatedAt: 0,
+    };
+    const card = (alerts: readonly AgencyAlert[]) =>
+      readStationCard(
+        alerts,
+        { id: "union", lines: ["1", "2"] },
+        "Union",
+        stationRoutes({ id: "union", lines: ["1", "2"] }),
+      );
+    expect(card([closure]).status.text).toBe("Service Delay");
+    // A stop the notice resolved elsewhere outranks its words.
+    const elsewhere = [{ stationId: "king", stationName: "King" }];
+    expect(card([{ ...closure, affectedStations: elsewhere }]).alerts).toEqual([]);
   });
 
   it("excludes expired lifecycle from station cards", () => {
