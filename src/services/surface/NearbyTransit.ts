@@ -487,6 +487,8 @@ export class NearbySnapshotSource extends Context.Service<
 // ——————————————————————————————————————————————
 
 export const MAX_STOPS_PER_FAVOURITE_ROUTE = 2;
+/** The gates of one terminal are rarely further than this from the nearest one. */
+const TERMINAL_SPAN_METERS = 250;
 export const ROUTE_QUERY_CONCURRENCY = 8;
 export const STOP_ARRIVALS_CONCURRENCY = "unbounded" as const;
 export const MAX_STOPS_PER_ROUTE = 3;
@@ -535,8 +537,12 @@ function createStopChooser(timetable: AgencyOperationalDefaults["timetable"]) {
     readings.set(key, { dueAt, expiresAt: now + DUE_REUSE_MS });
     return dueAt;
   };
-  return async (candidates: ReadonlyMap<string, readonly ProximateStopItem[]>, now: number) => {
-    const contested = [...candidates].filter(([, items]) => items.length > MAX_STOPS_PER_ROUTE);
+  return async (
+    candidates: ReadonlyMap<string, readonly ProximateStopItem[]>,
+    stopsPerRoute: number,
+    now: number,
+  ) => {
+    const contested = [...candidates].filter(([, items]) => items.length > stopsPerRoute);
     // Without a timetable the nearest stops are read.
     const dueAt = await readDue(contested, now).catch(() => undefined);
     const chosen = new Map(candidates);
@@ -546,7 +552,7 @@ function createStopChooser(timetable: AgencyOperationalDefaults["timetable"]) {
         const due = dueAt?.(routeId, stop.id);
         return due === undefined ? 0 : due < now ? 1 : 2;
       };
-      const nearest = items.slice(0, MAX_STOPS_PER_ROUTE);
+      const nearest = items.slice(0, stopsPerRoute);
       const best = Math.max(...items.map(rank));
       if (!nearest.some((item) => rank(item) === best)) {
         const least = Math.min(...nearest.map(rank));
@@ -560,10 +566,29 @@ function createStopChooser(timetable: AgencyOperationalDefaults["timetable"]) {
   };
 }
 
+/** Stops by each route that serves them, in the order given. */
+function stopsByRoute(
+  items: readonly ProximateStopItem[],
+): ReadonlyMap<string, readonly ProximateStopItem[]> {
+  const byRoute = new Map<string, ProximateStopItem[]>();
+  for (const item of items) {
+    for (const routeId of item.stop.routes) {
+      const trimmed = routeId.trim();
+      if (!trimmed) continue;
+      const list = byRoute.get(trimmed);
+      if (list) list.push(item);
+      else byRoute.set(trimmed, [item]);
+    }
+  }
+  return byRoute;
+}
+
 interface AssembleRouteArrivalsInput {
   readonly agencyId: string;
   readonly locale: UiLocale;
-  readonly stopItems: readonly ProximateStopItem[];
+  /** The stops each route may be read at, nearest first. */
+  readonly candidates: ReadonlyMap<string, readonly ProximateStopItem[]>;
+  readonly stopsPerRoute: number;
   /** Validate denormalized stop memberships only for ordinary nearby discovery. */
   readonly validateStopTopology: boolean;
 }
@@ -846,24 +871,16 @@ export const NearbyTransitLive = Layer.effect(
       input: AssembleRouteArrivalsInput,
     ): Effect.Effect<readonly NearbyRouteArrival[], unknown> =>
       Effect.gen(function* () {
-        const { agencyId, stopItems } = input;
-        if (stopItems.length === 0) {
+        const { agencyId, candidates, stopsPerRoute } = input;
+        if (candidates.size === 0) {
           return [];
         }
         const requestCache = yield* makeRequestScopedEffectCache();
 
         const now = Date.now();
-        const candidates = new Map<string, ProximateStopItem[]>();
-        for (const item of stopItems) {
-          for (const routeId of item.stop.routes) {
-            const trimmed = routeId.trim();
-            if (!trimmed) continue;
-            const list = candidates.get(trimmed);
-            if (list) list.push(item);
-            else candidates.set(trimmed, [item]);
-          }
-        }
-        const routeToStops = yield* Effect.promise(() => chooseStops(candidates, now));
+        const routeToStops = yield* Effect.promise(() =>
+          chooseStops(candidates, stopsPerRoute, now),
+        );
         const requestedRouteIds = new Set(routeToStops.keys());
         // Realtime topology reads below share these cached routes.
         if (dataStore.preloadRoutes) yield* dataStore.preloadRoutes([...requestedRouteIds]);
@@ -1504,7 +1521,8 @@ export const NearbyTransitLive = Layer.effect(
           const results = yield* assembleRouteArrivals({
             agencyId: input.agencyId,
             locale,
-            stopItems: nearbyStops,
+            candidates: stopsByRoute(nearbyStops),
+            stopsPerRoute: MAX_STOPS_PER_ROUTE,
             validateStopTopology: true,
           });
 
@@ -1531,66 +1549,44 @@ export const NearbyTransitLive = Layer.effect(
           const refLat = lat ?? focus.lat;
           const refLon = lon ?? focus.lon;
 
-          const stopsByFavRoute = new Map<string, (typeof routeStops)[number][]>();
-          for (const stop of routeStops) {
-            for (const r of favouriteRoutes) {
-              if (stop.routes.includes(r)) {
-                let list = stopsByFavRoute.get(r);
-                if (!list) {
-                  list = [];
-                  stopsByFavRoute.set(r, list);
-                }
-                list.push(stop);
-              }
-            }
-          }
-
-          const prioritizedRouteStops: (typeof routeStops)[number][] = [];
-          for (const [, stops] of stopsByFavRoute) {
-            const sorted = [...stops].sort((a, b) => {
-              const distA = calculateHaversineMeters(refLat, refLon, a.lat, a.lon);
-              const distB = calculateHaversineMeters(refLat, refLon, b.lat, b.lon);
-              return distA - distB;
-            });
-            prioritizedRouteStops.push(...sorted.slice(0, MAX_STOPS_PER_FAVOURITE_ROUTE));
-          }
-
-          const seenStopIds = new Set<string>();
-          const combinedStops: {
-            stop: (typeof routeStops)[number];
-            distanceMeters: number;
-            walkingMinutes: number;
-          }[] = [];
-
-          for (const stop of prioritizedRouteStops) {
-            if (!seenStopIds.has(stop.id)) {
-              seenStopIds.add(stop.id);
-              const distanceMeters =
-                lat !== undefined && lon !== undefined
-                  ? calculateHaversineMeters(lat, lon, stop.lat, stop.lon)
-                  : 0;
-              const walkingMinutes = Math.round(distanceMeters / WALKING_METERS_PER_MINUTE);
-              combinedStops.push({
+          const candidates = new Map<string, readonly ProximateStopItem[]>();
+          for (const routeId of favouriteRoutes) {
+            const nearestFirst = routeStops
+              .filter((stop) => stop.routes.includes(routeId))
+              .map((stop) => ({
                 stop,
-                distanceMeters,
-                walkingMinutes,
-              });
-            }
+                fromReference: calculateHaversineMeters(refLat, refLon, stop.lat, stop.lon),
+              }))
+              .sort((a, b) => a.fromReference - b.fromReference);
+            const nearest = nearestFirst[0]?.stop;
+            if (!nearest || !routeId.trim()) continue;
+            candidates.set(
+              routeId.trim(),
+              nearestFirst
+                .filter(
+                  ({ stop }, index) =>
+                    index < MAX_STOPS_PER_FAVOURITE_ROUTE ||
+                    calculateHaversineMeters(nearest.lat, nearest.lon, stop.lat, stop.lon) <=
+                      TERMINAL_SPAN_METERS,
+                )
+                .map(({ stop, fromReference }) => {
+                  const distanceMeters = lat !== undefined && lon !== undefined ? fromReference : 0;
+                  return {
+                    stop,
+                    distanceMeters,
+                    walkingMinutes: Math.round(distanceMeters / WALKING_METERS_PER_MINUTE),
+                  };
+                }),
+            );
           }
 
-          const results = yield* assembleRouteArrivals({
+          return yield* assembleRouteArrivals({
             agencyId: input.agencyId,
             locale,
-            stopItems: combinedStops,
+            candidates,
+            stopsPerRoute: MAX_STOPS_PER_FAVOURITE_ROUTE,
             validateStopTopology: false,
           });
-
-          if (favouriteRoutes.length > 0) {
-            const favSet = new Set(favouriteRoutes.map((r) => r.trim()));
-            return results.filter((r) => favSet.has(r.routeId));
-          }
-
-          return results;
         }),
 
       getRouteTracking: (input: RouteTrackingRequest) =>
