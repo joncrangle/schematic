@@ -23,6 +23,8 @@ import {
   inferRouteType,
 } from "~/domain/surface/types";
 import { DELAYED_CALL_MAX_AGE_MS } from "~/infrastructure/realtime/scheduledPredictions";
+import { dueDepartures } from "~/infrastructure/realtime/stopBoards";
+import type { ScheduledStopLookup } from "~/domain/surface/scheduledStopTimes";
 import { isServed, type SurfaceStop } from "~/domain/surface/types";
 import { SurfaceDataStore, type RouteTripFacts } from "~/infrastructure/storage/SurfaceDataStore";
 import { clampProximityRadius, WALKING_METERS_PER_MINUTE } from "~/domain/proximity";
@@ -454,6 +456,8 @@ export interface AgencyOperationalDefaults {
   /** Lower ceiling while an uncached AnyRide alert snapshot is polled. */
   readonly realtimeMaxSubrequestsWhenAlertsFetch?: number;
   readonly vehicleOnlyRouteIds?: ReadonlySet<string>;
+  /** The published timetable, for an agency whose deployment carries one. */
+  readonly timetable?: Pick<ScheduledStopLookup, "callsAt" | "coversServiceDate">;
   /** The manifest seeds this agency's topology, so an empty store means it was never seeded. */
   readonly expectsSeededTopology?: boolean;
 }
@@ -486,6 +490,8 @@ export const MAX_STOPS_PER_FAVOURITE_ROUTE = 2;
 export const ROUTE_QUERY_CONCURRENCY = 8;
 export const STOP_ARRIVALS_CONCURRENCY = "unbounded" as const;
 export const MAX_STOPS_PER_ROUTE = 3;
+/** Live feeds rarely look further ahead than an hour. */
+const DUE_HORIZON_MS = 75 * 60_000;
 export const ARRIVALS_PER_DIRECTION = 3;
 export const PREDICTION_FRESHNESS_WINDOW_MS = 60_000;
 
@@ -495,6 +501,63 @@ export interface ProximateStopItem {
   readonly stop: SurfaceStop;
   readonly distanceMeters: number;
   readonly walkingMinutes: number;
+}
+
+/** Reading a big terminal's timetable costs more than the rest of a poll, so one reading is kept. */
+const DUE_REUSE_MS = 5 * 60_000;
+const MAX_DUE_READINGS = 32;
+
+/**
+ * Chooses the stops each route is read at: the nearest, unless the timetable has a departure
+ * coming up only at one further out, which then takes the place of the least useful. A terminal
+ * can give each gate its own stop. Swapping one keeps a vendor's boards within its limit.
+ */
+function createStopChooser(timetable: AgencyOperationalDefaults["timetable"]) {
+  type DueAt = Awaited<ReturnType<typeof dueDepartures>>;
+  type Contested = readonly (readonly [string, readonly ProximateStopItem[]])[];
+  const readings = new Map<string, { readonly dueAt: DueAt; readonly expiresAt: number }>();
+  const readDue = async (contested: Contested, now: number): Promise<DueAt> => {
+    if (!timetable || contested.length === 0) return undefined;
+    const stopIds = contested.map(([, items]) => items.map(({ stop }) => stop.id));
+    const routeIds = contested.map(([routeId]) => routeId);
+    const key = JSON.stringify([routeIds, stopIds]);
+    const kept = readings.get(key);
+    if (kept && kept.expiresAt > now) return kept.dueAt;
+    const dueAt = await dueDepartures(
+      timetable,
+      routeIds,
+      new Set(stopIds.flat()),
+      DUE_HORIZON_MS,
+      now,
+    );
+    readings.delete(key);
+    if (readings.size >= MAX_DUE_READINGS) readings.delete(readings.keys().next().value!);
+    readings.set(key, { dueAt, expiresAt: now + DUE_REUSE_MS });
+    return dueAt;
+  };
+  return async (candidates: ReadonlyMap<string, readonly ProximateStopItem[]>, now: number) => {
+    const contested = [...candidates].filter(([, items]) => items.length > MAX_STOPS_PER_ROUTE);
+    // Without a timetable the nearest stops are read.
+    const dueAt = await readDue(contested, now).catch(() => undefined);
+    const chosen = new Map(candidates);
+    for (const [routeId, items] of contested) {
+      /** A departure coming up outranks one that only a late bus would still make. */
+      const rank = ({ stop }: ProximateStopItem) => {
+        const due = dueAt?.(routeId, stop.id);
+        return due === undefined ? 0 : due < now ? 1 : 2;
+      };
+      const nearest = items.slice(0, MAX_STOPS_PER_ROUTE);
+      const best = Math.max(...items.map(rank));
+      if (!nearest.some((item) => rank(item) === best)) {
+        const least = Math.min(...nearest.map(rank));
+        const dropped = nearest.filter((item) => rank(item) === least).at(-1)!;
+        nearest.splice(nearest.indexOf(dropped), 1);
+        nearest.push(items.find((item) => rank(item) === best)!);
+      }
+      chosen.set(routeId, nearest);
+    }
+    return chosen;
+  };
 }
 
 interface AssembleRouteArrivalsInput {
@@ -688,6 +751,7 @@ export const NearbyTransitLive = Layer.effect(
     const snapshotSource = yield* NearbySnapshotSource;
     const agencyDefaults = yield* SurfaceAgencyDefaults;
     const expectsSeed = agencyDefaults.expectsSeededTopology === true;
+    const chooseStops = createStopChooser(agencyDefaults.timetable);
     // Keep one resolved alert snapshot per UI locale across requests. The
     // in-flight cache is created inside assembleRouteArrivals below.
     const cachedSnapshots = new Map<
@@ -789,21 +853,17 @@ export const NearbyTransitLive = Layer.effect(
         const requestCache = yield* makeRequestScopedEffectCache();
 
         const now = Date.now();
-        const routeToStops = new Map<string, ProximateStopItem[]>();
+        const candidates = new Map<string, ProximateStopItem[]>();
         for (const item of stopItems) {
           for (const routeId of item.stop.routes) {
             const trimmed = routeId.trim();
             if (!trimmed) continue;
-            let list = routeToStops.get(trimmed);
-            if (!list) {
-              list = [];
-              routeToStops.set(trimmed, list);
-            }
-            if (list.length < MAX_STOPS_PER_ROUTE) {
-              list.push(item);
-            }
+            const list = candidates.get(trimmed);
+            if (list) list.push(item);
+            else candidates.set(trimmed, [item]);
           }
         }
+        const routeToStops = yield* Effect.promise(() => chooseStops(candidates, now));
         const requestedRouteIds = new Set(routeToStops.keys());
         // Realtime topology reads below share these cached routes.
         if (dataStore.preloadRoutes) yield* dataStore.preloadRoutes([...requestedRouteIds]);

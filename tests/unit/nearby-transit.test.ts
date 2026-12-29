@@ -7,6 +7,7 @@ import {
   NearbySnapshotSource,
   SurfaceAgencyDefaults,
   createRealtimeCacheLayer,
+  type AgencyOperationalDefaults,
   type ProximateStopItem,
 } from "~/services/surface/NearbyTransit";
 import { SurfaceDataStore } from "~/infrastructure/storage/SurfaceDataStore";
@@ -143,6 +144,7 @@ interface StubOverrides {
   realtimeSource?: RealtimeSource;
   topology?: StaticSnapshot;
   realtimeMaxSubrequestsWhenAlertsFetch?: number;
+  timetable?: AgencyOperationalDefaults["timetable"];
 }
 
 const emptySnapshot: AgencySnapshot = {
@@ -270,6 +272,7 @@ function makeLayers(overrides: StubOverrides = {}) {
   const defaultsLayer = Layer.succeed(SurfaceAgencyDefaults, {
     ...ttcDefaultsValue,
     agencyId,
+    timetable: overrides.timetable,
     ...(overrides.realtimeMaxSubrequestsWhenAlertsFetch === undefined
       ? {}
       : { realtimeMaxSubrequestsWhenAlertsFetch: overrides.realtimeMaxSubrequestsWhenAlertsFetch }),
@@ -564,6 +567,44 @@ describe("NearbyTransit grouping (ported from the former arrival-assembly servic
     expect(results[0].routeId).toBe("97");
     expect(results[0].stopId).toBe("s-near");
     expect(results[0].directions?.map((d) => d.directionId)).toEqual([0, 1]);
+  });
+
+  it("reads the gate with a departure coming up, and the nearest when the timetable fails", async () => {
+    const gates = ["g1", "g2", "g3", "g4"].map((id) => makeStop(id, 43.6709, ["97"]));
+    const due = NOW + 600_000;
+    const late = NOW - 2 * 3_600_000;
+    const call = (stopId: string, time: number) => ({
+      tripId: stopId,
+      routeId: "97",
+      stopId,
+      stopSequence: 1,
+      time,
+      first: true,
+      boardable: true,
+    });
+    const read = async (callsAt: NonNullable<AgencyOperationalDefaults["timetable"]>["callsAt"]) => {
+      const asked: RealtimeFetchOptions[] = [];
+      const [card] = await getNearby(
+        gates.map((gate, index) => item(gate, 100 + index)),
+        {
+          routes: new Map([["97", route97]]),
+          timetable: { callsAt },
+          realtimeSource: {
+            fetchRealtime: (_topology, options) => {
+              asked.push(options!);
+              return Effect.succeed(realtimeSnapshot("ttc", [makePrediction("g4", 0, due)]));
+            },
+          },
+        },
+      );
+      return { stops: [...asked[0]!.stopIdsByRoute!.get("97")!], card };
+    };
+
+    const chosen = await read(() => Effect.succeed([call("g3", late), call("g4", due)]));
+    expect(chosen.stops).toEqual(["g1", "g3", "g4"]);
+    expect(chosen.card).toMatchObject({ stopId: "g4", arrivals: [due] });
+    const unknown = await read(() => Effect.fail(new Error("no timetable")));
+    expect(unknown.stops).toEqual(["g1", "g2", "g3"]);
   });
 
   it("keeps ignoring a stale membership whose only prediction is for another route", async () => {
