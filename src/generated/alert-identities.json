@@ -5788,6 +5788,17 @@
       },
       "tripBuckets": 8
     },
+    "richland-county-transit": {
+      "sourceHash": "55256ed98ddf5235d50a2abc3ebc1dbcd1890a0fb5a244007e190c7930e21a52",
+      "generation": "e77e6adfa3db055cdb1333d01621cbe9ae4373f292ed2b65028f5f53c49f7dc3",
+      "trips": {
+        "0": {
+          "hash": "0fe43959583d4f6a2e2dc6bc9c0a20f1f87fcfab82bb4023684297af9823e07e",
+          "bytes": 1083
+        }
+      },
+      "tripBuckets": 1
+    },
     "ride-ck": {
       "sourceHash": "08d782c45fc223f732f0d6a9706c7a90a92c96d15246e1429bcfc0b1d5700f9c",
       "generation": "143495e7c9fbe4153ce03b40197029859c3d756ca26e9fd9abb337506a519c3d",

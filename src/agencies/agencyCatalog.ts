@@ -1247,6 +1247,8 @@ import maconBibbTransitManifestRaw from "./us/ga/macon-bibb-transit/manifest.jso
 import maconBibbTransitSchematicRaw from "./us/ga/macon-bibb-transit/schematic.json";
 import butlerCountyRtaManifestRaw from "./us/oh/butler-county-rta/manifest.json";
 import butlerCountyRtaSchematicRaw from "./us/oh/butler-county-rta/schematic.json";
+import richlandCountyTransitManifestRaw from "./us/oh/richland-county-transit/manifest.json";
+import richlandCountyTransitSchematicRaw from "./us/oh/richland-county-transit/schematic.json";
 
 export interface AgencyDefinition {
   /** The manifest's id and status, readable without decoding the manifest. */
@@ -1904,4 +1906,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(breezeTransitManifestRaw, breezeTransitSchematicRaw),
   lazyDefinition(maconBibbTransitManifestRaw, maconBibbTransitSchematicRaw),
   lazyDefinition(butlerCountyRtaManifestRaw, butlerCountyRtaSchematicRaw),
+  lazyDefinition(richlandCountyTransitManifestRaw, richlandCountyTransitSchematicRaw),
 ];
