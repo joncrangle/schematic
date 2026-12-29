@@ -459,6 +459,64 @@
       "agencyId": "mta-maryland-commuter-bus",
       "stationName": "SUITLAND FEDERAL CTR at GATE 7",
       "feedStopIds": ["11550"]
+    },
+    {
+      "agencyId": "gopgc",
+      "stationName": "SILVER HILL RD + MAYWOOD LN",
+      "feedStopIds": ["39058"]
+    },
+    {
+      "agencyId": "gopgc",
+      "stationName": "Silver Hill Rd at Parkway Terr Dr",
+      "feedStopIds": ["39059"]
+    },
+    {
+      "agencyId": "gopgc",
+      "stationName": "Metro Dr at Gate 7 Security Booth",
+      "feedStopIds": ["33249"]
+    },
+    {
+      "agencyId": "gopgc",
+      "stationName": "CORPORATE DR + GARDEN CITY DR",
+      "feedStopIds": ["14946"]
+    },
+    {
+      "agencyId": "gopgc",
+      "stationName": "CORPORATE DR + GARDEN CITY DR",
+      "feedStopIds": ["39265"]
+    },
+    {
+      "agencyId": "gopgc",
+      "stationName": "HAWKINS RD + ELLIN RD",
+      "feedStopIds": ["39394"]
+    }
+  ],
+  "removed": [
+    {
+      "left": {
+        "agencyId": "wmata-bus",
+        "stationName": "Mississippi Av SE+19 St SE",
+        "feedStopIds": ["1003707", "1003708"]
+      },
+      "right": {
+        "agencyId": "wmata-rail",
+        "stationId": "southern-av",
+        "stationName": "Southern Av"
+      },
+      "reason": "Two kerbs on Mississippi Av, about 335 m from the station, fall outside the hub once it centres on the bays GoPGC shares; the station's own bays stay."
+    },
+    {
+      "left": {
+        "agencyId": "wmata-bus",
+        "stationName": "4 St+Greenhill Av",
+        "feedStopIds": ["3002540", "3004473"]
+      },
+      "right": {
+        "agencyId": "rta-central-maryland",
+        "stationId": "tcl",
+        "stationName": "Towne Centre Laurel"
+      },
+      "reason": "Two kerbs at Greenhill Av, about 240 m away, fall outside the hub once it centres on Cherry Ln; the nearer kerbs stay."
     }
   ]
 }
