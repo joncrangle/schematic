@@ -627,11 +627,11 @@ function classifyStatement(
 const currentTime = ({ now }: InterpretSnapshotOptions): number =>
   typeof now === "function" ? now() : (now ?? Date.now());
 
-/** Read only for a notice that would rate severe, as an old one is read a second time. */
+/** Read only for a notice that doesn't rate normal, as an old one is read a second time. */
 function leftToday(
   alert: PreparedAlert,
   options: InterpretSnapshotOptions,
-): Pick<PreparedAlert, "lossLeft" | "changeLeft"> {
+): Pick<PreparedAlert, "lossLeft" | "changeLeft" | "isOver"> {
   const { manifest = {} } = options;
   const timeZone = interpretationConfig(options).datedSentencesTimezone ?? manifest.timezone;
   if (alert.lossLeft !== undefined || !timeZone) return alert;
@@ -669,7 +669,9 @@ function classifyLosses(
   rules: readonly AlertInterpretationRule[],
 ): AlertClassification {
   const reading = classifyWhole(alert, options, baselineRules, rules);
-  if (reading.severity !== "severe" || alert.statedClosure) return reading;
+  if (alert.statedClosure) return reading;
+  if (reading.severity !== "severe")
+    return isDoneButForClosedDays(alert, reading, options) ? closedDaysRating(false) : reading;
   const { lossLeft, changeLeft } = leftToday(alert, options);
   // Weather, a strike or an open end may cost more than any rule says.
   if (lossLeft === undefined || mayBeInForce(lossLeft)) return reading;
@@ -679,6 +681,22 @@ function classifyLosses(
   const rest = { ...alert, title: lossLeft, description: undefined, sourceTranslations: undefined };
   const own = classifyWhole(rest, options, baselineRules, rules);
   return isWorse(own, calm) ? own : calm;
+}
+
+/**
+ * Whether a delay was only about days now past and closed days, which have parts of their own. The
+ * feed's own effect and a detour always stand.
+ */
+function isDoneButForClosedDays(
+  alert: PreparedAlert,
+  { kind, severity, serviceChange }: AlertClassification,
+  options: InterpretSnapshotOptions,
+): boolean {
+  if (kind !== "delay" || severity !== "degraded" || serviceChange) return false;
+  if (structuredEffect(alert.effect) || alert.mergedWording?.length) return false;
+  if (isStandingNotice(alert, interpretationConfig(options).standingNotices)) return false;
+  const { lossLeft, changeLeft, isOver } = leftToday(alert, options);
+  return lossLeft === "" && changeLeft === false && isOver === true;
 }
 
 function isWorse(reading: AlertClassification, than: AlertClassification): boolean {
@@ -1205,6 +1223,8 @@ type PreparedAlert = GenericAlert & {
   /** What it still loses today beside closed days that have parts of their own. */
   readonly lossLeft?: string;
   readonly changeLeft?: boolean;
+  /** Every other day it is about has passed, and nothing in it holds on any day. */
+  readonly isOver?: boolean;
   readonly mergedWording?: readonly AlertWording[];
   /** A merged copy forbade stop scope; kept apart so deduplication still reads each source mark. */
   readonly stopScopeDenied?: boolean;
@@ -3317,6 +3337,7 @@ function mergeDecodedAlerts(
     repeatsPerRoute: first.repeatsPerRoute ?? second.repeatsPerRoute,
     lossLeft: first.lossLeft === second.lossLeft ? first.lossLeft : undefined,
     changeLeft: first.changeLeft || second.changeLeft,
+    isOver: first.isOver && second.isOver,
   };
 }
 

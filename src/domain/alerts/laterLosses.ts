@@ -12,6 +12,7 @@ import {
   withHolidayNames,
 } from "./datedSentences";
 import { holidayDate } from "./closureWording";
+import { DAY } from "./publishedImpactPeriod";
 
 /** Built on first use, as module evaluation must stay cheap. */
 function compile() {
@@ -61,6 +62,15 @@ function compile() {
     heading: new RegExp(String.raw`^(?:(?:${HOLIDAY}|${day})[ :,()-]*)+$`, "u"),
     bareLoss: /^(?:there (?:is|will be) )?(?:no (?:bus |train |transit )?service|closed)[.!]?$/u,
     listed: /\bon (?:these|those) (?:(?<count>two|three|four|five|\d) )?(?:days|dates)\b/u,
+    /** Service that isn't as usual, though it states no loss. */
+    ongoing:
+      /\b(?:delay\w*|late|longer|slow\w*|re-?rout\w*|divert\w*|construction|road ?works?|relocat\w*|moved?|moving|temporar\w*|replac\w*|only|fewer|less|skip\w*|bypass\w*|combin\w*|alternat\w*|advis\w* to|in effect|adjust\w*|affect\w*|impact\w*|every \d+ min\w*|(?:on|operat\w*|run\w*|follow\w*|us(?:e|ing)) (?:[\w'-]+ ){0,4}(?:schedules?|timetables?|hours))\b/u,
+    /** A return to the usual service, which costs riders nothing. */
+    backToNormal: new RegExp(
+      String.raw`^(?:(?:all|our) )?(?:[\p{L}&-]+ ){0,3}(?:will )?(?:resumes?|returns?) (?:(?:to|its|their|our|regular|normal|regularly scheduled|full|service|services|operations?|schedules?|hours|on) )*${day}[.!]?$`,
+      "u",
+    ),
+    effectiveDate: new RegExp(String.raw`^effective(?: date)?:? ${day}$`, "u"),
     /** A departure listed alone, which is a trip of the current day. */
     departure: /^(?:[-•*] ?)?T(?! ?(?:-|to T|until|till))/u,
     aside:
@@ -394,6 +404,31 @@ export function lossDays(
     read.text.split(day).length === 2 &&
     ![condition, unread, bounded, beyond].some((wording) => wording.test(read.text));
   return isLed || datesEveryLoss(read.text) ? statedDays(read) : undefined;
+}
+
+/**
+ * The last day a sentence may still matter for beside the closed days, which have parts of their
+ * own. Undefined when it is about nothing else. Wording without an end holds on any day.
+ */
+export function lastOtherDay(
+  sentence: string,
+  reference: number,
+  country: string | undefined,
+  isClosed: (day: number) => boolean,
+): number | undefined {
+  compiled ??= compile();
+  const { bounded, beyond, day, ongoing, backToNormal, effectiveDate } = compiled;
+  if (mayBeInForce(sentence)) return Infinity;
+  const read = datedText(sentence, reference, country);
+  if (!read) return Infinity;
+  if (!day.test(read.text)) return ongoing.test(read.text) ? Infinity : undefined;
+  if (backToNormal.test(read.text) || effectiveDate.test(read.text)) return undefined;
+  if (bounded.test(read.text) || beyond.test(read.text)) return Infinity;
+  const open = spansOf(read).flatMap(({ first, last }) => {
+    for (let at = last; at >= first; at -= DAY) if (!isClosed(at)) return [at];
+    return [];
+  });
+  return open.length > 0 ? Math.max(...open) : undefined;
 }
 
 /**

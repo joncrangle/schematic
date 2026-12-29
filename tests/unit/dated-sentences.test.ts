@@ -674,14 +674,16 @@ describe("a full closure stated in a notice that can't be split", () => {
 
       const open = ["notice degraded"];
       expect(await activeOn("2026-12-22T17:00:00Z", card, rules)).toEqual(open);
+      // Only closed days are left once the early finish on December 24 has passed.
+      const done = ["notice normal"];
       expect(await activeOn("2026-12-25T17:00:00Z", card, rules)).toEqual([
         "2026-12-25 severe",
-        ...open,
+        ...done,
       ]);
-      expect(await activeOn("2026-12-26T17:00:00Z", card, rules)).toEqual(open);
+      expect(await activeOn("2026-12-26T17:00:00Z", card, rules)).toEqual(done);
       expect(await activeOn("2027-01-01T17:00:00Z", card, rules)).toEqual([
         ...["2027-01-01 severe"],
-        ...open,
+        ...done,
       ]);
     });
 
