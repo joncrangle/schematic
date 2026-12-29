@@ -1,0 +1,885 @@
+{
+  "viewBoxWidth": 1800,
+  "viewBoxHeight": 1640,
+  "lines": [
+    {
+      "id": "4911",
+      "name": "A-train",
+      "color": "#A98300",
+      "points": [
+        {
+          "x": 900,
+          "y": 600
+        },
+        {
+          "x": 900,
+          "y": 850
+        },
+        {
+          "x": 1480,
+          "y": 1430
+        }
+      ]
+    },
+    {
+      "id": "4906",
+      "name": "Route R7 – Rayzor Park",
+      "color": "#5CACB8",
+      "points": [
+        {
+          "x": 900,
+          "y": 600
+        },
+        {
+          "x": 450,
+          "y": 600
+        },
+        {
+          "x": 300,
+          "y": 450
+        },
+        {
+          "x": 180,
+          "y": 450
+        }
+      ]
+    },
+    {
+      "id": "4918",
+      "name": "Route DP141 – Bonnie Brae",
+      "color": "#B55658",
+      "points": [
+        {
+          "x": 600,
+          "y": 800
+        },
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 450,
+          "y": 600
+        },
+        {
+          "x": 300,
+          "y": 450
+        },
+        {
+          "x": 300,
+          "y": 300
+        },
+        {
+          "x": 400,
+          "y": 200
+        },
+        {
+          "x": 700,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "4919",
+      "name": "Route EP131 – Victory Hall",
+      "color": "#005BAA",
+      "points": [
+        {
+          "x": 400,
+          "y": 1000
+        },
+        {
+          "x": 400,
+          "y": 650
+        },
+        {
+          "x": 450,
+          "y": 600
+        },
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 600,
+          "y": 900
+        },
+        {
+          "x": 500,
+          "y": 1000
+        },
+        {
+          "x": 400,
+          "y": 1000
+        }
+      ]
+    },
+    {
+      "id": "4905",
+      "name": "Route R6 – Lot 91",
+      "color": "#3F6469",
+      "points": [
+        {
+          "x": 900,
+          "y": 600
+        },
+        {
+          "x": 900,
+          "y": 400
+        },
+        {
+          "x": 700,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "4902",
+      "name": "Route R3 – Morse Transfer",
+      "color": "#0092A9",
+      "points": [
+        {
+          "x": 900,
+          "y": 600
+        },
+        {
+          "x": 1350,
+          "y": 600
+        },
+        {
+          "x": 1450,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "5742",
+      "name": "Route CE171 – MedPark Station",
+      "color": "#613FA6",
+      "points": [
+        {
+          "x": 600,
+          "y": 800
+        },
+        {
+          "x": 750,
+          "y": 950
+        },
+        {
+          "x": 1000,
+          "y": 950
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "discovery-park",
+      "name": "UNT Discovery Park",
+      "x": 700,
+      "y": 200,
+      "lines": ["4918", "4905"],
+      "label": {
+        "x": 700,
+        "y": 170,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "bonnie-brae-university",
+      "name": "Bonnie Brae & University",
+      "x": 300,
+      "y": 330,
+      "lines": ["4918"],
+      "label": {
+        "x": 273,
+        "y": 330,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "bonnie-brae-panhandle",
+      "name": "Bonnie Brae & Panhandle",
+      "x": 300,
+      "y": 450,
+      "lines": ["4906", "4918"],
+      "label": {
+        "x": 327,
+        "y": 450,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "rayzor-park",
+      "name": "Rayzor Park",
+      "x": 180,
+      "y": 450,
+      "lines": ["4906"],
+      "label": {
+        "x": 180,
+        "y": 488,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "hickory-ave-g",
+      "name": "Hickory & Ave G",
+      "x": 450,
+      "y": 600,
+      "lines": ["4906", "4918", "4919"],
+      "label": {
+        "x": 465,
+        "y": 574,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hickory-fry",
+      "name": "Hickory & Fry",
+      "x": 600,
+      "y": 600,
+      "lines": ["4906", "4918", "4919"],
+      "label": {
+        "x": 618,
+        "y": 634,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "unt-union",
+      "name": "UNT Union",
+      "x": 600,
+      "y": 800,
+      "lines": ["4918", "4919", "5742"],
+      "label": {
+        "x": 627,
+        "y": 800,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "downtown-square",
+      "name": "Downtown Square",
+      "x": 750,
+      "y": 600,
+      "lines": ["4906"],
+      "label": {
+        "x": 750,
+        "y": 570,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "downtown-denton-transit-center",
+      "name": "Downtown Denton Transit Center",
+      "x": 900,
+      "y": 600,
+      "lines": ["4911", "4906", "4905", "4902"],
+      "label": {
+        "x": 918,
+        "y": 576,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "university-locust",
+      "name": "University & Locust",
+      "x": 900,
+      "y": 430,
+      "lines": ["4905"],
+      "label": {
+        "x": 927,
+        "y": 430,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "elm-windsor",
+      "name": "Elm & Windsor",
+      "x": 800,
+      "y": 300,
+      "lines": ["4905"],
+      "label": {
+        "x": 827,
+        "y": 300,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mckinney-mack-park",
+      "name": "McKinney & Mack Park",
+      "x": 1050,
+      "y": 600,
+      "lines": ["4902"],
+      "label": {
+        "x": 1050,
+        "y": 638,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mckinney-duchess",
+      "name": "McKinney & Duchess",
+      "x": 1250,
+      "y": 600,
+      "lines": ["4902"],
+      "label": {
+        "x": 1250,
+        "y": 638,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "morse-transfer",
+      "name": "Morse Transfer",
+      "x": 1450,
+      "y": 700,
+      "lines": ["4902"],
+      "label": {
+        "x": 1477,
+        "y": 700,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "lot-20",
+      "name": "Lot 20 Transfer",
+      "x": 400,
+      "y": 800,
+      "lines": ["4919"],
+      "label": {
+        "x": 373,
+        "y": 800,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "victory-hall",
+      "name": "Victory Hall",
+      "x": 400,
+      "y": 1000,
+      "lines": ["4919"],
+      "label": {
+        "x": 373,
+        "y": 1000,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "maple-hall",
+      "name": "Maple Hall",
+      "x": 550,
+      "y": 950,
+      "lines": ["4919"],
+      "label": {
+        "x": 577,
+        "y": 950,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "eagle-bernard",
+      "name": "Eagle & Bernard",
+      "x": 660,
+      "y": 860,
+      "lines": ["5742"],
+      "label": {
+        "x": 687,
+        "y": 860,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "colorado-brinker",
+      "name": "Colorado & Brinker",
+      "x": 850,
+      "y": 950,
+      "lines": ["5742"],
+      "label": {
+        "x": 850,
+        "y": 988,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "medpark",
+      "name": "MedPark",
+      "x": 1000,
+      "y": 950,
+      "lines": ["4911", "5742"],
+      "label": {
+        "x": 1027,
+        "y": 950,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "highland-village",
+      "name": "Highland Village/Lewisville Lake",
+      "x": 1120,
+      "y": 1070,
+      "lines": ["4911"],
+      "label": {
+        "x": 1147,
+        "y": 1070,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "old-town",
+      "name": "Old Town",
+      "x": 1240,
+      "y": 1190,
+      "lines": ["4911"],
+      "label": {
+        "x": 1267,
+        "y": 1190,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hebron",
+      "name": "Hebron",
+      "x": 1360,
+      "y": 1310,
+      "lines": ["4911"],
+      "label": {
+        "x": 1387,
+        "y": 1310,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "trinity-mills",
+      "name": "Trinity Mills",
+      "x": 1480,
+      "y": 1430,
+      "lines": ["4911"],
+      "label": {
+        "x": 1507,
+        "y": 1430,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "4911": [
+      "downtown-denton-transit-center",
+      "medpark",
+      "highland-village",
+      "old-town",
+      "hebron",
+      "trinity-mills"
+    ],
+    "4906": [
+      "downtown-denton-transit-center",
+      "downtown-square",
+      "hickory-fry",
+      "hickory-ave-g",
+      "bonnie-brae-panhandle",
+      "rayzor-park"
+    ],
+    "4918": [
+      "unt-union",
+      "hickory-fry",
+      "hickory-ave-g",
+      "bonnie-brae-panhandle",
+      "bonnie-brae-university",
+      "discovery-park"
+    ],
+    "4919": ["victory-hall", "lot-20", "hickory-ave-g", "hickory-fry", "unt-union", "maple-hall"],
+    "4905": [
+      "downtown-denton-transit-center",
+      "university-locust",
+      "elm-windsor",
+      "discovery-park"
+    ],
+    "4902": [
+      "downtown-denton-transit-center",
+      "mckinney-mack-park",
+      "mckinney-duchess",
+      "morse-transfer"
+    ],
+    "5742": ["unt-union", "eagle-bernard", "colorado-brinker", "medpark"]
+  },
+  "stationAliases": {
+    "id:839387": "discovery-park",
+    "id:2382817": "bonnie-brae-university",
+    "id:2382816": "bonnie-brae-university",
+    "id:2366109": "bonnie-brae-panhandle",
+    "id:2366108": "bonnie-brae-panhandle",
+    "id:3463330": "rayzor-park",
+    "id:838966": "hickory-ave-g",
+    "id:2384098": "hickory-ave-g",
+    "id:4216836": "hickory-ave-g",
+    "id:4216790": "hickory-fry",
+    "id:838963": "hickory-fry",
+    "id:2394644": "unt-union",
+    "id:839397": "unt-union",
+    "id:4212917": "unt-union",
+    "id:2394645": "unt-union",
+    "id:4212914": "unt-union",
+    "id:4212919": "unt-union",
+    "id:4216846": "unt-union",
+    "id:838984": "downtown-square",
+    "id:838959": "downtown-square",
+    "id:4216848": "downtown-square",
+    "id:838958": "downtown-denton-transit-center",
+    "id:2383119": "downtown-denton-transit-center",
+    "id:839348": "downtown-denton-transit-center",
+    "id:2383122": "downtown-denton-transit-center",
+    "id:2383120": "downtown-denton-transit-center",
+    "id:4216847": "downtown-denton-transit-center",
+    "id:2366105": "university-locust",
+    "id:2366111": "university-locust",
+    "id:4216835": "university-locust",
+    "id:4212980": "elm-windsor",
+    "id:4216779": "elm-windsor",
+    "id:839328": "mckinney-mack-park",
+    "id:839143": "mckinney-mack-park",
+    "id:2366097": "mckinney-duchess",
+    "id:839060": "mckinney-duchess",
+    "id:3461986": "morse-transfer",
+    "id:2382805": "lot-20",
+    "id:2583004": "lot-20",
+    "id:839381": "victory-hall",
+    "id:839358": "maple-hall",
+    "id:2382848": "eagle-bernard",
+    "id:4216822": "eagle-bernard",
+    "id:839123": "colorado-brinker",
+    "id:839122": "colorado-brinker",
+    "id:839272": "medpark",
+    "id:839349": "medpark",
+    "id:839273": "highland-village",
+    "id:839274": "old-town",
+    "id:839275": "hebron",
+    "id:839276": "trinity-mills"
+  },
+  "badges": [
+    {
+      "line": "4911",
+      "num": "A-train",
+      "x": 933,
+      "y": 780,
+      "color": "#A98300",
+      "textColor": "#000000"
+    },
+    {
+      "line": "4906",
+      "num": "R7",
+      "x": 840,
+      "y": 633,
+      "color": "#5CACB8",
+      "textColor": "#000000"
+    },
+    {
+      "line": "4918",
+      "num": "DP141",
+      "x": 500,
+      "y": 233,
+      "color": "#B55658",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "4919",
+      "num": "EP131",
+      "x": 367,
+      "y": 900,
+      "color": "#005BAA",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "4905",
+      "num": "R6",
+      "x": 867,
+      "y": 500,
+      "color": "#3F6469",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "4902",
+      "num": "R3",
+      "x": 1423,
+      "y": 627,
+      "color": "#0092A9",
+      "textColor": "#000000"
+    },
+    {
+      "line": "5742",
+      "num": "CE171",
+      "x": 800,
+      "y": 917,
+      "color": "#613FA6",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1679,
+      "minY": 10,
+      "maxY": 1630
+    },
+    "minZoom": 0.6,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -97.1661,
+    "refLonEast": -96.9265,
+    "refXWest": 180,
+    "refXEast": 1480,
+    "refLatNorth": 33.2535,
+    "refLatSouth": 32.9809,
+    "refYNorth": 200,
+    "refYSouth": 1430
+  },
+  "stationIndex": [
+    {
+      "id": "bonnie-brae-panhandle",
+      "schematicId": "bonnie-brae-panhandle",
+      "name": "Bonnie Brae & Panhandle",
+      "lat": 33.222134,
+      "lon": -97.161142,
+      "lines": ["4906", "4918"],
+      "platformIds": ["2366108", "2366109"],
+      "departureRouteIds": ["4906", "4918", "4919"]
+    },
+    {
+      "id": "bonnie-brae-university",
+      "schematicId": "bonnie-brae-university",
+      "name": "Bonnie Brae & University",
+      "lat": 33.231486,
+      "lon": -97.160878,
+      "lines": ["4918"],
+      "platformIds": ["2382816", "2382817"],
+      "departureRouteIds": ["4918", "4919"]
+    },
+    {
+      "id": "colorado-brinker",
+      "schematicId": "colorado-brinker",
+      "name": "Colorado & Brinker",
+      "lat": 33.184354,
+      "lon": -97.097504,
+      "lines": ["5742"],
+      "platformIds": ["839122", "839123"],
+      "departureRouteIds": ["5742"]
+    },
+    {
+      "id": "downtown-square",
+      "schematicId": "downtown-square",
+      "name": "Downtown Square",
+      "lat": 33.2144713,
+      "lon": -97.132636,
+      "lines": ["4906"],
+      "platformIds": ["4216848", "838959", "838984"],
+      "departureRouteIds": ["19659", "4906"]
+    },
+    {
+      "id": "eagle-bernard",
+      "schematicId": "eagle-bernard",
+      "name": "Eagle & Bernard",
+      "lat": 33.2064704,
+      "lon": -97.1405487,
+      "lines": ["5742"],
+      "platformIds": ["2382848", "4216822"],
+      "departureRouteIds": ["19568", "5740", "5742", "5743"]
+    },
+    {
+      "id": "elm-windsor",
+      "schematicId": "elm-windsor",
+      "name": "Elm & Windsor",
+      "lat": 33.2427271,
+      "lon": -97.1376828,
+      "lines": ["4905"],
+      "platformIds": ["4212980", "4216779"],
+      "departureRouteIds": ["4905"]
+    },
+    {
+      "id": "839275",
+      "schematicId": "hebron",
+      "name": "Hebron",
+      "lat": 33.010121,
+      "lon": -96.958401,
+      "lines": ["4911"],
+      "platformIds": ["839275"],
+      "departureRouteIds": ["4911"]
+    },
+    {
+      "id": "hickory-ave-g",
+      "schematicId": "hickory-ave-g",
+      "name": "Hickory & Ave G",
+      "lat": 33.214695,
+      "lon": -97.157778,
+      "lines": ["4906", "4918", "4919"],
+      "platformIds": ["2384098", "4216836", "838966"],
+      "departureRouteIds": ["4906", "4918", "4919"]
+    },
+    {
+      "id": "hickory-fry",
+      "schematicId": "hickory-fry",
+      "name": "Hickory & Fry",
+      "lat": 33.2145845,
+      "lon": -97.1465977,
+      "lines": ["4906", "4918", "4919"],
+      "platformIds": ["4216790", "838963"],
+      "departureRouteIds": ["19659", "4906", "4918", "4919", "4921"]
+    },
+    {
+      "id": "839273",
+      "schematicId": "highland-village",
+      "name": "Highland Village/Lewisville Lake",
+      "lat": 33.083281,
+      "lon": -97.025928,
+      "lines": ["4911"],
+      "platformIds": ["839273"],
+      "departureRouteIds": ["4911"]
+    },
+    {
+      "id": "lot-20",
+      "schematicId": "lot-20",
+      "name": "Lot 20 Transfer",
+      "lat": 33.2093579,
+      "lon": -97.1553691,
+      "lines": ["4919"],
+      "platformIds": ["2382805", "2583004"],
+      "departureRouteIds": ["4919", "74423"]
+    },
+    {
+      "id": "839358",
+      "schematicId": "maple-hall",
+      "name": "Maple Hall",
+      "lat": 33.208311,
+      "lon": -97.149983,
+      "lines": ["4919"],
+      "platformIds": ["839358"],
+      "departureRouteIds": ["4919"]
+    },
+    {
+      "id": "mckinney-duchess",
+      "schematicId": "mckinney-duchess",
+      "name": "McKinney & Duchess",
+      "lat": 33.2115598,
+      "lon": -97.0873412,
+      "lines": ["4902"],
+      "platformIds": ["2366097", "839060"],
+      "departureRouteIds": ["4902"]
+    },
+    {
+      "id": "mckinney-mack-park",
+      "schematicId": "mckinney-mack-park",
+      "name": "McKinney & Mack Park",
+      "lat": 33.2155985,
+      "lon": -97.1094686,
+      "lines": ["4902"],
+      "platformIds": ["839143", "839328"],
+      "departureRouteIds": ["4902"]
+    },
+    {
+      "id": "medpark",
+      "schematicId": "medpark",
+      "name": "MedPark",
+      "lat": 33.1824586,
+      "lon": -97.0906555,
+      "lines": ["4911", "5742"],
+      "platformIds": ["839272", "839349"],
+      "departureRouteIds": ["4911", "5742"]
+    },
+    {
+      "id": "3461986",
+      "schematicId": "morse-transfer",
+      "name": "Morse Transfer",
+      "lat": 33.204851,
+      "lon": -97.089429,
+      "lines": ["4902"],
+      "platformIds": ["3461986"],
+      "departureRouteIds": ["4902"]
+    },
+    {
+      "id": "839274",
+      "schematicId": "old-town",
+      "name": "Old Town",
+      "lat": 33.047244,
+      "lon": -96.986315,
+      "lines": ["4911"],
+      "platformIds": ["839274"],
+      "departureRouteIds": ["4911"]
+    },
+    {
+      "id": "3463330",
+      "schematicId": "rayzor-park",
+      "name": "Rayzor Park",
+      "lat": 33.22551,
+      "lon": -97.16606,
+      "lines": ["4906"],
+      "platformIds": ["3463330"],
+      "departureRouteIds": ["4906"]
+    },
+    {
+      "id": "839276",
+      "schematicId": "trinity-mills",
+      "name": "Trinity Mills",
+      "lat": 32.980877,
+      "lon": -96.926476,
+      "lines": ["4911"],
+      "platformIds": ["839276"],
+      "departureRouteIds": ["4911"]
+    },
+    {
+      "id": "university-locust",
+      "schematicId": "university-locust",
+      "name": "University & Locust",
+      "lat": 33.230585,
+      "lon": -97.127601,
+      "lines": ["4905"],
+      "platformIds": ["2366105", "2366111", "4216835"],
+      "departureRouteIds": ["4905"]
+    },
+    {
+      "id": "839387",
+      "schematicId": "discovery-park",
+      "name": "UNT Discovery Park",
+      "lat": 33.253467,
+      "lon": -97.153951,
+      "lines": ["4905", "4918"],
+      "platformIds": ["839387"],
+      "departureRouteIds": ["4905", "4918", "4919"]
+    },
+    {
+      "id": "839381",
+      "schematicId": "victory-hall",
+      "name": "Victory Hall",
+      "lat": 33.2017903,
+      "lon": -97.1585911,
+      "lines": ["4919"],
+      "platformIds": ["839381"],
+      "departureRouteIds": ["4919"]
+    },
+    {
+      "id": "4216847",
+      "schematicId": "downtown-denton-transit-center",
+      "name": "Downtown Denton Transit Center",
+      "lat": 33.2136084,
+      "lon": -97.1256284,
+      "lines": ["4902", "4905", "4906", "4911"],
+      "platformIds": ["2383119", "2383120", "2383122", "838958", "839348"],
+      "departureRouteIds": ["19659", "4902", "4905", "4906", "4911"]
+    },
+    {
+      "id": "4216846",
+      "schematicId": "unt-union",
+      "name": "UNT Union",
+      "lat": 33.2109808,
+      "lon": -97.1457577,
+      "lines": ["4918", "4919", "5742"],
+      "platformIds": ["2394644", "2394645", "4212914", "4212917", "4212919", "839397"],
+      "departureRouteIds": ["19568", "4918", "4919", "4921", "5740", "5742", "5743"]
+    }
+  ]
+}

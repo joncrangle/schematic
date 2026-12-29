@@ -1,0 +1,226 @@
+{
+  "id": "dcta",
+  "name": "Denton County Transportation Authority",
+  "shortName": "DCTA",
+  "serviceArea": "Denton County, Texas",
+  "brandColor": "#005BAA",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "tx"
+  },
+  "bounds": [
+    {
+      "minLat": 33.15,
+      "maxLat": 33.27,
+      "minLon": -97.19,
+      "maxLon": -97.06
+    },
+    {
+      "minLat": 32.97,
+      "maxLat": 33.15,
+      "minLon": -97.06,
+      "maxLon": -96.91
+    },
+    {
+      "minLat": 32.915,
+      "maxLat": 32.93,
+      "minLon": -97.325,
+      "maxLon": -97.31
+    }
+  ],
+  "focus": {
+    "lat": 33.2136,
+    "lon": -97.1262
+  },
+  "cityPresets": [
+    {
+      "name": "Downtown Denton Transit Center",
+      "lat": 33.2136,
+      "lon": -97.1262
+    },
+    {
+      "name": "UNT Union",
+      "lat": 33.2116,
+      "lon": -97.146
+    },
+    {
+      "name": "MedPark Station",
+      "lat": 33.1825,
+      "lon": -97.0907
+    },
+    {
+      "name": "Old Town Station",
+      "lat": 33.0472,
+      "lon": -96.9863
+    },
+    {
+      "name": "Trinity Mills Station",
+      "lat": 32.9809,
+      "lon": -96.9265
+    }
+  ],
+  "popularSurfaceRoutes": ["4911", "4906", "4905", "4902", "4918", "4919", "5742"],
+  "modes": ["rail", "bus"],
+  "stationService": [
+    {
+      "routeType": "rail"
+    },
+    {
+      "routeType": "bus"
+    }
+  ],
+  "attribution": {
+    "name": "Denton County Transportation Authority (DCTA); Swiftly",
+    "url": "https://www.dcta.net/work-with-us/gtfs-data-for-developers/",
+    "license": "Data: Denton County Transportation Authority. \"This data is provided by DCTA and is available for everyone to use, explore and share.\" Live estimates are provided by Swiftly.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "DCTA GTFS",
+        "url": "https://gtfs.remix.com/dcta_denton_tx_us.zip",
+        "cacheFileName": "dcta-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#005BAA",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "routeShortNames": {
+    "4911": "A-train"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "swiftly",
+        "url": "https://api.goswift.ly/real-time/dcta",
+        "format": "json",
+        "pollIntervalSeconds": 10,
+        "auth": {
+          "type": "header",
+          "headerName": "Authorization",
+          "secretName": "FEED_SWIFTLY_PUBLIC_TOKEN"
+        },
+        "originEstimates": "timetable",
+        "untrackedTrips": "timetable"
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.dcta.net/service-updates/",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "noticeBlocks": {
+        "block": ".acc__card"
+      },
+      "requestTimeoutMs": 8000,
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 600
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/Chicago",
+    "lineIds": [
+      "4902",
+      "4905",
+      "4906",
+      "4911",
+      "4918",
+      "4919",
+      "4921",
+      "5740",
+      "5742",
+      "5743",
+      "19568",
+      "19659",
+      "74423"
+    ],
+    "routeNames": {
+      "4902": ["Route R3"],
+      "4905": ["Route R6"],
+      "4906": ["Route R7"],
+      "4911": ["A-train"],
+      "4918": ["Route DP141"],
+      "4919": ["Route EP131", "Eagle Point route"],
+      "4921": ["Route NT121"],
+      "5740": ["Route BST161"],
+      "5742": ["Route CE171"],
+      "5743": ["Route CP151"],
+      "19568": ["Route DS181"],
+      "19659": ["Route NTX"],
+      "74423": ["Route AC101"]
+    },
+    "statedClosures": [
+      {
+        "date": "2027-01-01",
+        "text": "During Winter Break, Connect Bus routes will run regular service, apart from the following holidays: Christmas Day (Friday, December 25): NO SERVICE New Year’s Day (Friday, January 1, 2027): NO SERVICE A-train During Winter Break, the A-train will operate as scheduled, except on Christmas Day (December 25) and New Year’s Day (January 1), when the train will not be in service.",
+        "url": "https://www.dcta.net/ride-the-bus/winter-service-2026/"
+      }
+    ],
+    "rules": [
+      {
+        "priority": 650,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": ["\\bpe-[a-z]\\b[^.]{0,40}\\bcancell?ed\\b"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 620,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": [
+            "\\b(services?|buses|trains?|routes?)\\b[^.]{0,40}\\b(is|are|be|been|remain|remains) (currently |temporarily )?(suspended|cancell?ed|not (running|operating))\\b",
+            "\\bno (bus |train |transit )?service\\b",
+            "\\b(services?|buses|trains?|routes?)\\b[^.]{0,40}\\b(will not|won['’]t) (be )?(run|running|operate|operating)\\b(?!\\s+via\\b)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 610,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing)|closed|closing|closures?|relocat\\w*|delay(s|ed)?|disrupt\\w*|cancell?ed|block(ed|ing)|not be served)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      }
+    ]
+  }
+}
