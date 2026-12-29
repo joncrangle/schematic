@@ -203,6 +203,18 @@ describe("structured effect outranks prose", () => {
     expect(snapshot.alerts[0]?.severity).toBe("severe");
   });
 
+  it.each([
+    "Harbor Line service, which was suspended earlier, is back on schedule",
+    "Quiet Commute cars are suspended on Harbor Line trains",
+    "Route 62 is back to normal following a suspension",
+  ])("rates a harmless suspension severe only beside another loss: %s", (title) => {
+    const severities = [title, `${title}. Route 10 is not running.`].map((text) => {
+      const alert = { id: "a1", title: text, routeIds: ["R1"] };
+      return interpretFixtureAlert([alert as never]).alerts[0]?.severity;
+    });
+    expect(severities).toEqual(["normal", "severe"]);
+  });
+
   it("still derives a severe suspension from unstructured prose", () => {
     const snapshot = interpretFixtureAlert([
       { id: "a1", description: "There will be no service tonight.", routeIds: ["R1"] } as never,
