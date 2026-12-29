@@ -24,7 +24,7 @@ import { prepareScheduledPredictions } from "./scheduledPredictions";
 import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
-import type { AlertSource, FeedAuth } from "~/agencies/types";
+import type { RealtimeFeedConfig, AlertSource, FeedAuth } from "~/agencies/types";
 import { DEFAULT_UI_LOCALE, localeFallbacks, type UiLocale } from "~/domain/locale";
 import { PLACEHOLDER_ALERT_TITLE } from "~/domain/alerts/placeholderTitle";
 import { redactFeedUrl, type FeedFormat } from "./feedAuth";
@@ -143,6 +143,8 @@ export interface AlertFeedContext {
   readonly getSourceAgencyScope?: import("~/domain/surface/boarding").SourceAgencyScopeLookup;
   readonly identityGeneration?: string;
   readonly routeLineMap?: Readonly<Record<string, string>>;
+  /** The agency's realtime feeds, for a source whose notices number routes as one of them does. */
+  readonly realtimeFeeds?: readonly RealtimeFeedConfig[] | undefined;
   readonly sourceAgencyScope?: import("~/domain/surface/boarding").SourceAgencyScope;
   readonly agencyId: string;
   readonly locale?: UiLocale;
@@ -826,6 +828,11 @@ const jsonAdapter = (
               projectTag: source.projectTag!,
               timeZone: ctx.timeZone,
               routeIds,
+              routeCodes: ctx.realtimeFeeds?.flatMap((feed) =>
+                feed.kind === "connexionz" && feed.projectTag === source.projectTag
+                  ? [feed.routeIds]
+                  : [],
+              )[0],
             }),
           );
           const feed = yield* decodeGenericJsonAlertFeed(notices.alerts, ctx.now(), {
