@@ -21,6 +21,7 @@ import { harmlessSuspensionRemover } from "~/domain/alerts/endedLosses";
 import { withoutOtherNumbers } from "~/domain/alerts/otherNumbers";
 import { frenchPartialLoss, namedLines } from "~/domain/alerts/frenchPartialLoss";
 import { namedRouteLoss } from "~/domain/alerts/namedRouteLoss";
+import { losesOnlyNamedTrips } from "~/domain/alerts/namedTripLoss";
 import { frenchRouteLossDays } from "~/domain/alerts/frenchWording";
 import { reconcilePublishedRestorations } from "~/domain/alerts/publishedRestorations";
 import {
@@ -1778,13 +1779,26 @@ function toAgencyAlert(
     const beside = besideLosses.get(source);
     return beside !== undefined && !ratesTextSevere(source, beside, rules, options);
   };
+  // Named trips leave their route running, unless the feed's own effect says it has stopped.
+  const isTripLoss = (source: PreparedAlert): boolean =>
+    !source.statedClosure &&
+    config.minimumSeverity !== "severe" &&
+    ![source.effect, ...(source.raisingEffects ?? [])].some(
+      (effect) => structuredEffect(effect)?.kind === "suspension",
+    ) &&
+    // A copy in another language may say more.
+    !source.sourceTranslations?.some(
+      ({ text }) => text !== source.title && text !== source.description,
+    ) &&
+    losesOnlyNamedTrips(source.title, source.description);
   let isLowered = false;
   const rateToday = (
     source: PreparedAlert,
     reading: AlertClassification,
     rules: readonly AlertInterpretationRule[],
   ): AlertClassification => {
-    if (reading.severity !== "severe" || !isLaterLoss(source, rules)) return reading;
+    if (reading.severity !== "severe") return reading;
+    if (!isTripLoss(source) && !isLaterLoss(source, rules)) return reading;
     isLowered = true;
     return { kind: "delay", severity: "degraded" };
   };
