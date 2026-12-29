@@ -966,7 +966,7 @@
     "endpoints": [
       {
         "agencyId": "ac-transit",
-        "stationName": "Pittsburg/Bay Point BART",
+        "stationName": "Pittsburg / Bay Point BART",
         "feedStopIds": [
           "5939"
         ]
@@ -978,7 +978,7 @@
       },
       {
         "agencyId": "tri-delta-transit",
-        "stationName": "Pittsburg/Bay Point BART",
+        "stationName": "Pittsburg / Bay Point BART",
         "stationId": "pittsburg-bay-point-bart",
         "feedStopIds": [
           "162",
@@ -1912,8 +1912,8 @@
         "layout": "vertical"
       },
       "sunline-transit": {
-        "dx": -100,
-        "dy": 28,
+        "dx": 100,
+        "dy": -36,
         "layout": "vertical"
       }
     }
@@ -3129,6 +3129,16 @@
     "id": "beaumont-transit-flixbus-us-metrolink-mountain-transit-riverside-transit-sunline-transit-victor-valley-transit-sanbernardinotransitcenter",
     "endpoints": [
       {
+        "agencyId": "metrolink",
+        "stationName": "San Bernardino - Downtown",
+        "stationId": "san-bernardino-downtown"
+      },
+      {
+        "agencyId": "mountain-transit",
+        "stationName": "SB Transit Center",
+        "stationId": "sb-transit-center"
+      },
+      {
         "agencyId": "beaumont-transit",
         "stationName": "San Bernardino Transit Center",
         "stationId": "san-bernardino"
@@ -3139,16 +3149,6 @@
         "feedStopIds": [
           "211dd3c5-6b7b-4fec-9d51-ca64cadecb59"
         ]
-      },
-      {
-        "agencyId": "metrolink",
-        "stationName": "San Bernardino - Downtown",
-        "stationId": "san-bernardino-downtown"
-      },
-      {
-        "agencyId": "mountain-transit",
-        "stationName": "SB Transit Center",
-        "stationId": "sb-transit-center"
       },
       {
         "agencyId": "riverside-transit",
@@ -3171,7 +3171,7 @@
     "badgeOffsets": {
       "metrolink": {
         "dx": 0,
-        "dy": 68,
+        "dy": 90,
         "layout": "vertical"
       },
       "mountain-transit": {
@@ -4055,8 +4055,9 @@
       },
       {
         "agencyId": "ucla-bruinbus",
-        "stationName": "Westwood NB @ Lindbrook",
+        "stationName": "Westwood / Kinross North",
         "feedStopIds": [
+          "4d074e11-cda2-4b89-8d36-a49a308c4cde",
           "5453b663-59b9-4fc9-a49f-4ba76c5c0a70"
         ]
       }
@@ -4727,18 +4728,19 @@
       },
       {
         "agencyId": "ucla-bruinbus",
-        "stationName": "Murphy Hall",
-        "stationId": "murphy-hall",
+        "stationName": "Molecular Science",
+        "stationId": "molecular-science",
         "feedStopIds": [
           "0e466c39-2ade-49f8-a79d-b929dde2cfe5",
-          "0f993eda-623d-40b4-bf47-dc2cd04262f8"
+          "0f993eda-623d-40b4-bf47-dc2cd04262f8",
+          "f7999eb4-1e19-4837-9860-ba5b408c2e07"
         ]
       }
     ],
     "badgeOffsets": {
       "ucla-bruinbus": {
-        "dx": 86.3,
-        "dy": -28
+        "dx": 0,
+        "dy": 36
       },
       "big-blue-bus": {
         "dx": 0,
@@ -4762,7 +4764,11 @@
       {
         "agencyId": "ucla-bruinbus",
         "stationName": "Wyton",
-        "stationId": "wyton"
+        "stationId": "wyton",
+        "feedStopIds": [
+          "d76d11fe-ed8f-4374-930d-5535e03f418a",
+          "f97a8499-c67f-412c-9dbc-b8fc8f8f2abb"
+        ]
       }
     ],
     "badgeOffsets": {
@@ -7249,10 +7255,7 @@
           "631",
           "639",
           "641",
-          "689",
-          "752",
-          "753",
-          "754"
+          "689"
         ]
       },
       {

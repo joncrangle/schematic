@@ -856,7 +856,6 @@
           "3RDWALi",
           "4THPOSo",
           "4THVINo",
-          "5THFOUi",
           "RivTrCtr",
           "VIN4THi"
         ]
@@ -878,7 +877,6 @@
           "4THPLUw",
           "4THRAC",
           "5THELMi",
-          "5THVINi",
           "6THELMw",
           "6THPLU",
           "6THRAC",
@@ -916,11 +914,16 @@
           "4THMAIo",
           "4THSYC",
           "4THWALo",
+          "5THFOUi",
           "5THSYCw",
           "6THMAI",
           "6THRUT",
           "6THSYCi",
-          "BRO4THi",
+          "7THSYCo",
+          "7THVINi",
+          "8THCHEi",
+          "8THWALi",
+          "BRO6THn",
           "GSqA",
           "GSqB",
           "GSqC",
@@ -928,14 +931,19 @@
           "GSqF",
           "GSqH",
           "MAI7MIDo",
+          "MAI8THo",
           "SC-02",
           "SC-03",
+          "SC-04",
           "SC-17",
           "SC-18",
           "SYC4THi",
           "SYC5THi",
           "SYC6THi",
-          "VIN6THo"
+          "SYC7THi",
+          "SYCALDi",
+          "VIN6THo",
+          "WAL8THi"
         ]
       },
       {
@@ -959,12 +967,14 @@
         "dy": 0
       },
       "sorta": {
-        "dx": -59.5,
-        "dy": 28
+        "dx": -63,
+        "dy": 56,
+        "layout": "vertical"
       },
       "tank": {
-        "dx": -52.35,
-        "dy": 28
+        "dx": -63,
+        "dy": 56,
+        "layout": "vertical"
       }
     }
   }

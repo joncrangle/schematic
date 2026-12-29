@@ -1183,10 +1183,9 @@
       },
       {
         "agencyId": "miway",
-        "stationName": "Finch Ave At Westmore Dr",
+        "stationName": "Finch Ave At Hwy 27",
         "feedStopIds": [
           "3456",
-          "9131",
           "9132"
         ]
       },
@@ -1691,8 +1690,7 @@
           "1532",
           "1535",
           "1541",
-          "1542",
-          "1543"
+          "1542"
         ]
       }
     ],
@@ -4455,7 +4453,10 @@
       {
         "agencyId": "go",
         "stationName": "Stratford",
-        "stationId": "stratford"
+        "stationId": "stratford",
+        "feedStopIds": [
+          "SF"
+        ]
       },
       {
         "agencyId": "stratford",
@@ -5357,10 +5358,13 @@
           "1838",
           "1855",
           "1856",
+          "1857",
           "1860",
+          "1861",
           "1862",
           "1863",
-          "5230"
+          "5230",
+          "5540"
         ]
       }
     ],
@@ -5736,7 +5740,8 @@
           "1746",
           "1758",
           "1759",
-          "4749"
+          "4749",
+          "7571"
         ]
       }
     ],

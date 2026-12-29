@@ -10,5 +10,21 @@
       }
     }
   ],
-  "exclusions": []
+  "exclusions": [],
+  "removed": [
+    {
+      "left": {
+        "agencyId": "strathcona-county-transit",
+        "stationId": "bethel",
+        "stationName": "Bethel Transit Terminal",
+        "feedStopIds": ["S8101"]
+      },
+      "right": {
+        "agencyId": "fort-saskatchewan-transit",
+        "stationId": "bethel",
+        "stationName": "Bethel Transit Terminal"
+      },
+      "reason": "The timetable now uses S8101 for Bethel Dr & Broadview Rd, about 260 m from the terminal; the terminal's own bays stay."
+    }
+  ]
 }
