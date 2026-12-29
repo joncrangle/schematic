@@ -82,7 +82,13 @@ import {
   withoutWasteLines,
 } from "./closureWording";
 import { GatedPattern } from "./gatedPattern";
-import { lastDayLongPast, lossDays, mayBeInForce, type StatedDays } from "./laterLosses";
+import {
+  lastDayLongPast,
+  lastOtherDay,
+  lossDays,
+  mayBeInForce,
+  type StatedDays,
+} from "./laterLosses";
 import { partClosures } from "./partClosures";
 import { periodsForAlert } from "./periods";
 import { PLACEHOLDER_ALERT_TITLE } from "./placeholderTitle";
@@ -1950,8 +1956,9 @@ export function datedNotices(
         : part;
     });
   }
-  const { added, isEveryDayRead, losses } = addedClosures(alert, timeZone, agency, now);
-  const left = leftOn(localDate(now, timeZone), losses);
+  const read = addedClosures(alert, timeZone, agency, now);
+  const { added, isEveryDayRead } = read;
+  const left = leftOn(localDate(now, timeZone), read);
   if (!isEveryDayRead) return [alert, ...added];
   const asRead = <Copy extends GenericAlert>(copy: Copy) => ({
     ...copy,
@@ -1986,9 +1993,16 @@ function asWritten(loss: string, sentences: readonly string[]): string {
 /** What a notice still loses or changes on a day, undefined when its closures are in doubt. */
 const leftOn = (
   day: number,
-  losses: readonly Loss[] | undefined,
-): { readonly lossLeft: string; readonly changeLeft: boolean } | undefined =>
+  { losses, lastOther }: Pick<ReturnType<typeof addedClosures>, "losses" | "lastOther">,
+):
+  | {
+      readonly lossLeft: string;
+      readonly changeLeft: boolean;
+      readonly isOver: boolean;
+    }
+  | undefined =>
   losses && {
+    isOver: lastOther !== undefined && lastOther < day,
     lossLeft: losses
       .filter(({ days, isChange }) => !isChange && (!days || days.has(day)))
       .map(({ sentence }) => sentence)
@@ -2019,14 +2033,8 @@ export function leftLongAfter(
   const then = last + DAY / 2;
   const undated = { ...alert, startsAt: 0, endsAt: undefined, activePeriods: undefined };
   const isUndeclared = !agency.alertInterpretation?.datedSentencesTimezone;
-  const { losses } = addedClosures(
-    { ...undated, updatedAt: then },
-    timeZone,
-    agency,
-    then,
-    isUndeclared,
-  );
-  return leftOn(today, losses);
+  const read = addedClosures({ ...undated, updatedAt: then }, timeZone, agency, then, isUndeclared);
+  return leftOn(today, read);
 }
 
 /** A cheap look for wording that may close a day, so other notices are never read for one. */
@@ -2070,7 +2078,7 @@ export function defaultDatedNotices(
       ? { ...part, title: alert.title }
       : part,
   );
-  const left = leftOn(localDate(now, timeZone), read.losses);
+  const left = leftOn(localDate(now, timeZone), read);
   if (!left) return [alert, ...added];
   const sourceCopies = alert.sourceCopies?.map((copy) =>
     key(copy.title) === key(alert.title) && key(copy.description) === key(alert.description)
@@ -2114,6 +2122,8 @@ export function addedClosures(
   readonly isEveryDayRead: boolean;
   /** What else is lost, once the closed days are certain and in the feed's period. */
   readonly losses?: readonly Loss[];
+  /** The last day any of it is about, closed days aside. Undefined when that was never read. */
+  readonly lastOther?: number;
 } {
   const unread = { added: [], isEveryDayRead: false };
   if (isAboutPart(alert, agency)) return unread;
@@ -2267,9 +2277,20 @@ export function addedClosures(
         sentence.replaceAll("\u2024", "."),
       )
     : [];
+  const reference = Math.max(...closures.keys());
+  const lastOther = Math.max(
+    0,
+    ...sentencesOf(whole).map(
+      (sentence) =>
+        lastOtherDay(sentence, reference, agency.jurisdiction?.country, (day) =>
+          closures.has(day),
+        ) ?? 0,
+    ),
+  );
   return {
     added,
     isEveryDayRead,
+    lastOther,
     // A closed day has a part of its own, so a loss dated to it adds nothing.
     losses: losses?.map(({ days, sentence, ...loss }) => ({
       ...loss,

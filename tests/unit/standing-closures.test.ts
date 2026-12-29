@@ -172,3 +172,24 @@ describe("a standing table of holidays by service", () => {
     expect(severities("2026-12-25", "Holiday Hours")).toEqual(["degraded"]);
   });
 });
+
+describe("a holiday notice that agency rules rate as a delay", () => {
+  const STANDING = "Dec. 24 service ends early. No service Dec. 25 or Jan. 1.";
+  const [, unknownEffect] = interpretation.rules!;
+  const read = (day: string, more = "") =>
+    activeAt(
+      `${day}T17:00:00Z`,
+      { title: "Holiday Service Hours", description: `${STANDING}${more}` },
+      { ...agency, alertInterpretation: { ...interpretation, rules: [unknownEffect!] } },
+    ).map(({ severity }) => severity);
+
+  it.each([
+    ["an ordinary day", "2026-12-29", "", ["normal"]],
+    ["the closed day", "2027-01-01", "", ["normal", "severe"]],
+    ["a day it changes service", "2026-12-24", "", ["degraded"]],
+    ["a day before one it changes", "2026-12-29", " Dec. 31: holiday schedule.", ["degraded"]],
+    ["a change without a day", "2026-12-29", " Buses follow a holiday schedule.", ["degraded"]],
+  ])("rates %s by what still applies then", (_, day, more, expected) => {
+    expect(read(day, more)).toEqual(expected);
+  });
+});
