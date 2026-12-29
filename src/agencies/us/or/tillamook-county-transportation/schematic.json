@@ -1,0 +1,1023 @@
+{
+  "viewBoxWidth": 2050,
+  "viewBoxHeight": 1560,
+  "lines": [
+    {
+      "id": "135",
+      "name": "Route 1 – Town Loop",
+      "color": "#DC004C",
+      "points": [
+        {
+          "x": 900,
+          "y": 900
+        },
+        {
+          "x": 960,
+          "y": 840
+        },
+        {
+          "x": 1200,
+          "y": 840
+        },
+        {
+          "x": 1200,
+          "y": 740
+        },
+        {
+          "x": 1150,
+          "y": 690
+        },
+        {
+          "x": 970,
+          "y": 690
+        },
+        {
+          "x": 900,
+          "y": 760
+        },
+        {
+          "x": 750,
+          "y": 760
+        },
+        {
+          "x": 700,
+          "y": 810
+        },
+        {
+          "x": 700,
+          "y": 900
+        },
+        {
+          "x": 900,
+          "y": 900
+        }
+      ]
+    },
+    {
+      "id": "131",
+      "name": "Route 2 – Oceanside - Netarts",
+      "color": "#005BAA",
+      "points": [
+        {
+          "x": 900,
+          "y": 900
+        },
+        {
+          "x": 400,
+          "y": 900
+        }
+      ]
+    },
+    {
+      "id": "132",
+      "name": "Route 3 – Manzanita - Cannon Beach",
+      "color": "#0E8955",
+      "points": [
+        {
+          "x": 900,
+          "y": 900
+        },
+        {
+          "x": 900,
+          "y": 540
+        },
+        {
+          "x": 1000,
+          "y": 440
+        },
+        {
+          "x": 1560,
+          "y": 440
+        }
+      ]
+    },
+    {
+      "id": "133",
+      "name": "Route 4 – Lincoln City",
+      "color": "#613FA6",
+      "points": [
+        {
+          "x": 900,
+          "y": 900
+        },
+        {
+          "x": 900,
+          "y": 1140
+        },
+        {
+          "x": 1000,
+          "y": 1240
+        },
+        {
+          "x": 1820,
+          "y": 1240
+        }
+      ]
+    },
+    {
+      "id": "134",
+      "name": "Route 5 – Coastliner Portland",
+      "color": "#B45F06",
+      "points": [
+        {
+          "x": 900,
+          "y": 900
+        },
+        {
+          "x": 1830,
+          "y": 900
+        }
+      ]
+    },
+    {
+      "id": "19658",
+      "name": "Route 6 – Port of Tillamook Bay",
+      "color": "#00809D",
+      "points": [
+        {
+          "x": 900,
+          "y": 900
+        },
+        {
+          "x": 970,
+          "y": 970
+        },
+        {
+          "x": 1420,
+          "y": 970
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "tillamook-tc",
+      "name": "Tillamook Transit Center",
+      "x": 900,
+      "y": 900,
+      "lines": ["135", "131", "132", "133", "134", "19658"],
+      "label": {
+        "x": 882,
+        "y": 934,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "fred-meyer",
+      "name": "Fred Meyer",
+      "x": 900,
+      "y": 760,
+      "lines": ["135", "132"],
+      "label": {
+        "x": 918,
+        "y": 794,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "bay-city",
+      "name": "Bay City",
+      "x": 900,
+      "y": 670,
+      "lines": ["132"],
+      "label": {
+        "x": 873,
+        "y": 670,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "garibaldi",
+      "name": "Garibaldi",
+      "x": 900,
+      "y": 580,
+      "lines": ["132"],
+      "label": {
+        "x": 873,
+        "y": 580,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "rockaway-beach",
+      "name": "Rockaway Beach",
+      "x": 1090,
+      "y": 440,
+      "lines": ["132"],
+      "label": {
+        "x": 1090,
+        "y": 410,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "wheeler",
+      "name": "Wheeler",
+      "x": 1240,
+      "y": 440,
+      "lines": ["132"],
+      "label": {
+        "x": 1240,
+        "y": 478,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "manzanita",
+      "name": "Manzanita",
+      "x": 1390,
+      "y": 440,
+      "lines": ["132"],
+      "label": {
+        "x": 1390,
+        "y": 410,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "cannon-beach",
+      "name": "Cannon Beach Visitor Center",
+      "x": 1560,
+      "y": 440,
+      "lines": ["132"],
+      "label": {
+        "x": 1560,
+        "y": 478,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "pleasant-valley",
+      "name": "Pleasant Valley",
+      "x": 900,
+      "y": 1050,
+      "lines": ["133"],
+      "label": {
+        "x": 873,
+        "y": 1050,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "beaver",
+      "name": "Beaver",
+      "x": 900,
+      "y": 1130,
+      "lines": ["133"],
+      "label": {
+        "x": 873,
+        "y": 1130,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "hebo",
+      "name": "Hebo",
+      "x": 1060,
+      "y": 1240,
+      "lines": ["133"],
+      "label": {
+        "x": 1060,
+        "y": 1210,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "cloverdale",
+      "name": "Cloverdale",
+      "x": 1200,
+      "y": 1240,
+      "lines": ["133"],
+      "label": {
+        "x": 1200,
+        "y": 1278,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "pacific-city",
+      "name": "Pacific City",
+      "x": 1350,
+      "y": 1240,
+      "lines": ["133"],
+      "label": {
+        "x": 1350,
+        "y": 1210,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "neskowin",
+      "name": "Neskowin",
+      "x": 1500,
+      "y": 1240,
+      "lines": ["133"],
+      "label": {
+        "x": 1500,
+        "y": 1278,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lincoln-city",
+      "name": "Lincoln City Safeway",
+      "x": 1660,
+      "y": 1240,
+      "lines": ["133"],
+      "label": {
+        "x": 1660,
+        "y": 1210,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "chinook-winds",
+      "name": "Chinook Winds",
+      "x": 1820,
+      "y": 1240,
+      "lines": ["133"],
+      "label": {
+        "x": 1820,
+        "y": 1278,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "forest-center",
+      "name": "Forest Center",
+      "x": 1165,
+      "y": 900,
+      "lines": ["134"],
+      "label": {
+        "x": 1165,
+        "y": 938,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "banks",
+      "name": "Banks",
+      "x": 1275,
+      "y": 900,
+      "lines": ["134"],
+      "label": {
+        "x": 1275,
+        "y": 870,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "north-plains",
+      "name": "North Plains",
+      "x": 1380,
+      "y": 900,
+      "lines": ["134"],
+      "label": {
+        "x": 1380,
+        "y": 938,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "185th-town-center",
+      "name": "185th & Town Center",
+      "x": 1530,
+      "y": 900,
+      "lines": ["134"],
+      "label": {
+        "x": 1530,
+        "y": 870,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "sunset-tc",
+      "name": "Sunset Transit Center",
+      "x": 1680,
+      "y": 900,
+      "lines": ["134"],
+      "label": {
+        "x": 1680,
+        "y": 938,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "union-station",
+      "name": "Portland Union Station",
+      "x": 1830,
+      "y": 900,
+      "lines": ["134"],
+      "label": {
+        "x": 1830,
+        "y": 870,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "hospital",
+      "name": "Hospital",
+      "x": 700,
+      "y": 900,
+      "lines": ["135", "131"],
+      "label": {
+        "x": 682,
+        "y": 876,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "netarts",
+      "name": "Netarts",
+      "x": 540,
+      "y": 900,
+      "lines": ["131"],
+      "label": {
+        "x": 540,
+        "y": 938,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "oceanside",
+      "name": "Oceanside",
+      "x": 400,
+      "y": 900,
+      "lines": ["131"],
+      "label": {
+        "x": 400,
+        "y": 870,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "tillamook-high-school",
+      "name": "Tillamook High School",
+      "x": 1040,
+      "y": 840,
+      "lines": ["135"],
+      "label": {
+        "x": 1040,
+        "y": 878,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "tbcc",
+      "name": "TBCC",
+      "x": 1200,
+      "y": 840,
+      "lines": ["135"],
+      "label": {
+        "x": 1227,
+        "y": 840,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "fairview",
+      "name": "Fairview Quick Mart",
+      "x": 1200,
+      "y": 740,
+      "lines": ["135"],
+      "label": {
+        "x": 1227,
+        "y": 740,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "cheese-factory",
+      "name": "Cheese Factory",
+      "x": 1050,
+      "y": 690,
+      "lines": ["135"],
+      "label": {
+        "x": 1050,
+        "y": 660,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "library",
+      "name": "Library",
+      "x": 780,
+      "y": 760,
+      "lines": ["135"],
+      "label": {
+        "x": 780,
+        "y": 730,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "trask-river",
+      "name": "Trask River RV Park",
+      "x": 1160,
+      "y": 970,
+      "lines": ["19658"],
+      "label": {
+        "x": 1160,
+        "y": 1008,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "air-museum",
+      "name": "Tillamook Air Museum",
+      "x": 1420,
+      "y": 970,
+      "lines": ["19658"],
+      "label": {
+        "x": 1447,
+        "y": 970,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "135": [
+      "tillamook-tc",
+      "tillamook-high-school",
+      "tbcc",
+      "fairview",
+      "cheese-factory",
+      "fred-meyer",
+      "library",
+      "hospital"
+    ],
+    "131": ["tillamook-tc", "hospital", "netarts", "oceanside"],
+    "132": [
+      "tillamook-tc",
+      "fred-meyer",
+      "bay-city",
+      "garibaldi",
+      "rockaway-beach",
+      "wheeler",
+      "manzanita",
+      "cannon-beach"
+    ],
+    "133": [
+      "tillamook-tc",
+      "pleasant-valley",
+      "beaver",
+      "hebo",
+      "cloverdale",
+      "pacific-city",
+      "neskowin",
+      "lincoln-city",
+      "chinook-winds"
+    ],
+    "134": [
+      "tillamook-tc",
+      "forest-center",
+      "banks",
+      "north-plains",
+      "185th-town-center",
+      "sunset-tc",
+      "union-station"
+    ],
+    "19658": ["tillamook-tc", "trask-river", "air-museum"]
+  },
+  "stationAliases": {
+    "id:3075": "tillamook-tc",
+    "id:3068": "fred-meyer",
+    "id:3063": "bay-city",
+    "id:3060": "garibaldi",
+    "id:12548": "garibaldi",
+    "id:3058": "rockaway-beach",
+    "id:12549": "wheeler",
+    "id:3057": "wheeler",
+    "id:3055": "manzanita",
+    "id:4259453": "cannon-beach",
+    "id:3106": "pleasant-valley",
+    "id:3107": "pleasant-valley",
+    "id:3108": "beaver",
+    "id:3109": "beaver",
+    "id:3110": "hebo",
+    "id:3111": "hebo",
+    "id:3112": "cloverdale",
+    "id:3113": "cloverdale",
+    "id:3115": "pacific-city",
+    "id:3117": "neskowin",
+    "id:22256": "lincoln-city",
+    "id:22257": "chinook-winds",
+    "id:3059": "forest-center",
+    "id:9616": "banks",
+    "id:9617": "north-plains",
+    "id:2753583": "185th-town-center",
+    "id:3064": "sunset-tc",
+    "id:3067": "union-station",
+    "id:761186": "hospital",
+    "id:761245": "hospital",
+    "id:3081": "hospital",
+    "id:3105": "netarts",
+    "id:3069": "oceanside",
+    "id:761243": "oceanside",
+    "id:3102": "tillamook-high-school",
+    "id:3121": "tbcc",
+    "id:3074": "fairview",
+    "id:3066": "cheese-factory",
+    "id:3079": "library",
+    "id:2753603": "trask-river",
+    "id:2753606": "air-museum"
+  },
+  "badges": [
+    {
+      "line": "135",
+      "num": "1",
+      "x": 1233,
+      "y": 790,
+      "color": "#DC004C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "131",
+      "num": "2",
+      "x": 620,
+      "y": 933,
+      "color": "#005BAA",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "132",
+      "num": "3",
+      "x": 867,
+      "y": 625,
+      "color": "#0E8955",
+      "textColor": "#000000"
+    },
+    {
+      "line": "133",
+      "num": "4",
+      "x": 867,
+      "y": 1090,
+      "color": "#613FA6",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "134",
+      "num": "5",
+      "x": 1325,
+      "y": 867,
+      "color": "#B45F06",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "19658",
+      "num": "6",
+      "x": 1330,
+      "y": 1003,
+      "color": "#00809D",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 307,
+      "maxX": 1983,
+      "minY": 360,
+      "maxY": 1330
+    },
+    "minZoom": 0.6,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -123.9695,
+    "refLonEast": -122.6771,
+    "refXWest": 400,
+    "refXEast": 1830,
+    "refLatNorth": 45.8984,
+    "refLatSouth": 44.9965,
+    "refYNorth": 440,
+    "refYSouth": 1240
+  },
+  "stationIndex": [
+    {
+      "id": "2753583",
+      "schematicId": "185th-town-center",
+      "name": "185th & Town Center",
+      "lat": 45.535480372700434,
+      "lon": -122.86625190063636,
+      "lines": ["134"],
+      "platformIds": ["2753583"],
+      "departureRouteIds": ["134"]
+    },
+    {
+      "id": "9616",
+      "schematicId": "banks",
+      "name": "Banks",
+      "lat": 45.6178637371832,
+      "lon": -123.114034831524,
+      "lines": ["134"],
+      "platformIds": ["9616"],
+      "departureRouteIds": ["134"]
+    },
+    {
+      "id": "3063",
+      "schematicId": "bay-city",
+      "name": "Bay City",
+      "lat": 45.5245833856713,
+      "lon": -123.890553116798,
+      "lines": ["132"],
+      "platformIds": ["3063"],
+      "departureRouteIds": ["132"]
+    },
+    {
+      "id": "beaver",
+      "schematicId": "beaver",
+      "name": "Beaver",
+      "lat": 45.2771004162084,
+      "lon": -123.82874161005,
+      "lines": ["133"],
+      "platformIds": ["3108", "3109"],
+      "departureRouteIds": ["133"]
+    },
+    {
+      "id": "4259453",
+      "schematicId": "cannon-beach",
+      "name": "Cannon Beach Visitor Center",
+      "lat": 45.898416,
+      "lon": -123.959797,
+      "lines": ["132"],
+      "platformIds": ["4259453"],
+      "departureRouteIds": ["132"]
+    },
+    {
+      "id": "3066",
+      "schematicId": "cheese-factory",
+      "name": "Cheese Factory",
+      "lat": 45.483512702547,
+      "lon": -123.84395007395,
+      "lines": ["135"],
+      "platformIds": ["3066"],
+      "departureRouteIds": ["135"]
+    },
+    {
+      "id": "22257",
+      "schematicId": "chinook-winds",
+      "name": "Chinook Winds",
+      "lat": 44.99652561093402,
+      "lon": -124.01037141680729,
+      "lines": ["133"],
+      "platformIds": ["22257"],
+      "departureRouteIds": ["133"]
+    },
+    {
+      "id": "cloverdale",
+      "schematicId": "cloverdale",
+      "name": "Cloverdale",
+      "lat": 45.2060571672064,
+      "lon": -123.890716731548,
+      "lines": ["133"],
+      "platformIds": ["3112", "3113"],
+      "departureRouteIds": ["133"]
+    },
+    {
+      "id": "3074",
+      "schematicId": "fairview",
+      "name": "Fairview Quick Mart",
+      "lat": 45.457678301624014,
+      "lon": -123.8013164678332,
+      "lines": ["135"],
+      "platformIds": ["3074"],
+      "departureRouteIds": ["135"]
+    },
+    {
+      "id": "3059",
+      "schematicId": "forest-center",
+      "name": "Forest Center",
+      "lat": 45.58549167094,
+      "lon": -123.56036245823,
+      "lines": ["134"],
+      "platformIds": ["3059"],
+      "departureRouteIds": ["134"]
+    },
+    {
+      "id": "3068",
+      "schematicId": "fred-meyer",
+      "name": "Fred Meyer",
+      "lat": 45.4750606651171,
+      "lon": -123.845231831074,
+      "lines": ["132", "135"],
+      "platformIds": ["3068"],
+      "departureRouteIds": ["132", "135"]
+    },
+    {
+      "id": "garibaldi",
+      "schematicId": "garibaldi",
+      "name": "Garibaldi",
+      "lat": 45.5591174539302,
+      "lon": -123.914161920547,
+      "lines": ["132"],
+      "platformIds": ["12548", "3060"],
+      "departureRouteIds": ["132"]
+    },
+    {
+      "id": "hebo",
+      "schematicId": "hebo",
+      "name": "Hebo",
+      "lat": 45.2294062129801,
+      "lon": -123.863020241261,
+      "lines": ["133"],
+      "platformIds": ["3110", "3111"],
+      "departureRouteIds": ["133"]
+    },
+    {
+      "id": "hospital",
+      "schematicId": "hospital",
+      "name": "Hospital",
+      "lat": 45.456611056325414,
+      "lon": -123.85359428822983,
+      "lines": ["131", "135"],
+      "platformIds": ["3081", "761186", "761245"],
+      "departureRouteIds": ["131", "135"]
+    },
+    {
+      "id": "3079",
+      "schematicId": "library",
+      "name": "Library",
+      "lat": 45.45647662537653,
+      "lon": -123.8461414111967,
+      "lines": ["135"],
+      "platformIds": ["3079"],
+      "departureRouteIds": ["135"]
+    },
+    {
+      "id": "22256",
+      "schematicId": "lincoln-city",
+      "name": "Lincoln City Safeway",
+      "lat": 44.997166699786,
+      "lon": -124.00534898043,
+      "lines": ["133"],
+      "platformIds": ["22256"],
+      "departureRouteIds": ["133"]
+    },
+    {
+      "id": "3055",
+      "schematicId": "manzanita",
+      "name": "Manzanita",
+      "lat": 45.7186,
+      "lon": -123.9330667,
+      "lines": ["132"],
+      "platformIds": ["3055"],
+      "departureRouteIds": ["132"]
+    },
+    {
+      "id": "3117",
+      "schematicId": "neskowin",
+      "name": "Neskowin",
+      "lat": 45.10305259935136,
+      "lon": -123.98154705762852,
+      "lines": ["133"],
+      "platformIds": ["3117"],
+      "departureRouteIds": ["133"]
+    },
+    {
+      "id": "3105",
+      "schematicId": "netarts",
+      "name": "Netarts",
+      "lat": 45.437264251964,
+      "lon": -123.94738912582,
+      "lines": ["131"],
+      "platformIds": ["3105"],
+      "departureRouteIds": ["131"]
+    },
+    {
+      "id": "9617",
+      "schematicId": "north-plains",
+      "name": "North Plains",
+      "lat": 45.5976963721235,
+      "lon": -123.001023977995,
+      "lines": ["134"],
+      "platformIds": ["9617"],
+      "departureRouteIds": ["134"]
+    },
+    {
+      "id": "oceanside",
+      "schematicId": "oceanside",
+      "name": "Oceanside",
+      "lat": 45.4603911995733,
+      "lon": -123.969544172287,
+      "lines": ["131"],
+      "platformIds": ["3069", "761243"],
+      "departureRouteIds": ["131"]
+    },
+    {
+      "id": "3115",
+      "schematicId": "pacific-city",
+      "name": "Pacific City",
+      "lat": 45.2019933027278,
+      "lon": -123.9624333,
+      "lines": ["133"],
+      "platformIds": ["3115"],
+      "departureRouteIds": ["133"]
+    },
+    {
+      "id": "pleasant-valley",
+      "schematicId": "pleasant-valley",
+      "name": "Pleasant Valley",
+      "lat": 45.3718203446577,
+      "lon": -123.804274499416,
+      "lines": ["133"],
+      "platformIds": ["3106", "3107"],
+      "departureRouteIds": ["133"]
+    },
+    {
+      "id": "3067",
+      "schematicId": "union-station",
+      "name": "Portland Union Station",
+      "lat": 45.528883,
+      "lon": -122.677083,
+      "lines": ["134"],
+      "platformIds": ["3067"],
+      "departureRouteIds": ["134"]
+    },
+    {
+      "id": "3058",
+      "schematicId": "rockaway-beach",
+      "name": "Rockaway Beach",
+      "lat": 45.6098346246683,
+      "lon": -123.944065868855,
+      "lines": ["132"],
+      "platformIds": ["3058"],
+      "departureRouteIds": ["132"]
+    },
+    {
+      "id": "3064",
+      "schematicId": "sunset-tc",
+      "name": "Sunset Transit Center",
+      "lat": 45.51032811995782,
+      "lon": -122.78248965740238,
+      "lines": ["134"],
+      "platformIds": ["3064"],
+      "departureRouteIds": ["134"]
+    },
+    {
+      "id": "3121",
+      "schematicId": "tbcc",
+      "name": "TBCC",
+      "lat": 45.45657107585254,
+      "lon": -123.81317138671898,
+      "lines": ["135"],
+      "platformIds": ["3121"],
+      "departureRouteIds": ["135"]
+    },
+    {
+      "id": "2753606",
+      "schematicId": "air-museum",
+      "name": "Tillamook Air Museum",
+      "lat": 45.4206363386596,
+      "lon": -123.803506176787,
+      "lines": ["19658"],
+      "platformIds": ["2753606"],
+      "departureRouteIds": ["19658"]
+    },
+    {
+      "id": "3102",
+      "schematicId": "tillamook-high-school",
+      "name": "Tillamook High School",
+      "lat": 45.4491727894133,
+      "lon": -123.835144042969,
+      "lines": ["135"],
+      "platformIds": ["3102"],
+      "departureRouteIds": ["135"]
+    },
+    {
+      "id": "3075",
+      "schematicId": "tillamook-tc",
+      "name": "Tillamook Transit Center",
+      "lat": 45.4569341915775,
+      "lon": -123.842321634293,
+      "lines": ["131", "132", "133", "134", "135", "19658"],
+      "platformIds": ["3075"],
+      "departureRouteIds": ["131", "132", "133", "134", "135", "19658"]
+    },
+    {
+      "id": "2753603",
+      "schematicId": "trask-river",
+      "name": "Trask River RV Park",
+      "lat": 45.433056,
+      "lon": -123.830833,
+      "lines": ["19658"],
+      "platformIds": ["2753603"],
+      "departureRouteIds": ["19658"]
+    },
+    {
+      "id": "wheeler",
+      "schematicId": "wheeler",
+      "name": "Wheeler",
+      "lat": 45.6927139021237,
+      "lon": -123.879716992379,
+      "lines": ["132"],
+      "platformIds": ["12549", "3057"],
+      "departureRouteIds": ["132"]
+    }
+  ]
+}
