@@ -154,7 +154,7 @@
         "priority": 460,
         "match": {
           "textPatterns": [
-            "^(?!.*\\b(?:cancel\\w*|no|not|suspen\\w*|delay\\w*|end(?:s|ed)?|without)\\b)(?:extra service for [^.;:]{3,80}\\.(?: (?:more )?info: caltrain\\.com(?:/\\w+)?\\.?)? ?)+(?:[a-z_-]+)?$"
+            "^(?!.*\\b(?:cancel\\w*|no|not|suspen\\w*|delay\\w*|end(?:s|ed)?|without)\\b)(?:transit alert )?(?:extra service for [^.;:]{3,80}\\.(?: (?:more )?info: caltrain\\.com(?:/\\w+)?\\.?)? ?)+(?:[a-z_-]+)?$"
           ]
         },
         "result": { "kind": "information", "severity": "normal" }
