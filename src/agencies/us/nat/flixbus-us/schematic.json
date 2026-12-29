@@ -1582,7 +1582,7 @@
       "lon": -122.465887,
       "lines": [],
       "platformIds": ["09442cbb-6d1a-462a-a88c-1ba6129e8c9f"],
-      "departureRouteIds": ["2114"]
+      "departureRouteIds": ["2114", "US0502D"]
     },
     {
       "id": "PVT6",
@@ -1726,7 +1726,8 @@
         "DL_1114",
         "DL_1115",
         "US0500",
-        "US0502"
+        "US0502",
+        "US0502D"
       ]
     },
     {
@@ -2780,8 +2781,6 @@
         "FAB_202",
         "FAB_203",
         "FAB_204",
-        "FAB_210",
-        "FAB_211",
         "FAB_600",
         "FAB_605",
         "FAB_805",
@@ -3026,7 +3025,8 @@
         "JL_967",
         "JL_968",
         "US0150",
-        "US0156"
+        "US0156",
+        "US0158S"
       ]
     },
     {
@@ -3527,7 +3527,7 @@
       "lon": -74.823119,
       "lines": [],
       "platformIds": ["51797793-103e-4740-99d8-70f8f6b2bd74"],
-      "departureRouteIds": ["FMT_138", "FMT_153", "FMT_1535", "FMT_382"]
+      "departureRouteIds": ["FMT_138", "FMT_153", "FMT_382"]
     },
     {
       "id": "DOR6",
@@ -3555,7 +3555,15 @@
       "lon": -73.21413868392013,
       "lines": ["BV"],
       "platformIds": ["5202fef1-aac3-4cba-b1ef-5cb28aae539b"],
-      "departureRouteIds": ["2689", "PRC_6064", "PRC_6280", "PRC_6281", "PRC_6337", "US0260"]
+      "departureRouteIds": [
+        "2689",
+        "PRC_6064",
+        "PRC_6280",
+        "PRC_6281",
+        "PRC_6337",
+        "US0260",
+        "US0261D"
+      ]
     },
     {
       "id": "EWS6",
@@ -3979,7 +3987,16 @@
       "lon": -72.68157,
       "lines": ["NE"],
       "platformIds": ["61dc1d26-3264-4cce-908c-72411bb2b354"],
-      "departureRouteIds": ["2610", "US0230", "US0231", "US0235", "US0236S", "US0240", "US0255s"]
+      "departureRouteIds": [
+        "2610",
+        "US0230",
+        "US0231",
+        "US0235",
+        "US0235D",
+        "US0236S",
+        "US0240",
+        "US0255s"
+      ]
     },
     {
       "id": "DKB6",
@@ -4133,7 +4150,16 @@
       "lon": -122.678192,
       "lines": ["PE", "SS"],
       "platformIds": ["659980ed-ab55-4f1f-8826-59e451e7e515"],
-      "departureRouteIds": ["2110", "2120", "2184", "NWL_720", "NWL_721", "US0500", "US0502"]
+      "departureRouteIds": [
+        "2110",
+        "2120",
+        "2184",
+        "NWL_720",
+        "NWL_721",
+        "US0500",
+        "US0502",
+        "US0502D"
+      ]
     },
     {
       "id": "WLS6",
@@ -4269,7 +4295,6 @@
         "FMT_132",
         "FMT_138",
         "FMT_153",
-        "FMT_1535",
         "FMT_182",
         "FMT_188",
         "FMT_323",
@@ -5077,6 +5102,7 @@
         "N2642",
         "US0231",
         "US0235",
+        "US0235D",
         "US0305",
         "US0320",
         "US0325S",
@@ -5432,7 +5458,8 @@
         "JL_968",
         "US0150",
         "US0150S",
-        "US0156"
+        "US0156",
+        "US0158S"
       ]
     },
     {
@@ -5564,7 +5591,7 @@
       "lon": -122.19785,
       "lines": [],
       "platformIds": ["95907a34-10c9-410d-9195-5234cd0232b4"],
-      "departureRouteIds": ["2114", "NWL_736", "NWL_737", "US0501"]
+      "departureRouteIds": ["2114", "NWL_736", "NWL_737", "US0501", "US0502D"]
     },
     {
       "id": "MEC6",
@@ -5573,7 +5600,7 @@
       "lon": -75.1093316936338,
       "lines": [],
       "platformIds": ["95968780-80e9-4d75-b2d7-fbf0ff378ec0"],
-      "departureRouteIds": ["FMT_153", "FMT_1535", "FMT_382"]
+      "departureRouteIds": ["FMT_153", "FMT_382"]
     },
     {
       "id": "RVA6",
@@ -5639,6 +5666,7 @@
         "US0215",
         "US0231",
         "US0235",
+        "US0235D",
         "US0305",
         "US0310",
         "US0355",
@@ -6092,10 +6120,12 @@
         "US0230",
         "US0231",
         "US0235",
+        "US0235D",
         "US0236S",
         "US0240",
         "US0256S",
         "US0260",
+        "US0261D",
         "US0265s",
         "US0270",
         "US0270s"
@@ -6611,7 +6641,8 @@
         "US0154S",
         "US0155S",
         "US0156",
-        "US0157S"
+        "US0157S",
+        "US0158S"
       ]
     },
     {
@@ -6796,6 +6827,7 @@
         "US0500",
         "US0501",
         "US0502",
+        "US0502D",
         "US0550"
       ]
     },
@@ -7048,7 +7080,7 @@
       "lon": -122.899992,
       "lines": ["PE", "SS"],
       "platformIds": ["b9012d89-0805-44de-9402-471a718fec5e"],
-      "departureRouteIds": ["2110", "2120", "US0500", "US0502"]
+      "departureRouteIds": ["2110", "2120", "US0500", "US0502", "US0502D"]
     },
     {
       "id": "WDG6",
@@ -7084,7 +7116,7 @@
       "lon": -72.57937,
       "lines": ["BV"],
       "platformIds": ["b9b9bfcd-5e7d-4513-b8c5-23ce5b85730e"],
-      "departureRouteIds": ["2689", "US0260"]
+      "departureRouteIds": ["2689", "US0260", "US0261D"]
     },
     {
       "id": "FRG6",
@@ -7731,8 +7763,6 @@
         "CUS2314",
         "FAB_201",
         "FAB_202",
-        "FAB_210",
-        "FAB_211",
         "FAB_510",
         "FAB_530",
         "FAB_600",
@@ -7936,7 +7966,7 @@
       "lon": -71.4375506,
       "lines": ["BV"],
       "platformIds": ["dc89ba6b-6de4-447d-9387-4a7381d545f6"],
-      "departureRouteIds": ["US0260"]
+      "departureRouteIds": ["US0260", "US0261D"]
     },
     {
       "id": "RSS6",
@@ -8184,8 +8214,6 @@
         "FAB_11",
         "FAB_201",
         "FAB_202",
-        "FAB_210",
-        "FAB_211",
         "FMT_102",
         "FMT_102W",
         "FMT_104",
@@ -8203,7 +8231,6 @@
         "FMT_132",
         "FMT_138",
         "FMT_153",
-        "FMT_1535",
         "FMT_182",
         "FMT_188",
         "FMT_323",
@@ -8216,6 +8243,7 @@
         "US0215",
         "US0230",
         "US0231",
+        "US0235D",
         "US0236S",
         "US0240",
         "US0250",
@@ -8711,7 +8739,7 @@
       "lon": -71.794905,
       "lines": ["NE"],
       "platformIds": ["f0220601-d819-4965-bc21-68d2b0141312"],
-      "departureRouteIds": ["2693", "US0230", "US0231", "US0235", "US0236S", "US0240"]
+      "departureRouteIds": ["2693", "US0230", "US0231", "US0235", "US0235D", "US0236S", "US0240"]
     },
     {
       "id": "6FMH",
@@ -8938,9 +8966,9 @@
       "name": "Virginia Beach (Circle D Food Mart)",
       "lat": 36.841894,
       "lon": -75.991381,
-      "lines": [],
+      "lines": ["SE"],
       "platformIds": ["fccff9c3-3e6b-4ccc-8646-339eedc5e38f"],
-      "departureRouteIds": ["2608", "N2601"]
+      "departureRouteIds": ["2605", "2608", "N2601"]
     },
     {
       "id": "LUN6",
@@ -8986,7 +9014,7 @@
       "lon": -72.33397,
       "lines": ["BV"],
       "platformIds": ["ff93ddc0-62a0-4016-bf60-3e3f34b4c90f"],
-      "departureRouteIds": ["2689", "US0255s", "US0260"]
+      "departureRouteIds": ["2689", "US0255s", "US0260", "US0261D"]
     },
     {
       "id": "NSH6",
@@ -9022,7 +9050,7 @@
       "lon": -123.263452,
       "lines": [],
       "platformIds": ["9092389a-0e5f-4471-baad-a894769019cd"],
-      "departureRouteIds": ["US0500"]
+      "departureRouteIds": ["US0500", "US0502D"]
     },
     {
       "id": "4GR",
@@ -9068,15 +9096,6 @@
       "lines": [],
       "platformIds": ["5b6f1c87-d6fb-448a-a57f-3e7f28b44a63"],
       "departureRouteIds": ["FAB_203", "FAB_204"]
-    },
-    {
-      "id": "ESR6",
-      "name": "Delaware Water Gap (Welcome Center)",
-      "lat": 40.990837,
-      "lon": -75.142378,
-      "lines": [],
-      "platformIds": ["5ff9ebfe-dcd5-42a5-8cfa-fbfad9ce4ec8"],
-      "departureRouteIds": ["FAB_210", "FAB_211"]
     },
     {
       "id": "SYN6",
@@ -9140,15 +9159,6 @@
       "lines": ["PE"],
       "platformIds": ["c25f00c4-0942-4b0b-8460-fdc56ec94f9a"],
       "departureRouteIds": ["2110"]
-    },
-    {
-      "id": "REK6",
-      "name": "Rockaway (Walmart)",
-      "lat": 40.90767,
-      "lon": -74.563329,
-      "lines": [],
-      "platformIds": ["c4c6cd0c-2da8-40ad-84c6-c0e15cccf230"],
-      "departureRouteIds": ["FAB_210", "FAB_211"]
     },
     {
       "id": "XOI6",
@@ -10353,7 +10363,7 @@
       "lon": -94.011493,
       "lines": [],
       "platformIds": ["1fc8f9ce-88ac-4d49-bcbe-73a626f04bc2"],
-      "departureRouteIds": ["JL_801", "JL_802", "JL_804", "JL_805", "JL_806", "US0156"]
+      "departureRouteIds": ["JL_801", "JL_802", "JL_804", "JL_805", "JL_806", "US0156", "US0158S"]
     },
     {
       "id": "BRN6",
@@ -11348,7 +11358,7 @@
       "lon": -93.340734,
       "lines": [],
       "platformIds": ["3d9eca30-6cc0-4c46-b14a-4a3c7f9bc7f3"],
-      "departureRouteIds": ["US0156"]
+      "departureRouteIds": ["US0156", "US0158S"]
     },
     {
       "id": "EVN6",
@@ -13120,6 +13130,7 @@
         "JL_806",
         "US0136S",
         "US0156",
+        "US0158S",
         "US0175s",
         "US0180s",
         "US1142",
@@ -15463,8 +15474,8 @@
     {
       "id": "FTA6",
       "name": "Faribault (Nelsons Market Place)",
-      "lat": 44.295685,
-      "lon": -93.271632,
+      "lat": 44.289983,
+      "lon": -93.305998,
       "lines": [],
       "platformIds": ["a546953e-4adb-40e3-a26b-7b09f7b6d25e"],
       "departureRouteIds": ["JL_803", "JL_804", "JL_806"]
@@ -18618,6 +18629,15 @@
       "lines": [],
       "platformIds": ["9b6b7b95-3ecb-11ea-8017-02437075395e"],
       "departureRouteIds": ["2042"]
+    },
+    {
+      "id": "CWZ6",
+      "name": "Clear Lake",
+      "lat": 43.133299,
+      "lon": -93.353983,
+      "lines": [],
+      "platformIds": ["ecceda88-255f-49be-9a37-57e15f651339"],
+      "departureRouteIds": ["US0158S"]
     }
   ]
 }
