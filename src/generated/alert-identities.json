@@ -519,6 +519,21 @@
       },
       "tripBuckets": 1
     },
+    "breeze-transit": {
+      "sourceHash": "75a5ece16b6bbe465ea3d5fd81ae8dc3aac5ff697ba506d54d6f734e49ffc9fb",
+      "generation": "38f1d1eaadd711cb93644ff36f96b30aab2aa070564639380b8a567a4f4fe1c6",
+      "trips": {
+        "0": {
+          "hash": "a02418f3fccf99f38870add51ecff24ba33713780e06a10d9f0a5851048b0796",
+          "bytes": 36703
+        },
+        "1": {
+          "hash": "029f1c1e1f59b4f6fa70141487705847557c3e3b46691e6707525d4a66e04456",
+          "bytes": 38302
+        }
+      },
+      "tripBuckets": 2
+    },
     "brockton-bat": {
       "sourceHash": "916256c52642973412af436e9dadc0a3bea958310ec8ec435cfaf3819366bbbe",
       "generation": "b05788998183a393d75f69c6da9066de34f4d85934d80d94a78f7bf2d660d6fe",

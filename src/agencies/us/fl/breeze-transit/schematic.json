@@ -1,0 +1,507 @@
+{
+  "viewBoxWidth": 1300,
+  "viewBoxHeight": 1500,
+  "lines": [
+    {
+      "id": "17",
+      "name": "DOWNTOWN STATION-VENICE DEPOT",
+      "color": "#CC6600",
+      "points": [
+        {
+          "x": 500,
+          "y": 560
+        },
+        {
+          "x": 500,
+          "y": 780
+        },
+        {
+          "x": 500,
+          "y": 940
+        },
+        {
+          "x": 500,
+          "y": 1200
+        }
+      ]
+    },
+    {
+      "id": "99",
+      "name": "SARASOTA (DOWNTOWN STA)-BRADENTON",
+      "color": "#666699",
+      "points": [
+        {
+          "x": 500,
+          "y": 560
+        },
+        {
+          "x": 400,
+          "y": 460
+        },
+        {
+          "x": 400,
+          "y": 100
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "name": "DOWNTOWN STATION-GULF GATE STATION",
+      "color": "#CC00FF",
+      "points": [
+        {
+          "x": 500,
+          "y": 560
+        },
+        {
+          "x": 620,
+          "y": 680
+        },
+        {
+          "x": 620,
+          "y": 820
+        },
+        {
+          "x": 500,
+          "y": 940
+        }
+      ]
+    },
+    {
+      "id": "01",
+      "name": "DOWNTOWN STATION-CATTLEMEN STATION",
+      "color": "#660033",
+      "points": [
+        {
+          "x": 500,
+          "y": 560
+        },
+        {
+          "x": 880,
+          "y": 560
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "name": "DOWNTOWN STATION-UTC STATION",
+      "color": "#993366",
+      "points": [
+        {
+          "x": 514,
+          "y": 560
+        },
+        {
+          "x": 514,
+          "y": 340
+        },
+        {
+          "x": 614,
+          "y": 240
+        },
+        {
+          "x": 894,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "name": "DOWNTOWN STATION-SRQ AIRPORT",
+      "color": "#009900",
+      "points": [
+        {
+          "x": 500,
+          "y": 560
+        },
+        {
+          "x": 500,
+          "y": 340
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "name": "DOWNTOWN STATION-EAST BEE RIDGE",
+      "color": "#6600CC",
+      "points": [
+        {
+          "x": 486,
+          "y": 560
+        },
+        {
+          "x": 486,
+          "y": 780
+        },
+        {
+          "x": 566,
+          "y": 860
+        },
+        {
+          "x": 786,
+          "y": 860
+        },
+        {
+          "x": 866,
+          "y": 780
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "name": "VENICE DEPOT-NORTH PORT CITY HALL",
+      "color": "#9933FF",
+      "points": [
+        {
+          "x": 500,
+          "y": 1200
+        },
+        {
+          "x": 520,
+          "y": 1220
+        },
+        {
+          "x": 520,
+          "y": 1340
+        },
+        {
+          "x": 860,
+          "y": 1340
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "bradenton",
+      "name": "13th St W, Bradenton",
+      "x": 400,
+      "y": 100,
+      "lines": ["99"],
+      "label": {
+        "x": 424,
+        "y": 105,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "srq-airport",
+      "name": "Airport Cir at SRQ",
+      "x": 507,
+      "y": 340,
+      "lines": ["02", "08"],
+      "label": {
+        "x": 489,
+        "y": 320,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "utc",
+      "name": "UTC Transfer Station",
+      "x": 894,
+      "y": 240,
+      "lines": ["02"],
+      "label": {
+        "x": 894,
+        "y": 212,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "downtown",
+      "name": "Downtown Transfer Station",
+      "x": 500,
+      "y": 560,
+      "lines": ["17", "99", "06", "01", "02", "08", "14"],
+      "label": {
+        "x": 476,
+        "y": 565,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "cattlemen",
+      "name": "Cattlemen Transit Station",
+      "x": 880,
+      "y": 560,
+      "lines": ["01"],
+      "label": {
+        "x": 904,
+        "y": 565,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "bee-ridge",
+      "name": "Bee Ridge & Lorraine",
+      "x": 866,
+      "y": 780,
+      "lines": ["14"],
+      "label": {
+        "x": 890,
+        "y": 785,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "southgate",
+      "name": "Southgate Mall",
+      "x": 493,
+      "y": 780,
+      "lines": ["17", "14"],
+      "label": {
+        "x": 469,
+        "y": 785,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "gulf-gate",
+      "name": "Gulf Gate (Mall Dr)",
+      "x": 500,
+      "y": 940,
+      "lines": ["17", "06"],
+      "label": {
+        "x": 476,
+        "y": 945,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "venice",
+      "name": "Venice Train Depot",
+      "x": 500,
+      "y": 1200,
+      "lines": ["17", "09"],
+      "label": {
+        "x": 476,
+        "y": 1205,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "north-port",
+      "name": "North Port City Hall",
+      "x": 860,
+      "y": 1340,
+      "lines": ["09"],
+      "label": {
+        "x": 884,
+        "y": 1345,
+        "anchor": "start"
+      }
+    }
+  ],
+  "sequences": {
+    "17": ["downtown", "southgate", "gulf-gate", "venice"],
+    "99": ["downtown", "bradenton"],
+    "06": ["downtown", "gulf-gate"],
+    "01": ["downtown", "cattlemen"],
+    "02": ["downtown", "srq-airport", "utc"],
+    "08": ["downtown", "srq-airport"],
+    "14": ["downtown", "southgate", "bee-ridge"],
+    "09": ["venice", "north-port"]
+  },
+  "stationAliases": {
+    "id:4291": "bradenton",
+    "id:4178": "srq-airport",
+    "id:4407": "utc",
+    "id:4166": "downtown",
+    "id:4234": "cattlemen",
+    "id:4515": "bee-ridge",
+    "id:4241": "southgate",
+    "id:1944": "gulf-gate",
+    "id:3493": "venice",
+    "id:4289": "north-port"
+  },
+  "badges": [
+    {
+      "line": "17",
+      "num": "17",
+      "x": 500,
+      "y": 1070,
+      "color": "#CC6600",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "99",
+      "num": "99",
+      "x": 400,
+      "y": 200,
+      "color": "#666699",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "06",
+      "num": "06",
+      "x": 620,
+      "y": 750,
+      "color": "#CC00FF",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "01",
+      "num": "01",
+      "x": 700,
+      "y": 560,
+      "color": "#660033",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "02",
+      "num": "02",
+      "x": 720,
+      "y": 240,
+      "color": "#993366",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "08",
+      "num": "08",
+      "x": 500,
+      "y": 450,
+      "color": "#009900",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "14",
+      "num": "14",
+      "x": 710,
+      "y": 860,
+      "color": "#6600CC",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "09",
+      "num": "09",
+      "x": 690,
+      "y": 1340,
+      "color": "#9933FF",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "cornerInsertions": [],
+  "viewport": {
+    "bounds": {
+      "minX": 141,
+      "maxX": 1239,
+      "minY": 40,
+      "maxY": 1405
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -82.5742,
+    "refLonEast": -82.2054,
+    "refXWest": 498,
+    "refXEast": 987,
+    "refLatNorth": 27.4934,
+    "refLatSouth": 27.0753,
+    "refYNorth": 77,
+    "refYSouth": 1363
+  },
+  "stationIndex": [
+    {
+      "id": "4291",
+      "schematicId": "bradenton",
+      "name": "13th St W, Bradenton",
+      "lat": 27.493355,
+      "lon": -82.574245,
+      "lines": ["99"],
+      "platformIds": ["4291"],
+      "departureRouteIds": ["99"]
+    },
+    {
+      "id": "4178",
+      "schematicId": "srq-airport",
+      "name": "Airport Cir at SRQ",
+      "lat": 27.387467,
+      "lon": -82.556451,
+      "lines": ["02", "08"],
+      "platformIds": ["4178"],
+      "departureRouteIds": ["02", "08", "99"]
+    },
+    {
+      "id": "4515",
+      "schematicId": "bee-ridge",
+      "name": "Bee Ridge & Lorraine",
+      "lat": 27.298619,
+      "lon": -82.401218,
+      "lines": ["14"],
+      "platformIds": ["4515"],
+      "departureRouteIds": ["14"]
+    },
+    {
+      "id": "4234",
+      "schematicId": "cattlemen",
+      "name": "Cattlemen Transit Station",
+      "lat": 27.3227227309479,
+      "lon": -82.4509689850127,
+      "lines": ["01"],
+      "platformIds": ["4234"],
+      "departureRouteIds": ["01", "03", "19", "33"]
+    },
+    {
+      "id": "4166",
+      "schematicId": "downtown",
+      "name": "Downtown Transfer Station",
+      "lat": 27.3377043557808,
+      "lon": -82.5404624393973,
+      "lines": ["01", "02", "06", "08", "14", "17", "99"],
+      "platformIds": ["4166"],
+      "departureRouteIds": ["01", "02", "03", "06", "07", "08", "12", "14", "17", "99"]
+    },
+    {
+      "id": "1944",
+      "schematicId": "gulf-gate",
+      "name": "Gulf Gate (Mall Dr)",
+      "lat": 27.26153,
+      "lon": -82.517711,
+      "lines": ["06", "17"],
+      "platformIds": ["1944"],
+      "departureRouteIds": ["06", "17", "19", "25"]
+    },
+    {
+      "id": "4289",
+      "schematicId": "north-port",
+      "name": "North Port City Hall",
+      "lat": 27.075331,
+      "lon": -82.205356,
+      "lines": ["09"],
+      "platformIds": ["4289"],
+      "departureRouteIds": ["09"]
+    },
+    {
+      "id": "4241",
+      "schematicId": "southgate",
+      "name": "Southgate Mall",
+      "lat": 27.3028817084263,
+      "lon": -82.5272933941141,
+      "lines": ["14", "17"],
+      "platformIds": ["4241"],
+      "departureRouteIds": ["14", "17", "25", "33"]
+    },
+    {
+      "id": "4407",
+      "schematicId": "utc",
+      "name": "UTC Transfer Station",
+      "lat": 27.380741,
+      "lon": -82.455237,
+      "lines": ["02"],
+      "platformIds": ["4407"],
+      "departureRouteIds": ["02"]
+    },
+    {
+      "id": "3493",
+      "schematicId": "venice",
+      "name": "Venice Train Depot",
+      "lat": 27.100363,
+      "lon": -82.440171,
+      "lines": ["09", "17"],
+      "platformIds": ["3493"],
+      "departureRouteIds": ["09", "17"]
+    }
+  ]
+}
