@@ -16,7 +16,7 @@
     "routeType": "bus"
   },
   "attribution": {
-    "name": "Tidal Transit Authority / Kings Transit Authority and TransLoc",
+    "name": "Tidal Transit Authority / Kings Transit Authority, via TripSpark MyRide",
     "url": "https://tidaltransit.ca/",
     "license": "Official operator-linked transit data. No explicit reuse licence was found; attribution is provided on a best-effort basis.",
     "licenseIsStatement": true
@@ -25,8 +25,13 @@
     "source": "seed",
     "feeds": [
       {
-        "url": "https://kbus.transloc.com/Secure/Admin/Reports/GTFSDownload.aspx",
-        "cacheFileName": "tidal-transit-gtfs.zip"
+        "name": "Tidal Transit",
+        "url": "https://tidaltransit.mytransit.live",
+        "cacheFileName": "tidal-transit-myride.zip",
+        "tripspark": {
+          "timeZone": "America/Halifax",
+          "sessionTokenArgument": 3
+        }
       }
     ]
   },
@@ -77,30 +82,17 @@
   "realtime": {
     "feeds": [
       {
-        "kind": "transloc",
+        "kind": "tripspark",
         "format": "json",
-        "url": "https://kbus.transloc.com/Services/JSONPRelay.svc",
-        "auth": {
-          "type": "query_param",
-          "parameterName": "apiKey",
-          "secretName": "FEED_TIDAL_API_KEY"
-        },
-        "routeIds": ["33", "47", "30", "32", "34"],
-        "idPrefix": "TL-",
-        "stopIdField": "RouteStopId",
-        "emptyArrivals": "error",
-        "pollIntervalSeconds": 60
+        "url": "https://tidaltransit.mytransit.live",
+        "dateTimezone": "America/Halifax",
+        "vehicleTimeZone": "America/Halifax",
+        "pollIntervalSeconds": 60,
+        "sessionTokenArgument": 3
       }
     ]
   },
-  "popularSurfaceRoutes": ["TL-33", "TL-47", "TL-30", "TL-32", "TL-34"],
-  "routeShortNames": {
-    "TL-33": "1 Grand Pré",
-    "TL-47": "1 Port Williams",
-    "TL-30": "2",
-    "TL-32": "3",
-    "TL-34": "4"
-  },
+  "popularSurfaceRoutes": ["1-1 G", "1-1 W", "1-2 G", "1-2 W", "2", "3", "4"],
   "cityPresets": [
     {
       "name": "Greenwood Mall",
@@ -129,16 +121,38 @@
         "validThrough": "2026-12-31"
       },
       "routeNames": {
-        "TL-33": ["1"],
-        "TL-47": ["1"],
-        "TL-30": ["2"],
-        "TL-32": ["3"],
-        "TL-34": ["4"]
+        "1-1 G": ["1"],
+        "1-1 W": ["1"],
+        "1-2 G": ["1"],
+        "1-2 W": ["1"],
+        "2": ["2"],
+        "3": ["3"],
+        "4": ["4"]
       }
+    },
+    {
+      "type": "json",
+      "parser": "tripspark-advisories",
+      "url": "https://tidaltransit.mytransit.live",
+      "pollIntervalSeconds": 180,
+      "sessionTokenArgument": 3
     }
   ],
   "alertInterpretation": {
-    "lineIds": ["TL-33", "TL-47", "TL-30", "TL-32", "TL-34"],
+    "lineIds": ["1-1 G", "1-2 G", "2", "3", "4"],
+    "routeLineMap": {
+      "1-1 W": "1-1 G",
+      "1-2 W": "1-2 G"
+    },
+    "routeNames": {
+      "1-1 G": ["1-1 G", "G1"],
+      "1-1 W": ["1-1 W", "W1"],
+      "1-2 G": ["1-2 G", "G2"],
+      "1-2 W": ["1-2 W", "W2"],
+      "2": ["2"],
+      "3": ["3"],
+      "4": ["4"]
+    },
     "rules": [
       {
         "priority": 100,
@@ -160,6 +174,13 @@
           "severity": "degraded",
           "serviceChange": "detour"
         }
+      }
+    ],
+    "statedClosures": [
+      {
+        "date": "2027-01-01",
+        "text": "Friday Jan 1 – New Year’s Day: No service",
+        "url": "https://tidaltransit.ca/"
       }
     ]
   }
