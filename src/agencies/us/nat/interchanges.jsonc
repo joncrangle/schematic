@@ -1718,6 +1718,26 @@
     }
   },
   {
+    "id": "amtrak-embark-normanamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Norman Amtrak Station",
+        "feedStopIds": [
+          "NOR"
+        ]
+      },
+      {
+        "agencyId": "embark",
+        "stationName": "S Webster Ave @ W Main St",
+        "feedStopIds": [
+          "3703",
+          "4175"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-emta-erieamtrak",
     "endpoints": [
       {
@@ -3860,7 +3880,7 @@
     }
   },
   {
-    "id": "amtrak-flixbus-us-oklahomacity",
+    "id": "amtrak-citylink-edmond-embark-flixbus-us-oklahomacity",
     "endpoints": [
       {
         "agencyId": "amtrak",
@@ -3870,13 +3890,39 @@
         ]
       },
       {
+        "agencyId": "citylink-edmond",
+        "stationName": "Park & Robinson Ave",
+        "stationId": "downtown-okc"
+      },
+      {
+        "agencyId": "embark",
+        "stationName": "Santa Fe Station",
+        "stationId": "santa-fe",
+        "feedStopIds": [
+          "4075",
+          "4076",
+          "4093",
+          "4094"
+        ]
+      },
+      {
         "agencyId": "flixbus-us",
         "stationName": "Oklahoma City Train Station",
         "feedStopIds": [
           "9a35d8cb-e72c-4fb3-a68f-2024a590134b"
         ]
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "citylink-edmond": {
+        "dx": 0,
+        "dy": 28
+      },
+      "embark": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
   },
   {
     "id": "amtrak-flixbus-us-ottumwaamtrak",
