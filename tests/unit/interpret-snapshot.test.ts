@@ -2525,3 +2525,45 @@ it.each([
   expect(notified).toEqual(expect.arrayContaining(["Elm Street", "Oak Park", "Pine Road"]));
   expect(segments).toEqual(alert.targets ? [] : [["Oak Park", "Pine Road"]]);
 });
+
+describe("a title taken from the description of a notice repeated per route", () => {
+  it.each([
+    ["Bus route no. 5 is on detour. Use Elm St.", "Bus route no. 5 is on detour."],
+    [
+      "Routes nos. 5 and 6 use W. Main St. between 1st and 2nd. Expect delays.",
+      "Routes nos. 5 and 6 use W. Main St. between 1st and 2nd.",
+    ],
+    [
+      "Route 5 via Elm Ave. and Ave. P is on detour. Expect delays.",
+      "Route 5 via Elm Ave. and Ave. P is on detour.",
+    ],
+    ["Buses skip Elm St. Use Oak Ave. instead.", "Buses skip Elm St."],
+    ["Is service running? No. Check back later.", "Is service running?"],
+  ])("ends %s at a sentence", (description, title) => {
+    const { alerts } = interpretSnapshot(
+      feed([
+        {
+          id: "a",
+          title: PLACEHOLDER_ALERT_TITLE,
+          description,
+          startsAt: NOW,
+          updatedAt: NOW,
+          repeatsPerRoute: true,
+        },
+      ]),
+      { agencyId: "test", now: NOW },
+    );
+    expect(alerts[0]?.title).toBe(title);
+  });
+
+  it("leaves any other publisher's title as it was", () => {
+    const description = "Board at Bay A. Route 8 is suspended.";
+    const { alerts } = interpretSnapshot(
+      feed([
+        { id: "a", title: PLACEHOLDER_ALERT_TITLE, description, startsAt: NOW, updatedAt: NOW },
+      ]),
+      { agencyId: "test", now: NOW },
+    );
+    expect(alerts[0]?.title).toBe("Board at Bay A.");
+  });
+});

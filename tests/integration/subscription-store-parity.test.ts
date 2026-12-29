@@ -135,6 +135,9 @@ describe("the in-memory and SQL ledgers", () => {
     }
 
     const claims: AlertDeliveryClaim[] = [];
+    let written = 0;
+    /** How many rows each shared all-clear claimed. */
+    const together: number[] = [];
     const leases: (readonly [EvaluationLease, EvaluationLease])[] = [];
     /** Rows as some earlier read saw them, so writes can be based on a stale one. */
     let reads: AlertDeliveryRecord[] = [];
@@ -193,6 +196,55 @@ describe("the in-memory and SQL ledgers", () => {
         if (!claim) return Promise.resolve();
         return agree("release", (store) => store.releaseDeliveryClaim(claim));
       },
+      clearTogether: async () => {
+        const agencyId = pick(AGENCIES);
+        const subscriptionId = pick(RIDERS);
+        // Two incidents one all-clear can name: rule-raised ones, or ordinary ones.
+        const keys = chance(0.5) ? ["v2-dd-w", "v2-de-w"] : ["v2-aa", "v2-ab"];
+        const pushed = keys.map((incidentKey): AlertDeliveryRecord => ({
+          id: `pair-${together.length}-${incidentKey}`,
+          agencyId,
+          alertId: `pair-${incidentKey}`,
+          incidentKey,
+          subscriptionId,
+          status: "active_sent",
+          deliveredAt: Date.now(),
+          locale: "en-CA",
+        }));
+        await agree("push a pair", (store) => store.recordDeliveries(pushed, Date.now()));
+        const rows = await agree("read the pair", (store) =>
+          store.getDeliveriesForSubscription(agencyId, subscriptionId).pipe(
+            Effect.map((all) =>
+              all
+                .filter((row) => row.alertId.startsWith("pair-") && keys.includes(row.incidentKey))
+                .map(readable)
+                .sort((x, y) => (JSON.stringify(x) < JSON.stringify(y) ? -1 : 1)),
+            ),
+          ),
+        );
+        const group = (rows as unknown as AlertDeliveryRecord[]).map((row): AlertDeliveryClaim => ({
+          agencyId,
+          alertId: row.alertId,
+          incidentKey: row.incidentKey,
+          subscriptionId,
+          localeScope: "*",
+          locale: row.locale ?? "en-CA",
+          phase: "recovery",
+          ownerToken: `together-${together.length}`,
+          claimedAt: Date.now(),
+          expiresAt: Date.now() + 2 * MINUTE,
+          expectedRevision: (row.revision ?? 0) + (chance(0.2) ? 1 : 0),
+        }));
+        if (group.length === 0) return;
+        const claimed = await agree("claim together", (store) =>
+          store.claimAllClears(group).pipe(Effect.map((keys) => [...keys].sort())),
+        );
+        together.push(claimed.length);
+        const now = Date.now();
+        await (chance(0.6)
+          ? agree("complete together", (store) => store.completeAllClears(group[0]!, now))
+          : agree("release together", (store) => store.releaseAllClears(group[0]!)));
+      },
       fail: () => {
         const claim = recent();
         if (!claim) return Promise.resolve();
@@ -223,7 +275,7 @@ describe("the in-memory and SQL ledgers", () => {
           const base: AlertDeliveryRecord = chance(0.8)
             ? pick(reads.length > 0 ? reads : [undefined])!
             : {
-                id: `write-${Date.now()}-${count}`,
+                id: `write-${(written += 1)}`,
                 agencyId: pick(AGENCIES),
                 alertId: incident.alertId,
                 incidentKey: incident.key,
@@ -293,6 +345,7 @@ describe("the in-memory and SQL ledgers", () => {
       ...Array<string>(6).fill("claim"),
       ...Array<string>(5).fill("complete"),
       ...Array<string>(4).fill("write"),
+      ...Array<string>(3).fill("clearTogether"),
       ...Object.keys(steps),
     ];
 
@@ -340,5 +393,7 @@ describe("the in-memory and SQL ledgers", () => {
       if (chance(0.5)) reads = ledger.rows as unknown as AlertDeliveryRecord[];
       if (chance(0.5)) vi.setSystemTime(Date.now() + pick([0.5, 1, 2]) * MINUTE);
     }
+    // The run claimed every row of a group, some of one, and none.
+    expect(new Set(together)).toEqual(new Set([0, 1, 2]));
   });
 });

@@ -2779,12 +2779,20 @@ function unusedCopyId(alert: GenericAlert, used: ReadonlySet<string>): string {
   }
 }
 
-function readableAlertTitle(alert: Pick<GenericAlert, "title" | "description">): string {
+const SENTENCE_END = /(?<=[.!?])\s/u;
+/**
+ * The end of a sentence, not of "no. 5", an initial or a street's "Ave. between". Only for a notice
+ * whose publisher repeats it per route with no title of its own; others keep the plain split.
+ */
+const UNTITLED_SENTENCE_END =
+  /(?<=[.!?])(?<!\b[Nn]os?\.(?=\s\d))(?<!\b\p{Lu}\.)(?<!\b(?:Ave|Blvd|Dr|Hwy|Rd|St|Twp)\.(?=\s(?:\p{Ll}|\p{Lu}\b)))\s/u;
+
+function readableAlertTitle(
+  alert: Pick<GenericAlert, "title" | "description" | "repeatsPerRoute">,
+): string {
+  const end = alert.repeatsPerRoute ? UNTITLED_SENTENCE_END : SENTENCE_END;
   const headline = isPlaceholderTitle(alert.title, false)
-    ? alert.description
-        ?.split("\n")[0]
-        ?.split(/(?<=[.!?])\s/u)[0]
-        ?.trim()
+    ? alert.description?.split("\n")[0]?.split(end)[0]?.trim()
     : undefined;
   return headline
     ? headline.length > 200
@@ -3248,6 +3256,7 @@ function mergeDecodedAlerts(
     routesFixed: first.routesFixed && second.routesFixed,
     mergedAlertIds: mergedAlertIds(first, second),
     copyIds: mergedCopyIds(first, second),
+    repeatsPerRoute: first.repeatsPerRoute ?? second.repeatsPerRoute,
     lossLeft: first.lossLeft === second.lossLeft ? first.lossLeft : undefined,
     changeLeft: first.changeLeft || second.changeLeft,
   };

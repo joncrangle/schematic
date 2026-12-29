@@ -532,8 +532,13 @@ const gtfsRtAdapter = (
               alerts: feed.alerts.map((alert) =>
                 applyAlertFeedIdentity(
                   withoutPlaceholderHeader(
-                    withDefaultEffect(alert, source.defaultEffect),
-                    source.placeholderHeaders,
+                    withDefaultEffect(
+                      source.repeatsPerRoute ? { ...alert, repeatsPerRoute: true } : alert,
+                      source.defaultEffect,
+                    ),
+                    source.repeatsPerRoute
+                      ? [...(source.placeholderHeaders ?? []), ...(alert.routeIds ?? [])]
+                      : source.placeholderHeaders,
                   ),
                   {
                     idNamespace: source.format === "json" ? source.idNamespace : undefined,
