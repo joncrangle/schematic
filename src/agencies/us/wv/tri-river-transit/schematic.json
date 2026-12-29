@@ -1,0 +1,795 @@
+{
+  "viewBoxWidth": 1220,
+  "viewBoxHeight": 1060,
+  "lines": [
+    {
+      "id": "8947",
+      "name": "Logan-Barboursville",
+      "color": "#BCBD22",
+      "points": [
+        {
+          "x": 500,
+          "y": 890
+        },
+        {
+          "x": 500,
+          "y": 800
+        },
+        {
+          "x": 500,
+          "y": 720
+        },
+        {
+          "x": 500,
+          "y": 640
+        },
+        {
+          "x": 500,
+          "y": 620
+        },
+        {
+          "x": 380,
+          "y": 500
+        },
+        {
+          "x": 380,
+          "y": 350
+        },
+        {
+          "x": 380,
+          "y": 200
+        },
+        {
+          "x": 270,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "8946",
+      "name": "Hamlin-West Hamlin",
+      "color": "#1F77B4",
+      "points": [
+        {
+          "x": 620,
+          "y": 500
+        },
+        {
+          "x": 500,
+          "y": 500
+        },
+        {
+          "x": 380,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "8948",
+      "name": "Hamlin-Southridge-Teays Valley",
+      "color": "#1BB375",
+      "points": [
+        {
+          "x": 620,
+          "y": 300
+        },
+        {
+          "x": 620,
+          "y": 500
+        },
+        {
+          "x": 880,
+          "y": 500
+        },
+        {
+          "x": 990,
+          "y": 390
+        }
+      ]
+    },
+    {
+      "id": "8942",
+      "name": "Wharton-Madison-Southridge",
+      "color": "#E7BA52",
+      "points": [
+        {
+          "x": 1000,
+          "y": 820
+        },
+        {
+          "x": 880,
+          "y": 700
+        },
+        {
+          "x": 880,
+          "y": 500
+        },
+        {
+          "x": 990,
+          "y": 390
+        },
+        {
+          "x": 990,
+          "y": 270
+        }
+      ]
+    },
+    {
+      "id": "8945",
+      "name": "Logan-Man-Omar",
+      "color": "#D62728",
+      "points": [
+        {
+          "x": 740,
+          "y": 990
+        },
+        {
+          "x": 640,
+          "y": 890
+        },
+        {
+          "x": 500,
+          "y": 890
+        },
+        {
+          "x": 500,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "id": "8943",
+      "name": "Wayne-Huntington Mall",
+      "color": "#E377C2",
+      "points": [
+        {
+          "x": 150,
+          "y": 460
+        },
+        {
+          "x": 150,
+          "y": 320
+        },
+        {
+          "x": 270,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "8944",
+      "name": "Mason County",
+      "color": "#FF7F0E",
+      "points": [
+        {
+          "x": 420,
+          "y": 80
+        },
+        {
+          "x": 600,
+          "y": 80
+        },
+        {
+          "x": 780,
+          "y": 80
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "hamlin",
+      "name": "White's Plaza, Hamlin",
+      "x": 620,
+      "y": 500,
+      "lines": ["8946", "8948"],
+      "label": {
+        "x": 640,
+        "y": 530,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "courthouse-hamlin",
+      "name": "Lincoln County Courthouse",
+      "x": 500,
+      "y": 500,
+      "lines": ["8946"],
+      "label": {
+        "x": 500,
+        "y": 472,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lincoln-plaza",
+      "name": "Lincoln Plaza",
+      "x": 380,
+      "y": 500,
+      "lines": ["8947", "8946"],
+      "label": {
+        "x": 356,
+        "y": 505,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "hurricane-walmart",
+      "name": "Walmart, Hurricane",
+      "x": 620,
+      "y": 300,
+      "lines": ["8948"],
+      "label": {
+        "x": 644,
+        "y": 305,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "alum-creek",
+      "name": "Alum Creek",
+      "x": 880,
+      "y": 500,
+      "lines": ["8948", "8942"],
+      "label": {
+        "x": 904,
+        "y": 505,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "southridge",
+      "name": "Southridge Center",
+      "x": 990,
+      "y": 390,
+      "lines": ["8948", "8942"],
+      "label": {
+        "x": 1014,
+        "y": 395,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "trace-fork",
+      "name": "Trace Fork Plaza",
+      "x": 990,
+      "y": 270,
+      "lines": ["8942"],
+      "label": {
+        "x": 1014,
+        "y": 275,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "boone-courthouse",
+      "name": "Boone County Courthouse",
+      "x": 880,
+      "y": 700,
+      "lines": ["8942"],
+      "label": {
+        "x": 904,
+        "y": 705,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "wharton",
+      "name": "Wharton",
+      "x": 1000,
+      "y": 820,
+      "lines": ["8942"],
+      "label": {
+        "x": 1024,
+        "y": 825,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "huntington-mall",
+      "name": "Huntington Mall",
+      "x": 270,
+      "y": 200,
+      "lines": ["8947", "8943"],
+      "label": {
+        "x": 270,
+        "y": 172,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "barboursville",
+      "name": "Walmart, Barboursville",
+      "x": 380,
+      "y": 200,
+      "lines": ["8947"],
+      "label": {
+        "x": 400,
+        "y": 182,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "salt-rock",
+      "name": "Salt Rock",
+      "x": 380,
+      "y": 350,
+      "lines": ["8947"],
+      "label": {
+        "x": 404,
+        "y": 355,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "harts",
+      "name": "Harts",
+      "x": 500,
+      "y": 640,
+      "lines": ["8947"],
+      "label": {
+        "x": 524,
+        "y": 645,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "chapmanville",
+      "name": "Chapmanville Towers",
+      "x": 500,
+      "y": 720,
+      "lines": ["8947"],
+      "label": {
+        "x": 524,
+        "y": 725,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "logan-walmart",
+      "name": "Walmart, Logan",
+      "x": 500,
+      "y": 800,
+      "lines": ["8947", "8945"],
+      "label": {
+        "x": 476,
+        "y": 805,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "logan-courthouse",
+      "name": "Logan County Courthouse",
+      "x": 500,
+      "y": 890,
+      "lines": ["8947", "8945"],
+      "label": {
+        "x": 476,
+        "y": 895,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "man",
+      "name": "Man",
+      "x": 740,
+      "y": 990,
+      "lines": ["8945"],
+      "label": {
+        "x": 764,
+        "y": 995,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "wayne-courthouse",
+      "name": "Wayne County Courthouse",
+      "x": 150,
+      "y": 460,
+      "lines": ["8943"],
+      "label": {
+        "x": 150,
+        "y": 500,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "wayne-walmart",
+      "name": "Walmart, Wayne",
+      "x": 150,
+      "y": 320,
+      "lines": ["8943"],
+      "label": {
+        "x": 126,
+        "y": 325,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "lesage",
+      "name": "Lesage",
+      "x": 420,
+      "y": 80,
+      "lines": ["8944"],
+      "label": {
+        "x": 420,
+        "y": 120,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "point-pleasant",
+      "name": "Point Pleasant Courthouse",
+      "x": 600,
+      "y": 80,
+      "lines": ["8944"],
+      "label": {
+        "x": 600,
+        "y": 120,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "new-haven",
+      "name": "New Haven",
+      "x": 780,
+      "y": 80,
+      "lines": ["8944"],
+      "label": {
+        "x": 780,
+        "y": 120,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "8947": [
+      "logan-courthouse",
+      "logan-walmart",
+      "chapmanville",
+      "harts",
+      "lincoln-plaza",
+      "salt-rock",
+      "barboursville",
+      "huntington-mall"
+    ],
+    "8946": ["hamlin", "courthouse-hamlin", "lincoln-plaza"],
+    "8948": ["hurricane-walmart", "hamlin", "alum-creek", "southridge"],
+    "8942": ["wharton", "boone-courthouse", "alum-creek", "southridge", "trace-fork"],
+    "8945": ["man", "logan-courthouse", "logan-walmart"],
+    "8943": ["wayne-courthouse", "wayne-walmart", "huntington-mall"],
+    "8944": ["lesage", "point-pleasant", "new-haven"]
+  },
+  "badges": [
+    {
+      "line": "8947",
+      "num": "LB",
+      "x": 420,
+      "y": 265,
+      "color": "#BCBD22",
+      "textColor": "#000000"
+    },
+    {
+      "line": "8946",
+      "num": "HWH",
+      "x": 560,
+      "y": 535,
+      "color": "#1F77B4",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "8948",
+      "num": "HSTV",
+      "x": 655,
+      "y": 405,
+      "color": "#1BB375",
+      "textColor": "#000000"
+    },
+    {
+      "line": "8942",
+      "num": "WCMS",
+      "x": 845,
+      "y": 610,
+      "color": "#E7BA52",
+      "textColor": "#000000"
+    },
+    {
+      "line": "8945",
+      "num": "LMO",
+      "x": 640,
+      "y": 925,
+      "color": "#D62728",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "8943",
+      "num": "WHM",
+      "x": 185,
+      "y": 390,
+      "color": "#E377C2",
+      "textColor": "#000000"
+    },
+    {
+      "line": "8944",
+      "num": "NHPPL",
+      "x": 700,
+      "y": 112,
+      "color": "#FF7F0E",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1220,
+      "minY": 0,
+      "maxY": 1060
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -82.4425,
+    "refLonEast": -81.6714,
+    "refXWest": 150,
+    "refXEast": 1000,
+    "refLatNorth": 38.987,
+    "refLatSouth": 37.7295,
+    "refYNorth": 80,
+    "refYSouth": 990
+  },
+  "stationIndex": [
+    {
+      "id": "217150",
+      "schematicId": "alum-creek",
+      "name": "Alum Creek",
+      "lat": 38.26728,
+      "lon": -81.80717,
+      "lines": ["8942", "8948"],
+      "platformIds": ["217150"],
+      "departureRouteIds": ["8942", "8948"]
+    },
+    {
+      "id": "217144",
+      "schematicId": "boone-courthouse",
+      "name": "Boone County Courthouse",
+      "lat": 38.06639,
+      "lon": -81.81886,
+      "lines": ["8942"],
+      "platformIds": ["217144"],
+      "departureRouteIds": ["8942"]
+    },
+    {
+      "id": "217226",
+      "schematicId": "chapmanville",
+      "name": "Chapmanville Towers",
+      "lat": 37.97412,
+      "lon": -82.017,
+      "lines": ["8947"],
+      "platformIds": ["217226"],
+      "departureRouteIds": ["8947", "9053"]
+    },
+    {
+      "id": "217228",
+      "schematicId": "harts",
+      "name": "Harts",
+      "lat": 38.03027,
+      "lon": -82.1297,
+      "lines": ["8947"],
+      "platformIds": ["217228"],
+      "departureRouteIds": ["8947", "9053"]
+    },
+    {
+      "id": "217169",
+      "schematicId": "huntington-mall",
+      "name": "Huntington Mall",
+      "lat": 38.42133,
+      "lon": -82.26502,
+      "lines": ["8943", "8947"],
+      "platformIds": ["217169"],
+      "departureRouteIds": ["8947", "9053"]
+    },
+    {
+      "id": "217190",
+      "schematicId": "lesage",
+      "name": "Lesage",
+      "lat": 38.483034,
+      "lon": -82.299318,
+      "lines": ["8944"],
+      "platformIds": ["217190"],
+      "departureRouteIds": ["8944"]
+    },
+    {
+      "id": "217216",
+      "schematicId": "courthouse-hamlin",
+      "name": "Lincoln County Courthouse",
+      "lat": 38.27886,
+      "lon": -82.10543,
+      "lines": ["8946"],
+      "platformIds": ["217216"],
+      "departureRouteIds": ["8946"]
+    },
+    {
+      "id": "217211",
+      "schematicId": "lincoln-plaza",
+      "name": "Lincoln Plaza",
+      "lat": 38.27198,
+      "lon": -82.20021,
+      "lines": ["8946", "8947"],
+      "platformIds": ["217211"],
+      "departureRouteIds": ["8946", "8947", "9053"]
+    },
+    {
+      "id": "217207",
+      "schematicId": "logan-courthouse",
+      "name": "Logan County Courthouse",
+      "lat": 37.84717,
+      "lon": -81.99139,
+      "lines": ["8945", "8947"],
+      "platformIds": ["217207"],
+      "departureRouteIds": ["8945", "8947", "9053"]
+    },
+    {
+      "id": "man",
+      "schematicId": "man",
+      "name": "Man",
+      "lat": 37.72963,
+      "lon": -81.87086,
+      "lines": ["8945"],
+      "platformIds": ["217194", "217195"],
+      "departureRouteIds": ["8945"]
+    },
+    {
+      "id": "217170",
+      "schematicId": "new-haven",
+      "name": "New Haven",
+      "lat": 38.986961,
+      "lon": -81.973553,
+      "lines": ["8944"],
+      "platformIds": ["217170"],
+      "departureRouteIds": ["8944"]
+    },
+    {
+      "id": "217182",
+      "schematicId": "point-pleasant",
+      "name": "Point Pleasant Courthouse",
+      "lat": 38.84427,
+      "lon": -82.137766,
+      "lines": ["8944"],
+      "platformIds": ["217182"],
+      "departureRouteIds": ["8944"]
+    },
+    {
+      "id": "217233",
+      "schematicId": "salt-rock",
+      "name": "Salt Rock",
+      "lat": 38.3234,
+      "lon": -82.221,
+      "lines": ["8947"],
+      "platformIds": ["217233"],
+      "departureRouteIds": ["8947", "9053"]
+    },
+    {
+      "id": "217151",
+      "schematicId": "southridge",
+      "name": "Southridge Center",
+      "lat": 38.31969,
+      "lon": -81.71497,
+      "lines": ["8942", "8948"],
+      "platformIds": ["217151"],
+      "departureRouteIds": ["8942", "8948"]
+    },
+    {
+      "id": "217153",
+      "schematicId": "trace-fork",
+      "name": "Trace Fork Plaza",
+      "lat": 38.33484,
+      "lon": -81.71199,
+      "lines": ["8942"],
+      "platformIds": ["217153"],
+      "departureRouteIds": ["8942", "8948"]
+    },
+    {
+      "id": "217168",
+      "schematicId": "barboursville",
+      "name": "Walmart, Barboursville",
+      "lat": 38.42203,
+      "lon": -82.2574,
+      "lines": ["8947"],
+      "platformIds": ["217168"],
+      "departureRouteIds": ["8947", "9053"]
+    },
+    {
+      "id": "217235",
+      "schematicId": "hurricane-walmart",
+      "name": "Walmart, Hurricane",
+      "lat": 38.440961,
+      "lon": -82.022289,
+      "lines": ["8948"],
+      "platformIds": ["217235"],
+      "departureRouteIds": ["8948"]
+    },
+    {
+      "id": "217210",
+      "schematicId": "logan-walmart",
+      "name": "Walmart, Logan",
+      "lat": 37.86094,
+      "lon": -82.0456,
+      "lines": ["8945", "8947"],
+      "platformIds": ["217210"],
+      "departureRouteIds": ["8945", "8947"]
+    },
+    {
+      "id": "217158",
+      "schematicId": "wayne-walmart",
+      "name": "Walmart, Wayne",
+      "lat": 38.256748,
+      "lon": -82.430517,
+      "lines": ["8943"],
+      "platformIds": ["217158"],
+      "departureRouteIds": ["8943"]
+    },
+    {
+      "id": "217156",
+      "schematicId": "wayne-courthouse",
+      "name": "Wayne County Courthouse",
+      "lat": 38.220907,
+      "lon": -82.442479,
+      "lines": ["8943"],
+      "platformIds": ["217156"],
+      "departureRouteIds": ["8943"]
+    },
+    {
+      "id": "217136",
+      "schematicId": "wharton",
+      "name": "Wharton",
+      "lat": 37.89753,
+      "lon": -81.67141,
+      "lines": ["8942"],
+      "platformIds": ["217136"],
+      "departureRouteIds": ["8942"]
+    },
+    {
+      "id": "217217",
+      "schematicId": "hamlin",
+      "name": "White's Plaza, Hamlin",
+      "lat": 38.28112,
+      "lon": -82.092,
+      "lines": ["8946", "8948"],
+      "platformIds": ["217217"],
+      "departureRouteIds": ["8946", "8948"]
+    }
+  ],
+  "stationAliases": {
+    "id:217150": "alum-creek",
+    "id:217168": "barboursville",
+    "id:217144": "boone-courthouse",
+    "id:217226": "chapmanville",
+    "id:217228": "harts",
+    "id:217169": "huntington-mall",
+    "id:217190": "lesage",
+    "id:217216": "courthouse-hamlin",
+    "id:217211": "lincoln-plaza",
+    "id:217207": "logan-courthouse",
+    "id:217210": "logan-walmart",
+    "id:217195": "man",
+    "id:217182": "point-pleasant",
+    "id:217194": "man",
+    "id:217170": "new-haven",
+    "id:217233": "salt-rock",
+    "id:217151": "southridge",
+    "id:217153": "trace-fork",
+    "id:217235": "hurricane-walmart",
+    "id:217156": "wayne-courthouse",
+    "id:217158": "wayne-walmart",
+    "id:217136": "wharton",
+    "id:217217": "hamlin"
+  }
+}
