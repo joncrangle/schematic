@@ -3980,23 +3980,6 @@
     ]
   },
   {
-    "id": "amtrak-flixbus-us-portlandor",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Portland, OR",
-        "stationId": "portland"
-      },
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Portland Train Station",
-        "feedStopIds": [
-          "524cb9ae-b174-4921-9b37-2a9d96f7d9ab"
-        ]
-      }
-    ]
-  },
-  {
     "id": "amtrak-flixbus-us-provoamtrak",
     "endpoints": [
       {
@@ -5041,6 +5024,38 @@
       "amtrak": {
         "dx": 57.9,
         "dy": -28
+      }
+    }
+  },
+  {
+    "id": "amtrak-flixbus-us-tillamook-county-transportation-portlandor",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Portland, OR",
+        "stationId": "portland"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Portland Train Station",
+        "feedStopIds": [
+          "524cb9ae-b174-4921-9b37-2a9d96f7d9ab"
+        ]
+      },
+      {
+        "agencyId": "tillamook-county-transportation",
+        "stationName": "Portland Union Station",
+        "stationId": "union-station"
+      }
+    ],
+    "badgeOffsets": {
+      "amtrak": {
+        "dx": 70.9,
+        "dy": 0
+      },
+      "tillamook-county-transportation": {
+        "dx": 0,
+        "dy": 28
       }
     }
   },
@@ -10376,23 +10391,6 @@
     ]
   },
   {
-    "id": "flixbus-us-lincoln-county-transit-chinookwindscasino",
-    "endpoints": [
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Lincoln City (Chinook Winds)",
-        "feedStopIds": [
-          "e226a7c8-704e-461b-92eb-d97d60729ace"
-        ]
-      },
-      {
-        "agencyId": "lincoln-county-transit",
-        "stationName": "Chinook Winds Casino",
-        "stationId": "chinook-winds-casino"
-      }
-    ]
-  },
-  {
     "id": "flixbus-us-lincoln-county-transit-roselodge",
     "endpoints": [
       {
@@ -10408,6 +10406,38 @@
         "stationId": "rose-lodge"
       }
     ]
+  },
+  {
+    "id": "flixbus-us-lincoln-county-transit-tillamook-county-transportation-chinookwindscasino",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Lincoln City (Chinook Winds)",
+        "feedStopIds": [
+          "e226a7c8-704e-461b-92eb-d97d60729ace"
+        ]
+      },
+      {
+        "agencyId": "lincoln-county-transit",
+        "stationName": "Chinook Winds Casino",
+        "stationId": "chinook-winds-casino"
+      },
+      {
+        "agencyId": "tillamook-county-transportation",
+        "stationName": "Chinook Winds",
+        "stationId": "chinook-winds"
+      }
+    ],
+    "badgeOffsets": {
+      "lincoln-county-transit": {
+        "dx": -70.9,
+        "dy": 0
+      },
+      "tillamook-county-transportation": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
   },
   {
     "id": "flixbus-us-link-transit-wenatchee-orondostore",
