@@ -218,7 +218,7 @@
       "lastServiceDate": "20271231"
     },
     "cape-girardeau-transit": {
-      "feedHash": "cf4650d326ff5fd88a416a935754d3bab182f916589d057f30d2c880e6990397",
+      "feedHash": "f8774fcebc3c31620f5ca7a42d532d603da8bae7224befd8ebf9a3897c6e46ea",
       "lastServiceDate": "20280113"
     },
     "capmetro": {
@@ -1017,13 +1017,8 @@
       "lastServiceDate": "20271231"
     },
     "mountain-line-flagstaff": {
-      "feedHash": "46657636a4e8e11bbd3495542c41e67cfd6e600e8d2c6aa37c7c25995a985810",
-      "lastServiceDate": "20991231",
-      "waiting": {
-        "feedHash": "",
-        "since": "2026-12-29",
-        "runs": 0
-      }
+      "feedHash": "b08895e117f4da90def9efdea749a3bf44b159b9ff8d0849a3a01844bfc1f5f8",
+      "lastServiceDate": "20261230"
     },
     "mountain-line-missoula": {
       "feedHash": "1013a1c31394a4b3dafd9b20692f48ef74dcc366068b456de1d4277ccc17f555",
@@ -1173,13 +1168,8 @@
       "lastServiceDate": "20991231"
     },
     "park-city-transit": {
-      "feedHash": "5a9637ecbf73476f11246b143145550865c89cc5ed31a1bbd7effb45c36f8c71",
-      "lastServiceDate": "20270226",
-      "waiting": {
-        "feedHash": "",
-        "since": "2026-12-29",
-        "runs": 0
-      }
+      "feedHash": "e78ddc7b46a70a7f271bc1d3b5663ec52be8d802f5da4f0297750fee21014f38",
+      "lastServiceDate": "20270227"
     },
     "parta": {
       "feedHash": "5de630c22037d9eda1803ded5336aabe2381578bee95f426442041f5b10c388a",
@@ -1331,7 +1321,7 @@
       "lastServiceDate": "20271130"
     },
     "rmwb": {
-      "feedHash": "2a289a59fab3ed38100201a3176addb275a4daa6729fe84b4548eb1b0c4d546a",
+      "feedHash": "7f03d30f537827dcef4c9154541793a8b20e3c148fed8f3bb12db8f18dc28179",
       "lastServiceDate": "20270318"
     },
     "roam": {
@@ -1343,7 +1333,7 @@
       "lastServiceDate": "20270328"
     },
     "roseville-transit": {
-      "feedHash": "6f484e62fcc3873c28b9e3960719b07369ce3067b237d443c841b8edcd746872",
+      "feedHash": "6459d95d785bbe3e30da2437f7b2bd9b7104142843089161b40fec749ff51563",
       "lastServiceDate": "20271130"
     },
     "route-130-connection": {
@@ -1378,7 +1368,7 @@
       "feedHash": "67939be31ff8c0e4f4b9b427f2aa1fe763a4b2ec3343c795951f950da97c61b9"
     },
     "rutgers-nb": {
-      "feedHash": "6d917413744dc4e44a9d84cd187a5b86093b1cccdaddb9015a9bfe6f5f7b5d15",
+      "feedHash": "e557aab2d058e3882e3564d9252c43b4125c65fcee6e754486c0977a2431abc0",
       "lastServiceDate": "20271209"
     },
     "rvta": {
@@ -1434,7 +1424,7 @@
       "lastServiceDate": "20270224"
     },
     "santa-maria-regional-transit": {
-      "feedHash": "0c98b2357df170afc6da7fd1a387e2c37fca04f6c52eb378435347bd3b41eaa1",
+      "feedHash": "683b4fc3ae2537150b9612a3be1f93cd7d182e01e182bd2ed925af6fa8911f71",
       "lastServiceDate": "20280104"
     },
     "santa-rosa-citybus": {
@@ -1586,13 +1576,8 @@
       "lastServiceDate": "20270926"
     },
     "start-bus": {
-      "feedHash": "7841ed3e8618f67ca5f6320bd3ba37b5fb656ba57a2893dc88f438e27293ac43",
-      "lastServiceDate": "20270127",
-      "waiting": {
-        "feedHash": "",
-        "since": "2026-12-29",
-        "runs": 0
-      }
+      "feedHash": "277d694060e42bd2f7141a54d4e415c819c77da734280b54b380b0344c495611",
+      "lastServiceDate": "20270128"
     },
     "startran": {
       "feedHash": "e56445a734661c17460f5e7d032d3990a3a1cdecb39cac6e9482c2fbc2d91714",
@@ -1603,7 +1588,7 @@
       "lastServiceDate": "20261231"
     },
     "stl": {
-      "feedHash": "2297318d9775b96767b099b8c42ef37a9ba9e178703a392f5a630fedc492aad6",
+      "feedHash": "5fca6f791d2c2659a9bf374036f9efd62a318a61676938b657e9f25f100ef8d3",
       "lastServiceDate": "20270319"
     },
     "stlevis": {
@@ -1751,7 +1736,7 @@
       "lastServiceDate": "20280531"
     },
     "ucla-bruinbus": {
-      "feedHash": "8c16edab1006e56f42f2c16181003e803c0bfdbb67196a95ea71a58ff98a84b4",
+      "feedHash": "9f3b938b3ba3faac8d4899229ad8be9b25f18e3afc19cb26660f377933797a78",
       "lastServiceDate": "20270921"
     },
     "vail": {
@@ -1839,7 +1824,7 @@
       "lastServiceDate": "20270403"
     },
     "west-hollywood-cityline": {
-      "feedHash": "241e4c1bd1939b7b15472802aad6015aad701723c3586d0105c3640b168aa3b7",
+      "feedHash": "a7b366b22c801548396593a4ea32bf4a65986f27c5e18136691d0bf2d8a445fb",
       "lastServiceDate": "20271027"
     },
     "west-kootenay": {
