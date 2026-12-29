@@ -1096,6 +1096,61 @@
     ]
   },
   {
+    "id": "goline-st-lucie-art-igcenter",
+    "endpoints": [
+      {
+        "agencyId": "goline",
+        "stationName": "IG Center",
+        "stationId": "ig-center",
+        "feedStopIds": [
+          "TL-131",
+          "TL-86",
+          "TL-87"
+        ]
+      },
+      {
+        "agencyId": "st-lucie-art",
+        "stationName": "Oslo Rd & 15th Ave SW",
+        "stationId": "oslo-road"
+      }
+    ],
+    "badgeOffsets": {
+      "goline": {
+        "dx": -55.65,
+        "dy": -28
+      },
+      "st-lucie-art": {
+        "dx": -61.2,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "goline-st-lucie-art-irsccampus",
+    "endpoints": [
+      {
+        "agencyId": "goline",
+        "stationName": "IRSC Campus",
+        "stationId": "irsc-campus"
+      },
+      {
+        "agencyId": "st-lucie-art",
+        "stationName": "Virginia Ave & 30th St",
+        "stationId": "virginia-30th"
+      }
+    ],
+    "badgeOffsets": {
+      "st-lucie-art": {
+        "dx": -63.2,
+        "dy": 28
+      },
+      "goline": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
     "id": "gopasco-hart-wiregrassparkandride",
     "endpoints": [
       {

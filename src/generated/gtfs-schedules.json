@@ -2511,6 +2511,66 @@
         ]
       }
     },
+    "goline": {
+      "sourceHash": "f51fe21c2bc24a83151ead4170c3d6ad4ce511cc49979c09c4e00619be5b6e23",
+      "serviceDates": {
+        "from": "20231129",
+        "to": "20501230"
+      },
+      "packs": [
+        {
+          "hash": "083bc746b546770c0fe6cd92e833ed1df4fed68890e5fe6fb67dd59268b35350",
+          "bytes": 41797
+        }
+      ],
+      "routes": {
+        "TL-12": [
+          0
+        ],
+        "TL-16": [
+          0
+        ],
+        "TL-17": [
+          0
+        ],
+        "TL-18": [
+          0
+        ],
+        "TL-19": [
+          0
+        ],
+        "TL-20": [
+          0
+        ],
+        "TL-21": [
+          0
+        ],
+        "TL-22": [
+          0
+        ],
+        "TL-23": [
+          0
+        ],
+        "TL-24": [
+          0
+        ],
+        "TL-25": [
+          0
+        ],
+        "TL-26": [
+          0
+        ],
+        "TL-6": [
+          0
+        ],
+        "TL-7": [
+          0
+        ],
+        "TL-8": [
+          0
+        ]
+      }
+    },
     "grant-county-people-mover": {
       "sourceHash": "24be37fe258bd5f844fbdba6d136897b3aa60a8742cb7c2ebf460cad332b0c5b",
       "serviceDates": {

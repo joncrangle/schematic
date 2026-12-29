@@ -1,0 +1,750 @@
+{
+  "viewBoxWidth": 1300,
+  "viewBoxHeight": 1020,
+  "lines": [
+    {
+      "id": "TL-17",
+      "name": "Route 1",
+      "color": "#87838A",
+      "points": [
+        {
+          "x": 900,
+          "y": 700
+        },
+        {
+          "x": 1020,
+          "y": 700
+        },
+        {
+          "x": 1100,
+          "y": 620
+        }
+      ]
+    },
+    {
+      "id": "TL-18",
+      "name": "Route 2",
+      "color": "#154F2E",
+      "points": [
+        {
+          "x": 900,
+          "y": 700
+        },
+        {
+          "x": 760,
+          "y": 700
+        },
+        {
+          "x": 700,
+          "y": 640
+        },
+        {
+          "x": 500,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "TL-19",
+      "name": "Route 3",
+      "color": "#A30C18",
+      "points": [
+        {
+          "x": 900,
+          "y": 700
+        },
+        {
+          "x": 900,
+          "y": 580
+        },
+        {
+          "x": 760,
+          "y": 440
+        }
+      ]
+    },
+    {
+      "id": "TL-20",
+      "name": "Route 4",
+      "color": "#CC31CC",
+      "points": [
+        {
+          "x": 900,
+          "y": 700
+        },
+        {
+          "x": 900,
+          "y": 880
+        }
+      ]
+    },
+    {
+      "id": "TL-21",
+      "name": "Route 5",
+      "color": "#702380",
+      "points": [
+        {
+          "x": 360,
+          "y": 140
+        },
+        {
+          "x": 360,
+          "y": 100
+        },
+        {
+          "x": 400,
+          "y": 60
+        },
+        {
+          "x": 520,
+          "y": 60
+        }
+      ]
+    },
+    {
+      "id": "TL-7",
+      "name": "Route 7",
+      "color": "#782121",
+      "points": [
+        {
+          "x": 900,
+          "y": 880
+        },
+        {
+          "x": 620,
+          "y": 880
+        },
+        {
+          "x": 500,
+          "y": 760
+        },
+        {
+          "x": 500,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "TL-22",
+      "name": "Route 9",
+      "color": "#E0E62B",
+      "points": [
+        {
+          "x": 500,
+          "y": 640
+        },
+        {
+          "x": 500,
+          "y": 280
+        },
+        {
+          "x": 360,
+          "y": 140
+        }
+      ]
+    },
+    {
+      "id": "TL-25",
+      "name": "Route 14",
+      "color": "#6194E0",
+      "points": [
+        {
+          "x": 760,
+          "y": 440
+        },
+        {
+          "x": 700,
+          "y": 440
+        },
+        {
+          "x": 500,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "TL-6",
+      "name": "Route 6",
+      "color": "#DB792E",
+      "points": [
+        {
+          "x": 900,
+          "y": 880
+        },
+        {
+          "x": 1000,
+          "y": 880
+        },
+        {
+          "x": 1040,
+          "y": 840
+        },
+        {
+          "x": 1040,
+          "y": 800
+        },
+        {
+          "x": 940,
+          "y": 700
+        },
+        {
+          "x": 900,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "TL-8",
+      "name": "Route 8",
+      "color": "#18187D",
+      "points": [
+        {
+          "x": 760,
+          "y": 440
+        },
+        {
+          "x": 840,
+          "y": 440
+        },
+        {
+          "x": 960,
+          "y": 560
+        },
+        {
+          "x": 960,
+          "y": 640
+        },
+        {
+          "x": 900,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "TL-23",
+      "name": "Route 10",
+      "color": "#E057D0",
+      "points": [
+        {
+          "x": 360,
+          "y": 140
+        },
+        {
+          "x": 240,
+          "y": 140
+        }
+      ]
+    },
+    {
+      "id": "TL-12",
+      "name": "Route 12",
+      "color": "#299639",
+      "points": [
+        {
+          "x": 360,
+          "y": 140
+        },
+        {
+          "x": 500,
+          "y": 140
+        },
+        {
+          "x": 540,
+          "y": 180
+        },
+        {
+          "x": 600,
+          "y": 180
+        }
+      ]
+    },
+    {
+      "id": "TL-24",
+      "name": "Route 13",
+      "color": "#0F255C",
+      "points": [
+        {
+          "x": 500,
+          "y": 640
+        },
+        {
+          "x": 420,
+          "y": 640
+        },
+        {
+          "x": 340,
+          "y": 720
+        },
+        {
+          "x": 260,
+          "y": 720
+        }
+      ]
+    },
+    {
+      "id": "TL-26",
+      "name": "Route 15",
+      "color": "#42212A",
+      "points": [
+        {
+          "x": 900,
+          "y": 880
+        },
+        {
+          "x": 900,
+          "y": 920
+        },
+        {
+          "x": 860,
+          "y": 960
+        },
+        {
+          "x": 720,
+          "y": 960
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "highland-drive",
+      "name": "Highland Drive SW",
+      "x": 1040,
+      "y": 840,
+      "lines": ["TL-6"],
+      "label": {
+        "x": 1068,
+        "y": 846,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sonrise",
+      "name": "Sonrise Apartments",
+      "x": 240,
+      "y": 140,
+      "lines": ["TL-23"],
+      "label": {
+        "x": 240,
+        "y": 108,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "barber-us1",
+      "name": "US 1 & Barber Street",
+      "x": 600,
+      "y": 180,
+      "lines": ["TL-12"],
+      "label": {
+        "x": 628,
+        "y": 186,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "hale-grove",
+      "name": "90th Avenue & Hale Grove",
+      "x": 260,
+      "y": 720,
+      "lines": ["TL-24"],
+      "label": {
+        "x": 260,
+        "y": 766,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "irsc-campus",
+      "name": "IRSC Campus",
+      "x": 720,
+      "y": 960,
+      "lines": ["TL-26"],
+      "label": {
+        "x": 692,
+        "y": 966,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "main-hub",
+      "name": "Main Transit Hub",
+      "x": 900,
+      "y": 700,
+      "lines": ["TL-17", "TL-18", "TL-19", "TL-20", "TL-6", "TL-8"],
+      "label": {
+        "x": 880,
+        "y": 738,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "indian-river-mall",
+      "name": "Indian River Mall",
+      "x": 500,
+      "y": 640,
+      "lines": ["TL-18", "TL-7", "TL-22", "TL-25", "TL-24"],
+      "label": {
+        "x": 472,
+        "y": 646,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "ig-center",
+      "name": "IG Center",
+      "x": 900,
+      "y": 880,
+      "lines": ["TL-20", "TL-7", "TL-6", "TL-26"],
+      "label": {
+        "x": 928,
+        "y": 886,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "gifford",
+      "name": "Gifford Health Center",
+      "x": 760,
+      "y": 440,
+      "lines": ["TL-19", "TL-25", "TL-8"],
+      "label": {
+        "x": 760,
+        "y": 408,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "north-county-hub",
+      "name": "North County Hub",
+      "x": 360,
+      "y": 140,
+      "lines": ["TL-21", "TL-22", "TL-23", "TL-12"],
+      "label": {
+        "x": 338,
+        "y": 184,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "sebastian-medical",
+      "name": "Sebastian River Medical Center",
+      "x": 520,
+      "y": 60,
+      "lines": ["TL-21"],
+      "label": {
+        "x": 548,
+        "y": 66,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "ocean-drive",
+      "name": "Ocean Drive",
+      "x": 1100,
+      "y": 620,
+      "lines": ["TL-17"],
+      "label": {
+        "x": 1100,
+        "y": 588,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "TL-17": ["main-hub", "ocean-drive"],
+    "TL-18": ["main-hub", "indian-river-mall"],
+    "TL-19": ["main-hub", "gifford"],
+    "TL-20": ["main-hub", "ig-center"],
+    "TL-21": ["north-county-hub", "sebastian-medical"],
+    "TL-7": ["ig-center", "indian-river-mall"],
+    "TL-22": ["indian-river-mall", "north-county-hub"],
+    "TL-25": ["gifford", "indian-river-mall"],
+    "TL-6": ["ig-center", "highland-drive", "main-hub"],
+    "TL-8": ["gifford", "main-hub"],
+    "TL-23": ["north-county-hub", "sonrise"],
+    "TL-12": ["north-county-hub", "barber-us1"],
+    "TL-24": ["indian-river-mall", "hale-grove"],
+    "TL-26": ["ig-center", "irsc-campus"]
+  },
+  "stationAliases": {
+    "id:TL-168": "highland-drive",
+    "id:TL-273": "sonrise",
+    "id:TL-320": "barber-us1",
+    "id:TL-520": "hale-grove",
+    "id:TL-456": "irsc-campus",
+    "id:TL-17": "main-hub",
+    "id:TL-29": "indian-river-mall",
+    "id:TL-86": "ig-center",
+    "id:TL-131": "ig-center",
+    "id:TL-532": "gifford",
+    "id:TL-150": "north-county-hub",
+    "id:TL-369": "north-county-hub",
+    "id:TL-370": "north-county-hub",
+    "id:TL-132": "sebastian-medical",
+    "id:TL-512": "ocean-drive"
+  },
+  "badges": [
+    {
+      "line": "TL-17",
+      "num": "1",
+      "x": 1090,
+      "y": 665,
+      "color": "#87838A",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TL-18",
+      "num": "2",
+      "x": 640,
+      "y": 610,
+      "color": "#154F2E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "TL-19",
+      "num": "3",
+      "x": 870,
+      "y": 505,
+      "color": "#A30C18",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "TL-20",
+      "num": "4",
+      "x": 935,
+      "y": 790,
+      "color": "#CC31CC",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TL-21",
+      "num": "5",
+      "x": 450,
+      "y": 95,
+      "color": "#702380",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "TL-7",
+      "num": "7",
+      "x": 700,
+      "y": 915,
+      "color": "#782121",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "TL-22",
+      "num": "9",
+      "x": 535,
+      "y": 370,
+      "color": "#E0E62B",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TL-25",
+      "num": "14",
+      "x": 590,
+      "y": 515,
+      "color": "#6194E0",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TL-6",
+      "num": "6",
+      "x": 1085,
+      "y": 815,
+      "color": "#DB792E",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TL-8",
+      "num": "8",
+      "x": 995,
+      "y": 540,
+      "color": "#18187D",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "TL-23",
+      "num": "10",
+      "x": 300,
+      "y": 175,
+      "color": "#E057D0",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TL-12",
+      "num": "12",
+      "x": 470,
+      "y": 175,
+      "color": "#299639",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TL-24",
+      "num": "13",
+      "x": 380,
+      "y": 725,
+      "color": "#0F255C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "TL-26",
+      "num": "15",
+      "x": 800,
+      "y": 935,
+      "color": "#42212A",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "cornerInsertions": [],
+  "viewport": {
+    "bounds": {
+      "minX": 180,
+      "maxX": 1220,
+      "minY": 0,
+      "maxY": 1000
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -80.5931,
+    "refLonEast": -80.3558,
+    "refXWest": 111,
+    "refXEast": 977,
+    "refLatNorth": 27.8445,
+    "refLatSouth": 27.4233,
+    "refYNorth": 44,
+    "refYSouth": 1172
+  },
+  "stationIndex": [
+    {
+      "id": "TL-520",
+      "schematicId": "hale-grove",
+      "name": "90th Avenue & Hale Grove",
+      "lat": 27.63264,
+      "lon": -80.51232,
+      "lines": ["TL-24"],
+      "platformIds": ["TL-520"],
+      "departureRouteIds": ["TL-24"]
+    },
+    {
+      "id": "TL-532",
+      "schematicId": "gifford",
+      "name": "Gifford Health Center",
+      "lat": 27.678228837,
+      "lon": -80.4147704871,
+      "lines": ["TL-19", "TL-25", "TL-8"],
+      "platformIds": ["TL-532"],
+      "departureRouteIds": ["TL-16", "TL-19", "TL-25", "TL-8"]
+    },
+    {
+      "id": "TL-168",
+      "schematicId": "highland-drive",
+      "name": "Highland Drive SW",
+      "lat": 27.5646819646,
+      "lon": -80.3783971578,
+      "lines": ["TL-6"],
+      "platformIds": ["TL-168"],
+      "departureRouteIds": ["TL-6"]
+    },
+    {
+      "id": "ig-center",
+      "schematicId": "ig-center",
+      "name": "IG Center",
+      "lat": 27.5871144645,
+      "lon": -80.401760231,
+      "lines": ["TL-20", "TL-26", "TL-6", "TL-7"],
+      "platformIds": ["TL-131", "TL-86"],
+      "departureRouteIds": ["TL-20", "TL-26", "TL-6", "TL-7"]
+    },
+    {
+      "id": "TL-29",
+      "schematicId": "indian-river-mall",
+      "name": "Indian River Mall",
+      "lat": 27.642911,
+      "lon": -80.457981,
+      "lines": ["TL-18", "TL-22", "TL-24", "TL-25", "TL-7"],
+      "platformIds": ["TL-29"],
+      "departureRouteIds": ["TL-16", "TL-18", "TL-22", "TL-24", "TL-25", "TL-7"]
+    },
+    {
+      "id": "TL-456",
+      "schematicId": "irsc-campus",
+      "name": "IRSC Campus",
+      "lat": 27.423348,
+      "lon": -80.355776,
+      "lines": ["TL-26"],
+      "platformIds": ["TL-456"],
+      "departureRouteIds": ["TL-26"]
+    },
+    {
+      "id": "TL-17",
+      "schematicId": "main-hub",
+      "name": "Main Transit Hub",
+      "lat": 27.6312258398,
+      "lon": -80.3951406184,
+      "lines": ["TL-17", "TL-18", "TL-19", "TL-20", "TL-6", "TL-8"],
+      "platformIds": ["TL-17"],
+      "departureRouteIds": ["TL-17", "TL-18", "TL-19", "TL-20", "TL-6", "TL-8"]
+    },
+    {
+      "id": "north-county-hub",
+      "schematicId": "north-county-hub",
+      "name": "North County Hub",
+      "lat": 27.763914,
+      "lon": -80.5114,
+      "lines": ["TL-12", "TL-21", "TL-22", "TL-23"],
+      "platformIds": ["TL-150", "TL-369", "TL-370"],
+      "departureRouteIds": ["TL-12", "TL-21", "TL-22", "TL-23"]
+    },
+    {
+      "id": "TL-512",
+      "schematicId": "ocean-drive",
+      "name": "Ocean Drive",
+      "lat": 27.6646965616,
+      "lon": -80.3598609325,
+      "lines": ["TL-17"],
+      "platformIds": ["TL-512"],
+      "departureRouteIds": ["TL-17"]
+    },
+    {
+      "id": "TL-132",
+      "schematicId": "sebastian-medical",
+      "name": "Sebastian River Medical Center",
+      "lat": 27.844513,
+      "lon": -80.488709,
+      "lines": ["TL-21"],
+      "platformIds": ["TL-132"],
+      "departureRouteIds": ["TL-21"]
+    },
+    {
+      "id": "TL-273",
+      "schematicId": "sonrise",
+      "name": "Sonrise Apartments",
+      "lat": 27.770146,
+      "lon": -80.593079,
+      "lines": ["TL-23"],
+      "platformIds": ["TL-273"],
+      "departureRouteIds": ["TL-23"]
+    },
+    {
+      "id": "TL-320",
+      "schematicId": "barber-us1",
+      "name": "US 1 & Barber Street",
+      "lat": 27.7688126656,
+      "lon": -80.4471459767,
+      "lines": ["TL-12"],
+      "platformIds": ["TL-320"],
+      "departureRouteIds": ["TL-12"]
+    }
+  ]
+}
