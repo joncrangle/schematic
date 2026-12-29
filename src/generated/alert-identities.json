@@ -7603,6 +7603,14 @@
       },
       "tripBuckets": 2
     },
+    "tidal-transit": {
+      "sourceHash": "fcd356c98a8d87305dc10318e4b0527a08432eb01b5be1cfcb2f49ebd7c62ea0",
+      "generation": "5310dad27cfb8a1627229eba138eb613bcf0d36d5b941a1300f507dbcd2954b3",
+      "scope": {
+        "hash": "835285db0542bdfd87aa806c987c8490c0f54edd2594c05d3ec5a1f1367e4b15",
+        "bytes": 6082
+      }
+    },
     "timmins": {
       "sourceHash": "c5227185eea205d0e637c08aa11133d8754366f1309823e463a313f9ace9fabb",
       "generation": "156007df37d31709c1f4040b2202290680a39e808df310d649b9c290307628bc",
