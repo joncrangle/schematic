@@ -8198,6 +8198,17 @@
       },
       "tripBuckets": 1
     },
+    "vango": {
+      "sourceHash": "404547bf9e85567c493005b17b7c1746ef101603d54cafda6eecf5a139a52501",
+      "generation": "a9d51d18c7244bf6b47ac6b80fa20f919c827a95fe14651346ac978acc768049",
+      "trips": {
+        "0": {
+          "hash": "bad859aa0f0a2756acddfee3f0fa7e1809b5b1eee63588c4293235c138c3324e",
+          "bytes": 13810
+        }
+      },
+      "tripBuckets": 1
+    },
     "vctc-intercity": {
       "sourceHash": "804f5274fea27fa7aabc6717cd69a9484eeb55c1a9dda816a0e5c8683bc5f8f1",
       "generation": "9136f5bcf8c63d0e0039c2caec52cdd8b0ccd5bf587c727261fe64c9daaa20a5",
