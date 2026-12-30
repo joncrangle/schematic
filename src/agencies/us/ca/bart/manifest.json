@@ -66,6 +66,8 @@
     "feeds": [
       {
         "kind": "trip_updates",
+        "untrackedTrips": "timetable",
+        "untrackedTripRouteIds": ["19", "20"],
         "url": "https://api.bart.gov/gtfsrt/tripupdate.aspx",
         "format": "protobuf",
         "pollIntervalSeconds": 30,

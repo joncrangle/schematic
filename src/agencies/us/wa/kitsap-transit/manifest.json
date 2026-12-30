@@ -165,6 +165,8 @@
       },
       {
         "kind": "trip_updates",
+        "untrackedTrips": "timetable",
+        "untrackedTripRouteIds": ["400", "401", "402", "403", "404", "405", "500", "501"],
         "url": "https://kttracker.com/gtfsrt/trips",
         "noDataIsDelayed": true,
         "timetableBeyondMinutes": 30,
