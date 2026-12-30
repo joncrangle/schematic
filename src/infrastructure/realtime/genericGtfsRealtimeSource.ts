@@ -59,7 +59,7 @@ import type { RouteInterpretationConfig } from "~/agencies";
 import { canonicalRouteId, routeIdMatcher, translateRawRouteId } from "~/domain/surface/routeIds";
 import { fetchNextBusRealtime, timeUntimedCalls } from "./nextBusRealtimeSource";
 import { fetchTmixRealtime, inferTmixCallDirection } from "./tmix/tmixRealtimeSource";
-import { inferDirectionFromBearing } from "~/domain/surface/types";
+import { inferDirectionFromBearing, type LiveVehiclePosition } from "~/domain/surface/types";
 import { createTsimobileRealtimeSource } from "./tsimobile/tsimobileSource";
 import { createTrainMapRealtimeSource } from "./trainMap/trainMapSource";
 import { createStationTimetablesRealtimeSource } from "./stationTimetables/stationTimetablesSource";
@@ -319,6 +319,7 @@ export function createGenericGtfsRealtimeSource(
   const fetchBoards = (
     topology: StaticSnapshot,
     requestStopIds: ReadonlySet<string>,
+    getVehicles: () => Promise<readonly LiveVehiclePosition[]>,
     options?: RealtimeFetchOptions,
   ) => {
     // Only seeded routes may appear, so an unscoped read still names them.
@@ -332,6 +333,9 @@ export function createGenericGtfsRealtimeSource(
       ? options.stopIds
       : new Set(topology.routes.flatMap((route) => route.stops.map((stop) => stop.id)));
     const routesByStop = new Map<string, Set<string>>();
+    const stopLocations = new Map(
+      topology.routes.flatMap((route) => route.stops.map((stop) => [stop.id, stop] as const)),
+    );
     for (const route of topology.routes)
       for (const stop of route.stops)
         routesByStop.set(stop.id, (routesByStop.get(stop.id) ?? new Set()).add(route.routeId));
@@ -348,6 +352,8 @@ export function createGenericGtfsRealtimeSource(
               stopIds,
               requestStopIds,
               routesByStop,
+              stopLocations,
+              getVehicles,
               getScheduledStopTimes: opts.getScheduledStopTimes,
             }),
           ),
@@ -609,7 +615,19 @@ export function createGenericGtfsRealtimeSource(
             ? yield* Effect.exit(
                 // Asking for every stop lets reads of different places share one request.
                 Effect.flatMap(networkStopIds, (ids) =>
-                  fetchBoards(topology, new Set(ids), options),
+                  fetchBoards(
+                    topology,
+                    new Set(ids),
+                    () =>
+                      Effect.runPromise(
+                        readVehicles.pipe(
+                          Effect.map(({ usable }) =>
+                            usable.flatMap((feed) => feed.vehiclePositions),
+                          ),
+                        ),
+                      ),
+                    options,
+                  ),
                 ),
               )
             : undefined;
