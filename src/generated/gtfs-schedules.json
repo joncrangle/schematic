@@ -14517,6 +14517,27 @@
         ]
       }
     },
+    "tri-river-transit": {
+      "sourceHash": "b34638179ecb52af88c56f68360037279dc9d8f47b8d8db573b8fbbf97740d74",
+      "serviceDates": {
+        "from": "20250101",
+        "to": "20271231"
+      },
+      "packs": [
+        {
+          "hash": "515d5670ba8e01e37d6cf5232ec52a779eac93314f0239e2c3c6227cac9af7e6",
+          "bytes": 5160
+        }
+      ],
+      "routes": {
+        "8947": [
+          0
+        ],
+        "9053": [
+          0
+        ]
+      }
+    },
     "tulare-county-transit": {
       "sourceHash": "db22289c6170d3f400167c6c27b8c577167d6cf300cc692b530bf00d68fc5d53",
       "serviceDates": {

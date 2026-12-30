@@ -120,6 +120,8 @@
         "url": "https://passio3.com/tririver/passioTransit/gtfs/realtime/tripUpdates",
         "format": "protobuf",
         "tripDirectionSource": "static",
+        "untrackedTrips": "timetable",
+        "untrackedTripRouteIds": ["8947", "9053"],
         "pollIntervalSeconds": 30
       }
     ]
@@ -143,6 +145,36 @@
       {
         "date": "2027-01-01",
         "text": "Holidays: New Years Day",
+        "url": "https://tririver.org/service-alerts/"
+      },
+      {
+        "date": "2027-01-18",
+        "text": "Holidays: MLK Day",
+        "url": "https://tririver.org/service-alerts/"
+      },
+      {
+        "date": "2027-05-31",
+        "text": "Holidays: Memorial Day",
+        "url": "https://tririver.org/service-alerts/"
+      },
+      {
+        "date": "2027-09-06",
+        "text": "Holidays: Labor Day",
+        "url": "https://tririver.org/service-alerts/"
+      },
+      {
+        "date": "2027-10-11",
+        "text": "Holidays: Columbus Day",
+        "url": "https://tririver.org/service-alerts/"
+      },
+      {
+        "date": "2027-11-25",
+        "text": "Holidays: Thanksgiving Day",
+        "url": "https://tririver.org/service-alerts/"
+      },
+      {
+        "date": "2027-11-26",
+        "text": "Holidays: Day after Thanksgiving",
         "url": "https://tririver.org/service-alerts/"
       }
     ],
