@@ -497,15 +497,21 @@
     "Norwalk/Washington": "washington",
     "Orr and Day/Telegraph": "telegraph",
     "Telegraph/Carmenita Road (McDonalds)": "gateway-plaza",
+    "id:1423": "gateway-plaza",
     "Florence/Pioneer": "florence-pioneer",
     "C Line Station": "c-line",
     "Norwalk/Imperial": "norwalk-imperial",
     "Norwalk/Imperial (Ihop)": "norwalk-imperial",
+    "id:1152": "norwalk-imperial",
+    "id:1153": "norwalk-imperial",
+    "id:1154": "norwalk-imperial",
     "Metrolink Station": "metrolink",
     "Beach/Imperial": "beach-imperial",
     "Imperial/Idaho": "idaho-imperial",
     "Woodruff/Alondra": "bellflower",
     "Pioneer/Rosecrans": "pioneer-rosecrans",
+    "id:1306": "pioneer-rosecrans",
+    "id:1307": "pioneer-rosecrans",
     "Adelfa and Santa Gertrudes": "la-mirada",
     "Pioneer/Alondra": "alondra-pioneer",
     "Norwalk/166th": "norwalk-166th",
@@ -636,10 +642,10 @@
       "id": "1424",
       "schematicId": "gateway-plaza",
       "name": "Gateway Plaza",
-      "lat": 33.941287,
-      "lon": -118.048244,
+      "lat": 33.940873,
+      "lon": -118.047139,
       "lines": ["3"],
-      "platformIds": ["1424"],
+      "platformIds": ["1423", "1424"],
       "departureRouteIds": ["3"]
     },
     {
@@ -696,11 +702,11 @@
       "id": "norwalk-imperial",
       "schematicId": "norwalk-imperial",
       "name": "Norwalk & Imperial",
-      "lat": 33.917579,
-      "lon": -118.072458,
+      "lat": 33.916998,
+      "lon": -118.074493,
       "lines": ["1", "2", "3", "4"],
-      "platformIds": ["1217", "1218"],
-      "departureRouteIds": ["1", "2", "3"]
+      "platformIds": ["1152", "1153", "1154", "1217", "1218"],
+      "departureRouteIds": ["1", "2", "3", "4"]
     },
     {
       "id": "washington",
@@ -739,8 +745,8 @@
       "lat": 33.90299,
       "lon": -118.082469,
       "lines": ["1", "2", "5"],
-      "platformIds": ["1296", "1297"],
-      "departureRouteIds": ["1", "2"]
+      "platformIds": ["1296", "1297", "1306", "1307"],
+      "departureRouteIds": ["1", "2", "5"]
     },
     {
       "id": "rio-hondo",

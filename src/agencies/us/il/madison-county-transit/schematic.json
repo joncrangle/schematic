@@ -457,6 +457,7 @@
     "Liberty Pl & Chain of Rocks Rd": "liberty-chain-of-rocks",
     "Gateway Trade Port Shelter": "gateway-tradeport",
     "Chestnut Health": "chestnut-health",
+    "id:9945793": "chestnut-health",
     "Nameoki Rd & Clark Ave NE": "nameoki",
     "Nameoki Rd & Clark Ave SW": "nameoki",
     "Granite City Station": "granite-city",
@@ -591,7 +592,7 @@
       "lat": 38.745739,
       "lon": -90.135072,
       "lines": ["2"],
-      "platformIds": ["9944380"],
+      "platformIds": ["9944380", "9945793"],
       "departureRouteIds": ["6532"]
     },
     {
