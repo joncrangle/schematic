@@ -1656,13 +1656,14 @@ These run after decoding, for direct and daemon sources alike:
   a letter that is also a word, such as `A`. `words` lists what the operator calls a route, such as
   `route` and `run`. `names` maps whole names that can only be a route, such as `orange line`; never
   a bare colour or place. `roadNumbers` lists numbers that belong to something else: local roads, or
-  a neighbouring operator's buses. The notice reaches only the routes it names, including each route
-  of a list. It stays network-wide on any doubt: a range, an unknown number, a route number without
-  its word, a mention of other service, service on "only" those routes, or "Route 12" where Route 12
-  is also a road ("Run 12", "Route #12" and "trips on Route 12" are still the bus). A body its page
-  cuts short counts only when the title names the same routes. Declare `lineIds` too, or no drawn
-  line is marked. Use it instead of `routeNames`, which would mark only the routes it recognises in
-  a longer list.
+  a neighbouring operator's buses. The notice reaches only the routes it names when all of its text is
+  accounted for: each sentence reporting anything names a route itself or plainly goes on about the
+  one before it ("It will…", "Use the stop at…"). Anything else keeps it network-wide: a loss with
+  no route, another service, a range, an unknown number, code, colour or name beside a route, a
+  route that still runs or replaces another, cut text, a language other than English, or "Route 12"
+  where Route 12 is also a road ("Run 12", "Route #12" and "trips on Route 12" are still the bus).
+  Declare `lineIds` too, or no drawn line is marked. Use it instead of `routeNames`, which would
+  mark only the routes it recognises in a longer list.
 - **`stopIdPattern`** captures a feed stop ID from notices that lack a stop
   selector. Confirm the capture is the GTFS stop ID, not a public stop code, and
   bound it to the closure statement so replacement stops aren't marked closed.
