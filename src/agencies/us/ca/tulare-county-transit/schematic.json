@@ -217,9 +217,9 @@
       "y": 700,
       "lines": ["12635", "12649", "12648"],
       "label": {
-        "x": 850,
-        "y": 672,
-        "anchor": "middle"
+        "x": 876,
+        "y": 706,
+        "anchor": "start"
       },
       "terminal": true
     },
@@ -378,9 +378,9 @@
       "y": 1300,
       "lines": ["12653", "12654", "12639"],
       "label": {
-        "x": 1426,
+        "x": 1374,
         "y": 1306,
-        "anchor": "start"
+        "anchor": "end"
       },
       "terminal": true
     },
