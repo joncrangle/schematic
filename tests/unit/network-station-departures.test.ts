@@ -288,13 +288,29 @@ describe("a board past its live window", () => {
     const rows = [row(20, 20), row(200, 180), row(130, -10), row(null, 1500)];
     expect(
       decodeMappedStationDepartures({ rows }, "s", board, undefined, now, undefined, 90).map(
-        (a) => [a.predictedTime, a.isRealtime, a.isTimetabled, a.dashedPastLimit],
+        (a) => [a.predictedTime, a.isRealtime, a.isTimetabled, a.listedDeparture],
       ),
     ).toEqual([
       [minutes(20), true, undefined, undefined],
       [minutes(180), false, true, true],
       [minutes(130), true, undefined, undefined],
-      [minutes(1500), false, true, undefined],
+      [minutes(1500), false, true, true],
+    ]);
+  });
+
+  it("dashes a row the board states as scheduled, whatever its lead", () => {
+    const rows = [row(20, 20), row(null, 30)];
+    const declared = { ...board, unmarkedIsScheduled: true as const };
+    expect(
+      decodeMappedStationDepartures({ rows }, "s", declared, undefined, now).map((a) => [
+        a.predictedTime,
+        a.isRealtime,
+        a.isTimetabled,
+        a.listedDeparture,
+      ]),
+    ).toEqual([
+      [minutes(20), true, undefined, undefined],
+      [minutes(30), false, true, true],
     ]);
   });
 });

@@ -66,7 +66,7 @@ describe("SWIV stop boards", () => {
         predictedTime: now + 345 * 60_000,
         isRealtime: false,
         isTimetabled: true,
-        dashedPastLimit: true,
+        listedDeparture: true,
       },
     ]);
   });
@@ -93,7 +93,7 @@ describe("SWIV stop boards", () => {
       now,
     ).arrivals;
     expect(arrival).toMatchObject({ isRealtime: false, isTimetabled: true });
-    expect(arrival).not.toHaveProperty("dashedPastLimit");
+    expect(arrival).not.toHaveProperty("listedDeparture");
   });
 
   it("drops departed rows", () => {

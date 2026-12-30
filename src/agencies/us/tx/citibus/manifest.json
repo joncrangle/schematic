@@ -85,6 +85,7 @@
           "stopSequenceField": "stopSequence",
           "delaySecondsField": "delaySeconds",
           "realtimeMarkerField": "predictedTime",
+          "unmarkedIsScheduled": true,
           "cancelledField": "status"
         }
       }
