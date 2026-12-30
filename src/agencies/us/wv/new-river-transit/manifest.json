@@ -113,6 +113,18 @@
     "lineIds": ["4685", "4618", "4683", "4684", "4682", "8029"],
     "closureNames": ["New River Transit"],
     "datedSentencesTimezone": "America/New_York",
+    "statedClosures": [
+      {
+        "date": "2026-12-31",
+        "text": "New River Transit will be CLOSED on the following dates in observance of the New Year's holiday: - Thursday, December 31 New Year's Eve - Friday, January 1 New Year's Day No transit services will operate on these dates",
+        "url": "https://beckley.passiogo.com/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "New River Transit will be CLOSED on the following dates in observance of the New Year's holiday: - Thursday, December 31 New Year's Eve - Friday, January 1 New Year's Day No transit services will operate on these dates",
+        "url": "https://beckley.passiogo.com/"
+      }
+    ],
     "rules": [
       {
         "priority": 660,
