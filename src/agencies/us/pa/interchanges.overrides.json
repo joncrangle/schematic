@@ -2,6 +2,61 @@
   "boardingIdentityAgencyIds": ["pittsburgh-regional-transit"],
   "hubs": [
     {
+      "id": "beaver-county-transit-pittsburgh-regional-transit-westmoreland-transit-marketsquare",
+      "endpoints": [
+        {
+          "agencyId": "beaver-county-transit",
+          "stationName": "Liberty Ave + Market St",
+          "feedStopIds": ["45"]
+        },
+        {
+          "agencyId": "beaver-county-transit",
+          "stationName": "Liberty Ave + 6th St",
+          "feedStopIds": ["3405"]
+        },
+        {
+          "agencyId": "pittsburgh-regional-transit",
+          "stationName": "Market Square",
+          "stationId": "market-square"
+        },
+        {
+          "agencyId": "westmoreland-transit",
+          "stationName": "Blvd of Allies + Wood St",
+          "feedStopIds": ["41"]
+        }
+      ]
+    },
+    {
+      "id": "mmvta-pittsburgh-regional-transit-smithfieldst-05c98b95ec87",
+      "endpoints": [
+        {
+          "agencyId": "mmvta",
+          "stationName": "Smithfield St",
+          "stationId": "smithfield-street"
+        },
+        {
+          "agencyId": "pittsburgh-regional-transit",
+          "stationName": "BLVD OF ALLIES + CHERRY WAY FS",
+          "feedStopIds": ["5923"]
+        }
+      ]
+    },
+    {
+      "id": "mmvta-pittsburgh-regional-transit-smithfieldst-56f499036f7c",
+      "endpoints": [
+        {
+          "agencyId": "mmvta",
+          "stationName": "Smithfield St",
+          "stationId": "smithfield-street"
+        },
+        {
+          "agencyId": "pittsburgh-regional-transit",
+          "stationName": "SMITHFIELD ST + THIRD AVE",
+          "feedStopIds": ["4839"]
+        }
+      ]
+    },
+    {
       "id": "mmvta-pittsburgh-regional-transit-square",
       "endpoints": [
         {
