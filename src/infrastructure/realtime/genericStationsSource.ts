@@ -2573,11 +2573,24 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
         );
         const unreadStops = new Set(stations.filter(isUnread).flatMap(cardStopIds));
         const readAt = now();
+        // Passio's boards can leave out a bus still waiting to start its trip.
+        const starts = new Set(
+          stopBoard?.kind === "passio_boards"
+            ? calls
+                .filter(({ first }) => first)
+                .map(({ tripId, stopId }) => `${tripId}\u0000${stopId}`)
+            : [],
+        );
         for (const call of unlistedCalls([...byStop.values()].flat(), calls, readAt)) {
           if (withdrawn.has(call.tripId) || withdrawn.has(`${call.tripId}\u0000${call.stopId}`))
             continue;
           // A stop that was read would still list a late bus.
-          if (call.predictedTime <= readAt && !unreadStops.has(call.stopId)) continue;
+          if (
+            call.predictedTime <= readAt &&
+            !unreadStops.has(call.stopId) &&
+            !starts.has(`${call.tripId}\u0000${call.stopId}`)
+          )
+            continue;
           if (keepPrediction(call.routeId) && !opts.isClosedDayCall?.(call))
             byStop.set(call.stopId, [...(byStop.get(call.stopId) ?? []), call]);
         }

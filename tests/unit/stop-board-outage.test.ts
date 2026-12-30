@@ -25,6 +25,7 @@ function hub(
   settings: object,
   answer: (signal?: AbortSignal | null) => Promise<Response>,
   names = ["Hub"],
+  startsHere = false,
 ) {
   const { stationIndex, sequences } = makeStationSchematic(names, "7");
   const stopId = "platform-hub";
@@ -34,7 +35,7 @@ function hub(
     stopId,
     stopSequence: 3,
     time: START + minutes * MINUTE,
-    first: false,
+    first: startsHere,
     boardable: true,
   }));
   const source = createGenericStationsSource({
@@ -186,6 +187,15 @@ it("lists the timetable where a vendor's board answers but is empty", async () =
   expect(await board()).toEqual({ times: ["~8", "~12", "~40"], isStale: false });
 });
 
+it("keeps a trip that starts at a Passio stop listed past its time, as a waiting bus may be left out", async () => {
+  const passio = { kind: "passio_boards", userId: "1", untrackedTrips: "timetable" };
+  const empty = () => Promise.resolve(Response.json({ ETAs: { "platform-hub": [] } }));
+  const timesWhere = async (startsHere: boolean) =>
+    (await hub(passio, empty, ["Hub"], startsHere)()).times;
+  expect(await timesWhere(true)).toEqual(["~-5", "~8", "~12"]);
+  expect(await timesWhere(false)).toEqual(["~8", "~12", "~40"]);
+});
+
 it("lets a late bus stand for its own trip, not the one behind it", () => {
   const call = (tripId: string, minutes: number): ScheduledCall => ({
     tripId,
@@ -199,9 +209,30 @@ it("lets a late bus stand for its own trip, not the one behind it", () => {
   const late = { ...timetabledCallRow(call("late", 13)), isRealtime: true };
   const calls = [call("late", 2), call("next", 14)];
   expect(unlistedCalls([late], calls, START).map(({ tripId }) => tripId)).toEqual(["next"]);
+  // A delayed row's time is when it was read, already past, and says nothing of the trip behind it.
+  const delayed = { ...late, predictedTime: START - 1, isDelayed: true as const };
+  expect(unlistedCalls([delayed], calls, START).map(({ tripId }) => tripId)).toEqual(["next"]);
   // A bus known to be no published trip hides neither.
   const extra = { ...late, tripId: "extra", isOnwardTripUnknown: true };
   expect(unlistedCalls([extra], calls, START)).toHaveLength(2);
+});
+
+it("keeps a loop's departures when a live row is the arrival that ends a trip", () => {
+  const call = (tripId: string, minutes: number, stopSequence: number): ScheduledCall => ({
+    tripId,
+    routeId: "7",
+    stopId: "P",
+    stopSequence,
+    time: START + minutes * MINUTE,
+    first: stopSequence === 1,
+    boardable: stopSequence === 1,
+  });
+  const calls = [call("lap", 5, 1), call("lap", 25, 9), call("next", 30, 1)];
+  const ending = { ...timetabledCallRow(calls[1]!), isRealtime: true };
+  expect(unlistedCalls([ending], calls, START).map(({ tripId }) => tripId)).toEqual([
+    "lap",
+    "next",
+  ]);
 });
 
 it("stops waiting for a stalled board at the feed's own limit", async () => {

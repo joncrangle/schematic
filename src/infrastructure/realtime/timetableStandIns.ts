@@ -111,7 +111,7 @@ export function unlistedCalls(
 ): (ArrivalPrediction & { readonly stopId: string })[] {
   const free = new Set(calls.filter(({ boardable }) => boardable));
   const byPlace = new Map<string, ScheduledCall[]>();
-  for (const call of free) {
+  for (const call of calls) {
     const place = byPlace.get(placeOf(call));
     if (place) place.push(call);
     else byPlace.set(placeOf(call), [call]);
@@ -126,11 +126,22 @@ export function unlistedCalls(
       .sort((a, b) => gap(a) - gap(b));
     return nearest !== undefined && free.delete(nearest);
   };
+  // The end of a trip is no departure, so it hides neither the trip's own start nor the next trip.
+  const endsTrip = (row: ArrivalPrediction, tripId: string) =>
+    row.stopSequence > 0 &&
+    byPlace
+      .get(placeOf(row))
+      ?.some(
+        (call) =>
+          !call.boardable && call.tripId === tripId && call.stopSequence === row.stopSequence,
+      ) === true;
   // A bus that names its trip takes that call first, however late it runs.
-  const unnamed = live.filter(
-    (row) =>
-      row.predictedTime > now && !claim(row, TIMETABLE_HORIZON_MS, row.staticTripId ?? row.tripId),
-  );
+  const unnamed = live.filter((row) => {
+    const tripId = row.staticTripId ?? row.tripId;
+    // A delayed row's time is only when it was read, so it stands for its own trip alone.
+    if (!row.isDelayed && row.predictedTime <= now) return false;
+    return !endsTrip(row, tripId) && !claim(row, TIMETABLE_HORIZON_MS, tripId) && !row.isDelayed;
+  });
   // A bus that no published trip explains stands for none of them.
   for (const row of unnamed) if (!row.isOnwardTripUnknown) claim(row, SAME_BUS_MS);
   return [...free]
