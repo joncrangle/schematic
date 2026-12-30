@@ -211,12 +211,14 @@
         "kind": "trip_updates",
         "url": "https://truetime.rideprt.org/gtfsrt-bus/trips",
         "format": "protobuf",
+        "untrackedTrips": "timetable",
         "pollIntervalSeconds": 30
       },
       {
         "kind": "trip_updates",
         "url": "https://truetime.rideprt.org/gtfsrt-train/trips",
         "format": "protobuf",
+        "untrackedTrips": "timetable",
         "pollIntervalSeconds": 30,
         "stopIdOverrides": {
           "5": "99999",
