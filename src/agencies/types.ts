@@ -342,6 +342,8 @@ export const RealtimeFeedKindSchema = Schema.Union([
   Schema.Literal("opentripplanner"),
   Schema.Literal("samsara_boards"),
   Schema.Literal("cityway"),
+  /** BusWhere rider JSON, one document a route. */
+  Schema.Literal("buswhere"),
   /** Peak Transit rider JSON, for an operator that publishes no GTFS-Realtime export. */
   Schema.Literal("peak_transit"),
   /** Cadavl SWIV rider JSON: one vehicle document and per-stop boards. */
@@ -1870,6 +1872,25 @@ export const RealtimeFeedConfigSchema = Schema.Union([
         NonBlankStringSchema,
         Schema.Record(NonBlankStringSchema, Schema.Literals([0, 1])),
       ),
+    ),
+  }),
+  Schema.Struct({
+    ...realtimeFeedCommonFields,
+    ...unsupportedAcceptField,
+    ...boardTimetableFields,
+    kind: Schema.Literal("buswhere"),
+    format: Schema.Literal("json"),
+    /** One entry a BusWhere route page; variants of a static route repeat its ID. */
+    routes: Schema.Array(
+      Schema.Struct({
+        routeId: NonBlankStringSchema,
+        slug: NonBlankStringSchema,
+        /** BusWhere stop ID to its static stop and where BusWhere places it. */
+        stops: Schema.Record(
+          NonBlankStringSchema,
+          Schema.Struct({ stopId: NonBlankStringSchema, lat: Schema.Finite, lon: Schema.Finite }),
+        ),
+      }),
     ),
   }),
   Schema.Struct({
