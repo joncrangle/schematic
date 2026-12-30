@@ -880,6 +880,8 @@
     "id:8556": "kroc-center",
     "id:8513": "28th-division",
     "id:8555": "28th-division",
+    "id:7097": "28th-division",
+    "id:7253": "28th-division",
     "id:8514": "36th-street",
     "id:8554": "36th-street",
     "id:8515": "44th-street",
@@ -960,11 +962,11 @@
       "id": "28th-division",
       "schematicId": "28th-division",
       "name": "28th Street",
-      "lat": 42.9126281738,
-      "lon": -85.6661193178,
+      "lat": 42.9129142761,
+      "lon": -85.665207,
       "lines": ["28", "90"],
-      "platformIds": ["8513", "8555"],
-      "departureRouteIds": ["90"]
+      "platformIds": ["7097", "7253", "8513", "8555"],
+      "departureRouteIds": ["101", "28", "90"]
     },
     {
       "id": "28th-eastern",

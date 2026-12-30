@@ -1310,6 +1310,7 @@
     "Gordon at Clairfields southbound": "gordon-clairfields",
     "Gordon at Clairfields northbound": "gordon-clairfields",
     "Clair at Gosling westbound": "clair-gosling",
+    "id:1633": "clair-gosling",
     "Stone at Victoria eastbound": "stone-victoria",
     "Stone at Victoria westbound": "stone-victoria",
     "Frederick at Waterford westbound": "frederick-waterford",
@@ -1323,11 +1324,11 @@
       "id": "6058",
       "schematicId": "clair-gosling",
       "name": "Clair / Gosling",
-      "lat": 43.499197,
-      "lon": -80.190701,
+      "lat": 43.49932,
+      "lon": -80.191614,
       "lines": ["99"],
-      "platformIds": ["6058"],
-      "departureRouteIds": ["16", "19", "99"]
+      "platformIds": ["1633", "6058"],
+      "departureRouteIds": ["16", "19", "99", "99Lite"]
     },
     {
       "id": "156",

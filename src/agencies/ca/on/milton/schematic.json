@@ -683,7 +683,9 @@
     "id:MI2078": "milton-crossroads",
     "id:MI4014": "steeles-at-trafalgar",
     "id:MI2390": "louis-st-laurent-at-regional-road-25",
-    "id:MI2394": "louis-st-laurent-at-regional-road-25"
+    "id:MI2394": "louis-st-laurent-at-regional-road-25",
+    "id:MI2169": "milton-go",
+    "id:MI2540": "milton-go"
   },
   "departureStopAliases": {
     "id:MI2306": "drew-centre-at-thompson"
@@ -817,7 +819,7 @@
       "lat": 43.52423,
       "lon": -79.86618,
       "lines": ["1", "2", "21", "3", "6", "7", "9"],
-      "platformIds": ["MI2123", "MI2203", "MI2351"],
+      "platformIds": ["MI2123", "MI2169", "MI2203", "MI2351", "MI2540"],
       "departureRouteIds": ["1", "2", "21", "3", "4", "5", "6", "7", "8", "9A", "9B"]
     },
     {
