@@ -395,7 +395,7 @@ export async function refreshScheduleAssets(
       }
       // Recorded before a pending feed is set aside: the live feed may switch first.
       try {
-        await recordRouteIds(options.root, config.id, buffers, config, now);
+        await recordRouteIds(options.root, provider, buffers, config, now);
       } catch (error) {
         return holdBack(config.id, `route IDs: ${reason(error)}`);
       }
