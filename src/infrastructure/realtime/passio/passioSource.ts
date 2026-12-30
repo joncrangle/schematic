@@ -58,6 +58,11 @@ const CURRENT_ROW_MS = 3 * 60_000;
 const SILENT_BUS_LIMIT_MS = 15 * 60_000;
 /** A bus this close is listed as it is, however early: it may be at the stop. */
 const DUE_MS = 90_000;
+/**
+ * A bus ahead of its trip by more than this names the wrong trip, not one it is waiting to start.
+ * Listed at that trip's time, it would leave the board while it is near the stop.
+ */
+const WRONG_TRIP_MS = 60 * 60_000;
 /** A row's two times differ by less than this through rounding, ranges and a cached read. */
 const COUNTDOWN_GAP_MS = 5 * 60_000;
 const identity = Schema.Union([Schema.String, Schema.Number]);
@@ -140,7 +145,8 @@ async function withoutEarlyEstimates(
     // A loop can call twice at one stop.
     const gap = (time: number) => Math.abs(time - row.predictedTime);
     const [scheduled] = [...(times.get(keyOf(row)) ?? [])].sort((a, b) => gap(a) - gap(b));
-    return scheduled !== undefined && scheduled - row.predictedTime > maxEarlyMinutes * 60_000
+    const early = scheduled === undefined ? 0 : scheduled - row.predictedTime;
+    return scheduled !== undefined && early > maxEarlyMinutes * 60_000 && early <= WRONG_TRIP_MS
       ? { ...row, ...SCHEDULED_ROW, predictedTime: scheduled }
       : row;
   });
