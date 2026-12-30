@@ -11,10 +11,13 @@ import {
   inferVehicleDirectionFromTopology,
 } from "~/domain/surface/topologyDirection";
 import type { RouteTopology } from "~/domain/surface/topologySource";
+import type { ScheduledStopLookup } from "~/domain/surface/scheduledStopTimes";
 import type { ArrivalPrediction, LiveVehiclePosition } from "~/domain/surface/types";
+import { listedDepartures } from "../timetableStandIns";
 import { readVendorDocument, type VendorOptions } from "../vendorDocument";
 
 type Feed = Extract<RealtimeFeedConfig, { kind: "peak_transit" }>;
+type Options = VendorOptions & { readonly getScheduledStopTimes?: ScheduledStopLookup };
 
 /**
  * Peak's estimates keep advancing for a route whose buses have stopped reporting. A parked bus
@@ -150,7 +153,7 @@ export function decodePeakArrivals(
 
 export async function fetchPeakTransit(
   feed: Feed,
-  options: VendorOptions & RealtimeFetchOptions,
+  options: Options & RealtimeFetchOptions,
   topology: readonly RouteTopology[] = [],
 ): Promise<{
   arrivals: ArrivalPrediction[];
@@ -174,21 +177,28 @@ export async function fetchPeakTransit(
   ]);
   const tracked = new Set(vehicles?.map((vehicle) => vehicle.routeId));
   const decoded = decodePeakArrivals(feed, { etas, routes }, tracked, now);
+  const wantedArrivals = decoded.arrivals.filter(
+    (arrival) =>
+      wanted(arrival.routeId) &&
+      (!options.stopIds?.size || options.stopIds.has(arrival.stopId)) &&
+      (!options.stopIdsByRoute?.get(arrival.routeId)?.size ||
+        options.stopIdsByRoute.get(arrival.routeId)!.has(arrival.stopId)),
+  );
+  const listed = await listedDepartures(
+    feed,
+    options.getScheduledStopTimes?.callsAt,
+    wantedArrivals,
+    now,
+  );
   return {
-    arrivals: decoded.arrivals.filter(
-      (arrival) =>
-        wanted(arrival.routeId) &&
-        (!options.stopIds?.size || options.stopIds.has(arrival.stopId)) &&
-        (!options.stopIdsByRoute?.get(arrival.routeId)?.size ||
-          options.stopIdsByRoute.get(arrival.routeId)!.has(arrival.stopId)),
-    ),
+    arrivals: [...listed.arrivals],
     vehicles: (vehicles ?? []).filter((vehicle) => wanted(vehicle.routeId)),
-    partial: decoded.partial || !vehicles,
+    partial: decoded.partial || listed.partial || !vehicles,
   };
 }
 
 export function createPeakTransitRealtimeSource(
-  options: VendorOptions & { readonly agencyId: string; readonly feed: Feed },
+  options: Options & { readonly agencyId: string; readonly feed: Feed },
 ): RealtimeSource {
   return {
     fetchRealtime: (topology, filter) =>

@@ -64,6 +64,7 @@
     "feeds": [
       {
         "kind": "cadavl_swiv",
+        "liveWithinMinutes": 90,
         "url": "https://swiv.wrta.cadavl.com/SWIV/WRTA/proxy/restWS",
         "format": "json",
         "timeZone": "America/New_York",
