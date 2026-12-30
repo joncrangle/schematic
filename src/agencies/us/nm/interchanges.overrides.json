@@ -76,6 +76,99 @@
           ]
         }
       ]
+    },
+    {
+      "id": "ncrtd-nmdot-park-and-ride-downtownsantafe-2ce32f1b6c7f",
+      "endpoints": [
+        {
+          "agencyId": "ncrtd",
+          "stationName": "Downtown Santa Fe",
+          "stationId": "sf-downtown",
+          "feedStopIds": ["306", "459", "460", "461", "999"]
+        },
+        {
+          "agencyId": "nmdot-park-and-ride",
+          "stationName": "Santa Fe Depot",
+          "stationId": "santa-fe-depot"
+        }
+      ],
+      "badgeOffsets": {
+        "ncrtd": {
+          "dx": 0,
+          "dy": -36
+        },
+        "nmdot-park-and-ride": {
+          "dx": 0,
+          "dy": 28
+        }
+      }
+    },
+    {
+      "id": "ncrtd-nmdot-park-and-ride-downtownsantafe-4a87c69f6f88",
+      "endpoints": [
+        {
+          "agencyId": "ncrtd",
+          "stationName": "Downtown Santa Fe",
+          "stationId": "sf-downtown"
+        },
+        {
+          "agencyId": "nmdot-park-and-ride",
+          "stationName": "Sandoval and Water",
+          "feedStopIds": ["TL-316", "TL-317"]
+        },
+        {
+          "agencyId": "santa-fe-trails",
+          "stationName": "Downtown Transit Center",
+          "stationId": "downtown-transit-center",
+          "feedStopIds": ["192619", "192696", "192757", "192758"]
+        }
+      ]
+    },
+    {
+      "id": "ncrtd-nmdot-park-and-ride-santa-fe-trails-sandovalalameda",
+      "endpoints": [
+        {
+          "agencyId": "ncrtd",
+          "stationName": "Downtown Santa Fe",
+          "stationId": "sf-downtown"
+        },
+        {
+          "agencyId": "nmdot-park-and-ride",
+          "stationName": "Sandoval and Alameda",
+          "feedStopIds": ["TL-314", "TL-315"]
+        },
+        {
+          "agencyId": "santa-fe-trails",
+          "stationName": "Sandoval @ Alameda OB",
+          "feedStopIds": ["192754"]
+        }
+      ]
+    },
+    {
+      "id": "ncrtd-nmdot-park-and-ride-santa-fe-trails-santafeplace",
+      "endpoints": [
+        {
+          "agencyId": "ncrtd",
+          "stationName": "Santa Fe Place Mall",
+          "feedStopIds": ["158"]
+        },
+        {
+          "agencyId": "nmdot-park-and-ride",
+          "stationName": "Santa Fe Place",
+          "stationId": "santa-fe-place"
+        },
+        {
+          "agencyId": "santa-fe-trails",
+          "stationName": "Santa Fe Place",
+          "stationId": "santa-fe-place"
+        }
+      ],
+      "badgeOffsets": {
+        "santa-fe-trails": {
+          "dx": -50,
+          "dy": -54
+        }
+      }
     }
   ],
   "exclusions": []
