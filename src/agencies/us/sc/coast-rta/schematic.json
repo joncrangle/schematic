@@ -887,7 +887,8 @@
     "id:TL-917": "hgtc-georgetown",
     "id:TL-940": "andrews",
     "id:TL-941": "andrews",
-    "id:TL-939": "andrews"
+    "id:TL-939": "andrews",
+    "id:TL-285": "andrews"
   },
   "stationIndex": [
     {
@@ -904,11 +905,11 @@
       "id": "andrews",
       "schematicId": "andrews",
       "name": "Andrews",
-      "lat": 33.4493671,
-      "lon": -79.55420248,
+      "lat": 33.454036,
+      "lon": -79.561268,
       "lines": ["TL-153", "TL-79"],
-      "platformIds": ["TL-939", "TL-940", "TL-941"],
-      "departureRouteIds": ["TL-155", "TL-79"]
+      "platformIds": ["TL-285", "TL-939", "TL-940", "TL-941"],
+      "departureRouteIds": ["TL-155", "TL-157", "TL-162", "TL-163", "TL-79"]
     },
     {
       "id": "barefoot",

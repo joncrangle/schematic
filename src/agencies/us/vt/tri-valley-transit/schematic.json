@@ -929,6 +929,7 @@
     "id:4260932": "barre",
     "id:4260934": "berlin-mall",
     "id:4260936": "berlin-mall",
+    "id:4260935": "berlin-mall",
     "id:4261041": "northfield",
     "id:4260856": "norwich-university",
     "id:4261854": "waitsfield",
@@ -1159,8 +1160,8 @@
       "lat": 44.21143,
       "lon": -72.57295,
       "lines": ["77815", "77816", "77825"],
-      "platformIds": ["4260934", "4260936", "806518"],
-      "departureRouteIds": ["77815", "77816"]
+      "platformIds": ["4260934", "4260935", "4260936", "806518"],
+      "departureRouteIds": ["77815", "77816", "77825"]
     },
     {
       "id": "770767",

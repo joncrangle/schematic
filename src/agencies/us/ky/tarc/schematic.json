@@ -648,6 +648,8 @@
     "id:13795": "eastern-parkway-at-preston",
     "id:14480": "eastern-parkway-at-poplar-level",
     "id:13840": "eastern-parkway-at-poplar-level",
+    "id:14525": "eastern-parkway-at-poplar-level",
+    "id:27125": "eastern-parkway-at-poplar-level",
     "id:19710": "bardstown-at-eastern-parkway",
     "id:17635": "bardstown-at-eastern-parkway",
     "id:19415": "bashford-manor",
@@ -804,8 +806,8 @@
       "lat": 38.223831,
       "lon": -85.730177,
       "lines": ["20", "5"],
-      "platformIds": ["13840", "14480"],
-      "departureRouteIds": ["20"]
+      "platformIds": ["13840", "14480", "14525", "27125"],
+      "departureRouteIds": ["20", "5"]
     },
     {
       "id": "eastern-parkway-at-preston",

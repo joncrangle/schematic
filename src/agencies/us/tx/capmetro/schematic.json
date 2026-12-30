@@ -1082,6 +1082,8 @@
     "id:5868": "republic-square",
     "id:5867": "republic-square",
     "id:2112": "republic-square",
+    "id:2613": "republic-square",
+    "id:2643": "republic-square",
     "id:2767": "auditorium-shores",
     "id:2763": "auditorium-shores",
     "id:4039": "oltorf",
@@ -1130,6 +1132,8 @@
     "id:5779": "riverside",
     "id:4288": "riverside",
     "id:6428": "riverside",
+    "id:1005": "riverside",
+    "id:6442": "riverside",
     "id:1027": "oltorf-east",
     "id:1356": "oltorf-east",
     "id:1222": "dove-springs",
@@ -1467,11 +1471,11 @@
       "id": "riverside",
       "schematicId": "riverside",
       "name": "Pleasant Valley & Riverside",
-      "lat": 30.235239,
-      "lon": -97.721945,
+      "lat": 30.233867,
+      "lon": -97.72376,
       "lines": ["20", "300", "800"],
-      "platformIds": ["4288", "5779", "6428"],
-      "departureRouteIds": ["228", "300", "483", "490", "800"]
+      "platformIds": ["1005", "4288", "5779", "6428", "6442"],
+      "departureRouteIds": ["20", "228", "300", "483", "490", "800"]
     },
     {
       "id": "republic-square",
@@ -1480,8 +1484,25 @@
       "lat": 30.268054,
       "lon": -97.74679,
       "lines": ["20", "801", "803", "837"],
-      "platformIds": ["2112", "5867", "5868"],
-      "departureRouteIds": ["1", "3", "4", "454", "484", "5", "801", "803", "837"]
+      "platformIds": ["2112", "2613", "2643", "5867", "5868"],
+      "departureRouteIds": [
+        "1",
+        "10",
+        "2",
+        "20",
+        "3",
+        "30",
+        "4",
+        "454",
+        "483",
+        "484",
+        "486",
+        "5",
+        "7",
+        "801",
+        "803",
+        "837"
+      ]
     },
     {
       "id": "rosedale",

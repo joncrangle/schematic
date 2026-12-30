@@ -405,6 +405,7 @@
     "id:23400": "downtown-sacramento",
     "id:23387": "downtown-sacramento",
     "id:23473": "west-sacramento-tc",
+    "id:23472": "west-sacramento-tc",
     "id:23421": "ikea-court",
     "id:23566": "ikea-court",
     "id:23592": "southport",
@@ -593,11 +594,11 @@
       "id": "23473",
       "schematicId": "west-sacramento-tc",
       "name": "West Sacramento Transit Center",
-      "lat": 38.5809329796394,
-      "lon": -121.522479595094,
+      "lat": 38.581496243566,
+      "lon": -121.522534580382,
       "lines": ["37", "40", "42A", "42B"],
-      "platformIds": ["23473"],
-      "departureRouteIds": ["240", "37", "40", "41", "42A"]
+      "platformIds": ["23472", "23473"],
+      "departureRouteIds": ["240", "37", "40", "41", "42A", "42B"]
     },
     {
       "id": "23302",
