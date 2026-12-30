@@ -3139,15 +3139,24 @@ export function createLiveAlertEvaluatorService(
                                 // claim lease bounds recovery and retry. The push
                                 // service and SQL store cannot share a transaction.
                                 settled = true;
-                                yield* mutation.completeDeliveryClaim(claim, delivery);
-                                if (others.length > 0) {
+                                const untilSaved = new Set([delivery, ...others]);
+                                yield* Effect.gen(function* () {
+                                  yield* mutation.completeDeliveryClaim(claim, delivery);
+                                  untilSaved.delete(delivery);
+                                  if (others.length === 0) return;
                                   // Saved now, or a later read finds them untold and says
                                   // this again. The outcome leaves a query reserved for it.
                                   const kept = mutation.keepDeliveryWrite?.();
                                   yield* (kept ?? repository)
                                     .recordDeliveries(others, now)
                                     .pipe(Effect.ensuring(Effect.sync(() => kept?.release())));
-                                }
+                                }).pipe(
+                                  // Tried again with the bookkeeping, or a route the push named
+                                  // would never get its all-clear.
+                                  Effect.tapError(() =>
+                                    Effect.sync(() => untilSaved.forEach(saveLater)),
+                                  ),
+                                );
                               } else if (
                                 isTitleIncidentKey(incidentKey) &&
                                 result.retryAfterAt === undefined
