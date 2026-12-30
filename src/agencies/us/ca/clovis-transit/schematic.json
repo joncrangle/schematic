@@ -168,7 +168,7 @@
           "y": 470
         },
         {
-          "x": 1180,
+          "x": 1110,
           "y": 470
         },
         {
@@ -176,7 +176,7 @@
           "y": 400
         },
         {
-          "x": 1180,
+          "x": 1110,
           "y": 470
         },
         {
@@ -457,10 +457,22 @@
       "name": "Temperance & Herndon",
       "x": 1180,
       "y": 470,
-      "lines": ["7892", "7889"],
+      "lines": ["7889"],
       "label": {
         "x": 1205,
         "y": 470,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "clovis-community-medical-center",
+      "name": "Clovis Community Medical Center",
+      "x": 1180,
+      "y": 400,
+      "lines": ["7892", "7889"],
+      "label": {
+        "x": 1205,
+        "y": 405,
         "anchor": "start"
       }
     },
@@ -533,8 +545,18 @@
       "clovis-ashlan",
       "peach-dakota"
     ],
-    "7892": ["clovis-commons", "clovis-herndon", "sunnyside-herndon", "temperance-herndon"],
-    "7889": ["temperance-shaw", "temperance-barstow", "temperance-herndon"],
+    "7892": [
+      "clovis-commons",
+      "clovis-herndon",
+      "sunnyside-herndon",
+      "clovis-community-medical-center"
+    ],
+    "7889": [
+      "temperance-shaw",
+      "temperance-barstow",
+      "temperance-herndon",
+      "clovis-community-medical-center"
+    ],
     "7890": ["landmark-square", "sunnyside-herndon", "sunnyside-shaw"],
     "7891": ["landmark-square", "temperance-barstow", "willow-shaw"]
   },
@@ -568,7 +590,8 @@
     "id:211428": "temperance-shaw",
     "id:196486": "clovis-ashlan",
     "id:196465": "clovis-ashlan",
-    "id:148381": "clovis-east-high-school"
+    "id:148381": "clovis-east-high-school",
+    "id:148373": "clovis-community-medical-center"
   },
   "badges": [
     {
@@ -793,7 +816,7 @@
       "name": "Temperance & Herndon",
       "lat": 36.83624832,
       "lon": -119.6638111,
-      "lines": ["7889", "7892"],
+      "lines": ["7889"],
       "platformIds": ["148374"],
       "departureRouteIds": ["7889"]
     },
@@ -826,6 +849,16 @@
       "lines": ["7864", "7887", "7891"],
       "platformIds": ["148265", "196446", "196516"],
       "departureRouteIds": ["7864", "7887", "7891"]
+    },
+    {
+      "id": "148373",
+      "schematicId": "clovis-community-medical-center",
+      "name": "Clovis Community Medical Center",
+      "lat": 36.83987219,
+      "lon": -119.6638355,
+      "lines": ["7889", "7892"],
+      "platformIds": ["148373"],
+      "departureRouteIds": ["7889", "7892"]
     }
   ]
 }

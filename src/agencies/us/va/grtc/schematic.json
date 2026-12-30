@@ -159,11 +159,15 @@
         },
         {
           "x": 940,
-          "y": 640
+          "y": 600
         },
         {
-          "x": 780,
-          "y": 800
+          "x": 820,
+          "y": 720
+        },
+        {
+          "x": 540,
+          "y": 720
         },
         {
           "x": 460,
@@ -476,11 +480,23 @@
       "name": "Southside Plaza",
       "x": 700,
       "y": 800,
-      "lines": ["1A", "2B"],
+      "lines": ["1A"],
       "label": {
         "x": 724,
         "y": 812,
         "anchor": "start"
+      }
+    },
+    {
+      "id": "forest-hill-westover-hills",
+      "name": "Forest Hill & Westover Hills",
+      "x": 680,
+      "y": 720,
+      "lines": ["2B"],
+      "label": {
+        "x": 680,
+        "y": 694,
+        "anchor": "middle"
       }
     },
     {
@@ -588,8 +604,8 @@
     {
       "line": "2B",
       "num": "2B",
-      "x": 500,
-      "y": 766,
+      "x": 580,
+      "y": 750,
       "color": "#008578",
       "textColor": "#FFFFFF"
     },
@@ -624,7 +640,7 @@
     "5": ["carytown", "downtown-transfer-station", "whitcomb-court"],
     "7A": ["downtown-transfer-station", "eastgate", "richmond-airport"],
     "1A": ["downtown-transfer-station", "southside-plaza", "chesterfield-walmart"],
-    "2B": ["downtown-transfer-station", "southside-plaza", "chippenham-hospital"],
+    "2B": ["downtown-transfer-station", "forest-hill-westover-hills", "chippenham-hospital"],
     "3B": ["highland-park", "brightpoint"]
   },
   "stationAliases": {
@@ -685,7 +701,9 @@
     "id:3795": "chesterfield-walmart",
     "id:1951": "chippenham-hospital",
     "id:1193": "highland-park",
-    "id:3728": "brightpoint"
+    "id:3728": "brightpoint",
+    "id:1910": "forest-hill-westover-hills",
+    "id:1614": "forest-hill-westover-hills"
   },
   "viewport": {
     "bounds": {
@@ -954,7 +972,7 @@
       "name": "Southside Plaza",
       "lat": 37.503387,
       "lon": -77.47588,
-      "lines": ["1A", "2B"],
+      "lines": ["1A"],
       "platformIds": ["2883", "2972", "3386"],
       "departureRouteIds": ["1A", "1B", "1C", "20", "2C", "86", "87"]
     },
@@ -1017,6 +1035,16 @@
       "lines": ["19", "BRT"],
       "platformIds": ["3025", "3081", "3465"],
       "departureRouteIds": ["19", "76", "BRT"]
+    },
+    {
+      "id": "forest-hill-westover-hills",
+      "schematicId": "forest-hill-westover-hills",
+      "name": "Forest Hill & Westover Hills",
+      "lat": 37.52081,
+      "lon": -77.487928,
+      "lines": ["2B"],
+      "platformIds": ["1614", "1910"],
+      "departureRouteIds": ["2A", "2B"]
     }
   ]
 }
