@@ -2632,7 +2632,9 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
                 .map(({ tripId, stopId }) => `${tripId}\u0000${stopId}`)
             : [],
         );
-        for (const call of unlistedCalls([...byStop.values()].flat(), calls, readAt)) {
+        for (const call of unlistedCalls([...byStop.values()].flat(), calls, readAt, {
+          mislabelsLaps: stopBoard?.kind === "passio_boards",
+        })) {
           if (withdrawn.has(call.tripId) || withdrawn.has(`${call.tripId}\u0000${call.stopId}`))
             continue;
           // A stop that was read would still list a late bus.

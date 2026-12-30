@@ -6,6 +6,8 @@ import { LATE_MS } from "./untrackedTrips";
 
 /** A live estimate and a call of its stop and route this close are one bus. */
 export const SAME_BUS_MS = 10 * 60_000;
+/** A row later than this after the call it names is more likely signed for another lap than late. */
+const OTHER_LAP_MS = 20 * 60_000;
 /** A call this long after a bus's estimate, at most, can stand for that bus. */
 const STAND_IN_MS = 30 * 60_000;
 const NEXT_CALLS = 3;
@@ -103,11 +105,15 @@ export function withTimetableStandIns(
 /**
  * The timetable's calls that no live row stands for. A bus may be running late unseen, so a call
  * outlasts its time.
+ *
+ * With `mislabelsLaps`, a live row can name another lap of its bus's loop, so a call at its own time
+ * comes before a named one further away.
  */
 export function unlistedCalls(
   live: readonly ArrivalPrediction[],
   calls: readonly ScheduledCall[],
   now: number,
+  { mislabelsLaps = false }: { readonly mislabelsLaps?: boolean } = {},
 ): (ArrivalPrediction & { readonly stopId: string })[] {
   const free = new Set(calls.filter(({ boardable }) => boardable));
   const byPlace = new Map<string, ScheduledCall[]>();
@@ -116,12 +122,14 @@ export function unlistedCalls(
     if (place) place.push(call);
     else byPlace.set(placeOf(call), [call]);
   }
-  const claim = (row: ArrivalPrediction, reach: number, tripId?: string) => {
+  const claim = (row: ArrivalPrediction, reach: number, tripId?: string, early = reach) => {
     const gap = (call: ScheduledCall) => Math.abs(call.time - row.predictedTime);
     const [nearest] = (byPlace.get(placeOf(row)) ?? [])
       .filter(
         (call) =>
-          free.has(call) && (tripId === undefined || call.tripId === tripId) && gap(call) <= reach,
+          free.has(call) &&
+          (tripId === undefined || call.tripId === tripId) &&
+          gap(call) <= (call.time > row.predictedTime ? early : reach),
       )
       .sort((a, b) => gap(a) - gap(b));
     return nearest !== undefined && free.delete(nearest);
@@ -140,10 +148,16 @@ export function unlistedCalls(
     const tripId = row.staticTripId ?? row.tripId;
     // A delayed row's time is only when it was read, so it stands for its own trip alone.
     if (!row.isDelayed && row.predictedTime <= now) return false;
-    return !endsTrip(row, tripId) && !claim(row, TIMETABLE_HORIZON_MS, tripId) && !row.isDelayed;
+    const [reach, early] =
+      mislabelsLaps && !row.isDelayed
+        ? [OTHER_LAP_MS, SAME_BUS_MS]
+        : [TIMETABLE_HORIZON_MS, TIMETABLE_HORIZON_MS];
+    return !endsTrip(row, tripId) && !claim(row, reach, tripId, early) && !row.isDelayed;
   });
   // A bus that no published trip explains stands for none of them.
-  for (const row of unnamed) if (!row.isOnwardTripUnknown) claim(row, SAME_BUS_MS);
+  const late = unnamed.filter((row) => row.isOnwardTripUnknown || !claim(row, SAME_BUS_MS));
+  if (mislabelsLaps)
+    for (const row of late) claim(row, TIMETABLE_HORIZON_MS, row.staticTripId ?? row.tripId);
   return [...free]
     .filter(({ time }) => time > now - LATE_MS && time <= now + TIMETABLE_HORIZON_MS)
     .map((call) => ({

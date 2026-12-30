@@ -217,6 +217,29 @@ it("lets a late bus stand for its own trip, not the one behind it", () => {
   expect(unlistedCalls([extra], calls, START)).toHaveLength(2);
 });
 
+it("lets a bus signed for another lap stand for the lap it is running", () => {
+  const call = (tripId: string, minutes: number): ScheduledCall => ({
+    ...{ tripId, routeId: "7", stopId: "P", stopSequence: 3, first: false, boardable: true },
+    time: START + minutes * MINUTE,
+  });
+  const bus = (tripId: string, minutes: number) => ({
+    ...timetabledCallRow(call(tripId, minutes)),
+    isRealtime: true,
+  });
+  const listed = (row: ReturnType<typeof bus>, calls: ScheduledCall[], mislabelsLaps = true) =>
+    unlistedCalls([row], calls, START, { mislabelsLaps }).map(({ tripId }) => tripId);
+  const laps = [call("last", -55), call("this", 5), call("next", 65)];
+  expect(listed(bus("last", 7), laps)).toEqual(["next"]);
+  expect(listed(bus("next", 7), laps)).toEqual(["next"]);
+  expect(listed(bus("last", 7), laps, false)).toEqual(["this", "next"]);
+  // A bus a little late keeps its own trip, and so does a very late one with no other call near.
+  const close = [call("last", -8), call("this", 5)];
+  expect(listed(bus("last", 6), close)).toEqual(["this"]);
+  // No bus runs so far ahead of its trip.
+  expect(listed(bus("next", 7), [call("this", 5), call("next", 23)])).toEqual(["next"]);
+  expect(listed(bus("this", 40), laps)).toEqual(["next"]);
+});
+
 it("keeps a loop's departures when a live row is the arrival that ends a trip", () => {
   const call = (tripId: string, minutes: number, stopSequence: number): ScheduledCall => ({
     tripId,

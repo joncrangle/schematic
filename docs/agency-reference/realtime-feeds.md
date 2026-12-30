@@ -700,6 +700,9 @@ can leave out a bus waiting at its first stop, so on `passio_boards` a trip's fi
 minutes past its time. A bus that left on time stays listed that long too, unless the board or its position
 shows that it has gone.
 
+Passio often signs a bus with an earlier or later lap of its trip. A row over 20 minutes after the call it
+names, or over ten before it, therefore stands for the call at its own time, where there is one within ten minutes.
+
 An agency whose alert sources all fail answers its snapshot with HTTP 200,
 `freshness: "unavailable"` and no alerts. That is never an all-clear, and an open app keeps
 the notices it already shows, marked stale.
