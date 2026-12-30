@@ -432,6 +432,8 @@
   "stationAliases": {
     "High St at Franklin Medical Center": "franklin-medical",
     "Ave A and 3rd St": "turners-falls",
+    "id:105387": "turners-falls",
+    "id:105388": "turners-falls",
     "Millers Falls Center": "millers-falls",
     "Erving Center": "erving",
     "Orange Center": "orange",
@@ -677,11 +679,11 @@
       "id": "105391",
       "schematicId": "turners-falls",
       "name": "Turners Falls",
-      "lat": 42.60799731,
-      "lon": -72.556677072,
+      "lat": 42.608234314,
+      "lon": -72.556602934,
       "lines": ["23", "24", "32"],
-      "platformIds": ["105391"],
-      "departureRouteIds": ["3674", "3677"]
+      "platformIds": ["105387", "105388", "105391"],
+      "departureRouteIds": ["3674", "3675", "3677"]
     }
   ]
 }

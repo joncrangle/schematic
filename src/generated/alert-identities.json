@@ -1470,12 +1470,12 @@
       "tripBuckets": 1
     },
     "concho-valley-transit": {
-      "sourceHash": "bb17c4804d43c518e5372d978bb39b5b3c8b2bed3bb2d8c27de3e4031bb1df30",
-      "generation": "836d5ca96ddf98bd5f8603534524053a431d736cd88eced051793f66e85e2dde",
+      "sourceHash": "b19c53615927b417044cdf396a2a6c9a437ddc48afcfda4251af29b5ab80e0c3",
+      "generation": "80b92af2754ddf144b53c80734d468dd657c7ab364a39ac03170a70aabce4060",
       "trips": {
         "0": {
-          "hash": "969b6291ccd034d2d9601daf070dd5125f8b16fe3f387a47d5e36de4f07067a9",
-          "bytes": 1696
+          "hash": "90c7b5880cfde355c0d01c792a6962d596ab0986c44fd6c6ecaa2622b89458c0",
+          "bytes": 1795
         }
       },
       "tripBuckets": 1
