@@ -514,7 +514,7 @@
       "name": "Greeley Park",
       "x": 600,
       "y": 280,
-      "lines": ["N", "1"],
+      "lines": ["1"],
       "label": {
         "x": 600,
         "y": 248,
@@ -586,7 +586,7 @@
       "name": "E Hollis St",
       "x": 880,
       "y": 600,
-      "lines": ["3", "7"],
+      "lines": ["3"],
       "label": {
         "x": 908,
         "y": 605,
@@ -706,7 +706,7 @@
       "name": "Riverside St",
       "x": 600,
       "y": 800,
-      "lines": ["S", "6", "6A"],
+      "lines": ["S", "6"],
       "label": {
         "x": 628,
         "y": 805,
@@ -775,34 +775,18 @@
     }
   ],
   "sequences": {
-    "N": [
-      "downtown",
-      "senior-center",
-      "chandler-lock",
-      "greeley-park",
-      "somerset",
-      "ncc",
-      "west-side"
-    ],
+    "N": ["downtown", "senior-center", "chandler-lock", "somerset", "ncc", "west-side"],
     "S": ["downtown", "riverside", "spit-brook", "royal-ridge", "pheasant-lane", "rivier"],
     "1": ["downtown", "senior-center", "chandler-lock", "greeley-park"],
     "2": ["downtown", "somerset", "ncc", "west-side"],
     "2A": ["downtown", "somerset", "ncc", "walmart", "west-side"],
     "3": ["downtown", "canal", "e-hollis", "arlington", "marketplace"],
-    "7": ["downtown", "senior-center", "e-hollis", "arlington", "marketplace"],
+    "7": ["downtown", "senior-center", "arlington", "marketplace"],
     "9": ["downtown", "hannaford", "pine-hill", "hollis-crossing"],
     "5": ["downtown", "arel", "fairgrounds", "harris"],
     "12": ["downtown", "arel", "fairgrounds", "harris", "ridgefield"],
     "6": ["downtown", "riverside", "spit-brook", "royal-ridge", "pheasant-lane", "rivier"],
-    "6A": [
-      "downtown",
-      "rivier",
-      "royal-ridge",
-      "pheasant-lane",
-      "spit-brook",
-      "e-dunstable",
-      "riverside"
-    ]
+    "6A": ["downtown", "rivier", "royal-ridge", "pheasant-lane", "spit-brook", "e-dunstable"]
   },
   "stationAliases": {
     "id:1500": "downtown",
@@ -1008,7 +992,7 @@
       "name": "E Hollis St",
       "lat": 42.762439,
       "lon": -71.447133,
-      "lines": ["3", "7"],
+      "lines": ["3"],
       "platformIds": ["1960"],
       "departureRouteIds": ["3"]
     },
@@ -1028,7 +1012,7 @@
       "name": "Greeley Park",
       "lat": 42.779816,
       "lon": -71.465699,
-      "lines": ["1", "N"],
+      "lines": ["1"],
       "platformIds": ["1558"],
       "departureRouteIds": ["1"]
     },
@@ -1108,7 +1092,7 @@
       "name": "Riverside St",
       "lat": 42.7492828961761,
       "lon": -71.4972878129526,
-      "lines": ["6", "6A", "S"],
+      "lines": ["6", "S"],
       "platformIds": ["1737"],
       "departureRouteIds": ["6", "S"]
     },

@@ -278,7 +278,7 @@
       "name": "Groton Square",
       "x": 880,
       "y": 900,
-      "lines": ["12448-3", "12462-3"],
+      "lines": ["12448-3"],
       "label": {
         "x": 880,
         "y": 942,
@@ -381,7 +381,7 @@
     "12452-3": ["norwich", "norwich-walmart"],
     "12454-3": ["norwich", "lisbon"],
     "12458-3": ["new-london", "nl-shopping", "crystal-mall"],
-    "12462-3": ["new-london", "groton", "mystic-aquarium", "foxwoods"]
+    "12462-3": ["new-london", "mystic-aquarium", "foxwoods"]
   },
   "stationAliases": {
     "id:2508339": "norwich",
@@ -547,7 +547,7 @@
       "name": "Groton Square",
       "lat": 41.368741,
       "lon": -72.067007,
-      "lines": ["12448-3", "12462-3"],
+      "lines": ["12448-3"],
       "platformIds": ["2508625", "2745465"],
       "departureRouteIds": ["12448-3", "12466-3"]
     },

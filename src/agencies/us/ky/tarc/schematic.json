@@ -375,7 +375,7 @@
       "name": "Bardstown Rd",
       "x": 880,
       "y": 720,
-      "lines": ["1", "20"],
+      "lines": ["1"],
       "label": {
         "x": 905,
         "y": 724,
@@ -608,7 +608,6 @@
       "35th-at-bank",
       "eastern-parkway-at-preston",
       "eastern-parkway-at-poplar-level",
-      "bardstown-at-eastern-parkway",
       "dupont-circle",
       "jeffersontown"
     ]
@@ -703,7 +702,7 @@
       "name": "Bardstown at Eastern Pkwy",
       "lat": 38.232093,
       "lon": -85.709495,
-      "lines": ["1", "20"],
+      "lines": ["1"],
       "platformIds": ["17635", "19710"],
       "departureRouteIds": ["1"]
     },
