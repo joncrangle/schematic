@@ -1781,11 +1781,8 @@
       "lastServiceDate": "20991231"
     },
     "miami-beach-trolley": {
-      "waiting": {
-        "feedHash": "",
-        "since": "2026-12-30",
-        "runs": 0
-      }
+      "feedHash": "ae0e72f1c58123dd46a6e5d55e2e8ed720e97afb087f8af7eb74f533917d3888",
+      "lastServiceDate": "20270701"
     },
     "miami-gardens-express": {
       "waiting": {
@@ -2006,7 +2003,7 @@
       }
     },
     "ny-waterway": {
-      "feedHash": "9f64d0e4321ad60b905562592e8a860b9ec8f687584b64cab54e0b502ddd908e",
+      "feedHash": "32be00b337890f0ce00220c7db08126083b985b8669c2b7c279c259586d072be",
       "lastServiceDate": "20271231"
     },
     "nyc-ferry": {

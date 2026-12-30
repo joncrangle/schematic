@@ -5378,6 +5378,24 @@
         ]
       }
     },
+    "miami-beach-trolley": {
+      "sourceHash": "ae0e72f1c58123dd46a6e5d55e2e8ed720e97afb087f8af7eb74f533917d3888",
+      "serviceDates": {
+        "from": "20261217",
+        "to": "20270701"
+      },
+      "packs": [
+        {
+          "hash": "15dd36d859a5ee3e1a623c98497878a9fbab6db18dd96a23e7a8e167166648f0",
+          "bytes": 2583
+        }
+      ],
+      "routes": {
+        "77666": [
+          0
+        ]
+      }
+    },
     "mta-flint": {
       "sourceHash": "19dd998c6ebc69f0fff8feaed7582336faaf39c41509d9652c8d428125839f01",
       "serviceDates": {
@@ -5770,14 +5788,14 @@
       }
     },
     "ny-waterway": {
-      "sourceHash": "9f64d0e4321ad60b905562592e8a860b9ec8f687584b64cab54e0b502ddd908e",
+      "sourceHash": "32be00b337890f0ce00220c7db08126083b985b8669c2b7c279c259586d072be",
       "serviceDates": {
-        "from": "20261226",
+        "from": "20261229",
         "to": "20271231"
       },
       "packs": [
         {
-          "hash": "21cebe4a82308cd755a98b0bf95ff8c65be4ce06a9dd79de39ec24a01f1d5060",
+          "hash": "44715c93dc2fb85d20b25322d94a8e9c46a883f595eea76d20cfeea8b8b17b70",
           "bytes": 67472
         }
       ],
