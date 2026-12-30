@@ -66,6 +66,7 @@ async function board(
   settings: object,
   bodies: { trips?: Uint8Array; alerts?: Uint8Array } = {},
   timetableRoute = "SL",
+  hubSequence = 1,
 ): Promise<{ rows: unknown[]; isStale: boolean }> {
   const {
     // 801 runs late, and the feed cancels 803 itself.
@@ -100,7 +101,7 @@ async function board(
               tripId: `SL_X${number}_A`,
               routeId: timetableRoute,
               stopId: "platform-hub",
-              stopSequence: 1,
+              stopSequence: hubSequence,
               time: NOW + minutes * 60_000,
               first: true,
               boardable: true,
@@ -139,6 +140,26 @@ it("lists the trips a feed doesn't name where asked, with one late row at most b
     ],
     isStale: false,
   });
+});
+
+it("lists a named trip's calls past the last one its update lists, where asked", async () => {
+  // The feed names 803 with its first stop alone, two stops before the hub.
+  const firstStop = encodeMessage(
+    2,
+    concatBuffers(
+      encodeVarintField(1, 1),
+      encodeMessage(3, encodeVarintField(2, SECONDS + 600)),
+      encodeString(4, "platform-yard"),
+    ),
+  );
+  const bodies = { trips: encodeFeed(SECONDS, [update(803, firstStop)]) };
+  const read = async (settings: object, sequence: number) =>
+    (await board(settings, bodies, "SL", sequence)).rows;
+  const listsPast = { ...timetable, untrackedCallsAfterLast: true };
+  expect(await read(timetable, 3)).not.toContainEqual([20, "timetable"]);
+  expect(await read(listsPast, 3)).toContainEqual([20, "timetable"]);
+  // A call the update reaches stays the feed's.
+  expect(await read(listsPast, 1)).not.toContainEqual([20, "timetable"]);
 });
 
 it("lists unnamed trips of the declared routes only", async () => {

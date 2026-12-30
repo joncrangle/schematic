@@ -2463,6 +2463,11 @@ export const RealtimeFeedConfigSchema = Schema.Union([
      */
     untrackedTrips: Schema.optional(Schema.Literals(["timetable", "hide"])),
     /**
+     * With `untrackedTrips: "timetable"`, station boards also list a named trip's calls past the
+     * last one its update lists: for a feed that predicts only as far as a horizon.
+     */
+    untrackedCallsAfterLast: Schema.optional(Schema.Literal(true)),
+    /**
      * With `untrackedTrips: "timetable"`, the only routes whose unnamed trips are listed, for a
      * timetable that also runs school-only routes on days without school.
      */
@@ -2560,6 +2565,11 @@ export const RealtimeFeedConfigSchema = Schema.Union([
         return {
           path: ["cancelsOnlyInAlerts"],
           issue: "can't be combined with a timetable that would list its cancelled trips",
+        };
+      if (feed.untrackedCallsAfterLast && feed.untrackedTrips !== "timetable")
+        return {
+          path: ["untrackedCallsAfterLast"],
+          issue: 'requires untrackedTrips "timetable"',
         };
       if (feed.untrackedTripRouteIds && feed.untrackedTrips !== "timetable")
         return { path: ["untrackedTripRouteIds"], issue: 'requires untrackedTrips "timetable"' };

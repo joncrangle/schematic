@@ -203,6 +203,11 @@ the timetable as [`timetableDuringOutage`](#sources-that-dont-answer) does, unle
 `cancelledTrainNotices`. The feed's trip IDs must be the timetable's. Reseed after declaring it, because the seed publishes the timetable it
 reads. Nearby's route cards don't use it. [Swiftly](#swiftly) has its own form of the setting.
 
+Add **`untrackedCallsAfterLast: true`** where the feed predicts only as far as a horizon, so a
+bus's next trip is named with its first calls alone. Station boards then also list, dashed, that
+trip's calls past the last stop sequence its update lists. To check, compare the sequences of one
+update with the trip's `stop_times.txt`. Calls missing from the middle of an update stay the feed's.
+
 It works beside `tripJoin` and `loneCallJoin`. A trip then counts as named under the ID the feed gives
 it or the one the join finds. A `tripJoin` feed gains timetable rows only while most of its joined trips
 carry the timetable's own IDs, because a cancelled trip can only be recognised by its ID.
