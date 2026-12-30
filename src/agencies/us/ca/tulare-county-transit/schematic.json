@@ -1,0 +1,737 @@
+{
+  "viewBoxWidth": 2200,
+  "viewBoxHeight": 1950,
+  "lines": [
+    {
+      "id": "12635",
+      "name": "10: North County",
+      "color": "#F8BF2B",
+      "points": [
+        {
+          "x": 850,
+          "y": 700
+        },
+        {
+          "x": 700,
+          "y": 550
+        },
+        {
+          "x": 700,
+          "y": 200
+        },
+        {
+          "x": 400,
+          "y": 200
+        },
+        {
+          "x": 250,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "12636",
+      "name": "20: South County",
+      "color": "#EF4545",
+      "points": [
+        {
+          "x": 400,
+          "y": 1000
+        },
+        {
+          "x": 500,
+          "y": 1100
+        },
+        {
+          "x": 500,
+          "y": 1650
+        },
+        {
+          "x": 600,
+          "y": 1750
+        },
+        {
+          "x": 950,
+          "y": 1750
+        }
+      ]
+    },
+    {
+      "id": "12649",
+      "name": "11X: Tulare-Visalia",
+      "color": "#881F61",
+      "points": [
+        {
+          "x": 400,
+          "y": 1000
+        },
+        {
+          "x": 600,
+          "y": 800
+        },
+        {
+          "x": 750,
+          "y": 800
+        },
+        {
+          "x": 850,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "12648",
+      "name": "30: Northeast County",
+      "color": "#2DBAA6",
+      "points": [
+        {
+          "x": 850,
+          "y": 700
+        },
+        {
+          "x": 1050,
+          "y": 500
+        },
+        {
+          "x": 1350,
+          "y": 500
+        },
+        {
+          "x": 1500,
+          "y": 650
+        },
+        {
+          "x": 1600,
+          "y": 650
+        },
+        {
+          "x": 1850,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "12653",
+      "name": "40: Southeast County",
+      "color": "#F47421",
+      "points": [
+        {
+          "x": 1400,
+          "y": 1300
+        },
+        {
+          "x": 1250,
+          "y": 1150
+        },
+        {
+          "x": 1150,
+          "y": 1050
+        },
+        {
+          "x": 1150,
+          "y": 1000
+        },
+        {
+          "x": 750,
+          "y": 1000
+        }
+      ]
+    },
+    {
+      "id": "12654",
+      "name": "70: Porterville - Springville",
+      "color": "#4770B7",
+      "points": [
+        {
+          "x": 1400,
+          "y": 1300
+        },
+        {
+          "x": 1650,
+          "y": 1300
+        },
+        {
+          "x": 1850,
+          "y": 1100
+        }
+      ]
+    },
+    {
+      "id": "12639",
+      "name": "80: Porterville-Terra Bella-Ducor",
+      "color": "#97AB43",
+      "points": [
+        {
+          "x": 1400,
+          "y": 1300
+        },
+        {
+          "x": 1400,
+          "y": 1750
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "dinuba-tc",
+      "name": "Dinuba Transit Center",
+      "x": 250,
+      "y": 200,
+      "lines": ["12635"],
+      "label": {
+        "x": 250,
+        "y": 238,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "orosi",
+      "name": "Orosi",
+      "x": 700,
+      "y": 200,
+      "lines": ["12635"],
+      "label": {
+        "x": 700,
+        "y": 172,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "justice",
+      "name": "Justice Complex",
+      "x": 700,
+      "y": 450,
+      "lines": ["12635"],
+      "label": {
+        "x": 726,
+        "y": 456,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "visalia-tc",
+      "name": "Visalia Transit Center",
+      "x": 850,
+      "y": 700,
+      "lines": ["12635", "12649", "12648"],
+      "label": {
+        "x": 850,
+        "y": 672,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "mooney",
+      "name": "Noble & Mooney",
+      "x": 600,
+      "y": 800,
+      "lines": ["12649"],
+      "label": {
+        "x": 574,
+        "y": 806,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "ivanhoe",
+      "name": "Ivanhoe",
+      "x": 1050,
+      "y": 500,
+      "lines": ["12648"],
+      "label": {
+        "x": 1050,
+        "y": 472,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "woodlake",
+      "name": "Woodlake",
+      "x": 1350,
+      "y": 500,
+      "lines": ["12648"],
+      "label": {
+        "x": 1350,
+        "y": 472,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lemon-cove",
+      "name": "Lemon Cove",
+      "x": 1550,
+      "y": 650,
+      "lines": ["12648"],
+      "label": {
+        "x": 1550,
+        "y": 688,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "three-rivers",
+      "name": "Three Rivers",
+      "x": 1850,
+      "y": 400,
+      "lines": ["12648"],
+      "label": {
+        "x": 1850,
+        "y": 372,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "tulare-tc",
+      "name": "Tulare Transit Center",
+      "x": 400,
+      "y": 1000,
+      "lines": ["12636", "12649"],
+      "label": {
+        "x": 374,
+        "y": 1006,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "cos-tulare",
+      "name": "College of the Sequoias",
+      "x": 750,
+      "y": 1000,
+      "lines": ["12653"],
+      "label": {
+        "x": 750,
+        "y": 972,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "pixley",
+      "name": "Pixley",
+      "x": 500,
+      "y": 1450,
+      "lines": ["12636"],
+      "label": {
+        "x": 474,
+        "y": 1456,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "delano",
+      "name": "Delano Transit Center",
+      "x": 600,
+      "y": 1750,
+      "lines": ["12636"],
+      "label": {
+        "x": 600,
+        "y": 1788,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "richgrove",
+      "name": "Richgrove",
+      "x": 950,
+      "y": 1750,
+      "lines": ["12636"],
+      "label": {
+        "x": 950,
+        "y": 1788,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "lindsay",
+      "name": "Lindsay",
+      "x": 1150,
+      "y": 1000,
+      "lines": ["12653"],
+      "label": {
+        "x": 1150,
+        "y": 972,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "strathmore",
+      "name": "Strathmore",
+      "x": 1250,
+      "y": 1150,
+      "lines": ["12653"],
+      "label": {
+        "x": 1224,
+        "y": 1156,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "porterville-tc",
+      "name": "Porterville Transit Center",
+      "x": 1400,
+      "y": 1300,
+      "lines": ["12653", "12654", "12639"],
+      "label": {
+        "x": 1426,
+        "y": 1306,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "springville",
+      "name": "Springville",
+      "x": 1850,
+      "y": 1100,
+      "lines": ["12654"],
+      "label": {
+        "x": 1850,
+        "y": 1072,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "terra-bella",
+      "name": "Terra Bella",
+      "x": 1400,
+      "y": 1550,
+      "lines": ["12639"],
+      "label": {
+        "x": 1426,
+        "y": 1556,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ducor",
+      "name": "Ducor",
+      "x": 1400,
+      "y": 1750,
+      "lines": ["12639"],
+      "label": {
+        "x": 1400,
+        "y": 1788,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "12635": ["visalia-tc", "justice", "orosi", "dinuba-tc"],
+    "12636": ["tulare-tc", "pixley", "delano", "richgrove"],
+    "12649": ["tulare-tc", "mooney", "visalia-tc"],
+    "12648": ["visalia-tc", "ivanhoe", "woodlake", "lemon-cove", "three-rivers"],
+    "12653": ["porterville-tc", "strathmore", "lindsay", "cos-tulare"],
+    "12654": ["porterville-tc", "springville"],
+    "12639": ["porterville-tc", "terra-bella", "ducor"]
+  },
+  "stationAliases": {
+    "id:144486": "dinuba-tc",
+    "id:144455": "orosi",
+    "id:144278": "justice",
+    "id:144595": "visalia-tc",
+    "id:144457": "mooney",
+    "id:144407": "ivanhoe",
+    "id:144360": "woodlake",
+    "id:144488": "lemon-cove",
+    "id:144262": "three-rivers",
+    "id:144511": "tulare-tc",
+    "id:144293": "cos-tulare",
+    "id:144448": "pixley",
+    "id:144507": "delano",
+    "id:144562": "richgrove",
+    "id:144498": "lindsay",
+    "id:144377": "strathmore",
+    "id:144288": "porterville-tc",
+    "id:144614": "springville",
+    "id:144452": "terra-bella",
+    "id:144500": "ducor"
+  },
+  "badges": [
+    {
+      "line": "12635",
+      "num": "C10",
+      "x": 470,
+      "y": 200,
+      "color": "#F8BF2B",
+      "textColor": "#000000"
+    },
+    {
+      "line": "12636",
+      "num": "C20",
+      "x": 500,
+      "y": 1270,
+      "color": "#EF4545",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "12649",
+      "num": "11X",
+      "x": 470,
+      "y": 900,
+      "color": "#881F61",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "12648",
+      "num": "C30",
+      "x": 1200,
+      "y": 500,
+      "color": "#2DBAA6",
+      "textColor": "#000000"
+    },
+    {
+      "line": "12653",
+      "num": "C40",
+      "x": 950,
+      "y": 1000,
+      "color": "#F47421",
+      "textColor": "#000000"
+    },
+    {
+      "line": "12654",
+      "num": "C70",
+      "x": 1600,
+      "y": 1300,
+      "color": "#4770B7",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "12639",
+      "num": "C80",
+      "x": 1400,
+      "y": 1420,
+      "color": "#97AB43",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 2150,
+      "minY": 100,
+      "maxY": 1850
+    },
+    "minZoom": 0.6,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -119.39332,
+    "refLonEast": -118.81516,
+    "refXWest": 250,
+    "refXEast": 1850,
+    "refLatNorth": 36.54488,
+    "refLatSouth": 35.77056,
+    "refYNorth": 200,
+    "refYSouth": 1750
+  },
+  "stationIndex": [
+    {
+      "id": "144293",
+      "schematicId": "cos-tulare",
+      "name": "College of the Sequoias",
+      "lat": 36.19599,
+      "lon": -119.28142,
+      "lines": ["12653"],
+      "platformIds": ["144293"],
+      "departureRouteIds": ["12644", "12653"]
+    },
+    {
+      "id": "144507",
+      "schematicId": "delano",
+      "name": "Delano Transit Center",
+      "lat": 35.77056,
+      "lon": -119.24864,
+      "lines": ["12636"],
+      "platformIds": ["144507"],
+      "departureRouteIds": ["12636"]
+    },
+    {
+      "id": "144486",
+      "schematicId": "dinuba-tc",
+      "name": "Dinuba Transit Center",
+      "lat": 36.54203,
+      "lon": -119.39332,
+      "lines": ["12635"],
+      "platformIds": ["144486"],
+      "departureRouteIds": ["12635", "12637", "12640", "12647", "12650", "12651"]
+    },
+    {
+      "id": "144500",
+      "schematicId": "ducor",
+      "name": "Ducor",
+      "lat": 35.8918,
+      "lon": -119.05095,
+      "lines": ["12639"],
+      "platformIds": ["144500"],
+      "departureRouteIds": ["12639"]
+    },
+    {
+      "id": "144407",
+      "schematicId": "ivanhoe",
+      "name": "Ivanhoe",
+      "lat": 36.38797,
+      "lon": -119.21807,
+      "lines": ["12648"],
+      "platformIds": ["144407"],
+      "departureRouteIds": ["12648"]
+    },
+    {
+      "id": "144278",
+      "schematicId": "justice",
+      "name": "Justice Complex",
+      "lat": 36.45945,
+      "lon": -119.32257,
+      "lines": ["12635"],
+      "platformIds": ["144278"],
+      "departureRouteIds": ["12635"]
+    },
+    {
+      "id": "144488",
+      "schematicId": "lemon-cove",
+      "name": "Lemon Cove",
+      "lat": 36.38397,
+      "lon": -119.02482,
+      "lines": ["12648"],
+      "platformIds": ["144488"],
+      "departureRouteIds": ["12648"]
+    },
+    {
+      "id": "144498",
+      "schematicId": "lindsay",
+      "name": "Lindsay",
+      "lat": 36.20257,
+      "lon": -119.10269,
+      "lines": ["12653"],
+      "platformIds": ["144498"],
+      "departureRouteIds": ["12645", "12653"]
+    },
+    {
+      "id": "144457",
+      "schematicId": "mooney",
+      "name": "Noble & Mooney",
+      "lat": 36.32646,
+      "lon": -119.31347,
+      "lines": ["12649"],
+      "platformIds": ["144457"],
+      "departureRouteIds": ["12649"]
+    },
+    {
+      "id": "144455",
+      "schematicId": "orosi",
+      "name": "Orosi",
+      "lat": 36.54488,
+      "lon": -119.29037,
+      "lines": ["12635"],
+      "platformIds": ["144455"],
+      "departureRouteIds": ["12635"]
+    },
+    {
+      "id": "144448",
+      "schematicId": "pixley",
+      "name": "Pixley",
+      "lat": 35.96856,
+      "lon": -119.29254,
+      "lines": ["12636"],
+      "platformIds": ["144448"],
+      "departureRouteIds": ["12636"]
+    },
+    {
+      "id": "144288",
+      "schematicId": "porterville-tc",
+      "name": "Porterville Transit Center",
+      "lat": 36.06769,
+      "lon": -119.01807,
+      "lines": ["12639", "12653", "12654"],
+      "platformIds": ["144288"],
+      "departureRouteIds": ["12639", "12645", "12646", "12653", "12654"]
+    },
+    {
+      "id": "144562",
+      "schematicId": "richgrove",
+      "name": "Richgrove",
+      "lat": 35.79739,
+      "lon": -119.10998,
+      "lines": ["12636"],
+      "platformIds": ["144562"],
+      "departureRouteIds": ["12636"]
+    },
+    {
+      "id": "144614",
+      "schematicId": "springville",
+      "name": "Springville",
+      "lat": 36.13358,
+      "lon": -118.81516,
+      "lines": ["12654"],
+      "platformIds": ["144614"],
+      "departureRouteIds": ["12654"]
+    },
+    {
+      "id": "144377",
+      "schematicId": "strathmore",
+      "name": "Strathmore",
+      "lat": 36.14771,
+      "lon": -119.06177,
+      "lines": ["12653"],
+      "platformIds": ["144377"],
+      "departureRouteIds": ["12653"]
+    },
+    {
+      "id": "144452",
+      "schematicId": "terra-bella",
+      "name": "Terra Bella",
+      "lat": 35.96481,
+      "lon": -119.04469,
+      "lines": ["12639"],
+      "platformIds": ["144452"],
+      "departureRouteIds": ["12639"]
+    },
+    {
+      "id": "144262",
+      "schematicId": "three-rivers",
+      "name": "Three Rivers",
+      "lat": 36.42737,
+      "lon": -118.91424,
+      "lines": ["12648"],
+      "platformIds": ["144262"],
+      "departureRouteIds": ["12648"]
+    },
+    {
+      "id": "144511",
+      "schematicId": "tulare-tc",
+      "name": "Tulare Transit Center",
+      "lat": 36.21178,
+      "lon": -119.34645,
+      "lines": ["12636", "12649"],
+      "platformIds": ["144511"],
+      "departureRouteIds": ["12636", "12638", "12641", "12642", "12643", "12644", "12649", "12652"]
+    },
+    {
+      "id": "144595",
+      "schematicId": "visalia-tc",
+      "name": "Visalia Transit Center",
+      "lat": 36.33161,
+      "lon": -119.28844,
+      "lines": ["12635", "12648", "12649"],
+      "platformIds": ["144595"],
+      "departureRouteIds": ["12635", "12648", "12649"]
+    },
+    {
+      "id": "144360",
+      "schematicId": "woodlake",
+      "name": "Woodlake",
+      "lat": 36.41715,
+      "lon": -119.09784,
+      "lines": ["12648"],
+      "platformIds": ["144360"],
+      "departureRouteIds": ["12648"]
+    }
+  ]
+}
