@@ -709,6 +709,10 @@ A complete answer here replaces the trip feed's calls at that stop, so compare t
 before adding one. Barrie Transit's `GetStopEstimates` left out a third of the
 departures its trip feed listed, and the buses ran, so Barrie uses the trip feed alone.
 
+Set `liveWithinMinutes` on a board that lists tomorrow's departures beside today's. Past it, a row
+is dashed, at its `scheduledTimeField` time where there is one, and otherwise at its estimate. A row
+scheduled within the limit is a late bus and stays live. No row is hidden.
+
 Set `departurePlatformIds` where the bulk trip feed lists a terminal's arriving
 trains but not what leaves next. Core asks the board about those platforms alone, one
 request each, and hides the bulk feed's calls for the same line at that station while
@@ -762,7 +766,8 @@ vendor encodes it inside a variant ID. Boolean cancellation fields accept both
 JSON booleans and the strings `"true"` / `"false"`. `realtimePresenceField` requires
 a live marker such as an assigned bus ID; calls without it are excluded. An empty string counts as absent. Where the board is the only departure source, that
 hides timetable calls: name the marker in `realtimeMarkerField` instead, which keeps every call
-and marks only those holding it as live. Where a board fills the marker for untracked calls too,
+and marks only those holding it as live. Add `unmarkedIsScheduled` where a call without it is one the
+board states as scheduled, to show it dashed. Where a board fills the marker for untracked calls too,
 `untrackedPattern` matches those values, and station cards show their times dashed as scheduled.
 A marker that is `true` or `false` is matched as that word. A trip listed live at one kerb and
 untracked at another shows once, live: by its ID, or where the board names no trip, by pairing the

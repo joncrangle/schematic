@@ -92,7 +92,7 @@ export function withTimetableStandIns(
           isRealtime: false,
           isTimetabled: true,
           // A timetable row from the source stays one.
-          ...(estimate.isTimetabled ? {} : { dashedPastLimit: true as const }),
+          ...(estimate.isTimetabled ? {} : { listedDeparture: true as const }),
         });
       else unclaimed.splice(index, 1);
     }
