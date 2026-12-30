@@ -127,7 +127,9 @@ export function decodeSwivBoard(
             : predictedTime;
         const headsign = destination.libelle.replace(/\s+/gu, " ").trim();
         // SWIV states state 1 for tomorrow's first buses too.
-        const isFar = predictedTime > liveUntil;
+        // A late bus stays live: moved to its scheduled time, it could be dropped as departed.
+        const isFar = predictedTime > liveUntil && scheduled > liveUntil;
+        const tracked = row.etatHoraire !== 0 && destination.modeManu !== true;
         arrivals.push({
           tripId: `swiv:${row.idHoraire}`,
           routeId,
@@ -139,8 +141,9 @@ export function decodeSwivBoard(
           delaySeconds: isFar ? 0 : Math.round((predictedTime - scheduled) / 1000),
           scheduleRelationship: "SCHEDULED",
           // The rider page boxes state 0 times, which are not live estimates.
-          isRealtime: !isFar && row.etatHoraire !== 0 && destination.modeManu !== true,
-          ...(isFar ? { isTimetabled: true as const, dashedPastLimit: true as const } : {}),
+          isRealtime: !isFar && tracked,
+          ...(isFar ? { isTimetabled: true as const } : {}),
+          ...(isFar && tracked ? { dashedPastLimit: true as const } : {}),
           ...(headsign ? { headsign } : {}),
         });
       }

@@ -1989,7 +1989,8 @@ no estimates.
 
 Far estimates mostly restate the timetable, so set `liveWithinMinutes` from recordings of the
 operator. Past it, a stop lists the timetable's times, and an estimate no call can stand for stays,
-dashed. Reseed after declaring it.
+dashed. Peak states no scheduled time, so an estimate stays live where the stop had a call by the
+limit and has none past it that the bus could be running to: it is late. Reseed after declaring it.
 
 Peak states no direction. For a route that runs two ways, `stopDirections` gives the static
 `direction_id` at each Peak stop the timetable serves one way only, keyed by Peak route then stop.
@@ -2170,7 +2171,8 @@ fails the seed; reseed when either side renumbers.
 - Following the rider page, `etatPassage` 1 (struck out) and 2 (no prediction)
   rows are dropped, and `etatHoraire` 0 (boxed) rows are not live.
 - SWIV calls tomorrow's buses estimates, so set `liveWithinMinutes`. Past it, a
-  row shows its own `horaireApplicable` time, dashed.
+  row shows its own `horaireApplicable` time, dashed. A row scheduled within the limit is a late
+  bus and stays live.
 - Rows carry no trip ID. Each departure takes a `swiv:` identity from
   `idHoraire` and the destination as its headsign.
 - A failed board marks the read partial, including a board whose times all

@@ -71,6 +71,31 @@ describe("SWIV stop boards", () => {
     ]);
   });
 
+  it("keeps a very late bus live, though its estimate is past the limit", () => {
+    const rows = [
+      row(at(15, 50), { horaireApplicable: at(14, 10) }),
+      row(at(15, 55), { horaireApplicable: at(13, 50) }),
+    ];
+    expect(
+      decodeSwivBoard(board(rows), "stop-a", { ...feed, liveWithinMinutes: 60 }, now).arrivals,
+    ).toMatchObject([
+      { predictedTime: now + 110 * 60_000, isRealtime: true },
+      { predictedTime: now + 115 * 60_000, isRealtime: true },
+    ]);
+  });
+
+  it("marks only a row that was live as dashed by the limit", () => {
+    const far = { horaireApplicable: at(19, 40), etatHoraire: 0 };
+    const [arrival] = decodeSwivBoard(
+      board([row(at(19, 40), far)]),
+      "stop-a",
+      { ...feed, liveWithinMinutes: 60 },
+      now,
+    ).arrivals;
+    expect(arrival).toMatchObject({ isRealtime: false, isTimetabled: true });
+    expect(arrival).not.toHaveProperty("dashedPastLimit");
+  });
+
   it("drops departed rows", () => {
     const extra = { horaire: at(13, 58) };
 

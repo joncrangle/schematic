@@ -143,12 +143,35 @@ export function unlistedCalls(
     }));
 }
 
-/** Swaps estimates past a feed's `liveWithinMinutes` for the timetable's times. */
+/**
+ * Whether a far estimate can only be a late bus: its stop and route had a call by the limit, and
+ * none past the limit that it could be running to.
+ */
+function isLateBus(
+  row: ArrivalPrediction,
+  calls: readonly ScheduledCall[],
+  limit: number,
+  now: number,
+) {
+  // Further ahead than this is no late bus, but a later trip or tomorrow's.
+  if (!row.isRealtime || row.predictedTime > now + TIMETABLE_HORIZON_MS) return false;
+  const own = calls.filter((call) => call.boardable && placeOf(call) === placeOf(row));
+  return (
+    own.some((call) => call.time <= limit && call.time >= now - TIMETABLE_HORIZON_MS) &&
+    !own.some((call) => call.time > limit && call.time <= row.predictedTime + SAME_BUS_MS)
+  );
+}
+
+/**
+ * Swaps estimates past a feed's `liveWithinMinutes` for the timetable's times. A source whose rows
+ * state no scheduled time sets `keepLate`, so a bus running past the limit is not swapped away.
+ */
 export async function listedDepartures(
   { liveWithinMinutes }: { readonly liveWithinMinutes?: number },
   lookup: ScheduledStopLookup["callsAt"],
   arrivals: readonly ArrivalPrediction[],
   now: number,
+  { keepLate = false } = {},
 ) {
   if (liveWithinMinutes === undefined) return { arrivals, partial: false };
   const limit = now + liveWithinMinutes * 60_000;
@@ -165,5 +188,14 @@ export async function listedDepartures(
       })
     : [];
   // With no calls, each far bus keeps its own estimate, dashed.
-  return { arrivals: withTimetableStandIns(live, far, calls, now), partial };
+  const late = new Set(keepLate ? far.filter((row) => isLateBus(row, calls, limit, now)) : []);
+  return {
+    arrivals: withTimetableStandIns(
+      [...live, ...late],
+      far.filter((row) => !late.has(row)),
+      calls,
+      now,
+    ),
+    partial,
+  };
 }
