@@ -98,6 +98,7 @@ export function readsStaticSchedules(feed: RealtimeFeedConfig): boolean {
   return (
     listsTimetableCalls(feed) ||
     feed.kind === "connexionz" ||
+    feed.kind === "buswhere" ||
     feed.kind === "infoweb" ||
     feed.kind === "coachtracker_boards" ||
     feed.kind === "arrival_pages" ||

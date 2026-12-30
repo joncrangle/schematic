@@ -35,6 +35,7 @@ trip, and station-arrival feeds. Every feed declares `kind`, `url`, and
 | `station_timetables`    | Hub departure and arrival boards; see [station timetables](#station-timetables)                                        |
 | `ferry_sailing_boards`  | Per-terminal JSON sailing boards; see [ferry sailing boards](#ferry-sailing-boards)                                    |
 | `ferry_vessel_sailings` | A ferry timetable, its cancellations and live boats; see [ferry vessel sailings](#ferry-vessel-sailings)               |
+| `buswhere`              | BusWhere rider JSON, one document a route; see [BusWhere](#buswhere-rider-json)                                        |
 | `passio_boards`         | PassioGo per-stop boards beside GTFS-RT vehicles; see [Passio stop boards](#passio-stop-boards)                        |
 | `cadavl_swiv`           | Cadavl SWIV rider JSON: one vehicle document and per-stop boards; see [Cadavl SWIV](#cadavl-swiv)                      |
 | `peak_transit`          | Peak Transit rider JSON: ETA pairs and vehicle positions; see [Peak Transit](#peak-transit-rider-json)                 |
@@ -641,7 +642,7 @@ a silent host the same way. AnyRide stop calls don't yet.
 
 Two opt-in settings suit a stop board whose server often stalls. They work on `connexionz`, `infoweb`,
 `coachtracker_boards`, `arrival_pages`, `route_stop_etas`, `rt_predictions` and `webwatch`. The first
-also works on `cadavl_swiv`, `transloc`, `passio_boards`, `etaspot` and `trip_updates`:
+also works on `cadavl_swiv`, `transloc`, `passio_boards`, `etaspot`, `buswhere` and `trip_updates`:
 
 - **`timetableDuringOutage: true`** lists the timetable while a stop's live read fails or is partial.
   Its next three hours of calls show dashed, never as live, and the board is marked stale. Live times
@@ -656,7 +657,7 @@ On `trip_updates`, `timetableDuringOutage` applies only while every trip feed of
 failed sector feed adds no rows. Trips the last read cancelled stay off for up to three hours in the same
 Worker instance. Reseed after declaring it, because the seed publishes the timetable it reads.
 
-`cadavl_swiv`, `transloc`, `passio_boards` and `etaspot` also take **`untrackedTrips: "timetable"`**, for a
+`cadavl_swiv`, `transloc`, `passio_boards`, `etaspot` and `buswhere` also take **`untrackedTrips: "timetable"`**, for a
 tracker that leaves out running buses or answers an unknown stop with an empty board. Station boards then
 list, dashed, the coming calls that no live row stands for. These boards name no timetable trip, so a
 live row stands for the call of its route and stop nearest it, within ten minutes. They can't say a trip
@@ -1985,6 +1986,46 @@ its route has, or else from its position. Route 0 is a bus between trips.
 
 An error answer repeats the requested address with its key, so never log or show one. The URL must
 use HTTPS.
+
+## BusWhere rider JSON
+
+The `buswhere` feed kind reads `<url>/routes/<slug>.json`, the document behind each BusWhere route
+page. It names no route or stop, so the manifest lists every slug with its static route and a
+BusWhere-to-static stop table, built from the `stops` in the route page's `Maps.data`.
+
+```json
+{
+  "kind": "buswhere",
+  "format": "json",
+  "url": "https://buswhere.com/<organization>",
+  "routes": [
+    {
+      "routeId": "<static route_id>",
+      "slug": "<slug>",
+      "stops": { "<id>": { "stopId": "<stop_id>", "lat": 0, "lon": 0 } }
+    }
+  ]
+}
+```
+
+A route that is not running is left out of the operator's route list, and its `.json` address answers
+with a redirect to another route, which reads as no times. A renamed slug reads the same way, so compare
+the slugs with the route list when an operator changes routes. An unmapped stop is left out, and a
+route with no stop mapped makes the board partial. Vehicle positions are shown only while the bus has reported within three minutes.
+
+Nothing says when a time was calculated, and BusWhere can repeat old times while its buses move on.
+So a time is listed as live only when the soonest one stated fits a bus: one that reported within
+three minutes is within 250 m of that stop, plus 20 m for each second stated. Where the document
+states times bus by bus, each bus is judged by its own soonest time, since a document can list buses
+working other routes, frozen at times of their own. Otherwise the route's soonest time stands for
+all of them. Live times go no
+further than ten minutes ahead. Everything else gives way to the timetable's times, as
+[`withTimetableStandIns`](../../src/infrastructure/realtime/timetableStandIns.ts) lists them: a bus
+with no call to stand for it keeps its estimate, dashed. `lat` and `lon` are the stop's place in
+`Maps.data`, which is what BusWhere counts down to. A slug that serves two static routes is listed
+under each, and each time goes to the route whose call is nearest. Declare `untrackedTrips: "timetable"`
+and `timetableDuringOutage: true` (see [the two settings](#sources-that-dont-answer)), or a route that
+isn't running and a stop BusWhere states nothing for show a blank board.
 
 ## Passio stop boards
 
