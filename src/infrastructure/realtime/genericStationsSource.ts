@@ -2027,7 +2027,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
             }
             refreshed = {
               byStop,
-              stale: result.partial,
+              stale: result.partial || ("lacksTimes" in result && result.lacksTimes === true),
               replaces: "replaces" in result && result.replaces === true,
               withdrawn:
                 "withdrawn" in result ? (result.withdrawn as ReadonlySet<string>) : undefined,

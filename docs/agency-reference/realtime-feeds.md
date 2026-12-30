@@ -922,7 +922,8 @@ static trip on the same route and stop position.
 
 - A row with a time counts, whatever notice it carries (dwelling, route
   configuration, no valid GPS). A row the board prints as `--` is skipped: its `etaUtc` is only the read
-  time. It isn't called delayed, since a parked bus gets one too. Seneca Transit's own timetable stands in
+  time. It isn't called delayed, since a parked bus gets one too. A stop
+  that lists only such rows marks its station board incomplete, unless the feed lists the timetable. Seneca Transit's own timetable stands in
   for it through `untrackedTrips`.
 - A bus still listed with a time under one poll interval away, or just past, is
   shown as due in one interval, so a dwelling bus doesn't drop off the card.
