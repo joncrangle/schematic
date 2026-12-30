@@ -300,6 +300,8 @@
       },
       {
         "kind": "trip_updates",
+        "untrackedTrips": "timetable",
+        "untrackedTripRouteIds": ["1", "2", "4"],
         "url": "https://nextrip-public-api.azure-api.net/octranspo/gtfs-rt-tp/beta/v1/TripUpdates",
         "format": "protobuf",
         "auth": {

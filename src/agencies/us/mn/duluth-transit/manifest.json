@@ -130,6 +130,7 @@
       },
       {
         "kind": "trip_updates",
+        "untrackedTrips": "timetable",
         "url": "https://duluthtransit.com/gtfsrt/TripUpdate/TripUpdates.pb",
         "format": "protobuf",
         "pollIntervalSeconds": 60
