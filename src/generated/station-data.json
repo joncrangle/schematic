@@ -555,13 +555,8 @@
       "lastServiceDate": "20270331"
     },
     "concho-valley-transit": {
-      "feedHash": "e5f1ffa4750e5f917165a7928596fb84014bc22947be45745aa6065b62191829",
-      "lastServiceDate": "20271231",
-      "waiting": {
-        "feedHash": "",
-        "since": "2026-12-30",
-        "runs": 0
-      }
+      "feedHash": "b19c53615927b417044cdf396a2a6c9a437ddc48afcfda4251af29b5ab80e0c3",
+      "lastServiceDate": "20271231"
     },
     "connect-douglas": {
       "feedHash": "1693ffbe0f7ea466651b84e7bed2020ca6aa25d09c05c89e2b32190af64052bf",
@@ -875,7 +870,7 @@
       }
     },
     "frta": {
-      "feedHash": "4a67cd76b12167248004f4ff48ba0dc669ff985940fda3d87eddc3588a8bc610",
+      "feedHash": "7a1d98af34008330fd69f2f649d422618f4a75d28ee770a6640ba31e21544909",
       "lastServiceDate": "20271231"
     },
     "galesburg-transit": {
