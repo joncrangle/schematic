@@ -85,6 +85,11 @@
         "date": "2026-12-25",
         "text": "The City of Lake Charles Transit Division will be closed Dec. 24-25 in observance of the Christmas holiday. Services will resume on Monday, Dec. 28.",
         "url": "https://www.cityoflakecharles.com/AlertCenter.aspx?AID=City-of-Lake-Charles-Christmas-Holiday-S-4"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "The City of Lake Charles Transit Division will be closed Jan. 1 in observance of the New Year's Day holiday.",
+        "url": "https://www.cityoflakecharles.com/CivicAlerts.aspx"
       }
     ],
     "rules": [
