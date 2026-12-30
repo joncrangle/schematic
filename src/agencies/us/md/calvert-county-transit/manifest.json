@@ -109,6 +109,18 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-31",
+        "text": "There will be no county bus service Thursday, Dec. 31, and Friday, Jan. 1, 2027.",
+        "url": "https://www.calvertcountymd.gov/130/Public-Transportation"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "There will be no county bus service Thursday, Dec. 31, and Friday, Jan. 1, 2027.",
+        "url": "https://www.calvertcountymd.gov/130/Public-Transportation"
+      }
+    ],
     "lineIds": ["Blue", "Gold", "Green", "Orange", "Pink", "Purple", "White", "Yellow"],
     "routeLineMap": {
       "8657": "Blue",

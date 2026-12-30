@@ -261,6 +261,12 @@
     ],
     "statedClosures": [
       {
+        "date": "2026-12-31",
+        "text": "We will end service at 2:30pm on 12/24/2026 and 12/31/2026. There is no CincyLink service during the holiday schedule.",
+        "url": "https://www.butlercountyrta.com/routes/route-alerts/",
+        "routeIds": ["CL", "CLX"]
+      },
+      {
         "date": "2027-01-01",
         "text": "BCRTA will not operate on 12/25/2026 and 1/1/2027.",
         "url": "https://www.butlercountyrta.com/routes/route-alerts/"

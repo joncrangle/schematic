@@ -113,6 +113,13 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2027-01-01",
+        "text": "Orange County Public Transportation will be closed in observance of the New Year's holiday on Friday, January 1st.",
+        "url": "https://www.orangecountync.gov/2088/Public-Announcements"
+      }
+    ],
     "datedSentencesTimezone": "America/New_York",
     "lineIds": ["HBL", "HCH", "HOL", "OAC"],
     "routeLineMap": {

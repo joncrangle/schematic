@@ -95,6 +95,13 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2027-01-01",
+        "text": "January 1, 2027 Office Closed - Federal Holiday No MCCT Service No SVSS Service",
+        "url": "https://www.mcrcog.com/"
+      }
+    ],
     "datedSentencesTimezone": "America/New_York",
     "closureNames": ["SVSS"],
     "separateServices": ["MCCT"],

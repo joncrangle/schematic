@@ -124,6 +124,11 @@
         "date": "2026-12-25",
         "text": "MetroLink will not provide service on 12/25, and both Denver Avenue and Midtown Stations will be closed.",
         "url": "https://www.metrolinkok.org/service-alerts/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "MetroLink will not provide service on 1/1, and both Denver Avenue and Midtown Stations will be closed.",
+        "url": "https://www.metrolinkok.org/service-alerts/"
       }
     ],
     "lineIds": [

@@ -90,7 +90,8 @@ it("joins static trips, and marks a time live only with a bus assigned", async (
           : [row(stopId, "106", 902, 5)],
       ),
   );
-  expect(asked).toEqual(["A", "Overdue"]);
+  // The boards are read together, so either can ask for its timetable first.
+  expect([...asked].sort()).toEqual(["A", "Overdue"]);
   // The third row names a route the timetable lacks.
   expect(partial).toBe(true);
   expect(arrivals).toEqual([

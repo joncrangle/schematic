@@ -228,6 +228,13 @@
     ]
   },
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2027-01-01",
+        "text": "No transit service will operate on Friday, January 1st.",
+        "url": "https://great.etaspot.net/"
+      }
+    ],
     "datedSentencesTimezone": "America/New_York",
     "lineIds": ["Rt1", "Rt2", "Rt3", "Rt4", "Rt5", "Rt6"],
     "routeLineMap": {

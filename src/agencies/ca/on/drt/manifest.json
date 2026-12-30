@@ -105,6 +105,20 @@
     }
   },
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-31",
+        "text": "No service on Routes 920 and 921.",
+        "url": "https://www.durhamregiontransit.com/routes-and-schedules/december-2026-service-updates/",
+        "routeIds": ["920", "921"]
+      },
+      {
+        "date": "2027-01-01",
+        "text": "On December 25, 2026 and January 1, 2027, weekday service will not operate.",
+        "url": "https://www.durhamregiontransit.com/routes-and-schedules/december-2026-service-updates/",
+        "routeIds": ["920", "921"]
+      }
+    ],
     "lineIds": ["900", "901", "902", "905", "915", "916"]
   },
   "realtime": {

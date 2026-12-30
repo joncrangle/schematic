@@ -134,6 +134,18 @@
         "date": "2026-12-25",
         "text": "Christmas Day Friday, December 25, 2026: No Service",
         "url": "https://www.talgov.com/starmetro/starmetro-sysinfo"
+      },
+      {
+        "date": "2026-12-31",
+        "text": "New Year's Eve Thursday, December 31, 2026 Sunday Schedule No Night Service",
+        "url": "https://www.talgov.com/starmetro/starmetro-sysinfo",
+        "routeIds": ["Night 1", "Night 2", "Night 3", "Night 5"]
+      },
+      {
+        "date": "2027-01-01",
+        "text": "New Year's Day Friday, January 1, 2027 Sunday Schedule No Night Service",
+        "url": "https://www.talgov.com/starmetro/starmetro-sysinfo",
+        "routeIds": ["Night 1", "Night 2", "Night 3", "Night 5"]
       }
     ]
   }

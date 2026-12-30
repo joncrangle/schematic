@@ -100,6 +100,46 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2027-01-01",
+        "text": "Fri, Jan. 1 - New Year's Day Valley Metro will be closed. No buses will run. Smart Way-Amtrak Connector will operate as normal.",
+        "url": "https://www.valleymetro.com/rider-alerts",
+        "routeIds": [
+          "4811",
+          "4810",
+          "4809",
+          "4808",
+          "4780",
+          "4793",
+          "4833",
+          "4832",
+          "4818",
+          "4817",
+          "4781",
+          "4816",
+          "3894",
+          "4787",
+          "4837",
+          "4836",
+          "4782",
+          "4724",
+          "4803",
+          "4838",
+          "4783",
+          "4792",
+          "4806",
+          "4807",
+          "4791",
+          "4790",
+          "4804",
+          "4805",
+          "4789",
+          "4835",
+          "4834"
+        ]
+      }
+    ],
     "datedSentencesTimezone": "America/New_York",
     "lineIds": ["11-16", "25-26", "31-32", "35-36", "41-42", "55-56", "71-72", "91-92", "SWB"],
     "routeLineMap": {

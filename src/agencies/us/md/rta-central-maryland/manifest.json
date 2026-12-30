@@ -97,6 +97,13 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2027-01-01",
+        "text": "January 1: All RTA services closed.",
+        "url": "https://www.transitrta.com/"
+      }
+    ],
     "datedSentencesTimezone": "America/New_York",
     "lineIds": [
       "301",
