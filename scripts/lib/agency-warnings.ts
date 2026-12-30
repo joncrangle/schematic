@@ -1,5 +1,8 @@
 import type { AgencyProvider, Schematic } from "~/agencies/types";
+import { translateRawRouteId } from "~/domain/surface/routeIds";
 import { processArchiveCsv, readGtfsArchive } from "~/infrastructure/gtfs/archive";
+import { gtfsTopologyRouteId } from "~/infrastructure/gtfs/routeScope";
+import type { AgencySeedConfig } from "./gtfs-seeder-core";
 
 interface Point {
   readonly x: number;
@@ -162,4 +165,118 @@ export async function findHiddenLoopOrigins(
     }
   }
   return tripCount === 0 ? undefined : { feedIndexes, tripCount, routeIds: [...routeIds].sort() };
+}
+
+export interface UnboardableStationLine {
+  readonly stationId: string;
+  readonly lineId: string;
+  /** Whether the line's trips end at the station, or never call there at all. */
+  readonly tripsEndHere: boolean;
+  readonly near: { readonly stopId: string; readonly name: string; readonly meters: number };
+}
+
+/** Farthest a stop can be and still be offered as the other half of a station. */
+const BOARDING_STOP_REACH_METERS = 250;
+
+/**
+ * Drawn lines a station's card can never list, because no trip can be boarded
+ * at the station's own stops. A line's real end looks the same, so a line only
+ * counts when its trips can be boarded at a stop nearby that no station holds.
+ */
+export async function findUnboardableStationLines(
+  archives: readonly Uint8Array[],
+  schematic: Pick<Schematic, "lines" | "stationIndex">,
+  config: Pick<AgencySeedConfig, "feedIdentities" | "routeIdField">,
+  routeLineMap: Readonly<Record<string, string>> = {},
+): Promise<readonly UnboardableStationLine[]> {
+  const lineIds = new Set(schematic.lines.map(({ id }) => id));
+  const lineOf = (routeId: string) => {
+    const line = translateRawRouteId(routeId, routeLineMap);
+    return lineIds.has(line) ? line : line.slice(line.lastIndexOf("-") + 1);
+  };
+  const stops = new Map<string, { name: string; lat: number; lon: number }>();
+  /** Stops each line's trips go on from, and whether a rider may board there. */
+  const onward = new Map<string, Map<string, boolean>>();
+  const ends = new Map<string, Set<string>>();
+  for (const [index, bytes] of archives.entries()) {
+    const archive = readGtfsArchive(bytes, config.feedIdentities?.[index]);
+    await processArchiveCsv(archive, "stops.txt", ["stop_id"], (get) => {
+      stops.set(get("stop_id"), {
+        name: get("stop_name"),
+        lat: Number.parseFloat(get("stop_lat")),
+        lon: Number.parseFloat(get("stop_lon")),
+      });
+    });
+    const lineByRoute = new Map<string, string>();
+    await processArchiveCsv(archive, "routes.txt", ["route_id"], (get) => {
+      lineByRoute.set(get("route_id"), lineOf(gtfsTopologyRouteId(get, config.routeIdField)));
+    });
+    const lineByTrip = new Map<string, string>();
+    await processArchiveCsv(archive, "trips.txt", ["trip_id", "route_id"], (get) => {
+      const line = lineByRoute.get(get("route_id"));
+      if (line !== undefined && lineIds.has(line)) lineByTrip.set(get("trip_id"), line);
+    });
+    interface Call {
+      readonly sequence: number;
+      readonly stopId: string;
+      readonly pickup: boolean;
+    }
+    const last = new Map<string, Call>();
+    await processArchiveCsv(
+      archive,
+      "stop_times.txt",
+      ["trip_id", "stop_id", "stop_sequence"],
+      (get) => {
+        const tripId = get("trip_id");
+        const line = lineByTrip.get(tripId);
+        const sequence = Number.parseInt(get("stop_sequence"), 10);
+        if (line === undefined || !Number.isFinite(sequence)) return;
+        const call = { sequence, stopId: get("stop_id"), pickup: get("pickup_type") !== "1" };
+        const previous = last.get(tripId);
+        if (!previous || sequence > previous.sequence) last.set(tripId, call);
+        const earlier = previous && sequence > previous.sequence ? previous : call;
+        if (!previous) return;
+        const byStop = onward.get(line) ?? new Map<string, boolean>();
+        byStop.set(earlier.stopId, earlier.pickup || byStop.get(earlier.stopId) === true);
+        onward.set(line, byStop);
+      },
+    );
+    for (const [tripId, { stopId }] of last) {
+      const line = lineByTrip.get(tripId)!;
+      ends.set(line, (ends.get(line) ?? new Set()).add(stopId));
+    }
+  }
+
+  const index = schematic.stationIndex ?? [];
+  const held = new Set(
+    index.flatMap((entry) => [...entry.platformIds, ...(entry.departureStopIds ?? [])]),
+  );
+  return index.flatMap((entry) => {
+    const own = [...entry.platformIds, ...(entry.departureStopIds ?? [])];
+    const places = own.flatMap((id) => stops.get(id) ?? []);
+    return entry.lines.flatMap((lineId) => {
+      const byStop = onward.get(lineId);
+      if (!byStop || own.some((id) => byStop.has(id))) return [];
+      const [near] = [...byStop]
+        .flatMap(([stopId, pickup]) => {
+          const stop = stops.get(stopId);
+          if (!pickup || !stop || held.has(stopId)) return [];
+          const meters = Math.min(
+            ...places.map((place) =>
+              Math.hypot(
+                (place.lat - stop.lat) * 111_320,
+                (place.lon - stop.lon) * 111_320 * Math.cos((stop.lat * Math.PI) / 180),
+              ),
+            ),
+          );
+          return meters <= BOARDING_STOP_REACH_METERS
+            ? [{ stopId, name: stop.name, meters: Math.round(meters) }]
+            : [];
+        })
+        .sort((left, right) => left.meters - right.meters);
+      if (!near) return [];
+      const tripsEndHere = own.some((id) => ends.get(lineId)?.has(id));
+      return [{ stationId: entry.schematicId ?? entry.id, lineId, tripsEndHere, near }];
+    });
+  });
 }
