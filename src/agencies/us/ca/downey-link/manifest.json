@@ -164,6 +164,13 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2027-01-01",
+        "text": "In observance of New Years, Downey LINK services are limited/reserved Dec 31 & closed Jan 1.",
+        "url": "https://downey.rideralerts.com/InfoPoint/"
+      }
+    ],
     "lineIds": ["1", "2", "3", "4", "5", "6"],
     "datedSentencesTimezone": "America/Los_Angeles",
     "rules": [
