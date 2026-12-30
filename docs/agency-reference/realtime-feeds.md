@@ -1284,6 +1284,9 @@ stop on are listed. Tillamook County needs it: on 2026-12-29 the vendor named on
 vendor's trip IDs must match `trips.txt`, and the agency needs published static schedules, so reseed after
 declaring it.
 
+`untrackedTripRouteIds` limits either form to the named routes, as it does on a `trip_updates` feed. Miami
+Beach's trolleys run to a headway, so only its water taxi lists the timetable.
+
 The vendor states no cancellation. It stops naming the trip instead, even as a schedule-based one. So a trip
 yet to start is taken as cancelled, and stays off, where the vendor skips it but lists a later untracked one of
 its route that starts within the hour. Otherwise a cancelled trip still shows as scheduled, so check how often
