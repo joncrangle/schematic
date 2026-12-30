@@ -566,7 +566,9 @@
     "Hy-Vee / Home Blvd Shelter": "home-blvd",
     "Michigan Ave and Washington St (Hy-Vee Shelter)": "michigan-washington",
     "Carl Sandburg College Bus Lane": "sandburg-college",
-    "Carl Sandburg College Admin": "sandburg-college"
+    "Carl Sandburg College Admin": "sandburg-college",
+    "id:195767": "downtown",
+    "id:195703": "downtown"
   },
   "badges": [
     {
@@ -650,8 +652,8 @@
       "lat": 40.947579089,
       "lon": -90.367781216,
       "lines": ["Blue", "Gold", "Green", "Red"],
-      "platformIds": ["195599"],
-      "departureRouteIds": ["7784", "7785"]
+      "platformIds": ["195599", "195703", "195767"],
+      "departureRouteIds": ["7782", "7783", "7784", "7785"]
     },
     {
       "id": "208150",

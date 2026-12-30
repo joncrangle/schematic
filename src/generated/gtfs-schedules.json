@@ -3783,15 +3783,15 @@
       }
     },
     "frta": {
-      "sourceHash": "3b17229f6e2d45e7f9e3e020de2bae2baeb3a8441ff30a966bad591648e8aba3",
+      "sourceHash": "7a1d98af34008330fd69f2f649d422618f4a75d28ee770a6640ba31e21544909",
       "serviceDates": {
         "from": "20250101",
         "to": "20271231"
       },
       "packs": [
         {
-          "hash": "3d9f1650413055cdf74042e0772154081c971311ccaaafdb6351c3875601a30c",
-          "bytes": 30235
+          "hash": "0c9e2d9791f2fd695acdad03807d5222a5b8c9c47077fbb9f73dfc8ac7b4b6b0",
+          "bytes": 30232
         }
       ],
       "routes": {

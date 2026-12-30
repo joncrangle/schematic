@@ -366,6 +366,7 @@
     "id:178865": "student-center",
     "id:178858": "thompson-point",
     "id:178859": "thompson-point",
+    "id:178867": "thompson-point",
     "id:178860": "evergreen-terrace",
     "id:178861": "evergreen-terrace",
     "id:178863": "the-reserve",
@@ -566,8 +567,8 @@
       "lat": 37.712186888,
       "lon": -89.223988834,
       "lines": ["6807", "6808", "9399"],
-      "platformIds": ["178858", "178859"],
-      "departureRouteIds": ["6805", "6806", "6807", "9399"]
+      "platformIds": ["178858", "178859", "178867"],
+      "departureRouteIds": ["6805", "6806", "6807", "6808", "9399"]
     }
   ]
 }

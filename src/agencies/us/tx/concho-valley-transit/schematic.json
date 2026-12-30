@@ -612,6 +612,7 @@
     "id:133224": "heb-south",
     "id:133198": "walmart-bryant",
     "id:133187": "tuscany-asu",
+    "id:237209": "tuscany-asu",
     "id:133137": "southwest-plaza",
     "id:133129": "sunset-mall",
     "id:133232": "walmart-pecos",
@@ -747,7 +748,7 @@
       "lon": -100.509971534,
       "lines": ["4"],
       "platformIds": ["133224"],
-      "departureRouteIds": ["4368"]
+      "departureRouteIds": ["4368", "4370"]
     },
     {
       "id": "133166",
@@ -757,7 +758,7 @@
       "lon": -100.451576748,
       "lines": ["3"],
       "platformIds": ["133166"],
-      "departureRouteIds": ["4365"]
+      "departureRouteIds": []
     },
     {
       "id": "133125",
@@ -817,7 +818,7 @@
       "lon": -100.413644314,
       "lines": ["2", "3"],
       "platformIds": ["133108"],
-      "departureRouteIds": ["4361", "4365"]
+      "departureRouteIds": ["4361"]
     },
     {
       "id": "133137",
@@ -856,7 +857,7 @@
       "lat": 31.441964209,
       "lon": -100.45622246,
       "lines": ["1", "7"],
-      "platformIds": ["133187"],
+      "platformIds": ["133187", "237209"],
       "departureRouteIds": ["4367", "4370"]
     },
     {

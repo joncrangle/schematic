@@ -689,6 +689,7 @@
     "Ajax Station": "ajax-go",
     "Whitby Station": "whitby-go",
     "Ritson Northbound @ Richmond": "ritson-at-richmond",
+    "id:1163": "ritson-at-richmond",
     "Kingston Eastbound @ Westney": "kingston-at-westney",
     "Dundas Eastbound @ Halls": "dundas-at-halls",
     "Highway 2 Eastbound @ Darlington Boulevard": "highway-2-at-darlington",
@@ -887,11 +888,11 @@
       "id": "3118",
       "schematicId": "ritson-at-richmond",
       "name": "Ritson at Richmond",
-      "lat": 43.901499,
-      "lon": -78.854417,
+      "lat": 43.900548,
+      "lon": -78.855176,
       "lines": ["900"],
-      "platformIds": ["3118"],
-      "departureRouteIds": ["407", "900"],
+      "platformIds": ["1163", "3118"],
+      "departureRouteIds": ["407", "900", "902", "N1"],
       "directionTermini": {
         "westbound": "Centennial Circle"
       }
