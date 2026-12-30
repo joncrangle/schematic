@@ -184,6 +184,8 @@ import towsonLoopManifestRaw from "./us/md/towson-loop/manifest.json";
 import towsonLoopSchematicRaw from "./us/md/towson-loop/schematic.json";
 import mvgoManifestRaw from "./us/ca/mvgo/manifest.json";
 import mvgoSchematicRaw from "./us/ca/mvgo/schematic.json";
+import freedomTransitManifestRaw from "./us/pa/freedom-transit/manifest.json";
+import freedomTransitSchematicRaw from "./us/pa/freedom-transit/schematic.json";
 import votranManifestRaw from "./us/fl/votran/manifest.json";
 import votranSchematicRaw from "./us/fl/votran/schematic.json";
 import citrusConnectionManifestRaw from "./us/fl/citrus-connection/manifest.json";
@@ -1812,6 +1814,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(towsonLoopManifestRaw, towsonLoopSchematicRaw),
   lazyDefinition(mvgoManifestRaw, mvgoSchematicRaw),
   lazyDefinition(votranManifestRaw, votranSchematicRaw),
+  lazyDefinition(freedomTransitManifestRaw, freedomTransitSchematicRaw),
   lazyDefinition(citrusConnectionManifestRaw, citrusConnectionSchematicRaw),
   lazyDefinition(cdtaManifestRaw, cdtaSchematicRaw),
   lazyDefinition(duluthTransitManifestRaw, duluthTransitSchematicRaw),
