@@ -69,7 +69,7 @@ const decodeNotices = Schema.decodeUnknownOption(
 );
 /** "Train 6 - Checked baggage cancelled" leaves the train running. */
 const CANCELS_TRAIN =
-  /[-\u2013\u2014:]\s*cancel|\btrains?\b[^.]{0,80}\b(?:is|are|been|be)\s+cancel/iu;
+  /[-\u2013\u2014:]\s*cancel|\btrains?\b[^.]{0,80}\b(?:is|are|was|were|been|be)\s+cancel|\btrains?\s+\d[^.:\u2013\u2014-]{0,60}\bcancel|\bcancel\w*:?\s+(?:of\s+)?(?:the\s+)?trains?\b/iu;
 
 function isCancelled(alerts: unknown): boolean {
   return Option.getOrElse(decodeNotices(alerts), () => []).some(({ header, description }) =>

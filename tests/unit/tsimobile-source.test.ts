@@ -221,6 +221,8 @@ it("lists trains that haven't left as scheduled, but never a cancelled one", asy
     "4": waiting(60, { alerts: notice("Train 4 is cancelled today") }),
     "5": waiting(70, {}, { cancelled: true }),
     "6": waiting(200),
+    "7": waiting(80, { alerts: notice("Trains 7 and 8 of October 7th cancelled") }),
+    "8": waiting(80, { alerts: notice("Cancellation of train 8") }),
   };
   const provider = createAgencyProvider({
     manifest: makeTestManifest({
