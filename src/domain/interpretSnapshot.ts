@@ -18,6 +18,7 @@ import type {
   SchematicStationIndexEntry,
 } from "~/agencies/types";
 import { harmlessSuspensionRemover } from "~/domain/alerts/endedLosses";
+import { mentionedRoutes } from "~/domain/alerts/mentionedRoutes";
 import { withoutOtherNumbers } from "~/domain/alerts/otherNumbers";
 import { frenchPartialLoss, namedLines } from "~/domain/alerts/frenchPartialLoss";
 import { namedRouteLoss } from "~/domain/alerts/namedRouteLoss";
@@ -815,6 +816,9 @@ function interpretationConfig(options: InterpretSnapshotOptions): AlertInterpret
     openingRouteNames:
       options.interpretation?.openingRouteNames ??
       options.manifest?.alertInterpretation?.openingRouteNames,
+    mentionedRoutes:
+      options.interpretation?.mentionedRoutes ??
+      options.manifest?.alertInterpretation?.mentionedRoutes,
     routeLineMap:
       options.routeLineMap ??
       options.interpretation?.routeLineMap ??
@@ -1004,6 +1008,33 @@ function openingRoutesReader(
       return isOpen ? [] : [...routeIds];
     }
   };
+}
+
+/** Gives a notice the feed doesn't tag the routes its own words name, when they're about no more. */
+function withMentionedRoutes(
+  alert: GenericAlert,
+  config: AlertInterpretationConfig,
+  manifest: InterpretSnapshotOptions["manifest"],
+): GenericAlert {
+  if (
+    !config.mentionedRoutes ||
+    alert.agencyWide ||
+    alert.tripScoped ||
+    alert.tripIds?.length ||
+    alert.routeIds?.length ||
+    alert.lineId ||
+    alert.targets?.length ||
+    alert.affectedStations?.length ||
+    statesNetworkLoss(alert)
+  )
+    return alert;
+  // A title cut from the description may stop inside a list of routes.
+  const cut = alert.title.replace(/…$/u, "").trim();
+  const description = alert.description?.replace(/\s+/gu, " ") ?? "";
+  const text = description.includes(cut) ? description : `${alert.title}. ${description}`;
+  const names = [manifest?.name, manifest?.shortName].flatMap((name) => name ?? []);
+  const routeIds = mentionedRoutes(text, config.mentionedRoutes, names);
+  return routeIds.length > 0 ? { ...alert, routeIds } : alert;
 }
 
 /**
@@ -2607,7 +2638,9 @@ function interpretReading(feed: DecodedFeed, options: InterpretSnapshotOptions):
   const stationCandidates =
     outages.length === feed.alerts.length ? [] : stationTextCandidates(options.schematic);
   const notices = withOpeningRoutes(
-    outages.length ? feed.alerts.filter((alert) => !isListedOutage(alert)) : feed.alerts,
+    (outages.length ? feed.alerts.filter((alert) => !isListedOutage(alert)) : feed.alerts).map(
+      (alert) => withMentionedRoutes(alert, config, options.manifest),
+    ),
     config,
     options,
     stationCandidates,
