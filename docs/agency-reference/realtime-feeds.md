@@ -697,7 +697,8 @@ Seneca Transit's bad-weather routes. Reseed after declaring it.
 
 A call normally leaves the list at its time, because the board would still list a late bus. Passio's boards
 can leave out a bus waiting at its first stop, so on `passio_boards` a trip's first call stays for ten
-minutes past its time. A bus that left on time stays listed that long too.
+minutes past its time. A bus that left on time stays listed that long too, unless the board or its position
+shows that it has gone.
 
 An agency whose alert sources all fail answers its snapshot with HTTP 200,
 `freshness: "unavailable"` and no alerts. That is never an all-clear, and an open app keeps
@@ -1022,6 +1023,16 @@ static trip on the same route and stop position.
   ahead were within 5 minutes of a pass 18% of the time, and the timetable's time was 88%. A bus due
   within 90 seconds keeps its estimate, and so does a trip the timetable lacks or has over an hour later. Never limit late buses
   this way. Reseed after declaring it, because the seed publishes the timetable it reads.
+- A board keeps listing a loop's first stop, under the trip that has left it, for when the bus is back.
+  On 2026-12-30 most Passio tenants did, and Santa Fe showed a live departure 28 minutes after the bus had
+  left on time, with nothing due for another half hour. Where the feed reads a timetable (`untrackedTrips`,
+  `timetableDuringOutage` or `maxEarlyMinutes`), such a row stands for the next departure no other bus is on:
+  live when the bus is due within ten minutes of it or is late for it, and otherwise at its timetable time,
+  dashed. A bus counts as gone only when it is on that departure or a later one from the stop and either
+  the board gives a later stop of the trip an earlier time, or a position under three minutes old puts it
+  past the first stop and 300 metres away. Being far away alone proves nothing, because a bus can be late
+  reaching its first stop. Without that evidence, or a timetable time, the row stays as it was. This reads
+  the agency's `vehicle_positions` once more per card.
 - **`stopsPerRequest`** splits a slow tenant's board into small requests. Some
   tenants answer in time that grows with the stops holding live rows: on
   2026-12-22 Island Transit took 4 to 5 seconds for its 21 card stops, about 1

@@ -5,7 +5,7 @@ import type { ArrivalPrediction } from "~/domain/surface/types";
 import { LATE_MS } from "./untrackedTrips";
 
 /** A live estimate and a call of its stop and route this close are one bus. */
-const SAME_BUS_MS = 10 * 60_000;
+export const SAME_BUS_MS = 10 * 60_000;
 /** A call this long after a bus's estimate, at most, can stand for that bus. */
 const STAND_IN_MS = 30 * 60_000;
 const NEXT_CALLS = 3;
