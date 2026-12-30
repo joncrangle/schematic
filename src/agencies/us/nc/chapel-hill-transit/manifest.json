@@ -130,6 +130,7 @@
   "alertInterpretation": {
     "datedSentencesTimezone": "America/New_York",
     "lineIds": ["6033", "6045", "6028", "6050", "6036", "6049", "6026"],
+    "routeLineMap": { "6154": "6050" },
     "rules": [
       {
         "priority": 200,

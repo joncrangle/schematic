@@ -413,7 +413,7 @@ async function seedAgencyTargets(
     if (source !== committed) writeFileSync(path, source);
   }
   await compileStaticStationIndex(config, zipBuffers, { topology });
-  await recordRouteIds(process.cwd(), config.id, zipBuffers, config, Date.now());
+  if (provider) await recordRouteIds(process.cwd(), provider, zipBuffers, config, Date.now());
   const seededRoutes = topology.routes.map(({ id, short_name }) => ({
     id: String(id),
     short_name: String(short_name),

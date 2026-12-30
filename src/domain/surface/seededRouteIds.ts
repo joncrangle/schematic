@@ -1,6 +1,8 @@
 /**
- * For an agency that files routes under their short names: each raw `route_id` its timetables
- * have published, the route each gave it to, and the last service date of the latest to do so.
+ * Raw `route_id`s an agency's timetables have published, what each stands for, and the last
+ * service date of the latest timetable to say so. An agency that files routes under their short
+ * names lists every ID with its route; any other lists only IDs its manifest doesn't know, with
+ * their line.
  */
 export type RouteIdClaims = Readonly<Record<string, Readonly<Record<string, string>>>>;
 
@@ -52,4 +54,32 @@ export function withSeededRouteIds(
   });
   if (seeded.length === 0) return declared.routeLineMap;
   return { ...Object.fromEntries(seeded), ...routeLineMap };
+}
+
+/**
+ * Adds an agency's renumbered routes to its `routeLineMap`, which wins over them. Its rules may
+ * name routes only by raw ID, so `ruleRoutes` gives each new ID one of its line's to be read as.
+ */
+export function withRenumberedLines(
+  claims: RouteIdClaims,
+  declared: Readonly<Record<string, string>> = {},
+  hasRule: (routeId: string) => boolean = () => false,
+): {
+  readonly routeLineMap: Readonly<Record<string, string>>;
+  readonly ruleRoutes: ReadonlyMap<string, string>;
+} {
+  const lines = new Map(
+    Object.entries(claims).flatMap(([rawId, claimed]) => {
+      const [line, other] = Object.keys(claimed);
+      return line && other === undefined && !Object.hasOwn(declared, rawId)
+        ? [[rawId, line] as const]
+        : [];
+    }),
+  );
+  const ruleRoute = (line: string) =>
+    [line, ...Object.keys(declared).filter((id) => declared[id] === line)].find(hasRule) ?? line;
+  return {
+    routeLineMap: { ...Object.fromEntries(lines), ...declared },
+    ruleRoutes: new Map([...lines].map(([rawId, line]) => [rawId, ruleRoute(line)])),
+  };
 }
