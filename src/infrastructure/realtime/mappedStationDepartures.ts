@@ -363,7 +363,9 @@ export function decodeMappedStationDepartures(
         (mapping.realtimeMarkerField
           ? marker === undefined
           : mappedField(departure, mapping.realtimeField) == null);
-      const isUnmarked = mapping.unmarkedIsScheduled === true && marker === undefined;
+      // A board that states a delay for a row is following it, marker or not.
+      const isUnmarked =
+        mapping.unmarkedIsScheduled === true && marker === undefined && !statusMinutes;
       // Rows Core dashes of its own accord stay departures at a terminus.
       const isDashed = isUnmarked || isFar;
       arrivals.push({

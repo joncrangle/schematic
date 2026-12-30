@@ -313,4 +313,27 @@ describe("a board past its live window", () => {
       [minutes(30), false, true, true],
     ]);
   });
+
+  it("leaves a row the board states a delay for, marker or not", () => {
+    const septa: StationDeparturesResponseMapping = {
+      ...board,
+      realtimeMarkerField: "next_station",
+      unmarkedIsScheduled: true,
+      delayStatus: { field: "status", cancelledMinutes: 999 },
+    };
+    const rows = [
+      { ...row(30, 30), status: "On Time" },
+      { ...row(30, 30), status: "4 min" },
+    ];
+    expect(
+      decodeMappedStationDepartures({ rows }, "s", septa, undefined, now).map((a) => [
+        a.predictedTime,
+        a.isTimetabled,
+        a.livenessUnknown,
+      ]),
+    ).toEqual([
+      [minutes(30), true, undefined],
+      [minutes(34), undefined, true],
+    ]);
+  });
 });
