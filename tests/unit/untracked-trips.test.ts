@@ -2,6 +2,7 @@ import { Effect } from "effect";
 import { expect, it } from "vitest";
 import type { ScheduledStopLookup } from "~/domain/surface/scheduledStopTimes";
 import { createGenericStationsSource } from "~/infrastructure/realtime/genericStationsSource";
+import { timetableTripIds } from "~/infrastructure/realtime/scheduledTripJoin";
 import { trainsCancelledBy } from "~/infrastructure/realtime/untrackedTrips";
 import { makeStationSchematic } from "../helpers/agency-fixtures";
 import {
@@ -190,4 +191,16 @@ it.each([
   ["Passengers for train 804 will not operate doors", []],
 ])("reads the trains cancelled by: %s", (text, numbers) => {
   expect(trainsCancelledBy(text)).toEqual(numbers);
+});
+
+it("trusts a joined feed's own trip IDs only while most are the timetable's", () => {
+  const feed = { tripJoin: "stops-and-time" } as const;
+  const feedIds = ["1", "2", "3", "cancelled"];
+  const joined = (...pairs: [string, string][]) => timetableTripIds(feedIds, feed, new Map(pairs));
+
+  expect(joined(["1", "1"], ["2", "2"], ["3", "9"])).toEqual([...feedIds, "1", "2", "9"]);
+  // The cancelled trip has nothing to join by, so it would be listed as scheduled.
+  expect(joined(["1", "7"], ["2", "8"], ["3", "3"])).toBeUndefined();
+  expect(joined()).toBeUndefined();
+  expect(timetableTripIds([], feed)).toEqual([]);
 });

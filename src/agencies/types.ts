@@ -2515,8 +2515,7 @@ export const RealtimeFeedConfigSchema = Schema.Union([
       if (
         (feed.untrackedTrips === "timetable" || feed.timetableRouteIds) &&
         (feed.nextBlockDepartures ||
-          feed.loneCallJoin ||
-          feed.tripJoin ||
+          ((feed.loneCallJoin || feed.tripJoin) && feed.timetableRouteIds) ||
           feed.stripTripIdSuffixPattern ||
           (feed.duplicateTripIdSuffixPattern && feed.timetableRouteIds) ||
           feed.idNamespace)

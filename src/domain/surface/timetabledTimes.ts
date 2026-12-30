@@ -5,8 +5,8 @@ const SAME_TIME_MS = 60_000;
 
 /**
  * The soonest times a board row lists. Times within a minute are one departure, and a live one
- * stands for it. When only timetable times come that soon, the first live time takes the last
- * place, so a row with live times always shows one.
+ * stands for it. `limit` counts live times on their own too, so a sooner timetable time is added
+ * beside them and never takes the place of a tracked vehicle.
  */
 export function listedDepartureTimes(
   times: Iterable<number>,
@@ -23,8 +23,6 @@ export function listedDepartureTimes(
       )
         departures.push(time);
   departures.sort((a, b) => a - b);
-  const listed = departures.slice(0, limit);
-  const firstLive = departures.find((time) => live.has(time));
-  if (firstLive !== undefined && !listed.includes(firstLive)) listed[limit - 1] = firstLive;
-  return listed;
+  const soonestLive = new Set(departures.filter((time) => live.has(time)).slice(0, limit));
+  return departures.filter((time, index) => index < limit || soonestLive.has(time));
 }

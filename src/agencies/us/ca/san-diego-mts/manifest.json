@@ -137,6 +137,8 @@
           "secretName": "FEED_SDMTS_OBA_API_KEY"
         },
         "tripDirectionSource": "static",
+        "untrackedTrips": "timetable",
+        "untrackedTripRouteIds": ["510", "520", "530", "535"],
         "loneCallJoin": {
           "by": "block",
           "timeZone": "America/Los_Angeles",
