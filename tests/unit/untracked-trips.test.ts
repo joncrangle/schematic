@@ -201,6 +201,45 @@ it("marks the card stale when either feed can't be read, adding no rows without 
   expect([rows.length, isStale]).toEqual([3, true]);
 });
 
+it("withholds a train an alert cancels before it takes effect, and every row while alerts are unread", async () => {
+  const settings = { ...timetable, cancelledTripsFrom: "https://sample.test/alerts" };
+  const cancels = (number: number, effect: number, startsIn: number) =>
+    encodeAlertEntity({
+      id: `${number}`,
+      selectors: [{ routeId: "SL", tripId: `SL_X${number}_A` }],
+      effect,
+      startSec: SECONDS + startsIn * 60,
+    });
+  const alerts = encodeFeed(SECONDS, [
+    // In force only from the train's departure, as the MBTA files them.
+    cancels(804, 1, 30),
+    cancels(805, 2, 35),
+    // Tomorrow's train has the same ID, and a delay cancels nothing.
+    cancels(806, 1, 24 * 60),
+    cancels(317, 3, 0),
+  ]);
+  expect(await board(settings, { alerts })).toEqual({
+    rows: [
+      [-5, "timetable"],
+      [9, "live"],
+      [40, "timetable"],
+    ],
+    isStale: false,
+  });
+  // Without the trip feed the timetable stands in, but not for a cancelled train.
+  const down = await board(settings, { trips: new Uint8Array(), alerts });
+  expect(down.rows).toContainEqual([20, "timetable"]);
+  expect(down.rows).not.toContainEqual([30, "timetable"]);
+  const unread = { alerts: new Uint8Array() };
+  expect((await board(settings, { trips: new Uint8Array(), ...unread })).rows).toEqual([]);
+  expect(await board(settings, unread)).toEqual({ rows: [[9, "live"]], isStale: true });
+  // A board without those routes lists nothing from the timetable, so it stays current.
+  expect(await board({ ...settings, untrackedTripRouteIds: ["Other"] }, unread)).toEqual({
+    rows: [[9, "live"]],
+    isStale: false,
+  });
+});
+
 it.each([
   ["Trains #804 and #806 are cancelled due to a signal problem", ["804", "806"]],
   [
