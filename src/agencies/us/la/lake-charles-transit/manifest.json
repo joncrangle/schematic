@@ -53,6 +53,7 @@
           "stopSequenceField": "stopSequence",
           "delaySecondsField": "delaySecs",
           "realtimeMarkerField": "busNumber",
+          "unmarkedIsScheduled": true,
           "realtimePresenceField": "ETD"
         }
       }
