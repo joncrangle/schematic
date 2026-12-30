@@ -42,6 +42,8 @@ function setUp({ loginWorks = true, maxLoginsPerDay = 3 } = {}) {
     refusing: "",
     /** The host refuses everything, and forgets every token given out before it recovers. */
     refusesAll: false,
+    /** While it does, it calls every token invalid. */
+    callsInvalid: false,
   };
   const operator = (async (input: RequestInfo | URL, init?: RequestInit) => {
     const url = String(input);
@@ -57,7 +59,10 @@ function setUp({ loginWorks = true, maxLoginsPerDay = 3 } = {}) {
       if (!state.refusesAll) state.valid = token;
       return Response.json({ UserToken: token });
     }
-    if (state.refusesAll) return new Response(null, { status: 403 });
+    if (state.refusesAll)
+      return state.callsInvalid
+        ? Response.json({ errorMessage: "Invalid token." }, { status: 500 })
+        : new Response(null, { status: 403 });
     if (url === state.refusing) return new Response(null, { status: 403 });
     return form.get("token") === state.valid
       ? new Response("trips", { headers: { "Set-Cookie": "visitor=1" } })
@@ -199,20 +204,28 @@ describe("createTokenLoginFetch", () => {
     expect(state.logins).toBeLessThanOrEqual(8);
   });
 
-  it("has a login left when a host recovers from its fourth outage of a day", async () => {
-    const { state, isolate } = setUp({ maxLoginsPerDay: 8 });
-    const read = isolate();
-    const start = state.now;
-    let missed = 0;
-    for (let minute = 0; minute < 800; minute += 1) {
-      state.now = start + minute * MINUTE;
-      state.refusesAll = [60, 240, 420, 600].some((at) => minute >= at && minute < at + 20);
-      if (state.refusesAll) state.valid = "forgotten";
-      const replies = [await read(ALERTS), await read(FEED)];
-      if (!state.refusesAll) missed += replies.filter(({ status }) => status !== 200).length;
-    }
-    expect(missed).toBe(0);
-  });
+  it.each([
+    ["refuses every request", false, [60, 240, 420, 600, 780], 6],
+    ["calls every token invalid", true, [60, 360, 660], 7],
+  ])(
+    "has a login left after each 20-minute outage of a day in which a host %s",
+    async (_, callsInvalid, outages, logins) => {
+      const { state, isolate } = setUp({ maxLoginsPerDay: 8 });
+      state.callsInvalid = callsInvalid;
+      const read = isolate();
+      const start = state.now;
+      let missed = 0;
+      for (let minute = 0; minute < 1_400; minute += 1) {
+        state.now = start + minute * MINUTE;
+        state.refusesAll = outages.some((at) => minute >= at && minute < at + 20);
+        if (state.refusesAll) state.valid = "forgotten";
+        const replies = [await read(ALERTS), await read(FEED)];
+        if (!state.refusesAll) missed += replies.filter(({ status }) => status !== 200).length;
+      }
+      expect(missed).toBe(0);
+      expect(state.logins).toBe(logins);
+    },
+  );
 
   it("keeps trying through an outage longer than a day", async () => {
     const { state, isolate } = setUp({ maxLoginsPerDay: 8 });
