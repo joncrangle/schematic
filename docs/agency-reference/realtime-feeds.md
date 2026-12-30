@@ -677,8 +677,10 @@ failed sector feed adds no rows. Trips the last read cancelled stay off for up t
 Worker instance. Reseed after declaring it, because the seed publishes the timetable it reads.
 
 Without the setting, a board that no trip feed has ever answered for lists the timetable the same way if
-the agency publishes one for another setting and nothing else has filled the board. `untrackedTrips: "hide"`
-and `cancelledTrainNotices` keep such a board empty.
+the agency publishes one for another setting and nothing else has filled the board. `untrackedTrips: "hide"`,
+`cancelledTrainNotices` and `cancelsOnlyInAlerts` keep such a board empty. Declare
+**`cancelsOnlyInAlerts: true`** on each trip feed of an operator that announces a cancelled trip in an
+alert and never in the feed, or the timetable would list that trip as scheduled.
 
 `cadavl_swiv`, `transloc`, `passio_boards`, `etaspot` and `buswhere` also take **`untrackedTrips: "timetable"`**, for a
 tracker that leaves out running buses or answers an unknown stop with an empty board. Station boards then

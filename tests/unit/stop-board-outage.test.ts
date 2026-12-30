@@ -160,11 +160,12 @@ it("lists the timetable for a trip feed never read, unless its trips may not run
   const board = (settings: object) =>
     hub({ kind: "trip_updates", format: "protobuf", ...settings }, down)();
   const timetable = { times: ["~-5", "~8", "~12"], isStale: true };
-  const [plain, unnamed, otherRoutes, hidden, noticed] = await Promise.all([
+  const [plain, unnamed, otherRoutes, hidden, alerted, noticed] = await Promise.all([
     board({}),
     board({ untrackedTrips: "timetable" }),
     board({ untrackedTrips: "timetable", untrackedTripRouteIds: ["8"] }),
     board({ scheduleOnlyPredictions: "drop", untrackedTrips: "hide" }),
+    board({ cancelsOnlyInAlerts: true }),
     board({
       untrackedTrips: "timetable",
       cancelledTrainNotices: { url: "https://notices.test/alerts", tripNumberPattern: "(.+)" },
@@ -172,7 +173,7 @@ it("lists the timetable for a trip feed never read, unless its trips may not run
   ]);
   expect(plain).toEqual(timetable);
   expect(unnamed).toEqual(timetable);
-  for (const board of [otherRoutes, hidden, noticed])
+  for (const board of [otherRoutes, hidden, alerted, noticed])
     expect(board).toEqual({ times: [], isStale: true });
 });
 

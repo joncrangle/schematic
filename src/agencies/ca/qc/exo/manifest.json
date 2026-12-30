@@ -892,6 +892,7 @@
       {
         "kind": "trip_updates",
         "sharedCopies": true,
+        "cancelsOnlyInAlerts": true,
         "url": "https://exo.chrono-saeiv.com/api/opendata/v1/TRAINS/tripupdate",
         "format": "protobuf",
         "auth": {
@@ -919,6 +920,7 @@
       {
         "kind": "trip_updates",
         "sharedCopies": true,
+        "cancelsOnlyInAlerts": true,
         "url": "https://exo.chrono-saeiv.com/api/opendata/v1/CITCRC/tripupdate",
         "format": "protobuf",
         "auth": {
@@ -945,6 +947,7 @@
       {
         "kind": "trip_updates",
         "sharedCopies": true,
+        "cancelsOnlyInAlerts": true,
         "url": "https://exo.chrono-saeiv.com/api/opendata/v1/CITLA/tripupdate",
         "format": "protobuf",
         "auth": {
@@ -971,6 +974,7 @@
       {
         "kind": "trip_updates",
         "sharedCopies": true,
+        "cancelsOnlyInAlerts": true,
         "url": "https://exo.chrono-saeiv.com/api/opendata/v1/CITPI/tripupdate",
         "format": "protobuf",
         "auth": {
@@ -997,6 +1001,7 @@
       {
         "kind": "trip_updates",
         "sharedCopies": true,
+        "cancelsOnlyInAlerts": true,
         "url": "https://exo.chrono-saeiv.com/api/opendata/v1/CITSO/tripupdate",
         "format": "protobuf",
         "auth": {
@@ -1023,6 +1028,7 @@
       {
         "kind": "trip_updates",
         "sharedCopies": true,
+        "cancelsOnlyInAlerts": true,
         "url": "https://exo.chrono-saeiv.com/api/opendata/v1/CITSV/tripupdate",
         "format": "protobuf",
         "auth": {
@@ -1049,6 +1055,7 @@
       {
         "kind": "trip_updates",
         "sharedCopies": true,
+        "cancelsOnlyInAlerts": true,
         "url": "https://exo.chrono-saeiv.com/api/opendata/v1/CITVR/tripupdate",
         "format": "protobuf",
         "auth": {
@@ -1075,6 +1082,7 @@
       {
         "kind": "trip_updates",
         "sharedCopies": true,
+        "cancelsOnlyInAlerts": true,
         "url": "https://exo.chrono-saeiv.com/api/opendata/v1/LRRS/tripupdate",
         "format": "protobuf",
         "auth": {
@@ -1101,6 +1109,7 @@
       {
         "kind": "trip_updates",
         "sharedCopies": true,
+        "cancelsOnlyInAlerts": true,
         "url": "https://exo.chrono-saeiv.com/api/opendata/v1/MRCLASSO/tripupdate",
         "format": "protobuf",
         "auth": {
@@ -1127,6 +1136,7 @@
       {
         "kind": "trip_updates",
         "sharedCopies": true,
+        "cancelsOnlyInAlerts": true,
         "url": "https://exo.chrono-saeiv.com/api/opendata/v1/MRCLM/tripupdate",
         "format": "protobuf",
         "auth": {
@@ -1153,6 +1163,7 @@
       {
         "kind": "trip_updates",
         "sharedCopies": true,
+        "cancelsOnlyInAlerts": true,
         "url": "https://exo.chrono-saeiv.com/api/opendata/v1/OMITSJU/tripupdate",
         "format": "protobuf",
         "auth": {
