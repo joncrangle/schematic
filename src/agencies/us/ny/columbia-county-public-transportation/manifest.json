@@ -1,0 +1,1039 @@
+{
+  "id": "columbia-county-public-transportation",
+  "name": "Columbia County Public Transportation",
+  "shortName": "Columbia County",
+  "serviceArea": "Columbia County, New York",
+  "brandColor": "#1F5B45",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ny"
+  },
+  "bounds": [
+    {
+      "minLat": 42.215,
+      "maxLat": 42.295,
+      "minLon": -73.805,
+      "maxLon": -73.725
+    },
+    {
+      "minLat": 42.295,
+      "maxLat": 42.425,
+      "minLon": -73.76,
+      "maxLon": -73.59
+    },
+    {
+      "minLat": 42.01,
+      "maxLat": 42.215,
+      "minLon": -73.9,
+      "maxLon": -73.535
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Hudson Amtrak Station",
+      "lat": 42.25399,
+      "lon": -73.79757
+    },
+    {
+      "name": "Walmart, Greenport",
+      "lat": 42.27875,
+      "lon": -73.75055
+    }
+  ],
+  "popularSurfaceRoutes": ["SS1", "SS2", "eznr", "1uvt", "HA1"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Columbia County Public Transportation; static GTFS via 511NY; live estimates via BusWhere",
+    "url": "https://www.columbiacountyny.gov/716/Public-Transportation",
+    "license": "No explicit terms for reuse of the timetable or live data were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Columbia County Public Transportation GTFS",
+        "url": "https://s3.amazonaws.com/datatools-511ny/public/Columbia_County_Public_Transit.zip",
+        "cacheFileName": "columbia-county-public-transportation-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#1F5B45",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "routeShortNames": {
+    "SS1": "Shuttle",
+    "SS2": "Shuttle",
+    "eznr": "County",
+    "1uvt": "Chatham",
+    "HA1": "Commuter"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "buswhere",
+        "untrackedTrips": "timetable",
+        "timetableDuringOutage": true,
+        "format": "json",
+        "url": "https://buswhere.com/columbiacountyny",
+        "routes": [
+          {
+            "routeId": "SS1",
+            "slug": "shopping_shuttle",
+            "stops": {
+              "151097175": {
+                "stopId": "SS01",
+                "lat": 42.254102,
+                "lon": -73.779204
+              },
+              "151097177": {
+                "stopId": "SS02",
+                "lat": 42.255551,
+                "lon": -73.793349
+              },
+              "151097226": {
+                "stopId": "SS03",
+                "lat": 42.256283,
+                "lon": -73.795816
+              },
+              "151097286": {
+                "stopId": "SS04",
+                "lat": 42.25408,
+                "lon": -73.797715
+              },
+              "151097287": {
+                "stopId": "SS05",
+                "lat": 42.247189,
+                "lon": -73.783569
+              },
+              "151097363": {
+                "stopId": "SS06",
+                "lat": 42.246049,
+                "lon": -73.777482
+              },
+              "151097457": {
+                "stopId": "SS07",
+                "lat": 42.24776,
+                "lon": -73.77316
+              },
+              "151097584": {
+                "stopId": "CBT03",
+                "lat": 42.255749,
+                "lon": -73.760915
+              },
+              "151098231": {
+                "stopId": "CBM08",
+                "lat": 42.264522,
+                "lon": -73.762932
+              },
+              "151098772": {
+                "stopId": "CBM09",
+                "lat": 42.271579,
+                "lon": -73.763828
+              },
+              "151098774": {
+                "stopId": "CBM10",
+                "lat": 42.277955,
+                "lon": -73.750003
+              },
+              "151099879": {
+                "stopId": "SS10",
+                "lat": 42.260037,
+                "lon": -73.771752
+              }
+            }
+          },
+          {
+            "routeId": "SS2",
+            "slug": "shopping_shuttle",
+            "stops": {
+              "151097175": {
+                "stopId": "SS01",
+                "lat": 42.254102,
+                "lon": -73.779204
+              },
+              "151097177": {
+                "stopId": "SS02",
+                "lat": 42.255551,
+                "lon": -73.793349
+              },
+              "151097226": {
+                "stopId": "SS03",
+                "lat": 42.256283,
+                "lon": -73.795816
+              },
+              "151097286": {
+                "stopId": "SS04",
+                "lat": 42.25408,
+                "lon": -73.797715
+              },
+              "151097287": {
+                "stopId": "SS05",
+                "lat": 42.247189,
+                "lon": -73.783569
+              },
+              "151097363": {
+                "stopId": "SS06",
+                "lat": 42.246049,
+                "lon": -73.777482
+              },
+              "151097457": {
+                "stopId": "SS07",
+                "lat": 42.24776,
+                "lon": -73.77316
+              },
+              "151097584": {
+                "stopId": "CBT03",
+                "lat": 42.255749,
+                "lon": -73.760915
+              },
+              "151098231": {
+                "stopId": "CBM08",
+                "lat": 42.264522,
+                "lon": -73.762932
+              },
+              "151098772": {
+                "stopId": "CBM09",
+                "lat": 42.271579,
+                "lon": -73.763828
+              },
+              "151098774": {
+                "stopId": "CBM10",
+                "lat": 42.277955,
+                "lon": -73.750003
+              },
+              "151099879": {
+                "stopId": "SS10",
+                "lat": 42.260037,
+                "lon": -73.771752
+              }
+            }
+          },
+          {
+            "routeId": "SS1",
+            "slug": "shopping_shuttle_sat",
+            "stops": {
+              "151103666": {
+                "stopId": "SS01",
+                "lat": 42.254102,
+                "lon": -73.779204
+              },
+              "151103667": {
+                "stopId": "SS02",
+                "lat": 42.255551,
+                "lon": -73.793349
+              },
+              "151103668": {
+                "stopId": "SS03",
+                "lat": 42.256283,
+                "lon": -73.795816
+              },
+              "151103669": {
+                "stopId": "SS04",
+                "lat": 42.25408,
+                "lon": -73.797715
+              },
+              "151103670": {
+                "stopId": "SS05",
+                "lat": 42.247189,
+                "lon": -73.783569
+              },
+              "151103671": {
+                "stopId": "SS06",
+                "lat": 42.246049,
+                "lon": -73.777482
+              },
+              "151103673": {
+                "stopId": "SS07",
+                "lat": 42.24776,
+                "lon": -73.77316
+              },
+              "151103674": {
+                "stopId": "CBT03",
+                "lat": 42.255749,
+                "lon": -73.760915
+              },
+              "151103677": {
+                "stopId": "CBM08",
+                "lat": 42.264522,
+                "lon": -73.762932
+              },
+              "151103678": {
+                "stopId": "CBM09",
+                "lat": 42.271579,
+                "lon": -73.763828
+              },
+              "151103680": {
+                "stopId": "CBM10",
+                "lat": 42.277955,
+                "lon": -73.750003
+              },
+              "151103683": {
+                "stopId": "SS10",
+                "lat": 42.260037,
+                "lon": -73.771752
+              }
+            }
+          },
+          {
+            "routeId": "eznr",
+            "slug": "philmont",
+            "stops": {
+              "150844034": {
+                "stopId": "CBM01",
+                "lat": 42.252174,
+                "lon": -73.640266
+              },
+              "150844559": {
+                "stopId": "CBM02",
+                "lat": 42.249663,
+                "lon": -73.650026
+              },
+              "150844879": {
+                "stopId": "CBM04",
+                "lat": 42.252412,
+                "lon": -73.668697
+              },
+              "150846389": {
+                "stopId": "CBM05",
+                "lat": 42.221895,
+                "lon": -73.734243
+              },
+              "150847607": {
+                "stopId": "CBM08",
+                "lat": 42.264555,
+                "lon": -73.762942
+              },
+              "150847864": {
+                "stopId": "CBM09",
+                "lat": 42.271579,
+                "lon": -73.763828
+              },
+              "150847865": {
+                "stopId": "CBM10",
+                "lat": 42.277955,
+                "lon": -73.750003
+              },
+              "150848153": {
+                "stopId": "CBM09",
+                "lat": 42.271579,
+                "lon": -73.763828
+              },
+              "150848154": {
+                "stopId": "CBM08",
+                "lat": 42.264522,
+                "lon": -73.762932
+              },
+              "150849176": {
+                "stopId": "SS05",
+                "lat": 42.246978,
+                "lon": -73.782902
+              },
+              "150849967": {
+                "stopId": "vb91",
+                "lat": 42.256283,
+                "lon": -73.795816
+              },
+              "150854871": {
+                "stopId": "CBM08",
+                "lat": 42.264522,
+                "lon": -73.762932
+              },
+              "150855342": {
+                "stopId": "CBM09",
+                "lat": 42.271579,
+                "lon": -73.763828
+              },
+              "150855343": {
+                "stopId": "CBM10",
+                "lat": 42.277955,
+                "lon": -73.750003
+              },
+              "150855848": {
+                "stopId": "CBM09",
+                "lat": 42.271579,
+                "lon": -73.763828
+              },
+              "150855849": {
+                "stopId": "CBM08",
+                "lat": 42.264522,
+                "lon": -73.762932
+              },
+              "150856394": {
+                "stopId": "SS05",
+                "lat": 42.246978,
+                "lon": -73.782902
+              },
+              "150857853": {
+                "stopId": "vb91",
+                "lat": 42.256283,
+                "lon": -73.795816
+              },
+              "150858472": {
+                "stopId": "CBM05",
+                "lat": 42.221895,
+                "lon": -73.734243
+              },
+              "150859151": {
+                "stopId": "CBM04",
+                "lat": 42.252412,
+                "lon": -73.668697
+              },
+              "150860349": {
+                "stopId": "CBM02",
+                "lat": 42.249663,
+                "lon": -73.650026
+              },
+              "150860677": {
+                "stopId": "CBM01",
+                "lat": 42.252174,
+                "lon": -73.640266
+              }
+            }
+          },
+          {
+            "routeId": "eznr",
+            "slug": "copake_",
+            "stops": {
+              "150861516": {
+                "stopId": "CBW02",
+                "lat": 42.017798,
+                "lon": -73.590874
+              },
+              "151028840": {
+                "stopId": "CBM09",
+                "lat": 42.271282,
+                "lon": -73.763786
+              },
+              "151029291": {
+                "stopId": "CBM10",
+                "lat": 42.277955,
+                "lon": -73.750003
+              },
+              "151031549": {
+                "stopId": "SS04",
+                "lat": 42.25408,
+                "lon": -73.797715
+              },
+              "151033544": {
+                "stopId": "SS02",
+                "lat": 42.255551,
+                "lon": -73.793349
+              },
+              "151036563": {
+                "stopId": "SS05",
+                "lat": 42.246785,
+                "lon": -73.783219
+              },
+              "151040620": {
+                "stopId": "SS07",
+                "lat": 42.247365,
+                "lon": -73.773139
+              },
+              "151043708": {
+                "stopId": "CBM09",
+                "lat": 42.271579,
+                "lon": -73.763828
+              },
+              "151043709": {
+                "stopId": "CBM10",
+                "lat": 42.277955,
+                "lon": -73.750003
+              },
+              "151046489": {
+                "stopId": "CBW02",
+                "lat": 42.017908,
+                "lon": -73.590667
+              }
+            }
+          },
+          {
+            "routeId": "eznr",
+            "slug": "germantown",
+            "stops": {
+              "171282593": {
+                "stopId": "CBT02",
+                "lat": 42.130751,
+                "lon": -73.878635
+              },
+              "151079638": {
+                "stopId": "CBT03",
+                "lat": 42.255749,
+                "lon": -73.760915
+              },
+              "151080161": {
+                "stopId": "CBM09",
+                "lat": 42.271579,
+                "lon": -73.763828
+              },
+              "151080162": {
+                "stopId": "CBM10",
+                "lat": 42.277955,
+                "lon": -73.750003
+              },
+              "151080741": {
+                "stopId": "SS04",
+                "lat": 42.25408,
+                "lon": -73.797715
+              },
+              "151081295": {
+                "stopId": "SS02",
+                "lat": 42.255551,
+                "lon": -73.793349
+              },
+              "151084082": {
+                "stopId": "SS05",
+                "lat": 42.246978,
+                "lon": -73.782902
+              },
+              "151084757": {
+                "stopId": "SS07",
+                "lat": 42.247365,
+                "lon": -73.773139
+              },
+              "151086152": {
+                "stopId": "CBM09",
+                "lat": 42.271579,
+                "lon": -73.763828
+              },
+              "151087723": {
+                "stopId": "CBT03",
+                "lat": 42.255749,
+                "lon": -73.760915
+              },
+              "151086153": {
+                "stopId": "CBM10",
+                "lat": 42.277955,
+                "lon": -73.750003
+              },
+              "151088566": {
+                "stopId": "CBR02",
+                "lat": 42.10898,
+                "lon": -73.785
+              },
+              "171284369": {
+                "stopId": "CBT02",
+                "lat": 42.130751,
+                "lon": -73.878635
+              }
+            }
+          },
+          {
+            "routeId": "1uvt",
+            "slug": "chatham",
+            "stops": {
+              "151230551": {
+                "stopId": "okru",
+                "lat": 42.362311,
+                "lon": -73.597316
+              },
+              "151230553": {
+                "stopId": "n9v6",
+                "lat": 42.359142,
+                "lon": -73.596016
+              },
+              "151230554": {
+                "stopId": "bwkt",
+                "lat": 42.354527,
+                "lon": -73.598507
+              },
+              "151230590": {
+                "stopId": "zf4m",
+                "lat": 42.35055,
+                "lon": -73.608333
+              },
+              "151230591": {
+                "stopId": "gf0l",
+                "lat": 42.346609,
+                "lon": -73.606317
+              },
+              "151230669": {
+                "stopId": "gj6e",
+                "lat": 42.329474,
+                "lon": -73.615409
+              },
+              "151230779": {
+                "stopId": "CBM09",
+                "lat": 42.271282,
+                "lon": -73.763786
+              },
+              "151231104": {
+                "stopId": "SS05",
+                "lat": 42.247474,
+                "lon": -73.783699
+              },
+              "151231442": {
+                "stopId": "zog7",
+                "lat": 42.270795,
+                "lon": -73.759485
+              },
+              "151232225": {
+                "stopId": "CBM10",
+                "lat": 42.277955,
+                "lon": -73.750003
+              },
+              "151232635": {
+                "stopId": "gj6e",
+                "lat": 42.329253,
+                "lon": -73.615674
+              },
+              "151233222": {
+                "stopId": "gf0l",
+                "lat": 42.346463,
+                "lon": -73.606359
+              },
+              "151233842": {
+                "stopId": "zf4m",
+                "lat": 42.350347,
+                "lon": -73.608496
+              }
+            }
+          },
+          {
+            "routeId": "HA1",
+            "slug": "hudson__albany_a_am",
+            "stops": {
+              "150707097": {
+                "stopId": "vb91",
+                "lat": 42.256623,
+                "lon": -73.795747
+              },
+              "150707271": {
+                "stopId": "cj9f",
+                "lat": 42.25304,
+                "lon": -73.791305
+              },
+              "150707306": {
+                "stopId": "SS05",
+                "lat": 42.247411,
+                "lon": -73.783644
+              },
+              "150707326": {
+                "stopId": "or68",
+                "lat": 42.264462,
+                "lon": -73.763437
+              },
+              "150707513": {
+                "stopId": "HAB03a",
+                "lat": 42.286804,
+                "lon": -73.752273
+              },
+              "150747537": {
+                "stopId": "HAB05a",
+                "lat": 42.394971,
+                "lon": -73.698767
+              },
+              "150747748": {
+                "stopId": "pzg3",
+                "lat": 42.426714,
+                "lon": -73.688501
+              },
+              "150748010": {
+                "stopId": "g5g8",
+                "lat": 42.475934,
+                "lon": -73.682781
+              },
+              "150749075": {
+                "stopId": "HAB09",
+                "lat": 42.679128,
+                "lon": -73.809451
+              },
+              "150750982": {
+                "stopId": "HAB11",
+                "lat": 42.654066,
+                "lon": -73.759071
+              },
+              "150752287": {
+                "stopId": "HAB12",
+                "lat": 42.650126,
+                "lon": -73.753599
+              },
+              "150754280": {
+                "stopId": "g5g8",
+                "lat": 42.475881,
+                "lon": -73.682842
+              },
+              "150757617": {
+                "stopId": "pzg3",
+                "lat": 42.426714,
+                "lon": -73.688501
+              },
+              "150758519": {
+                "stopId": "HAB05a",
+                "lat": 42.395362,
+                "lon": -73.697898
+              },
+              "150760470": {
+                "stopId": "HAB03a",
+                "lat": 42.286701,
+                "lon": -73.752266
+              },
+              "150763064": {
+                "stopId": "or68",
+                "lat": 42.264488,
+                "lon": -73.763733
+              },
+              "150764801": {
+                "stopId": "SS05",
+                "lat": 42.247568,
+                "lon": -73.783557
+              },
+              "150764802": {
+                "stopId": "cj9f",
+                "lat": 42.252967,
+                "lon": -73.791395
+              },
+              "150765939": {
+                "stopId": "vb91",
+                "lat": 42.256491,
+                "lon": -73.795609
+              }
+            }
+          },
+          {
+            "routeId": "HA1",
+            "slug": "hudson__albany_b_pm",
+            "stops": {
+              "150769331": {
+                "stopId": "vb91",
+                "lat": 42.256623,
+                "lon": -73.795747
+              },
+              "150769332": {
+                "stopId": "cj9f",
+                "lat": 42.25304,
+                "lon": -73.791305
+              },
+              "150769333": {
+                "stopId": "SS05",
+                "lat": 42.247411,
+                "lon": -73.783644
+              },
+              "150769335": {
+                "stopId": "or68",
+                "lat": 42.264462,
+                "lon": -73.763437
+              },
+              "150769338": {
+                "stopId": "HAB03a",
+                "lat": 42.286804,
+                "lon": -73.752273
+              },
+              "150769340": {
+                "stopId": "HAB05a",
+                "lat": 42.394971,
+                "lon": -73.698767
+              },
+              "150769341": {
+                "stopId": "pzg3",
+                "lat": 42.426714,
+                "lon": -73.688501
+              },
+              "150769342": {
+                "stopId": "g5g8",
+                "lat": 42.475934,
+                "lon": -73.682781
+              },
+              "150769343": {
+                "stopId": "HAB09",
+                "lat": 42.679128,
+                "lon": -73.809451
+              },
+              "150769345": {
+                "stopId": "HAB11",
+                "lat": 42.654066,
+                "lon": -73.759071
+              },
+              "150769346": {
+                "stopId": "HAB12",
+                "lat": 42.650126,
+                "lon": -73.753599
+              },
+              "150769348": {
+                "stopId": "g5g8",
+                "lat": 42.475881,
+                "lon": -73.682842
+              },
+              "150769349": {
+                "stopId": "pzg3",
+                "lat": 42.426714,
+                "lon": -73.688501
+              },
+              "150769350": {
+                "stopId": "HAB05a",
+                "lat": 42.395362,
+                "lon": -73.697898
+              },
+              "150769352": {
+                "stopId": "HAB03a",
+                "lat": 42.286701,
+                "lon": -73.752266
+              },
+              "150769355": {
+                "stopId": "or68",
+                "lat": 42.264488,
+                "lon": -73.763733
+              },
+              "150769357": {
+                "stopId": "SS05",
+                "lat": 42.247568,
+                "lon": -73.783557
+              },
+              "150769358": {
+                "stopId": "cj9f",
+                "lat": 42.252967,
+                "lon": -73.791395
+              },
+              "150769359": {
+                "stopId": "vb91",
+                "lat": 42.256491,
+                "lon": -73.795609
+              }
+            }
+          },
+          {
+            "routeId": "HA1",
+            "slug": "hudson__albany_c__am",
+            "stops": {
+              "150765941": {
+                "stopId": "vb91",
+                "lat": 42.256623,
+                "lon": -73.795747
+              },
+              "150765942": {
+                "stopId": "cj9f",
+                "lat": 42.25304,
+                "lon": -73.791305
+              },
+              "150765943": {
+                "stopId": "SS05",
+                "lat": 42.247411,
+                "lon": -73.783644
+              },
+              "150765945": {
+                "stopId": "or68",
+                "lat": 42.264462,
+                "lon": -73.763437
+              },
+              "150765948": {
+                "stopId": "HAB03a",
+                "lat": 42.286804,
+                "lon": -73.752273
+              },
+              "150765950": {
+                "stopId": "HAB05a",
+                "lat": 42.394971,
+                "lon": -73.698767
+              },
+              "150765951": {
+                "stopId": "pzg3",
+                "lat": 42.426714,
+                "lon": -73.688501
+              },
+              "150765952": {
+                "stopId": "g5g8",
+                "lat": 42.475934,
+                "lon": -73.682781
+              },
+              "150765955": {
+                "stopId": "HAB11",
+                "lat": 42.654066,
+                "lon": -73.759071
+              },
+              "150765956": {
+                "stopId": "HAB12",
+                "lat": 42.650126,
+                "lon": -73.753599
+              },
+              "150765958": {
+                "stopId": "g5g8",
+                "lat": 42.475881,
+                "lon": -73.682842
+              },
+              "150765959": {
+                "stopId": "pzg3",
+                "lat": 42.426714,
+                "lon": -73.688501
+              },
+              "150765960": {
+                "stopId": "HAB05a",
+                "lat": 42.395362,
+                "lon": -73.697898
+              },
+              "150765962": {
+                "stopId": "HAB03a",
+                "lat": 42.286701,
+                "lon": -73.752266
+              },
+              "150765965": {
+                "stopId": "or68",
+                "lat": 42.264488,
+                "lon": -73.763733
+              },
+              "150765967": {
+                "stopId": "SS05",
+                "lat": 42.247568,
+                "lon": -73.783557
+              },
+              "150765968": {
+                "stopId": "cj9f",
+                "lat": 42.252967,
+                "lon": -73.791395
+              },
+              "150765969": {
+                "stopId": "vb91",
+                "lat": 42.256491,
+                "lon": -73.795609
+              }
+            }
+          },
+          {
+            "routeId": "HA1",
+            "slug": "hudson__albany_d_pm",
+            "stops": {
+              "150771639": {
+                "stopId": "vb91",
+                "lat": 42.256623,
+                "lon": -73.795747
+              },
+              "150771640": {
+                "stopId": "cj9f",
+                "lat": 42.25304,
+                "lon": -73.791305
+              },
+              "150771641": {
+                "stopId": "SS05",
+                "lat": 42.247411,
+                "lon": -73.783644
+              },
+              "150771643": {
+                "stopId": "or68",
+                "lat": 42.264462,
+                "lon": -73.763437
+              },
+              "150771646": {
+                "stopId": "HAB03a",
+                "lat": 42.286804,
+                "lon": -73.752273
+              },
+              "150771648": {
+                "stopId": "HAB05a",
+                "lat": 42.394971,
+                "lon": -73.698767
+              },
+              "150771649": {
+                "stopId": "pzg3",
+                "lat": 42.426714,
+                "lon": -73.688501
+              },
+              "150771650": {
+                "stopId": "g5g8",
+                "lat": 42.475934,
+                "lon": -73.682781
+              },
+              "150771652": {
+                "stopId": "HAB11",
+                "lat": 42.654066,
+                "lon": -73.759071
+              },
+              "150771653": {
+                "stopId": "HAB12",
+                "lat": 42.650126,
+                "lon": -73.753599
+              },
+              "150771655": {
+                "stopId": "g5g8",
+                "lat": 42.475881,
+                "lon": -73.682842
+              },
+              "150771656": {
+                "stopId": "pzg3",
+                "lat": 42.426714,
+                "lon": -73.688501
+              },
+              "150771657": {
+                "stopId": "HAB05a",
+                "lat": 42.395362,
+                "lon": -73.697898
+              },
+              "150771659": {
+                "stopId": "HAB03a",
+                "lat": 42.286701,
+                "lon": -73.752266
+              },
+              "150771662": {
+                "stopId": "or68",
+                "lat": 42.264488,
+                "lon": -73.763733
+              },
+              "150771664": {
+                "stopId": "SS05",
+                "lat": 42.247568,
+                "lon": -73.783557
+              },
+              "150771665": {
+                "stopId": "cj9f",
+                "lat": 42.252967,
+                "lon": -73.791395
+              },
+              "150771666": {
+                "stopId": "vb91",
+                "lat": 42.256491,
+                "lon": -73.795609
+              }
+            }
+          }
+        ],
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "rss",
+      "url": "https://www.columbiacountyny.gov/RSSFeed.aspx?ModID=63&CID=Public-Transportation-8",
+      "expiryPolicy": "feed-presence",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "language": "en",
+      "pollIntervalSeconds": 300
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["Shuttle", "County", "Chatham", "Commuter"],
+    "rules": [
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(service|buses|routes?|shuttles?) (is|are|will be) (currently |temporarily )?(suspended|cancell?ed)\\b",
+            "\\bsuspended until further notice\\b",
+            "\\bno (\\w+ )?(bus |shuttle )?service\\b",
+            "\\bwill not (be )?(run(ning)?|operat(e|ing))\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}

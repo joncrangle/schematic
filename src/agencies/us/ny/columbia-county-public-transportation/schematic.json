@@ -1,0 +1,540 @@
+{
+  "viewBoxWidth": 1300,
+  "viewBoxHeight": 1280,
+  "lines": [
+    {
+      "id": "Shuttle",
+      "name": "Shopping Shuttle",
+      "color": "#9013FE",
+      "points": [
+        {
+          "x": 300,
+          "y": 900
+        },
+        {
+          "x": 295,
+          "y": 755
+        },
+        {
+          "x": 475,
+          "y": 755
+        },
+        {
+          "x": 615,
+          "y": 615
+        },
+        {
+          "x": 775,
+          "y": 455
+        },
+        {
+          "x": 780,
+          "y": 320
+        }
+      ]
+    },
+    {
+      "id": "Commuter",
+      "name": "Hudson-Albany Commuter",
+      "color": "#417505",
+      "points": [
+        {
+          "x": 305,
+          "y": 765
+        },
+        {
+          "x": 485,
+          "y": 765
+        },
+        {
+          "x": 625,
+          "y": 625
+        },
+        {
+          "x": 625,
+          "y": 365
+        },
+        {
+          "x": 625,
+          "y": 245
+        },
+        {
+          "x": 620,
+          "y": 100
+        }
+      ]
+    },
+    {
+      "id": "County",
+      "name": "County Bus",
+      "color": "#A397D7",
+      "points": [
+        {
+          "x": 160,
+          "y": 1180
+        },
+        {
+          "x": 145,
+          "y": 1025
+        },
+        {
+          "x": 285,
+          "y": 885
+        },
+        {
+          "x": 285,
+          "y": 745
+        },
+        {
+          "x": 465,
+          "y": 745
+        },
+        {
+          "x": 665,
+          "y": 945
+        },
+        {
+          "x": 900,
+          "y": 960
+        },
+        {
+          "x": 665,
+          "y": 945
+        },
+        {
+          "x": 465,
+          "y": 745
+        },
+        {
+          "x": 605,
+          "y": 605
+        },
+        {
+          "x": 1100,
+          "y": 620
+        }
+      ]
+    },
+    {
+      "id": "Chatham",
+      "name": "Chatham-Hudson Bus",
+      "color": "#BC46DC",
+      "points": [
+        {
+          "x": 495,
+          "y": 775
+        },
+        {
+          "x": 635,
+          "y": 635
+        },
+        {
+          "x": 795,
+          "y": 475
+        },
+        {
+          "x": 935,
+          "y": 475
+        },
+        {
+          "x": 1100,
+          "y": 280
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "hudson-amtrak",
+      "name": "Hudson Amtrak Station",
+      "x": 300,
+      "y": 900,
+      "lines": ["Shuttle", "County"],
+      "label": {
+        "x": 272,
+        "y": 900,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "front-warren",
+      "name": "Front & Warren Streets",
+      "x": 300,
+      "y": 760,
+      "lines": ["Shuttle", "Commuter", "County"],
+      "label": {
+        "x": 272,
+        "y": 760,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "seventh-warren",
+      "name": "7th & Warren Streets",
+      "x": 480,
+      "y": 760,
+      "lines": ["Shuttle", "Commuter", "County", "Chatham"],
+      "label": {
+        "x": 492,
+        "y": 804,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "fairview-plaza",
+      "name": "Fairview Plaza",
+      "x": 620,
+      "y": 620,
+      "lines": ["Shuttle", "Commuter", "County", "Chatham"],
+      "label": {
+        "x": 592,
+        "y": 602,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "walmart",
+      "name": "Walmart Supercenter",
+      "x": 780,
+      "y": 460,
+      "lines": ["Shuttle", "Chatham"],
+      "label": {
+        "x": 752,
+        "y": 440,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "hudson-high-school",
+      "name": "Hudson High School",
+      "x": 780,
+      "y": 320,
+      "lines": ["Shuttle"],
+      "terminal": true,
+      "label": {
+        "x": 808,
+        "y": 320,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "germantown",
+      "name": "Germantown",
+      "x": 160,
+      "y": 1180,
+      "lines": ["County"],
+      "terminal": true,
+      "label": {
+        "x": 188,
+        "y": 1180,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "copake",
+      "name": "Copake",
+      "x": 900,
+      "y": 960,
+      "lines": ["County"],
+      "terminal": true,
+      "label": {
+        "x": 900,
+        "y": 1004,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "philmont",
+      "name": "Philmont",
+      "x": 1100,
+      "y": 620,
+      "lines": ["County"],
+      "terminal": true,
+      "label": {
+        "x": 1100,
+        "y": 664,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "chatham",
+      "name": "Chatham",
+      "x": 1100,
+      "y": 280,
+      "lines": ["Chatham"],
+      "terminal": true,
+      "label": {
+        "x": 1100,
+        "y": 246,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "valatie",
+      "name": "Valatie Park & Ride",
+      "x": 620,
+      "y": 360,
+      "lines": ["Commuter"],
+      "label": {
+        "x": 592,
+        "y": 360,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "schodack",
+      "name": "Schodack Park & Ride",
+      "x": 620,
+      "y": 240,
+      "lines": ["Commuter"],
+      "label": {
+        "x": 648,
+        "y": 240,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "empire-state-plaza",
+      "name": "Empire State Plaza",
+      "x": 620,
+      "y": 100,
+      "lines": ["Commuter"],
+      "terminal": true,
+      "label": {
+        "x": 648,
+        "y": 100,
+        "anchor": "start"
+      }
+    }
+  ],
+  "sequences": {
+    "Shuttle": [
+      "hudson-amtrak",
+      "front-warren",
+      "seventh-warren",
+      "fairview-plaza",
+      "walmart",
+      "hudson-high-school"
+    ],
+    "Commuter": [
+      "front-warren",
+      "seventh-warren",
+      "fairview-plaza",
+      "valatie",
+      "schodack",
+      "empire-state-plaza"
+    ],
+    "County": [
+      "germantown",
+      "hudson-amtrak",
+      "front-warren",
+      "seventh-warren",
+      "copake",
+      "fairview-plaza",
+      "philmont"
+    ],
+    "Chatham": ["seventh-warren", "fairview-plaza", "walmart", "chatham"]
+  },
+  "stationAliases": {
+    "id:SS04": "hudson-amtrak",
+    "id:vb91": "front-warren",
+    "id:SS03": "front-warren",
+    "id:SS05": "seventh-warren",
+    "id:r33w": "fairview-plaza",
+    "id:CBM10": "walmart",
+    "id:SS10": "hudson-high-school",
+    "id:CBT02": "germantown",
+    "id:CBW03": "copake",
+    "id:CBM01": "philmont",
+    "id:okru": "chatham",
+    "id:pzg3": "valatie",
+    "id:g5g8": "schodack",
+    "id:HAB10": "empire-state-plaza"
+  },
+  "badges": [
+    {
+      "line": "Shuttle",
+      "num": "Shuttle",
+      "x": 775,
+      "y": 385,
+      "color": "#9013FE",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "Commuter",
+      "num": "Commuter",
+      "x": 625,
+      "y": 175,
+      "color": "#417505",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "County",
+      "num": "County",
+      "x": 145,
+      "y": 1085,
+      "color": "#A397D7",
+      "textColor": "#000000"
+    },
+    {
+      "line": "Chatham",
+      "num": "Chatham",
+      "x": 1025,
+      "y": 385,
+      "color": "#BC46DC",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1300,
+      "minY": 40,
+      "maxY": 1240
+    },
+    "minZoom": 0.3,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -73.895,
+    "refLonEast": -73.539,
+    "refXWest": 160,
+    "refXEast": 1100,
+    "refLatNorth": 42.651,
+    "refLatSouth": 42.103,
+    "refYNorth": 100,
+    "refYSouth": 1180
+  },
+  "stationIndex": [
+    {
+      "id": "SS05",
+      "schematicId": "seventh-warren",
+      "name": "7th & Warren Streets",
+      "lat": 42.247385,
+      "lon": -73.783704,
+      "lines": ["Chatham", "Commuter", "County", "Shuttle"],
+      "platformIds": ["SS05"],
+      "departureRouteIds": ["1uvt", "HA1", "SS1", "SS2", "eznr"]
+    },
+    {
+      "id": "okru",
+      "schematicId": "chatham",
+      "name": "Chatham",
+      "lat": 42.362157,
+      "lon": -73.597189,
+      "lines": ["Chatham"],
+      "platformIds": ["okru"],
+      "departureRouteIds": ["1uvt"]
+    },
+    {
+      "id": "copake",
+      "schematicId": "copake",
+      "name": "Copake",
+      "lat": 42.107214,
+      "lon": -73.539133,
+      "lines": ["County"],
+      "platformIds": ["CBW03", "CBW04"],
+      "departureRouteIds": ["eznr"]
+    },
+    {
+      "id": "HAB10",
+      "schematicId": "empire-state-plaza",
+      "name": "Empire State Plaza",
+      "lat": 42.650563,
+      "lon": -73.760233,
+      "lines": ["Commuter"],
+      "platformIds": ["HAB10"],
+      "departureRouteIds": ["HA1"]
+    },
+    {
+      "id": "r33w",
+      "schematicId": "fairview-plaza",
+      "name": "Fairview Plaza",
+      "lat": 42.255808,
+      "lon": -73.765567,
+      "lines": ["Chatham", "Commuter", "County", "Shuttle"],
+      "platformIds": ["r33w"],
+      "departureRouteIds": ["1uvt", "SS1", "SS2", "eznr"]
+    },
+    {
+      "id": "front-warren",
+      "schematicId": "front-warren",
+      "name": "Front & Warren Streets",
+      "lat": 42.256672,
+      "lon": -73.795666,
+      "lines": ["Commuter", "County", "Shuttle"],
+      "platformIds": ["SS03", "vb91"],
+      "departureRouteIds": ["HA1", "SS1", "SS2", "eznr"]
+    },
+    {
+      "id": "CBT04",
+      "schematicId": "germantown",
+      "name": "Germantown",
+      "lat": 42.130683,
+      "lon": -73.878962,
+      "lines": ["County"],
+      "platformIds": ["CBT02"],
+      "departureRouteIds": ["eznr"]
+    },
+    {
+      "id": "SS04",
+      "schematicId": "hudson-amtrak",
+      "name": "Hudson Amtrak Station",
+      "lat": 42.253989,
+      "lon": -73.797573,
+      "lines": ["County", "Shuttle"],
+      "platformIds": ["SS04"],
+      "departureRouteIds": ["SS1", "SS2", "eznr"]
+    },
+    {
+      "id": "SS10",
+      "schematicId": "hudson-high-school",
+      "name": "Hudson High School",
+      "lat": 42.260003,
+      "lon": -73.770969,
+      "lines": ["Shuttle"],
+      "platformIds": ["SS10"],
+      "departureRouteIds": ["SS1", "SS2"]
+    },
+    {
+      "id": "CBM01",
+      "schematicId": "philmont",
+      "name": "Philmont",
+      "lat": 42.252271,
+      "lon": -73.641092,
+      "lines": ["County"],
+      "platformIds": ["CBM01"],
+      "departureRouteIds": ["eznr"]
+    },
+    {
+      "id": "g5g8",
+      "schematicId": "schodack",
+      "name": "Schodack Park & Ride",
+      "lat": 42.475748,
+      "lon": -73.682638,
+      "lines": ["Commuter"],
+      "platformIds": ["g5g8"],
+      "departureRouteIds": ["HA1"]
+    },
+    {
+      "id": "pzg3",
+      "schematicId": "valatie",
+      "name": "Valatie Park & Ride",
+      "lat": 42.427028,
+      "lon": -73.688119,
+      "lines": ["Commuter"],
+      "platformIds": ["pzg3"],
+      "departureRouteIds": ["HA1"]
+    },
+    {
+      "id": "CBM10",
+      "schematicId": "walmart",
+      "name": "Walmart Supercenter",
+      "lat": 42.278746,
+      "lon": -73.75055,
+      "lines": ["Chatham", "Shuttle"],
+      "platformIds": ["CBM10"],
+      "departureRouteIds": ["1uvt", "SS1", "SS2", "eznr"]
+    }
+  ]
+}

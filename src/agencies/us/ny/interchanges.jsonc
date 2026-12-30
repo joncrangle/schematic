@@ -1570,6 +1570,79 @@
     }
   },
   {
+    "id": "cdta-columbia-county-public-transportation-empirestateplaza",
+    "endpoints": [
+      {
+        "agencyId": "cdta",
+        "stationName": "Empire State Plaza Concourse",
+        "feedStopIds": [
+          "03417",
+          "03480",
+          "09035",
+          "10597",
+          "10849",
+          "10868"
+        ]
+      },
+      {
+        "agencyId": "columbia-county-public-transportation",
+        "stationName": "Empire State Plaza",
+        "stationId": "empire-state-plaza"
+      }
+    ]
+  },
+  {
+    "id": "cdta-columbia-county-public-transportation-larkst",
+    "endpoints": [
+      {
+        "agencyId": "cdta",
+        "stationName": "Lark St",
+        "stationId": "lark"
+      },
+      {
+        "agencyId": "columbia-county-public-transportation",
+        "stationName": "Swan and Washington",
+        "feedStopIds": [
+          "HAB11"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cdta-columbia-county-public-transportation-statepearl-44a753e268e9",
+    "endpoints": [
+      {
+        "agencyId": "cdta",
+        "stationName": "State & Pearl",
+        "stationId": "state-pearl"
+      },
+      {
+        "agencyId": "columbia-county-public-transportation",
+        "stationName": "State and Pearl",
+        "feedStopIds": [
+          "HAB12"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cdta-columbia-county-public-transportation-statepearl-e280869b1d2f",
+    "endpoints": [
+      {
+        "agencyId": "cdta",
+        "stationName": "State & Pearl",
+        "stationId": "state-pearl"
+      },
+      {
+        "agencyId": "columbia-county-public-transportation",
+        "stationName": "Broadway",
+        "feedStopIds": [
+          "HAB08"
+        ]
+      }
+    ]
+  },
+  {
     "id": "cdta-flixbus-us-gatewayplaza",
     "endpoints": [
       {
