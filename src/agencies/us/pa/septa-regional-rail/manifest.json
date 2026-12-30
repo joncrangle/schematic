@@ -334,7 +334,8 @@
             "field": "status",
             "cancelledMinutes": 999
           },
-          "realtimeMarkerField": "next_station"
+          "realtimeMarkerField": "next_station",
+          "unmarkedIsScheduled": true
         }
       },
       {
