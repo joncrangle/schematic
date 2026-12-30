@@ -447,6 +447,17 @@ describe("Passio stop boards beside GTFS-RT vehicles", () => {
     expect(atMarket!.arrivals[0]!.timetabledTimes).toBeUndefined();
   });
 
+  it("lists the departure of a bus dwelling where its loop ends and starts", async () => {
+    const dwelling = [1, 5].map((position) => boardRow("a", depot, 0, at(depot, position)));
+    const { provider, fetch } = setup({ ETAs: { [depot]: dwelling } });
+    const [card] = await stationCards(provider, {
+      fetch,
+      now: () => now,
+      getTripTerminals: () => Effect.succeed(new Map([["a", { stopId: depot, stopSequence: 5 }]])),
+    });
+    expect(times(card!)).toEqual([now + 30_000]);
+  });
+
   it("marks a board incomplete when its only buses have no time", async () => {
     const card = async (row: object, options = {}) => {
       const { provider, fetch } = setup({ ETAs: { [market]: [row] } }, options);

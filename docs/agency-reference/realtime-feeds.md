@@ -695,6 +695,10 @@ is cancelled either, so record the days without service in `statedClosures` firs
 routes in `untrackedTripRouteIds` where the timetable also holds ones run only on some days, such as
 Seneca Transit's bad-weather routes. Reseed after declaring it.
 
+A call normally leaves the list at its time, because the board would still list a late bus. Passio's boards
+can leave out a bus waiting at its first stop, so on `passio_boards` a trip's first call stays for ten
+minutes past its time. A bus that left on time stays listed that long too.
+
 An agency whose alert sources all fail answers its snapshot with HTTP 200,
 `freshness: "unavailable"` and no alerts. That is never an all-clear, and an open app keeps
 the notices it already shows, marked stale.
