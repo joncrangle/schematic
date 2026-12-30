@@ -198,8 +198,9 @@ misses most coming departures. Station boards then also list, dashed rather than
 timetabled calls in the next three hours of trips the feed doesn't name, on the days their calendar
 runs. A trip the feed names or cancels is left to the feed. A row stays ten minutes past its time, in
 case its train is late, shown as a clock time rather than "Due". Each direction keeps only its
-newest such row, so the next departures stay listed. While the trip feed can't be read the card is stale and gains no rows, unless the feed also declares
-[`timetableDuringOutage`](#sources-that-dont-answer). The feed's trip IDs must be the timetable's. Reseed after declaring it, because the seed publishes the timetable it
+newest such row, so the next departures stay listed. While no trip feed can be read the board lists
+the timetable as [`timetableDuringOutage`](#sources-that-dont-answer) does, unless the feed declares
+`cancelledTrainNotices`. The feed's trip IDs must be the timetable's. Reseed after declaring it, because the seed publishes the timetable it
 reads. Nearby's route cards don't use it. [Swiftly](#swiftly) has its own form of the setting.
 
 It works beside `tripJoin` and `loneCallJoin`. A trip then counts as named under the ID the feed gives
@@ -223,6 +224,13 @@ prediction is never removed. If the notices can't be read the rows stay and the 
 **`requestTimeoutMs`** (up to 10,000) on a `trip_updates` feed too large to arrive within
 the default 2 seconds. Without it, stops in Nearby report no live departures whenever
 the feed is slow. Station boards already wait 8 seconds.
+
+**`readsInTurn: true`** on a `trip_updates` feed whose host refuses requests sent together. Station
+boards then read the trips and the vehicle positions one after the other. It makes a board slower
+where the host answers both, so first confirm that it refuses them only when they are sent together.
+
+A station board waits up to five seconds for a host that answers HTTP 429 with a `Retry-After` that
+short, once, and only when it has no earlier read to show. This needs no setting.
 
 **`stripTripIdSuffixPattern`** on a `trip_updates` feed whose trip IDs match the
 static ones apart from a suffix that changes with the calendar, such as `_M\d+$`.
@@ -660,6 +668,10 @@ also works on `cadavl_swiv`, `transloc`, `passio_boards`, `etaspot`, `buswhere` 
 On `trip_updates`, `timetableDuringOutage` applies only while every trip feed of the agency fails, so one
 failed sector feed adds no rows. Trips the last read cancelled stay off for up to three hours in the same
 Worker instance. Reseed after declaring it, because the seed publishes the timetable it reads.
+
+Without the setting, a board that no trip feed has ever answered for lists the timetable the same way if
+the agency publishes one for another setting and nothing else has filled the board. `untrackedTrips: "hide"`
+and `cancelledTrainNotices` keep such a board empty.
 
 `cadavl_swiv`, `transloc`, `passio_boards`, `etaspot` and `buswhere` also take **`untrackedTrips: "timetable"`**, for a
 tracker that leaves out running buses or answers an unknown stop with an empty board. Station boards then

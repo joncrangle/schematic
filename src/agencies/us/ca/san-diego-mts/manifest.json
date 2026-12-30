@@ -138,6 +138,7 @@
         },
         "tripDirectionSource": "static",
         "untrackedTrips": "timetable",
+        "readsInTurn": true,
         "untrackedTripRouteIds": ["510", "520", "530", "535"],
         "loneCallJoin": {
           "by": "block",

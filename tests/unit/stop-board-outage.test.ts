@@ -52,7 +52,8 @@ function hub(
       },
     ],
     getScheduledStopTimes: Object.assign(() => Effect.succeed(new Map()), {
-      callsAt: () => Effect.succeed(calls),
+      callsAt: (routeIds: readonly string[]) =>
+        Effect.succeed(calls.filter(({ routeId }) => routeIds.includes(routeId))),
     }) as unknown as ScheduledStopLookup,
     getDirectionsForTrips: (_route, ids) =>
       Effect.succeed(new Map(ids.filter((id) => id in TIMETABLE).map((id) => [id, 1]))),
@@ -152,6 +153,27 @@ it("lists the timetable while a trip feed can't be read, but no trip it had canc
   expect(await board()).toEqual({ times: ["~-5", "11", "~40"], isStale: true });
   vi.setSystemTime(START + 4 * MINUTE);
   expect(await board()).toEqual({ times: ["~-5", "~8", "~40"], isStale: true });
+});
+
+it("lists the timetable for a trip feed never read, unless its trips may not run", async () => {
+  vi.useFakeTimers({ now: START, toFake: ["Date"] });
+  const board = (settings: object) =>
+    hub({ kind: "trip_updates", format: "protobuf", ...settings }, down)();
+  const timetable = { times: ["~-5", "~8", "~12"], isStale: true };
+  const [plain, unnamed, otherRoutes, hidden, noticed] = await Promise.all([
+    board({}),
+    board({ untrackedTrips: "timetable" }),
+    board({ untrackedTrips: "timetable", untrackedTripRouteIds: ["8"] }),
+    board({ scheduleOnlyPredictions: "drop", untrackedTrips: "hide" }),
+    board({
+      untrackedTrips: "timetable",
+      cancelledTrainNotices: { url: "https://notices.test/alerts", tripNumberPattern: "(.+)" },
+    }),
+  ]);
+  expect(plain).toEqual(timetable);
+  expect(unnamed).toEqual(timetable);
+  for (const board of [otherRoutes, hidden, noticed])
+    expect(board).toEqual({ times: [], isStale: true });
 });
 
 it("lists the timetable where a vendor's board answers but is empty", async () => {
