@@ -723,6 +723,7 @@
     "id:TL-19": "medical-parkway",
     "id:TL-50": "fleischmann",
     "id:TL-53": "winnie-mountain",
+    "id:TL-137": "winnie-mountain",
     "id:TL-56": "ormsby",
     "id:TL-60": "wnc",
     "id:TL-71": "college-airport",
@@ -1007,11 +1008,11 @@
       "id": "TL-53",
       "schematicId": "winnie-mountain",
       "name": "Winnie & Mountain",
-      "lat": 39.17926,
-      "lon": -119.77341,
+      "lat": 39.17882,
+      "lon": -119.77298,
       "lines": ["TL-2", "TL-3"],
-      "platformIds": ["TL-53"],
-      "departureRouteIds": ["TL-2"]
+      "platformIds": ["TL-137", "TL-53"],
+      "departureRouteIds": ["TL-2", "TL-3"]
     }
   ],
   "badges": [

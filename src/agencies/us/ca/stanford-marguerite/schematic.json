@@ -602,6 +602,7 @@
     "id:501": "tresidder",
     "id:310": "campus-drive-serra",
     "id:18": "campus-drive-serra",
+    "id:309": "campus-drive-serra",
     "id:45": "olmsted",
     "id:46": "olmsted",
     "id:126": "california-ave",
@@ -705,8 +706,8 @@
       "lat": 37.424727,
       "lon": -122.160236,
       "lines": ["C", "SE", "X", "Y"],
-      "platformIds": ["18", "310"],
-      "departureRouteIds": ["C", "CL", "SE", "X"]
+      "platformIds": ["18", "309", "310"],
+      "departureRouteIds": ["C", "CL", "SE", "X", "Y", "YLIM AM"]
     },
     {
       "id": "96",
