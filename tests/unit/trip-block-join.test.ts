@@ -244,6 +244,7 @@ it("adds next departures to a board once, beside the timetable of trips the feed
     firstStopId: "platform-hub",
   });
   const [station] = makeStationSchematic(["Hub"]).stationIndex!;
+  const reads: string[] = [];
   const source = createGenericStationsSource({
     agencyId: "sample",
     stations: [{ ...station!, lines: Object.keys(nextIn) }],
@@ -256,10 +257,16 @@ it("adds next departures to a board once, beside the timetable of trips the feed
         format: "protobuf",
         loneCallJoin: { by: "block", timeZone: "America/New_York", listsNextDepartures: true },
         untrackedTrips: "timetable",
+        readsInTurn: true,
       },
     ],
-    fetch: (async (url: string) =>
-      new Response(Uint8Array.from(feeds[new URL(url).pathname]!))) as typeof globalThis.fetch,
+    fetch: (async (url: string) => {
+      const { pathname } = new URL(url);
+      reads.push(pathname);
+      await Promise.resolve();
+      reads.push(`${pathname} done`);
+      return new Response(Uint8Array.from(feeds[pathname]!));
+    }) as typeof globalThis.fetch,
     now: () => now,
     getScheduledStopTimes: Object.assign(() => Effect.succeed(new Map()), {
       callsAt: () =>
@@ -302,6 +309,8 @@ it("adds next departures to a board once, beside the timetable of trips the feed
       ),
   });
   const cards = await Effect.runPromise(source.fetchByIds({ stationIds: ["hub"] }));
+  // This host refuses requests sent together.
+  expect(reads.map((read) => read.endsWith("done"))).toEqual([false, true, false, true]);
   const times = cards.flatMap(({ lineIds, arrivals }) =>
     arrivals.flatMap((group) =>
       group.times.map((time) => [
