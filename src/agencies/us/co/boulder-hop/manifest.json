@@ -81,6 +81,9 @@
       },
       {
         "kind": "passio_boards",
+        "untrackedTrips": "timetable",
+        "untrackedTripRouteIds": ["6097", "6098"],
+        "timetableDuringOutage": true,
         "format": "json",
         "url": "https://www.passiogo.com/mapGetData.php",
         "userId": "4729",
