@@ -6,6 +6,7 @@ import { projectGtfsTopology } from "~/infrastructure/gtfs/staticTopology";
 import { makeD1Reads } from "~/infrastructure/storage/surfaceStore/reads";
 import { joinLoneCalls } from "~/infrastructure/realtime/loneCallJoin";
 import { nextBlockDepartures } from "~/infrastructure/realtime/nextBlockDepartures";
+import type { ScheduledStopLookup } from "~/domain/surface/scheduledStopTimes";
 import { createGenericStationsSource } from "~/infrastructure/realtime/genericStationsSource";
 import { makeStationSchematic } from "../helpers/agency-fixtures";
 import {
@@ -178,7 +179,7 @@ it("lists the block's next timetabled departures, apart from trips the feed name
   expect(await list("00:45")).toEqual([["third", "a", at("01:00"), true]]);
 });
 
-it("adds next departures to a board once, and none for a cancelled or untracked block", async () => {
+it("adds next departures to a board once, beside the timetable of trips the feed leaves out", async () => {
   const now = Date.parse("2026-11-24T08:20:00-05:00");
   const seconds = now / 1000;
   const descriptor = (tripId: string, cancelled = false) =>
@@ -254,11 +255,32 @@ it("adds next departures to a board once, and none for a cancelled or untracked 
         url: "https://sample.test/trips",
         format: "protobuf",
         loneCallJoin: { by: "block", timeZone: "America/New_York", listsNextDepartures: true },
+        untrackedTrips: "timetable",
       },
     ],
     fetch: (async (url: string) =>
       new Response(Uint8Array.from(feeds[new URL(url).pathname]!))) as typeof globalThis.fetch,
     now: () => now,
+    getScheduledStopTimes: Object.assign(() => Effect.succeed(new Map()), {
+      callsAt: () =>
+        Effect.succeed(
+          Object.entries({
+            "plain-next": 10,
+            "relisted-next": 11,
+            "withdrawn-next": 13,
+            named: 2,
+            parked: 20,
+          }).map(([tripId, minutes]) => ({
+            tripId,
+            routeId: tripId === "parked" ? "plain" : tripId.replace("-next", ""),
+            stopId: "platform-hub",
+            stopSequence: 1,
+            time: now + minutes * 60_000,
+            first: true,
+            boardable: true,
+          })),
+        ),
+    }) satisfies ScheduledStopLookup,
     getBlockRuns: (trips) =>
       Effect.succeed(
         new Map(
@@ -295,6 +317,7 @@ it("adds next departures to a board once, and none for a cancelled or untracked 
     ["plain", 10, true],
     ["relisted", 12, false],
     ["named", 14, true],
+    ["plain", 20, true],
   ]);
 });
 

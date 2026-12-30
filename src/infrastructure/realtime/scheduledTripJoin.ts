@@ -235,6 +235,27 @@ export function takesTimetableDirections(feed: {
   );
 }
 
+/**
+ * The timetable's IDs for the trips a feed names, or none if they can't be told. A `tripJoin`
+ * feed's own IDs usually match the timetable's until one of the two is republished. After that
+ * a cancelled trip, which has no calls to join by, would pass for a scheduled one.
+ */
+export function timetableTripIds(
+  feedIds: readonly string[],
+  feed: {
+    readonly kind?: RealtimeFeedConfig["kind"];
+    readonly tripJoin?: "stops-and-time";
+    readonly loneCallJoin?: object;
+  },
+  staticTripIds: ReadonlyMap<string, string> = new Map(),
+): readonly string[] | undefined {
+  if (!feed.tripJoin && !feed.loneCallJoin) return feedIds;
+  const joined = [...staticTripIds];
+  const same = joined.filter(([feedId, staticId]) => feedId === staticId).length;
+  if (feed.tripJoin && feedIds.length > 0 && same * 2 <= joined.length) return undefined;
+  return [...feedIds, ...staticTripIds.values()];
+}
+
 /** The static routes, directions and, for a feed declaring `tripJoin`, trips behind a feed's IDs. */
 export function resolveFeedTrips(
   bytes: Uint8Array,

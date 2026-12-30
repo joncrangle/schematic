@@ -36,7 +36,7 @@ import {
   fetchMappedStationDepartures,
   fetchMappedStopDepartures,
 } from "./mappedStationDepartures";
-import { resolveFeedTrips } from "./scheduledTripJoin";
+import { resolveFeedTrips, timetableTripIds } from "./scheduledTripJoin";
 import { knownRouteTest, mostlyUnrouted, unknownRoutes } from "./unknownRoutes";
 import { gtfsRealtimeBytes } from "./gtfsRealtimePascalJson";
 import {
@@ -1189,7 +1189,11 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
                                       ])
                                     : undefined,
                                   namedTripIds: keepsTripNames
-                                    ? feedTripIds(bytes).filter((id) => !unnamed.has(id))
+                                    ? timetableTripIds(
+                                        feedTripIds(bytes),
+                                        tripFeed,
+                                        staticTripIds,
+                                      )?.filter((id) => !unnamed.has(id))
                                     : undefined,
                                   withdrawn,
                                   arrivals: opts.restrictToSeededTrips
@@ -1369,7 +1373,9 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
         );
       };
     }
-    const namedTripIds = keepsTripNames
+    // One feed whose trips can't be told from the timetable's leaves the whole list unknown.
+    const namesTrips = keepsTripNames && usable.every((read) => read.namedTripIds);
+    const namedTripIds = namesTrips
       ? new Set(usable.flatMap((read) => [...(read.namedTripIds ?? [])]))
       : undefined;
     const withdrawn = keepsTripNames
@@ -2443,7 +2449,12 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
           ),
         );
         for (const call of timetabled)
-          if (keepPrediction(call.routeId) && !opts.isClosedDayCall?.(call))
+          if (
+            keepPrediction(call.routeId) &&
+            !opts.isClosedDayCall?.(call) &&
+            // A vehicle's next departure is already listed, though the feed doesn't name its trip.
+            !byStop.get(call.stopId)?.some(({ tripId }) => tripId === call.tripId)
+          )
             byStop.set(call.stopId, [...(byStop.get(call.stopId) ?? []), call]);
       }
       // With no trip feed read at all, none of its trips are named.
