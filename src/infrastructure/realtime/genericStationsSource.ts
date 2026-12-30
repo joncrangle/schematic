@@ -2583,16 +2583,16 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
       };
     });
 
+  // An agency can map hundreds of routes, and a board asks this of every station it lists.
+  const feedRouteByLine = new Map<string, string>();
+  for (const [feedRouteId, line] of Object.entries(opts.routeLineMap ?? {}))
+    if (!feedRouteByLine.has(line)) feedRouteByLine.set(line, feedRouteId);
   const departureLines = (station: SchematicStationIndexEntry): readonly string[] => {
     const routes = station.departureRouteIds ?? station.lines;
     return [
       ...new Set(
         routes
-          .filter((id) => {
-            const feedRouteId =
-              Object.entries(opts.routeLineMap ?? {}).find(([, line]) => line === id)?.[0] ?? id;
-            return opts.predictionFilter?.(feedRouteId) ?? true;
-          })
+          .filter((id) => opts.predictionFilter?.(feedRouteByLine.get(id) ?? id) ?? true)
           .map((id) => normalizeRouteId(id) ?? id),
       ),
     ];
