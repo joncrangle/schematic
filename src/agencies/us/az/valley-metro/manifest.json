@@ -1023,6 +1023,8 @@
       },
       {
         "kind": "trip_updates",
+        "untrackedTrips": "timetable",
+        "untrackedTripRouteIds": ["A", "B", "S"],
         "url": "https://mna.mecatran.com/utw/ws/gtfsfeed/realtime/valleymetro",
         "format": "protobuf",
         "auth": {
