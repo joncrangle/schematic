@@ -122,6 +122,8 @@ export function normalizeInfoPointPublicMessages(
       ...(start !== undefined ? { start_time: new Date(start).toISOString() } : {}),
       ...(end !== undefined ? { expires_at: new Date(end).toISOString() } : {}),
       ...(routes ? { routes } : { affectsAllRoutes: true, agencyWide: true }),
+      // Listing no route may be an oversight; listing an unknown one is not.
+      ...(message.Routes?.length ? {} : { reason: "unscoped" }),
       // Messages select no stops, so wording never bounds one to a station.
       stopScoped: false,
     };

@@ -1010,31 +1010,44 @@ function openingRoutesReader(
   };
 }
 
-/** Gives a notice the feed doesn't tag the routes its own words name, when they're about no more. */
+/**
+ * Gives a notice the feed doesn't tag the routes its own words name, when they're about no more.
+ * One that reads severe, now or on any day it covers, keeps its published reach.
+ */
 function withMentionedRoutes(
   alert: GenericAlert,
+  now: number,
   config: AlertInterpretationConfig,
-  manifest: InterpretSnapshotOptions["manifest"],
+  options: InterpretSnapshotOptions,
+  stationCandidates: readonly StationTextCandidate[],
 ): GenericAlert {
   if (
     !config.mentionedRoutes ||
-    alert.agencyWide ||
+    // A source marks a notice that lists no route apart from one it can't map.
+    (alert.agencyWide && alert.sourceFields?.reason !== "unscoped") ||
     alert.tripScoped ||
     alert.tripIds?.length ||
     alert.routeIds?.length ||
     alert.lineId ||
     alert.targets?.length ||
-    alert.affectedStations?.length ||
-    statesNetworkLoss(alert)
+    alert.affectedStations?.length
   )
     return alert;
-  // A title cut from the description may stop inside a list of routes.
-  const cut = alert.title.replace(/…$/u, "").trim();
-  const description = alert.description?.replace(/\s+/gu, " ") ?? "";
-  const text = description.includes(cut) ? description : `${alert.title}. ${description}`;
-  const names = [manifest?.name, manifest?.shortName].flatMap((name) => name ?? []);
-  const routeIds = mentionedRoutes(text, config.mentionedRoutes, names);
-  return routeIds.length > 0 ? { ...alert, routeIds } : alert;
+  const names = [options.manifest?.name, options.manifest?.shortName];
+  const routeIds = mentionedRoutes(
+    alert.title,
+    alert.description ?? "",
+    config.mentionedRoutes,
+    names.flatMap((name) => name ?? []),
+  );
+  if (routeIds.length === 0) return alert;
+  // A second part is a day the words close.
+  if (withClosedDays(alert, now, config, options, stationCandidates).length > 1) return alert;
+  const prepared = prepareAlertEvidence(alert, config, stationCandidates, options);
+  const isSevere = [now, ...periodsForAlert(alert).map(({ startsAt }) => startsAt ?? now)].some(
+    (at) => toAgencyAlert(prepared, at, options, stationCandidates).severity === "severe",
+  );
+  return isSevere ? alert : { ...alert, routeIds, agencyWide: undefined };
 }
 
 /**
@@ -2639,7 +2652,7 @@ function interpretReading(feed: DecodedFeed, options: InterpretSnapshotOptions):
     outages.length === feed.alerts.length ? [] : stationTextCandidates(options.schematic);
   const notices = withOpeningRoutes(
     (outages.length ? feed.alerts.filter((alert) => !isListedOutage(alert)) : feed.alerts).map(
-      (alert) => withMentionedRoutes(alert, config, options.manifest),
+      (alert) => withMentionedRoutes(alert, now, config, options, stationCandidates),
     ),
     config,
     options,

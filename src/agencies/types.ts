@@ -3108,19 +3108,10 @@ export const AlertInterpretationConfigSchema = Schema.Struct({
    */
   openingRouteNames: Schema.optional(Schema.Union([Schema.Literal(true), Schema.Literal("only")])),
   /**
-   * Reads routes by number from an untagged notice's wording. One that may also reach other
-   * riders keeps its network scope.
+   * Each published route number to its static route id, for reading an untagged notice's wording.
+   * One that may also reach other riders keeps its network scope.
    */
-  mentionedRoutes: Schema.optional(
-    Schema.Struct({
-      /** Every published route number to its static route id, drawn or not. */
-      labels: Schema.Record(NonBlankStringSchema, NonBlankStringSchema),
-      /** What the operator calls a route, singular, such as `route` or `run`. */
-      words: NonEmptyStringArraySchema,
-      /** Local road numbers. "Route 12" is then too unclear to be a bus, but "Run 12" is one. */
-      roadNumbers: Schema.optional(NonEmptyStringArraySchema),
-    }),
-  ),
+  mentionedRoutes: Schema.optional(Schema.Record(NonBlankStringSchema, NonBlankStringSchema)),
   rules: Schema.optional(Schema.Array(AlertInterpretationRuleSchema)),
   /** Only a `plainImpact` rule rates this agency's notices lower. */
   minimumSeverity: Schema.optional(Schema.Literal("severe")),

@@ -1,79 +1,100 @@
-import type { AlertInterpretationConfig } from "~/agencies/types";
-import { withoutOtherNumbers } from "./otherNumbers";
+/** Any of these may reach riders of another route, however the rest of the notice reads. */
+const LOSS =
+  /suspen|cancel|clos(?:e|ing|ure)|\bno\b|\bnot\b|n't\b|\bend(?:s|ed|ing)?\b|\blast\b|discontinu|eliminat|out of service|shut|strike|shortage|holiday|\bonly\b|except|without|unavailable/u;
+/** The one closure a route's own notice may report. */
+const LOCAL_CLOSURE =
+  /\b(?:stops?|road|st(?:reet)?|ave|rd|blvd|dr)(?: (?:is|are|has been|have been|will be))?(?: temporarily)? clos(?:ed|ures?)\b/gu;
+/** A shortened word's full stop ends no sentence. */
+const SHORTENED =
+  /\b(rte?|st|ave?|rd|dr|ln|blvd|pkwy|hwy|jan|feb|mar|apr|aug|sept?|oct|nov|dec)\.(?=\s)/gu;
 
-type MentionedRoutes = NonNullable<AlertInterpretationConfig["mentionedRoutes"]>;
+const either = (...patterns: string[]) => `(?:${patterns.join("|")})`;
+const DAY = either(
+  "today|tonight|tomorrow|noon|midnight|further notice",
+  String.raw`(?:(?:mon|tues|wednes|thurs|fri|satur|sun)day,? ?)?(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?) \d{1,2}(?:st|nd|rd|th)?(?:,? 20\d\d)?`,
+  "(?:mon|tues|wednes|thurs|fri|satur|sun)day",
+  String.raw`\d{1,2}/\d{1,2}(?:/(?:20)?\d\d)?`,
+  String.raw`20\d\d`,
+);
+const TIME = String.raw`\d{1,2}(?::\d\d)?(?: ?[ap]m)?`;
+const AMOUNT = String.raw`(?:about |approximately |up to )?\d{1,3}(?:-\d{1,3})? ?(?:min(?:ute)?s?|hours?)`;
+/** A street by its type, as any other name could be a service. */
+const STREET = String.raw`(?:(?!(?:and|or|the|on|at|to|is|are|has|will|bus|line|route|loop|express|shuttle|detour|delay|late)\p{L}{0,3}\b)[\p{L}\d'-]+ ){1,3}(?:st|street|ave?|avenue|blvd|boulevard|rd|road|dr|drive|ln|lane|pkwy|parkway|hwy|highway)`;
+const CAUSE = either(
+  "(?:an? |the )?(?:accident|crash|fire|house fire|water main break|oil spill|parade|disabled vehicle)",
+  "(?:road |street |bridge )?(?:construction|repairs|work)|(?:road|street) closures?",
+  "(?:heavy |inclement )?(?:weather|snow|ice|rain|traffic|flooding)|police activity|mechanical (?:issues?|problems?)",
+);
+const LABEL = String.raw`\d{1,4}[a-z]?\b`;
+const ROUTES = String.raw`(?:the )?(?:buses on )?(?:routes?|rte?s?) ?#?${LABEL}(?: ?(?:, ?(?:and |& ?)?|and |& ?|/ ?)(?:(?:routes?|rte?s?) ?)?#?${LABEL})*(?: (?:north|south|east|west|in|out)bound)?`;
+const REPORT = either(
+  "(?:possible |temporary |long-term )?(?:detours?|reroutes?|delays?)",
+  "(?:(?:is|are|will be) )?(?:currently |temporarily )?(?:on (?:an? )?(?:long-term )?detour|detoured|detouring|rerouted)",
+  `(?:is|are|will be) (?:currently |running )?(?:${AMOUNT} )?(?:delayed|late)`,
+  `stops? (?:(?:on|at) ${STREET} )?(?:(?:is|are|has been|have been|will be) )?(?:temporarily )?(?:closed|moved|relocated|skipped|closure|relocation)`,
+  `will skip the stops? (?:on|at) ${STREET}`,
+);
+const DETAIL = either(
+  `(?:by )?${AMOUNT}`,
+  `(?:on|at|near) ${STREET}`,
+  `between ${STREET} and ${STREET}`,
+  `due to ${CAUSE}`,
+  `(?:(?:on|from|starting|beginning|effective|until|through|to) )?${DAY}`,
+  `(?:at|from|until|to) ${TIME}`,
+);
+const HEADING = `(?:(?:service alert|rider ?alert|service update|attention riders|${DAY}) ?[:-] ?)?`;
+const ABOUT_ROUTES = new RegExp(
+  `^${HEADING}${either(
+    `${ROUTES}(?: ?(?:at|@) ${TIME}(?: from ${STREET})?)? ?[:-]? ?${REPORT}(?:,? ${DETAIL}){0,4}`,
+    `stop closure on ${ROUTES}`,
+    `stop closure between ${ROUTES} at --- and ${ROUTES} at ---`,
+  )}$`,
+  "u",
+);
 
-const NUMBER = String.raw`\d{1,4}[a-z]?(?![\p{L}\p{N}]|:\d)`;
-const JOINER = String.raw` ?(?:, ?(?:and |& ?)?|and |& ?|/ ?|\+ ?)`;
-/** A count or a clock time, as in "run 15 minutes late". */
-const UNIT = String.raw`(?! ?-?(?:min|minutes?|mins|hours?|hrs?|days?|weeks?|times?|trips?|percent|%|[ap]\.?m)(?!\p{L}))`;
-/** A road, stop or building number says nothing about a route. */
-const OTHER_LABEL = String.raw`(?:i|sr|ct|us|rt|rte|hwy|highway|interstate|state road|state route|exit|exits|stop|gate|bay|pier|unit|suite)[ .#-]{0,3}`;
-const NUMERIC_DATE = /(?<![\d/])\d{1,2}[/-]\d{1,2}(?:[/-]\d{2,4})?(?![\d/])/gu;
-
-const NO_CLAIM =
-  /\b(?:service|route|bus) (?:updates?|alerts?|notices?|advisory|advisories|changes?)\b|\bbus stops?\b/gu;
-/** Service words that belong to a mention, so they claim nothing about other routes. */
-const BESIDE_MENTION =
-  /\b(?:bus(?:es)?|services?|trips?) (?:on|for|to|along) (?:the )?<>|<> (?:bus(?:es)?|services?)\b|\bto service\b/gu;
-/** Any service words left may be about every rider. */
-const WIDER =
-  /\b(?:services?|bus|buses|routes?|runs|lines|system|systemwide|network|all|every|everyone|other|others|we (?:are|will be) closed)\b/u;
-
-const escaped = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/gu, String.raw`\$&`);
+const plain = (text: string) =>
+  text
+    .toLowerCase()
+    .replace(/\[(details)\]\([^)]*\)/gu, "\n$1\n")
+    .replace(/[\u2010-\u2015]/gu, "-")
+    .replace(/\u2019/gu, "'")
+    .replace(/[^\S\n]+/gu, " ")
+    .replace(SHORTENED, "$1");
 
 /**
- * The routes an untagged notice names by number, or none when anything in it may reach riders of
- * another route. It must account for every route-like number and every mention of service.
+ * The routes an untagged notice is about, or none. Each sentence must match in full: one that names
+ * its own routes and reports only a detour, a delay or a stop, or a courtesy.
  */
 export function mentionedRoutes(
-  published: string,
-  { labels, words, roadNumbers = [] }: MentionedRoutes,
+  title: string,
+  description: string,
+  routes: Readonly<Record<string, string>>,
   agencyNames: readonly string[],
 ): string[] {
-  const text = published
-    .toLowerCase()
-    .replace(/[\u2018\u2019]/gu, "'")
-    .replace(/[\u2010-\u2015\u2212]/gu, "-")
-    .replace(/\s+/gu, " ");
-  const word = `(?:${words.map((name) => escaped(name.toLowerCase())).join("|")})s?`;
-  const mention = new RegExp(
-    String.raw`(?<!\b(?:state|us|ct) )\b(${word}):? #?(${NUMBER}(?:${JOINER}${NUMBER})*)${UNIT}`,
-    "gu",
-  );
-  // A range, or a list that goes on to something this can't read.
-  const runsOn = new RegExp(
-    String.raw`^(?: ?[&/+,]? ?(?:and |or )?#?\d| ?[&/+]| (?:and|or) (?!${word}\b)| ?(?:-|to|through|thru) ?\d)`,
-    "u",
-  );
-  const byLabel = new Map(
-    Object.entries(labels).map(([label, routeId]) => [label.toLowerCase(), routeId]),
-  );
-  const roads = new Set(roadNumbers.map((road) => road.toLowerCase()));
+  const text = plain(`${title}\n${description}`);
+  if (/…|\.\./u.test(text) || LOSS.test(text.replace(LOCAL_CLOSURE, ""))) return [];
+  const courtesies = new Set([
+    "details",
+    "thank you",
+    "thank you for your patience",
+    "sorry for any inconvenience",
+    "sorry for the inconvenience",
+    "we apologize for any inconvenience",
+    "we apologize for the inconvenience",
+    ...agencyNames.map((name) => `thank you for riding with ${plain(name)}`),
+  ]);
+  const known = new Map(Object.entries(routes).map(([label, id]) => [label.toLowerCase(), id]));
   const routeIds = new Set<string>();
-  let isUnclear = false;
-  const rest = text.replace(mention, (found, label: string, list: string, at: number) => {
-    if (runsOn.test(text.slice(at + found.length))) isUnclear = true;
-    for (const [number] of list.matchAll(/\d+[a-z]?/gu)) {
-      const routeId = byLabel.get(number);
-      const mayBeRoad = roads.has(number) && label.startsWith("route");
-      // A road no bus is numbered after is only a place.
-      if (mayBeRoad && !routeId) continue;
-      if (!routeId || mayBeRoad) isUnclear = true;
-      else routeIds.add(routeId);
-    }
-    return "<>";
-  });
-  if (isUnclear || routeIds.size === 0) return [];
-  const numbers = withoutOtherNumbers(rest.replace(NUMERIC_DATE, " "));
-  const loose = new RegExp(
-    String.raw`(?<![\p{L}\p{N}:.$])(?<!\b${OTHER_LABEL})(${NUMBER})${UNIT}`,
-    "gu",
-  );
-  if ([...numbers.matchAll(loose)].some(([, number]) => byLabel.has(number!))) return [];
-  const claims = rest.replace(NO_CLAIM, " ").replace(BESIDE_MENTION, " ");
-  const agency = agencyNames.map((name) => escaped(name.toLowerCase())).join("|");
-  const speaksForAgency =
-    agency !== "" && new RegExp(String.raw`\b(?:${agency}) (?:is|are|will|has)\b`, "u").test(rest);
-  return WIDER.test(claims) || speaksForAgency ? [] : [...routeIds];
+  const sentences = text.split(/[.!?;\n]/u).flatMap((sentence) => sentence.trim() || []);
+  for (const [index, sentence] of sentences.entries()) {
+    if (index > 0 && courtesies.has(sentence)) continue;
+    if (!ABOUT_ROUTES.test(sentence)) return [];
+    for (const [list] of sentence.matchAll(new RegExp(ROUTES, "gu")))
+      for (const [label] of list.matchAll(new RegExp(LABEL, "gu"))) {
+        const id = known.get(label);
+        if (!id) return [];
+        routeIds.add(id);
+      }
+  }
+  return [...routeIds];
 }
