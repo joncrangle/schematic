@@ -1776,6 +1776,54 @@
         ]
       }
     },
+    "community-connector": {
+      "sourceHash": "32f9dc9cf7a0be9b947451fe4ebd9227cef8af5ad2b56350d688ba2602ada9dd",
+      "serviceDates": {
+        "from": "20250101",
+        "to": "20271231"
+      },
+      "packs": [
+        {
+          "hash": "0c26c1936200437002a526881756ae683ff54d3bdfd935c36ecf7184e3183991",
+          "bytes": 33536
+        }
+      ],
+      "routes": {
+        "6113": [
+          0
+        ],
+        "6114": [
+          0
+        ],
+        "6115": [
+          0
+        ],
+        "6116": [
+          0
+        ],
+        "6118": [
+          0
+        ],
+        "6119": [
+          0
+        ],
+        "6120": [
+          0
+        ],
+        "6121": [
+          0
+        ],
+        "6122": [
+          0
+        ],
+        "6123": [
+          0
+        ],
+        "6124": [
+          0
+        ]
+      }
+    },
     "connect-douglas": {
       "sourceHash": "421475f2120f4e7d2a295625bfe0b13c732150b1ac24dae088c5ac7989310107",
       "serviceDates": {
@@ -4203,6 +4251,48 @@
         ]
       }
     },
+    "harris-county-transit": {
+      "sourceHash": "9776beeb20f29e19988fe3f7b4806dc85e43e90d14b521388524127deba22001",
+      "serviceDates": {
+        "from": "20250101",
+        "to": "20271231"
+      },
+      "packs": [
+        {
+          "hash": "fe103fd17f138fb9c2dd1a8d91140fb9e2e3c81105496849b3fbdf517bdaf143",
+          "bytes": 15449
+        }
+      ],
+      "routes": {
+        "5295": [
+          0
+        ],
+        "5461": [
+          0
+        ],
+        "5462": [
+          0
+        ],
+        "5463": [
+          0
+        ],
+        "5475": [
+          0
+        ],
+        "5476": [
+          0
+        ],
+        "5479": [
+          0
+        ],
+        "5795": [
+          0
+        ],
+        "9147": [
+          0
+        ]
+      }
+    },
     "imperial-valley-transit": {
       "sourceHash": "a0c58b6ece0c8186f7e35a2d70b02771698143b67cef3234c2cc8f922e364e51",
       "serviceDates": {
@@ -4463,6 +4553,30 @@
           0
         ],
         "9546": [
+          0
+        ]
+      }
+    },
+    "jax-mass-transit": {
+      "sourceHash": "2b8962d0da638019b6b67a679bd2e3d2b91308393a5d4c2e90d7e74b069f5395",
+      "serviceDates": {
+        "from": "20250101",
+        "to": "20271231"
+      },
+      "packs": [
+        {
+          "hash": "1ae906900f37012cdd3f754b709ee63ec86299df66115b52eda0866d08adf368",
+          "bytes": 3098
+        }
+      ],
+      "routes": {
+        "6805": [
+          0
+        ],
+        "6807": [
+          0
+        ],
+        "8178": [
           0
         ]
       }
@@ -8563,6 +8677,45 @@
         ]
       }
     },
+    "rides-mtd": {
+      "sourceHash": "bfff8b3dfd98081e91c8aec4caf7662d6c88078097fc344fa0de1b7c555f69cd",
+      "serviceDates": {
+        "from": "20250101",
+        "to": "20271231"
+      },
+      "packs": [
+        {
+          "hash": "f4e85b5cddd85a4fbd76368ac91332634bb3a4ea989544ecd9913aa7dd743ddb",
+          "bytes": 4712
+        }
+      ],
+      "routes": {
+        "7379": [
+          0
+        ],
+        "7380": [
+          0
+        ],
+        "7381": [
+          0
+        ],
+        "7382": [
+          0
+        ],
+        "7383": [
+          0
+        ],
+        "7384": [
+          0
+        ],
+        "8158": [
+          0
+        ],
+        "8159": [
+          0
+        ]
+      }
+    },
     "ripta": {
       "sourceHash": "b1d9488d1aba3670522a075f36b920ee873296dbb90472349173c22ad9a831d7",
       "serviceDates": {
@@ -12012,6 +12165,33 @@
         ],
         "TLINE": [
           3
+        ]
+      }
+    },
+    "south-clackamas": {
+      "sourceHash": "e79db2eff13c9922f5223e4699c73d77288a41ee1de08e2671e3a98c3f9285d4",
+      "serviceDates": {
+        "from": "20250101",
+        "to": "20271231"
+      },
+      "packs": [
+        {
+          "hash": "d617a8a30b4ce0bdcb9fa97fc5c6729ebb049df6af01a4e5ce20f6380388e8a1",
+          "bytes": 15902
+        }
+      ],
+      "routes": {
+        "5832": [
+          0
+        ],
+        "5833": [
+          0
+        ],
+        "5834": [
+          0
+        ],
+        "7885": [
+          0
         ]
       }
     },

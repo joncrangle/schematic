@@ -129,6 +129,7 @@
       },
       {
         "kind": "passio_boards",
+        "untrackedTrips": "timetable",
         "format": "json",
         "url": "https://www.passiogo.com/mapGetData.php",
         "userId": "5478",
