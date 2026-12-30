@@ -1,7 +1,9 @@
+import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import type { TsimobileGtfsIndex } from "~/agencies/types";
 import type { ArrivalPrediction, LiveVehiclePosition } from "~/domain/surface/types";
 import { calculateFreshness } from "~/domain/freshness";
+import { waitingTrainCall } from "../networkTrains";
 import { readBearing } from "../vendorRows";
 
 // Only the fields read here are declared, so an odd value elsewhere cannot cost a train.
@@ -30,6 +32,7 @@ const decodeTrain = Schema.decodeUnknownSync(
     speed: Schema.optional(Schema.Unknown),
     direction: Schema.optional(Schema.Unknown),
     poll: Schema.optional(Schema.NullOr(Schema.String)),
+    alerts: Schema.optional(Schema.Unknown),
   }),
 );
 const DocumentSchema = Schema.Record(Schema.String, Schema.Unknown).check(
@@ -56,6 +59,24 @@ function epoch(value: string): number | undefined {
   return time;
 }
 
+const decodeNotices = Schema.decodeUnknownOption(
+  Schema.Array(
+    Schema.Struct({
+      header: Schema.Struct({ en: Schema.String }),
+      description: Schema.optional(Schema.Struct({ en: Schema.String })),
+    }),
+  ),
+);
+/** "Train 6 - Checked baggage cancelled" leaves the train running. */
+const CANCELS_TRAIN =
+  /[-\u2013\u2014:]\s*cancel|\btrains?\b[^.]{0,80}\b(?:is|are|been|be)\s+cancel/iu;
+
+function isCancelled(alerts: unknown): boolean {
+  return Option.getOrElse(decodeNotices(alerts), () => []).some(({ header, description }) =>
+    CANCELS_TRAIN.test(`${header.en}. ${description?.en ?? ""}`),
+  );
+}
+
 /** Wire decoding only: source timestamps, GTFS identities, and boarding times. */
 export function decodeTsimobileDocument(
   bytes: Uint8Array,
@@ -78,20 +99,50 @@ export function decodeTsimobileDocument(
   };
   const readTrain = (key: string, value: unknown) => {
     const train = decodeTrain(value);
-    if (!train.departed || train.arrived) return;
+    if (train.arrived) return;
     const match = /^(\d+)(?: \(\d{2}-\d{2}\))?$/.exec(key);
     if (!match || !/^\d{4}-\d{2}-\d{2}$/.test(train.instance))
       throw new Error(`Invalid tsimobile train identity: ${key}`);
     const number = match[1];
+    const trip = index.trains[number];
+    const identity = `${number}:${train.instance}`;
+    if (!train.departed) {
+      if (!trip || isCancelled(train.alerts)) return;
+      for (const [sequence, row] of train.times.entries())
+        attempt(() => {
+          const stop = decodeStop(row);
+          const stopId = index.stops[stop.code];
+          if (!stop.departure || stop.cancelled || stop.replaced || !stopId) return;
+          const scheduled = epoch(stop.departure.scheduled);
+          const call =
+            scheduled === undefined
+              ? undefined
+              : waitingTrainCall(
+                  scheduled,
+                  stop.departure.estimated ? epoch(stop.departure.estimated) : undefined,
+                  now,
+                );
+          if (!call) return;
+          arrivals.push({
+            tripId: identity,
+            routeId: trip.routeId,
+            directionId: trip.directionId,
+            stopSequence: sequence + 1,
+            stopId,
+            scheduleRelationship: "SCHEDULED",
+            headsign: trip.headsign,
+            ...call,
+          });
+        });
+      return;
+    }
     const timestamp = train.poll ? epoch(train.poll) : undefined;
     // Missing fixes and frozen retained instances cannot establish live predictions.
     if (timestamp === undefined || now - timestamp > 15 * 60_000 || timestamp > now + 60_000)
       return;
-    const trip = index.trains[number];
     // Extra trains and temporary stops appear before the static feed lists them.
     // One of them must not hide every other train.
     if (!trip) return;
-    const identity = `${number}:${train.instance}`;
     const state = calculateFreshness(now, timestamp).state;
     const freshness = state === "unavailable" ? "stale" : state;
     attempt(() => {

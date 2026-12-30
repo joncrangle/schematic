@@ -145,6 +145,27 @@ describe("train map", () => {
     expect(await decode([skipped])).toEqual({ vehicles: [], arrivals: [] });
   });
 
+  it("lists a train about to leave as scheduled, without a vehicle", async () => {
+    const snapshot = await decode([
+      train("7", {
+        TrainState: "Predeparture",
+        updated_at: "7/1/2026 10:30:00 AM",
+        Station0: call("CEN", { schdep: "07/01/2026 10:20:00", estdep: "07/01/2026 10:20:00" }),
+        Station1: call("NTH", { schdep: "07/01/2026 12:00:00", schcmnt: "Canceled" }),
+      }),
+    ]);
+
+    expect(snapshot.vehicles).toEqual([]);
+    expect(snapshot.arrivals).toEqual([
+      expect.objectContaining({
+        stopId: "central-id",
+        predictedTime: Date.parse("2026-07-01T15:20:00Z"),
+        isRealtime: false,
+        isTimetabled: true,
+      }),
+    ]);
+  });
+
   it("drops a malformed train without blanking the rest", async () => {
     const snapshot = await decode([train("7", { Station0: "{not json" }), train("7")]);
 
