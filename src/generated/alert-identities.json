@@ -6420,6 +6420,17 @@
       },
       "tripBuckets": 1
     },
+    "santa-fe-trails": {
+      "sourceHash": "805040cd21d75f679f92148abffe96f0c81cce5d2859e59f9bb4c62cbf5584e5",
+      "generation": "0bbac6d6c4f7529994076cd1f8765f8a6ff9e814f897af6cda240cfa8e9aa067",
+      "trips": {
+        "0": {
+          "hash": "3540c468e48cb9596969fc56ffff919f5c67e657f8f5775fe5f3150ceb13992d",
+          "bytes": 1671
+        }
+      },
+      "tripBuckets": 1
+    },
     "santa-maria-regional-transit": {
       "sourceHash": "dd42ff1b0483277475ae3736389a35d97e18da54c476e220943bd120680ccf2c",
       "generation": "ef9f729dc817e4221af2e5126227272ed2efa4b8aa5d2ad4f6816f6506ee9870",
