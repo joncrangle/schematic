@@ -108,6 +108,7 @@ import { feedTripIds } from "./gtfsTripDescriptor";
 import { nextBlockDepartures } from "./nextBlockDepartures";
 import { listedDepartureTimes, TIMETABLE_HORIZON_MS } from "~/domain/surface/timetabledTimes";
 import { unlistedCalls } from "./timetableStandIns";
+import { createHostConcurrencyLimiter } from "~/infrastructure/http/hostConcurrency";
 import { cancelledTrainNumbers, untrackedTripCalls } from "./untrackedTrips";
 import { SAME_VISIT_MS, timetabledCopies } from "./timetabledCopies";
 import { routeIdsMatch } from "~/domain/surface/routeIds";
@@ -207,7 +208,8 @@ function cardStopIds(station: SchematicStationIndexEntry): readonly string[] {
 export const STATION_FEED_CACHE_TTL_MS = 12_000;
 export const STATION_FEED_FAILURE_TTL_MS = STATION_FEED_CACHE_TTL_MS;
 export const STATION_FEED_FETCH_ATTEMPTS = 3;
-export const STATION_FEED_RETRY_DELAY_MS = 100;
+/** San Diego refuses reads within 150 ms of another, so quicker retries could all be refused. */
+export const STATION_FEED_RETRY_DELAY_MS = 400;
 export const STATION_DEPARTURES_CONCURRENCY = 4;
 /** How long a complete read stays available to an isolate whose own read is refused. */
 const STATION_LAST_GOOD_TTL_MS = 5 * 60_000;
@@ -226,6 +228,8 @@ type StationTripFeed = Extract<
 type StationArrivalsResult = {
   readonly byStop: StationArrivals;
   readonly stale: boolean;
+  /** Which boards the timetable fills, because no trip feed was read. */
+  readonly timetableFills?: "all" | "blank";
   /** Stops whose list may lack a call the feed didn't place. */
   readonly unplacedStopIds?: ReadonlySet<string>;
   /** Whether a partial read allows an earlier read's call to stay. */
@@ -934,7 +938,17 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
   const trainNotices =
     timetableFeed?.kind === "trip_updates" ? timetableFeed.cancelledTrainNotices : undefined;
   const listsTripOutage = tripFeeds.some(
-    (feed) => feed.kind === "trip_updates" && feed.timetableDuringOutage,
+    (feed) =>
+      feed.kind === "trip_updates" &&
+      (feed.timetableDuringOutage ||
+        // Notices fail with the feed, and only they say which of its trains are cancelled.
+        (feed.untrackedTrips === "timetable" && !feed.cancelledTrainNotices)),
+  );
+  // A board never read has nothing else to show. One that hides the timetable's trips stays empty.
+  const listsUnreadTimetable = tripFeeds.every(
+    (feed) =>
+      feed.kind !== "trip_updates" ||
+      (!feed.cancelledTrainNotices && feed.untrackedTrips !== "hide"),
   );
   const keepsTripNames =
     boardsAddTrips || listsTripOutage || timetableFeed !== undefined || timetableRouteIds.size > 0;
@@ -1048,6 +1062,9 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
     if (edgeCached) {
       return { ...edgeCached, stale: false } satisfies StationArrivalsResult;
     }
+    const hostLimiter = tripFeeds.some((feed) => feed.kind === "trip_updates" && feed.readsInTurn)
+      ? createHostConcurrencyLimiter(1)
+      : undefined;
     const trackedTrips = yield* Effect.cached(
       fetchTrackedTripIds(
         opts.feeds
@@ -1064,6 +1081,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
           attempts: STATION_FEED_FETCH_ATTEMPTS,
           retryDelayMs: STATION_FEED_RETRY_DELAY_MS,
           timeoutMs: 8_000,
+          hostLimiter,
         },
         now,
       ),
@@ -1236,6 +1254,8 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
               attempts: STATION_FEED_FETCH_ATTEMPTS,
               retryDelayMs: STATION_FEED_RETRY_DELAY_MS,
               timeoutMs: 8_000,
+              hostLimiter,
+              waitsWhenRefused: async () => (await lastGoodArrivals()).neverRead === true,
             },
           ),
           // Read alongside the trip feed, so cancellations add no round trip.
@@ -1449,7 +1469,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
   let arrivalsCache!: ReturnType<typeof createSwrFeedCache<StationArrivalsState>>;
   // Another isolate's complete read is at least as new as this one's, and a new isolate has none.
   const lastGoodArrivals = async (): Promise<
-    Pick<StationArrivalsState, "byStop" | "withdrawn">
+    Pick<StationArrivalsState, "byStop" | "withdrawn"> & { readonly neverRead?: boolean }
   > => {
     const kept =
       (await readEdgeCachedArrivals(
@@ -1465,6 +1485,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
     return {
       byStop: listsTripOutage && age >= OUTAGE_LAST_GOOD_MS ? new Map() : byStop,
       withdrawn: age < TIMETABLE_HORIZON_MS ? withdrawn : undefined,
+      neverRead: generatedAt === 0,
     };
   };
   arrivalsCache =
@@ -1503,23 +1524,37 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
     try: () => arrivalsCache.get(),
     catch: (cause) => cause,
   }).pipe(
-    Effect.map(({ byStop, stale, unplacedStopIds, namedTripIds, withdrawn, unreadFeeds }) => ({
-      byStop,
-      namedTripIds,
-      withdrawn,
-      stale: stale === true,
-      unplacedStopIds,
-      unreadFeeds,
-    })),
+    Effect.map(
+      ({
+        byStop,
+        stale,
+        unplacedStopIds,
+        namedTripIds,
+        withdrawn,
+        unreadFeeds,
+      }): StationArrivalsResult => ({
+        byStop,
+        namedTripIds,
+        withdrawn,
+        stale: stale === true,
+        unplacedStopIds,
+        unreadFeeds,
+      }),
+    ),
     // Station identity is useful even when a provider's live feed is not
     // configured. Keep the last good predictions, or an empty map on the
     // first request, and mark the card honestly.
     Effect.catch(() =>
       Effect.promise(lastGoodArrivals).pipe(
-        Effect.map((kept): StationArrivalsResult => ({
-          ...kept,
-          namedTripIds: undefined,
+        Effect.map(({ byStop, withdrawn, neverRead }): StationArrivalsResult => ({
+          byStop,
+          withdrawn,
           stale: true,
+          timetableFills: listsTripOutage
+            ? "all"
+            : neverRead && listsUnreadTimetable
+              ? "blank"
+              : undefined,
         })),
       ),
     ),
@@ -2457,17 +2492,21 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
           )
             byStop.set(call.stopId, [...(byStop.get(call.stopId) ?? []), call]);
       }
-      // With no trip feed read at all, none of its trips are named.
-      const lacksTripFeed =
-        listsTripOutage && tripArrivals.stale && tripArrivals.namedTripIds === undefined;
-      const isUnread = (_: unknown, index: number) =>
-        lacksTripFeed || (listsOutageTimetable && stationResults[index]?.stale === true);
+      // Another source may have answered for a board whose trip feed failed.
+      const isBlank = (station: SchematicStationIndexEntry) =>
+        cardStopIds(station).every((stopId) => !byStop.get(stopId)?.length);
+      const isUnread = (station: SchematicStationIndexEntry, index: number) =>
+        tripArrivals.timetableFills === "all" ||
+        (tripArrivals.timetableFills === "blank" && isBlank(station)) ||
+        (listsOutageTimetable && stationResults[index]?.stale === true);
       const listsUnnamed =
         stopBoard && "untrackedTrips" in stopBoard && stopBoard.untrackedTrips === "timetable";
       const filled = listsUnnamed ? stations : stations.filter(isUnread);
       if (callsAt && filled.length > 0) {
         const calls = yield* callsAt(
-          [...new Set(filled.flatMap((entry) => entry.departureRouteIds ?? entry.lines))],
+          [...new Set(filled.flatMap((entry) => entry.departureRouteIds ?? entry.lines))].filter(
+            (id) => timetableRouteIds.has(id) || (untrackedRouteIds?.has(id) ?? true),
+          ),
           new Set(filled.flatMap(cardStopIds)),
         ).pipe(
           // The board keeps its live times, marked as incomplete.

@@ -299,16 +299,26 @@ describe("transient upstream failures", () => {
     expect((await read(second, session)).usable).toEqual([]);
   });
 
-  it("holds an upstream rate limit for the interval", async () => {
-    const upstream = vi.fn(async () => new Response("limited", { status: 429 }));
-    const fetch = createFeedPollingFetch(feeds, {
-      fetch: upstream,
-      now: () => 0,
-      memory: new Map(),
-    });
-    await fetch(feeds[0].url);
-    expect((await fetch(feeds[0].url)).status).toBe(429);
-    expect(upstream).toHaveBeenCalledTimes(1);
+  it("holds an upstream rate limit for the interval, or for the few seconds its host states", async () => {
+    for (const [headers, readsAfterFive] of [
+      [{}, 1],
+      [{ "Retry-After": "4" }, 2],
+    ] as const) {
+      let now = 0;
+      const upstream = vi.fn(async () => new Response("limited", { status: 429, headers }));
+      const fetch = createFeedPollingFetch(feeds, {
+        fetch: upstream,
+        now: () => now,
+        memory: new Map(),
+      });
+      await fetch(feeds[0].url);
+      now = 3_000;
+      expect((await fetch(feeds[0].url)).status).toBe(429);
+      expect(upstream).toHaveBeenCalledTimes(1);
+      now = 5_000;
+      await fetch(feeds[0].url);
+      expect(upstream).toHaveBeenCalledTimes(readsAfterFive);
+    }
   });
 
   it("reads again once the local request budget refills inside the interval", async () => {

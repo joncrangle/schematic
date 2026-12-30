@@ -3,6 +3,7 @@ import {
   conditionalCacheKey,
   isRetryableFeedStatus,
   readResponseBody,
+  refusalWaitMs,
   withoutVisitorTokens,
 } from "./fetchDecodedFeeds";
 
@@ -179,7 +180,12 @@ export function createFeedPollingFetch(
         ? REFUSAL_COOLDOWN_MS
         : 0
       : entry?.document
-        ? intervalMs
+        ? // A host that said when to ask again is asked then.
+          Math.min(
+            intervalMs,
+            refusalWaitMs(entry.document.status, new Headers([...entry.document.headers])) ??
+              intervalMs,
+          )
         : Math.min(intervalMs, timeoutMs);
     if (entry && age >= 0 && age < reusableMs) {
       // Refresh recency so trim evicts idle feeds before frequently read ones.

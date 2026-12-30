@@ -2458,6 +2458,11 @@ export const RealtimeFeedConfigSchema = Schema.Union([
      */
     timetableDuringOutage: Schema.optional(Schema.Literal(true)),
     /**
+     * Station boards read this feed and the host's vehicle positions one after the other, for a host
+     * that refuses requests sent together.
+     */
+    readsInTurn: Schema.optional(Schema.Literal(true)),
+    /**
      * Routes whose estimates are too far off to call live. Their updates are not read: station
      * boards list their timetabled calls instead, marked as timetable times. Needs the
      * timetable's trip IDs. Opt-in; reseed after declaring it.

@@ -85,6 +85,36 @@ describe("fetchDecodedFeeds (shared ingestion kernel)", () => {
     expect(calls).toHaveLength(1);
   });
 
+  it("waits once for a host that says when to ask again, if the caller has nothing to show", async () => {
+    vi.useFakeTimers();
+    try {
+      const refused = () => new Response(null, { status: 429, headers: { "Retry-After": "4" } });
+      const read = async (hasNothing: boolean, ...answers: Response[]) => {
+        const { fetch, calls } = stubFetch(answers);
+        const startedAt = Date.now();
+        const result = Effect.runPromise(
+          fetchDecodedFeeds([request("https://feeds.example.test/a")], {
+            fetch,
+            attempts: 3,
+            waitsWhenRefused: async () => hasNothing,
+          }),
+        ).then(({ usable }) => ({ usable, calls: calls.length, waited: Date.now() - startedAt }));
+        await vi.runAllTimersAsync();
+        return result;
+      };
+
+      expect(await read(true, refused(), ok("now"))).toEqual({
+        usable: ["decoded:now"],
+        calls: 2,
+        waited: 4_200,
+      });
+      expect(await read(true, refused(), refused())).toMatchObject({ usable: [], calls: 2 });
+      expect(await read(false, refused())).toEqual({ usable: [], calls: 1, waited: 0 });
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it("caps attempts and jitters retry delays within the configured ceiling", async () => {
     const { fetch, calls } = stubFetch([status(500)]);
     await Effect.runPromise(
