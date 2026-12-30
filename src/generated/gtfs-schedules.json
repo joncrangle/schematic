@@ -10974,6 +10974,30 @@
         ]
       }
     },
+    "seneca-transit": {
+      "sourceHash": "2b84991a39f6182f1bf748556485f01f6a5382c927cea1ff73f46b23487ccb01",
+      "serviceDates": {
+        "from": "20250101",
+        "to": "20271231"
+      },
+      "packs": [
+        {
+          "hash": "c9f1584df917060b5f1f597ca1ff164654524f18f78161c6f49912d64dcaf43c",
+          "bytes": 8014
+        }
+      ],
+      "routes": {
+        "49796": [
+          0
+        ],
+        "49824": [
+          0
+        ],
+        "49829": [
+          0
+        ]
+      }
+    },
     "septa": {
       "sourceHash": "31ee6ad8d79bc7df480328481b2903e6830314ad8523e1a7eb862d4ea2baa6b9",
       "serviceDates": {
