@@ -100,12 +100,7 @@
     },
     "asheville-art": {
       "feedHash": "d82975e5f1b980af4d7bcd316634c0d7d71fe9b4683b1f58d550dcea35336270",
-      "lastServiceDate": "20261231",
-      "waiting": {
-        "feedHash": "",
-        "since": "2026-12-30",
-        "runs": 0
-      }
+      "lastServiceDate": "20261231"
     },
     "athens-clarke-county-transit": {
       "feedHash": "2dafce16cb5b88bd16df920218915cd920f278539d36c0a4b2f2d2e2f90472a7",
@@ -438,12 +433,7 @@
     },
     "champaign-urbana-mtd": {
       "feedHash": "058ab8b5ff2a133df65087c954dfc5dfe460b3349098cf6860b2fa0285c3f2ef",
-      "lastServiceDate": "20261219",
-      "waiting": {
-        "feedHash": "",
-        "since": "2026-12-30",
-        "runs": 0
-      }
+      "lastServiceDate": "20261219"
     },
     "chapel-hill-transit": {
       "feedHash": "0f58fb64a0629d440410c16ebb09081304a204f98113dcaf4e267af5b0158343",
@@ -654,13 +644,8 @@
       "lastServiceDate": "20270221"
     },
     "cyride": {
-      "feedHash": "0a2435d603aabe5cdba2bae74093357e2cde3fc3944770b704f512dde901473f",
-      "lastServiceDate": "20261231",
-      "waiting": {
-        "feedHash": "",
-        "since": "2026-12-30",
-        "runs": 0
-      }
+      "feedHash": "b9f991f8f3dfa4a8831e6a2806604e95ee6525c61b2404c18702d5e3258fc168",
+      "lastServiceDate": "20261231"
     },
     "danville-mass-transit": {
       "feedHash": "3c06e81d6415446bf3b07e547f648e3f02a7b4d1582de8c10659ccd2b5c417ff",
@@ -1498,12 +1483,7 @@
     },
     "lorain-county-transit": {
       "feedHash": "82f8a22bdc9a06e0b69589bae64127d97f76588f98a07df721e45f41112cb7e7",
-      "lastServiceDate": "20261231",
-      "waiting": {
-        "feedHash": "",
-        "since": "2026-12-30",
-        "runs": 0
-      }
+      "lastServiceDate": "20261231"
     },
     "loveland-transit": {
       "feedHash": "9dfe2ea6875684749f6f00132c07a572934b9379cb0a7cae1a2df279fdbd8f8e",
@@ -1737,8 +1717,8 @@
       "lastServiceDate": "20271231"
     },
     "mountain-line-flagstaff": {
-      "feedHash": "b08895e117f4da90def9efdea749a3bf44b159b9ff8d0849a3a01844bfc1f5f8",
-      "lastServiceDate": "20261230"
+      "feedHash": "fa622d229b954a795ca95790a81aa8bba772bcad35a7e4a655c9f15a200d3511",
+      "lastServiceDate": "20270101"
     },
     "mountain-line-missoula": {
       "feedHash": "1013a1c31394a4b3dafd9b20692f48ef74dcc366068b456de1d4277ccc17f555",
@@ -2342,7 +2322,7 @@
       "lastServiceDate": "20991231"
     },
     "saint-jean-sur-richelieu": {
-      "feedHash": "255b119f1723a123ee53775e68789580b9de302ad7d272c89b306ac23631efd7",
+      "feedHash": "1f1f2b2512f9fb6db716cfc9c46046d77efcb3718f83cece1881e4f90b6e9ba6",
       "lastServiceDate": "20270103"
     },
     "salt-spring-island": {
@@ -2663,7 +2643,7 @@
       "lastServiceDate": "20271231"
     },
     "stc-pierre-de-saurel": {
-      "feedHash": "c76bf3d32a188494de54690a87f8e457099094eae1bf0b9a131888965031e106",
+      "feedHash": "0262e770d2cc6829b04b0c4fede03ec0769c8b480a79177b1a2614304c065193",
       "lastServiceDate": "20261231"
     },
     "stl": {
