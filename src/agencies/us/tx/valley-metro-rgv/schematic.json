@@ -422,14 +422,6 @@
       "color": "#70FFF5",
       "points": [
         {
-          "x": 1900,
-          "y": 960
-        },
-        {
-          "x": 1800,
-          "y": 1060
-        },
-        {
           "x": 1800,
           "y": 1100
         },
@@ -1222,7 +1214,7 @@
       "name": "San Benito City Hall",
       "x": 1900,
       "y": 960,
-      "lines": ["TL-14", "TL-15", "TL-17"],
+      "lines": ["TL-14", "TL-17"],
       "label": {
         "x": 1918,
         "y": 950,
@@ -1626,7 +1618,7 @@
     "TL-12": ["harlingen", "harlingen-medical"],
     "TL-50": ["harlingen", "sun-valley", "lemoyne", "tstc"],
     "TL-14": ["san-benito", "walmart-san-benito", "harlingen", "tstc"],
-    "TL-15": ["san-benito", "los-indios", "military-highway", "walmart-brownsville"],
+    "TL-15": ["los-indios", "military-highway", "walmart-brownsville"],
     "TL-16": ["harlingen", "tstc", "combes", "santa-rosa", "la-feria"],
     "TL-17": ["harlingen", "san-benito", "los-fresnos", "brownsville"],
     "TL-18": ["brownsville", "airport", "amfels", "port-isabel", "laguna-vista"],
@@ -2170,7 +2162,7 @@
     {
       "id": "TL-50",
       "schematicId": "penitas",
-      "name": "Peñitas Walmart",
+      "name": "Pe\u00f1itas Walmart",
       "lat": 26.243891,
       "lon": -98.445376,
       "lines": ["TL-8"],
@@ -2253,7 +2245,7 @@
       "name": "San Benito City Hall",
       "lat": 26.134806,
       "lon": -97.629333,
-      "lines": ["TL-14", "TL-15", "TL-17"],
+      "lines": ["TL-14", "TL-17"],
       "platformIds": ["TL-112", "TL-92"],
       "departureRouteIds": ["TL-14", "TL-17"]
     },
@@ -2574,8 +2566,8 @@
     {
       "line": "TL-15",
       "num": "43",
-      "x": 1850,
-      "y": 1010,
+      "x": 1826,
+      "y": 1174,
       "color": "#70FFF5",
       "textColor": "#000000"
     },
