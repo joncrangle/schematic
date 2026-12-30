@@ -305,15 +305,16 @@ operator running `12A` and `12B` on one corridor drawn as line `12` declares:
   `route_id` to its canonical route through this map. The seed and the nightly
   refresh record the timetable's raw ids in `src/generated/route-ids.json`, and
   Core adds them under the manifest's map, so a renumbering with a new timetable
-  needs no edit. It keeps a timetable's ids until that timetable ends, and drops
-  an id that two of them give to different routes or that is also a route's name.
+  needs no edit. It keeps a timetable's ids for 60 days after that timetable ends, since live
+  feeds go on naming them. An id two timetables give to different routes means the running
+  one's. It's dropped if both are running, or if it is also a route's name.
   A notice's route list is read from the same record, but keeps its own route where the
   map would fold it into another's line.
   Declare the ids the published timetable doesn't carry.
 - Any other agency lists its raw ids in the map by hand. The seed and the nightly refresh
   remember which line each public route name leads to, in `src/generated/line-names.json`.
   When a timetable gives such a name a raw id the manifest doesn't know, they record it in
-  `route-ids.json`, and Core adds it under the map until that timetable ends. A name two
+  `route-ids.json`, and Core adds it under the map, kept for as long. A name two
   routes share isn't remembered unless both lead to one line. Routes named by raw id
   elsewhere, such as `untrackedTripRouteIds`, still need an edit.
 - Always declare `lineIds` beside the map. It's an allowlist: Core drops a mapped

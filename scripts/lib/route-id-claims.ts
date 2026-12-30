@@ -5,7 +5,7 @@ import type { RouteIdClaims } from "~/domain/surface/seededRouteIds";
 import { readGtfsArchive, processArchiveCsv } from "~/infrastructure/gtfs/archive";
 import type { GtfsProjectionConfig } from "~/infrastructure/gtfs/config";
 import { gtfsRouteSelection, gtfsTopologyRouteId } from "~/infrastructure/gtfs/routeScope";
-import { lastServiceDate } from "~/infrastructure/gtfs/serviceExpiry";
+import { serviceWindow } from "~/infrastructure/gtfs/serviceExpiry";
 import { formatJsonLikeFormatter } from "./json-format";
 
 export const ROUTE_ID_CATALOG = "src/generated/route-ids.json";
@@ -49,26 +49,54 @@ async function publishedRoutes(
   return rows;
 }
 
-/** Adds this timetable's claims and forgets those of timetables that have ended. */
+/** Live feeds and alerts can name a retired ID for weeks after its timetable ends. */
+const KEPT_AFTER_END_DAYS = 60;
+
+/** A UTC date as GTFS writes it, some days before a moment. */
+const serviceDate = (now: number, daysBefore = 0): string =>
+  compactDate(new Date(now - daysBefore * 86_400_000).toISOString().slice(0, 10));
+
+/** Some committed dates have hyphens, which would sort before every date without them. */
+const compactDate = (date: string): string => date.replaceAll("-", "");
+
+const hasEnded = (end: string, now: number): boolean => end < serviceDate(now);
+
+/**
+ * Adds this timetable's claims, and forgets those of timetables long ended. An ID they gave to
+ * different routes goes to the running one. If all have ended, it goes to the last to end.
+ */
 export function mergeRouteIdClaims(
   committed: RouteIdClaims,
   published: readonly (readonly [string, string])[],
-  until: string,
-  today: string,
+  { from, to }: { readonly from: string; readonly to: string },
+  now: number,
 ): RouteIdClaims {
   const claims = new Map<string, Map<string, string>>();
+  const oldest = serviceDate(now, KEPT_AFTER_END_DAYS);
   for (const [rawId, routes] of Object.entries(committed))
-    for (const [route, end] of Object.entries(routes))
-      if (end >= today) claims.set(rawId, (claims.get(rawId) ?? new Map()).set(route, end));
+    for (const [route, date] of Object.entries(routes)) {
+      const end = compactDate(date);
+      if (end >= oldest) claims.set(rawId, (claims.get(rawId) ?? new Map()).set(route, end));
+    }
+  const until = compactDate(to);
+  const hasStarted = compactDate(from) <= serviceDate(now);
   for (const [rawId, route] of published) {
     const routes = claims.get(rawId) ?? new Map<string, string>();
     const end = routes.get(route);
+    // Until this timetable starts, the ID still means the route it had before.
+    if (!hasStarted && !end && routes.size > 0) continue;
     claims.set(rawId, routes.set(route, end && end > until ? end : until));
   }
   return Object.fromEntries(
     [...claims]
       .sort(([a], [b]) => a.localeCompare(b))
-      .map(([rawId, routes]) => [rawId, Object.fromEntries([...routes].sort())]),
+      .map(([rawId, routes]) => {
+        const latest = [...routes.values()].sort().at(-1)!;
+        const kept = [...routes].filter(([, end]) =>
+          hasEnded(latest, now) ? end === latest : !hasEnded(end, now),
+        );
+        return [rawId, Object.fromEntries(kept.sort())];
+      }),
   );
 }
 
@@ -93,7 +121,7 @@ export function renumberedLines(
   const found = new Map<string, Set<string | undefined>>();
   for (const { rawId, name } of published) {
     const known = lineOf(rawId);
-    const line = known ?? Object.keys(claims[rawId] ?? {})[0] ?? remembered[name];
+    const line = known ?? remembered[name] ?? Object.keys(claims[rawId] ?? {})[0];
     if (!known && line) lines.push([rawId, line]);
     if (name) found.set(name, (found.get(name) ?? new Set()).add(line));
   }
@@ -155,10 +183,9 @@ export async function recordRouteIds(
   now: number,
 ): Promise<void> {
   const agencyId = provider.manifest.id;
-  // Yesterday in UTC, so a timetable's last evening is over everywhere before its IDs go.
-  const today = new Date(now - 86_400_000).toISOString().slice(0, 10).replaceAll("-", "");
   const published = await publishedRoutes(archives, config);
-  const until = (await lastServiceDate(archives, config)) ?? today;
+  const today = serviceDate(now);
+  const window = (await serviceWindow(archives, config)) ?? { from: today, to: today };
   const { agencies } = readRouteIdCatalog(root);
   const claims = agencies[agencyId] ?? {};
   let rows = published.map(({ rawId, route }) => [rawId, route] as const);
@@ -177,6 +204,6 @@ export async function recordRouteIds(
     resolve(root, ROUTE_ID_CATALOG),
     agencies,
     agencyId,
-    mergeRouteIdClaims(claims, rows, until, today),
+    mergeRouteIdClaims(claims, rows, window, now),
   );
 }
