@@ -1260,6 +1260,8 @@ const boardTimetableFields = {
    * times. Opt-in; reseed after declaring it.
    */
   untrackedTrips: Schema.optional(Schema.Literal("timetable")),
+  /** The only routes whose timetable calls are listed, where others run on some days alone. */
+  untrackedTripRouteIds: Schema.optional(NonEmptyStringArraySchema),
 };
 
 const IdSuffixPatternSchema = NonBlankStringSchema.check(

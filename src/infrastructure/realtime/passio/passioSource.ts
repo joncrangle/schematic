@@ -64,6 +64,7 @@ const etaRowSchema = Schema.Struct({
   routeId: optionalIdentity,
   routeGroupId: optionalIdentity,
   etaUtc: Schema.Number,
+  eta: optionalIdentity,
   etaR: optionalIdentity,
   created: Schema.String,
   outdated: identity,
@@ -80,6 +81,11 @@ const isNoVehicles = Schema.is(
   Schema.Tuple([Schema.Struct({ eta: Schema.Literal("no vehicles") })]),
 );
 type EtaRow = typeof etaRowSchema.Type;
+/**
+ * Whether the board prints no time for a row, which then lists no departure. Its `etaUtc` is only
+ * when it was read, and its `etaR` can still say a minute.
+ */
+const printsNoTime = ({ eta, etaR }: EtaRow) => eta === "--" || etaR === "";
 /** A refused or unreadable board is left alone for one poll, so callers don't retry into a throttle. */
 const refusedBoards = new WeakMap<BoardFeed, number>();
 /**
@@ -195,7 +201,8 @@ function readEtas(
   timeZone: string,
   now: number,
   interval = 0,
-): { arrivals: ArrivalPrediction[]; unusable: number; silent: number } {
+): { arrivals: ArrivalPrediction[]; unusable: number; silent: number; untimed: Set<string> } {
+  const untimed = new Set<string>();
   const arrivals: ArrivalPrediction[] = [];
   let rows = 0,
     malformed = 0,
@@ -207,10 +214,12 @@ function readEtas(
       rows++;
       try {
         const row = decodeEtaRow(value);
-        // The board prints no time for this row, so it lists no departure.
-        if (row.etaR === "") continue;
         const routeId = routeMap[String(row.routeId)];
         const state = rowState(row, timeZone, now);
+        if (printsNoTime(row)) {
+          if (routeId && state !== "gone") untimed.add(routeId);
+          continue;
+        }
         const quiet = state === "silent";
         if (state !== "current") silent++;
         if (state === "gone") continue;
@@ -236,7 +245,7 @@ function readEtas(
       }
     }
   if (rows > 0 && malformed === rows) throw new Error("Passio board unreadable", { cause });
-  return { arrivals: distinctArrivals(arrivals), unusable: unusable + malformed, silent };
+  return { arrivals: distinctArrivals(arrivals), unusable: unusable + malformed, silent, untimed };
 }
 export function decodePassioEtas(
   body: unknown,
@@ -353,6 +362,12 @@ function packStops(groups: readonly (readonly string[])[], size: number): string
   }
   return chunks;
 }
+interface PassioBoard {
+  readonly arrivals: ArrivalPrediction[];
+  readonly partial: boolean;
+  /** Whether a stop lists only buses without a time, so its empty list isn't "no departures". */
+  readonly lacksTimes: boolean;
+}
 /**
  * Departures as the operator's boards print them: a row with a time counts, whatever notice it
  * carries, and routes join the static feed by the board's route group.
@@ -367,7 +382,7 @@ export async function fetchPassioBoardArrivals(
       /** The routes that can call at each stop; a stop left out may be served by any route. */
       readonly routesByStop?: ReadonlyMap<string, ReadonlySet<string>>;
     },
-): Promise<{ arrivals: ArrivalPrediction[]; partial: boolean }> {
+): Promise<PassioBoard> {
   const wanted = options.stopIds ?? new Set<string>();
   const asked = [...new Set([...(options.requestStopIds ?? []), ...wanted])].sort();
   const holdsWanted = (stops: readonly string[]) => stops.some((stopId) => wanted.has(stopId));
@@ -436,6 +451,8 @@ export async function fetchPassioBoardArrivals(
   // Whether the wanted stops listed a bus that stopped reporting, and one still reporting.
   let listedSilent = false,
     listedCurrent = false;
+  /** Wanted stops listing a bus the board gives no time for. */
+  const untimedStops = new Set<string>();
   let reached = 0,
     boardsRead = 0,
     incomplete = selected.length < reads.length,
@@ -496,18 +513,22 @@ export async function fetchPassioBoardArrivals(
         if (asksFor) rows++;
         try {
           const row = decodeEtaRow(value);
-          // The board prints no time for this row, so it lists no departure.
-          if (row.etaR === "") continue;
+          const isUntimed = printsNoTime(row);
           // A tenant without route groups sends null and names the static route itself.
           const group = row.routeGroupId;
           const routeId = String((group === null ? row.routeId : group) ?? "");
+          if (!routeId && isUntimed) continue;
           if (!routeId) throw new Error("Passio row without a route");
           if (asksFor && options.routeIds?.size && !options.routeIds.has(routeId)) {
             // Only a route group is known to name a static route.
-            if (group === null && !pattern) incomplete = true;
+            if (group === null && !pattern && !isUntimed) incomplete = true;
             continue;
           }
           const state = rowState(row, feed.timeZone, now);
+          if (isUntimed) {
+            if (asksFor && state !== "gone") untimedStops.add(stopId);
+            continue;
+          }
           if (state === "current") listedCurrent ||= asksFor;
           else listedSilent ||= asksFor;
           if (state === "gone") continue;
@@ -747,12 +768,19 @@ export async function fetchPassioBoardArrivals(
     .map((row) => row.arrival);
   // With nothing current at any stop, a silent board can't be told from a frozen one.
   if (listedSilent && !listedCurrent) incomplete = true;
-  return { arrivals: distinctArrivals(arrivals), partial: reached < selected.length || incomplete };
+  return {
+    arrivals: distinctArrivals(arrivals),
+    partial: reached < selected.length || incomplete,
+    // The timetable lists such a bus's trip where the feed declares it.
+    lacksTimes:
+      feed.untrackedTrips !== "timetable" &&
+      [...untimedStops].some((stopId) => arrivals.every((call) => call.stopId !== stopId)),
+  };
 }
 export async function fetchPassioArrivals(
   feed: Feed,
   options: VendorOptions & RealtimeFetchOptions,
-): Promise<{ arrivals: ArrivalPrediction[]; partial: boolean }> {
+): Promise<PassioBoard> {
   const requests = Object.entries(feed.stopRoutes)
     .filter(
       ([stopId, patterns]) =>
@@ -771,7 +799,8 @@ export async function fetchPassioArrivals(
   const selected = requests.slice(0, Math.max(0, Math.floor(options.maxSubrequests ?? 40)));
   const arrivals: ArrivalPrediction[] = [];
   let failed = 0,
-    silent = 0;
+    silent = 0,
+    lacksTimes = false;
   for (const request of selected) {
     try {
       const url = new URL(feed.url);
@@ -795,15 +824,13 @@ export async function fetchPassioArrivals(
       const read = readEtas(data, feed.routeMap, feed.timeZone, now, interval);
       if (read.unusable > 0) failed++;
       silent += read.silent;
-      arrivals.push(
-        ...read.arrivals.filter(
-          (a) =>
-            a.stopId === request &&
-            (!options.routeIds?.size || options.routeIds.has(a.routeId)) &&
-            (!options.stopIdsByRoute?.get(a.routeId)?.size ||
-              options.stopIdsByRoute.get(a.routeId)!.has(a.stopId!)),
-        ),
-      );
+      const isAsked = (routeId: string) =>
+        (!options.routeIds?.size || options.routeIds.has(routeId)) &&
+        (!options.stopIdsByRoute?.get(routeId)?.size ||
+          options.stopIdsByRoute.get(routeId)!.has(request));
+      const listedHere = read.arrivals.filter((a) => a.stopId === request && isAsked(a.routeId));
+      lacksTimes ||= listedHere.length === 0 && [...read.untimed].some(isAsked);
+      arrivals.push(...listedHere);
     } catch {
       failed++;
     }
@@ -816,6 +843,7 @@ export async function fetchPassioArrivals(
   return {
     arrivals: distinctArrivals(arrivals),
     partial: failed > 0 || selected.length < requests.length || onlyQuiet,
+    lacksTimes,
   };
 }
 const fleetSchema = Schema.Struct({

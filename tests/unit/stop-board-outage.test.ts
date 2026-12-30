@@ -225,7 +225,11 @@ it("keeps a vendor's live times at the end of a line beside timetable rows", asy
   const destination = [{ libelle: "MALL", horaires: [{ ...call, idHoraire: 1 }] }];
   const answer = () =>
     Promise.resolve(Response.json({ listeHoraires: [{ idLigne: 70, destination }] }));
-  const { times } = await hub({ ...swiv, untrackedTrips: "timetable" }, answer, ["Mall", "Hub"])();
+  const listed = async (routes: object) =>
+    (await hub({ ...swiv, untrackedTrips: "timetable", ...routes }, answer, ["Mall", "Hub"])())
+      .times;
+  const times = await listed({});
   expect(times).toContain("11");
   expect(times).toContain("~40");
+  expect(await listed({ untrackedTripRouteIds: ["other"] })).toEqual(["11"]);
 });

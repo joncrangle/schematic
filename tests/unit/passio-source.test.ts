@@ -145,6 +145,7 @@ describe("Passio stop reads", () => {
                 at("dwelling", -10, ["Bus dwelling", 0]),
                 at("noted", 300, ["route configuration issue (0>5400)"]),
                 at("untimed", 300, null, ""),
+                { ...at("unplaced", 0, ["No valid GPS from the bus"]), eta: "--" },
               ],
             },
           }),
@@ -175,7 +176,7 @@ describe("Passio stop reads", () => {
         { ...feed, url: `https://passio.example.test/${encodeURIComponent(eta)}` },
         { fetch: async () => Response.json({ ETAs: { "0000": [{ eta }] } }), now: () => now },
       );
-    await expect(board("no vehicles")).resolves.toEqual({ arrivals: [], partial: false });
+    await expect(board("no vehicles")).resolves.toMatchObject({ arrivals: [], partial: false });
     await expect(board("error")).rejects.toThrow();
   });
 
@@ -363,6 +364,18 @@ describe("Passio stop boards beside GTFS-RT vehicles", () => {
     } finally {
       vi.useRealTimers();
     }
+  });
+
+  it("marks a board incomplete when its only buses have no time", async () => {
+    const card = async (row: object, options = {}) => {
+      const { provider, fetch } = setup({ ETAs: { [market]: [row] } }, options);
+      const [, read] = await stationCards(provider, { fetch, now: () => now });
+      return [times(read!), read!.arrivalsStale ?? false];
+    };
+    const untimed = boardRow("a", market, 0, { eta: "--", etaR: "1" });
+    expect(await card(untimed)).toEqual([[], true]);
+    expect(await card({ ...untimed, OOS: 1 })).toEqual([[], false]);
+    expect(await card(untimed, { untrackedTrips: "timetable" })).toEqual([[], false]);
   });
 
   it("leaves a long-silent bus out without keeping any earlier time", async () => {
