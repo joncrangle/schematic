@@ -112,6 +112,8 @@
       },
       {
         "kind": "trip_updates",
+        "sharedCopies": true,
+        "untrackedTrips": "timetable",
         "url": "https://rtl.chrono-saeiv.com/api/opendata/v1/RTL/tripupdate",
         "format": "protobuf",
         "pollIntervalSeconds": 30,
