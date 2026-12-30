@@ -105,6 +105,13 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2027-01-01",
+        "text": "ALL NTS ROUTES WILL NOT BE RUNNING ON NEW YEARS DAY FRIDAY 1/1/2027",
+        "url": "https://nts.rideralerts.com/InfoPoint/"
+      }
+    ],
     "lineIds": ["1", "2", "3", "4", "5", "7"],
     "routeLineMap": {
       "1": "1",

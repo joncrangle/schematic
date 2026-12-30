@@ -104,6 +104,24 @@
         "text": "Christmas Day, Friday, December 25, 2026, all services will be closed except those within the Town of Mammoth Lakes.",
         "url": "https://www.estransit.com/christmas-day-schedule-2026",
         "routeIds": ["561-1", "562-1", "563", "564", "565", "566", "77000"]
+      },
+      {
+        "date": "2026-12-30",
+        "text": "Due to hazardous weather and road conditions, the Reno route will be suspended on Wednesday, December 30, 2026, and Thursday, December 31, 2026.",
+        "url": "https://www.estransit.com/rider-alert-reno-route-wednesday-december-30-2026-and-thursday-december-31-2026-route-suspended",
+        "routeIds": ["561-1"]
+      },
+      {
+        "date": "2026-12-31",
+        "text": "Due to hazardous weather and road conditions, the Reno route will be suspended on Wednesday, December 30, 2026, and Thursday, December 31, 2026.",
+        "url": "https://www.estransit.com/rider-alert-reno-route-wednesday-december-30-2026-and-thursday-december-31-2026-route-suspended",
+        "routeIds": ["561-1"]
+      },
+      {
+        "date": "2027-01-01",
+        "text": "All ESTA routes will be running on New Year's Day (Friday, January 1, 2027), EXCEPT for the following: … Benton - Bishop Community Route",
+        "url": "https://www.estransit.com/new-year-s-day-schedule-friday-january-1-2027",
+        "routeIds": ["565"]
       }
     ],
     "lineIds": [

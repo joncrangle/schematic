@@ -285,6 +285,11 @@
         "date": "2026-12-25",
         "text": "University holiday: Dec. 24-25 There is no CAMBUS service",
         "url": "https://transportation.uiowa.edu/cambus"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "On Jan. 1, there is no Cambus service and Parking and Transportation offices are closed due to the university holiday.",
+        "url": "https://transportation.uiowa.edu/cambus"
       }
     ],
     "datedSentencesTimezone": "America/Chicago",

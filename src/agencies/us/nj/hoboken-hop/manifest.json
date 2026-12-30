@@ -143,6 +143,12 @@
         "url": "https://hoboken.passiogo.com/"
       },
       {
+        "date": "2026-12-31",
+        "text": "Thursday, December 31st - The Blue Hop will be not in service today.",
+        "url": "https://hoboken.passiogo.com/",
+        "routeIds": ["6091"]
+      },
+      {
         "date": "2027-01-01",
         "text": "Friday, January 1st - Please be advised that Hop service will be suspended in observance of New Years Day.",
         "url": "https://hoboken.passiogo.com/"

@@ -221,6 +221,12 @@
         "url": "https://ucat.ulstercountyny.gov/service-alerts/2026/12/2026-holiday-schedule/"
       },
       {
+        "date": "2026-12-31",
+        "text": "THURSDAY December 31, 2026 The Port Ewen Loop will not be running today.",
+        "url": "https://ucat.ulstercountyny.gov/",
+        "routeIds": ["12918"]
+      },
+      {
         "date": "2027-01-01",
         "text": "As a reminder, there is no service on Friday, December 25 (Christmas Day) and Friday, January 1, 2027 (New Years Day) per the holiday schedule.",
         "url": "https://ucat.ulstercountyny.gov/service-alerts/2026/12/2026-holiday-schedule/"
