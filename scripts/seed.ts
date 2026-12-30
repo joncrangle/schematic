@@ -1,5 +1,5 @@
 #!/usr/bin/env bun
-import { findHiddenLoopOrigins } from "./lib/agency-warnings";
+import { findHiddenLoopOrigins, findUnboardableStationLines } from "./lib/agency-warnings";
 import { pruneObsoleteSchedules, publishSchedules } from "./lib/schedule-publication";
 import { alertIdentityNeeds, generateAgencyAlertIdentities } from "./generate-alert-identities";
 import { formatJsonLikeFormatter } from "./lib/json-format";
@@ -426,6 +426,27 @@ async function seedAgencyTargets(
     console.warn(
       `[seed:${config.id}] ${hiddenLoops.tripCount} zero-based trips start and end at one stop (routes ${hiddenLoops.routeIds.slice(0, 8).join(", ")}${hiddenLoops.routeIds.length > 8 ? ", ..." : ""}), and realtime.feeds[${hiddenLoops.feedIndexes.join(", ")}] reads trip updates without stopSequenceZero. If a live capture shows stop_sequence 0 on those first calls, declare it, or the origin departures stay hidden.`,
     );
+  if (provider?.schematic) {
+    // The index was just rewritten, so read the file rather than the loaded provider.
+    const path = resolve(process.cwd(), "src/agencies", config.scopePath, "schematic.json");
+    const unboardable = await findUnboardableStationLines(
+      zipBuffers,
+      Schema.decodeUnknownSync(SchematicSchema)(JSON.parse(readFileSync(path, "utf8"))),
+      config,
+      provider.manifest.alertInterpretation?.routeLineMap,
+    ).catch(() => []);
+    if (unboardable.length > 0)
+      console.warn(
+        `[seed:${config.id}] ${unboardable.length} drawn station lines can never list a departure: ${unboardable
+          .map(
+            ({ stationId, lineId, tripsEndHere, near }) =>
+              `${stationId} line ${lineId} (trips ${tripsEndHere ? "only end there" : "never call there"}; "${near.name}", id:${near.stopId}, is ${near.meters} m away)`,
+          )
+          .join(
+            ", ",
+          )}. The timetable can't tell whether the nearby stop is the same place. If riders would say it is, add it to stationAliases and reseed.`,
+      );
+  }
 
   // SQLite is the source for both D1 paths, so every non-SQLite target implies it.
   let sqlitePath: string | undefined;
@@ -1093,10 +1114,7 @@ export async function compileStaticStationIndex(
       });
     }
   }
-  if (
-    ferryFeed?.kind === "ferry_sailing_boards" ||
-    ferryFeed?.kind === "ferry_vessel_sailings"
-  ) {
+  if (ferryFeed?.kind === "ferry_sailing_boards" || ferryFeed?.kind === "ferry_vessel_sailings") {
     // Boards are per terminal, so each declared terminal is one station with
     // its berths as platforms; undrawn terminals keep feed identity only.
     const drawnByPlatform = new Map(
