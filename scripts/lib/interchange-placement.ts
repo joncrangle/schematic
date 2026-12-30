@@ -288,10 +288,15 @@ export function planInterchangeLayout(
   // the finite set of nearby candidates cannot resolve all conflicts.
   const cost = (conflicts: readonly string[]) =>
     conflicts.reduce((sum, id) => sum + (id.startsWith("badge:") ? 2 : 1), 0);
+  const startingCosts = new Map(
+    rows.map((row) => [
+      row,
+      cost(conflictsFor(row, row.authored ?? row.previous ?? INITIAL, false)),
+    ]),
+  );
   const ordered = [...rows].sort(
     (a, b) =>
-      cost(conflictsFor(b, b.authored ?? b.previous ?? INITIAL, false)) -
-        cost(conflictsFor(a, a.authored ?? a.previous ?? INITIAL, false)) ||
+      startingCosts.get(b)! - startingCosts.get(a)! ||
       a.agencyId.localeCompare(b.agencyId) ||
       a.hub.id.localeCompare(b.hub.id),
   );

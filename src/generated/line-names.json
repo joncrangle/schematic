@@ -2415,6 +2415,15 @@
       "10R": "10R",
       "30R": "30R"
     },
+    "lawton-transit": {
+      "Rt. 1": "Rt. 1",
+      "Rt. 2": "Rt. 2",
+      "Rt. 3": "Rt. 3",
+      "Rt. 4": "Rt. 4",
+      "Rt. 5": "Rt. 5",
+      "Rt. 8": "Rt. 8",
+      "RT6/7": "RT6/7"
+    },
     "lcta": {
       "3": "3",
       "6": "6",
@@ -3516,6 +3525,12 @@
       "606": "606",
       "Pulse Dempster Line": "101",
       "Pulse Milwaukee Line": "100"
+    },
+    "paducah-transit": {
+      "BLE": "BLE",
+      "GRN": "GRN",
+      "RD": "RD",
+      "YW": "YW"
     },
     "palm-tran": {
       "1": "1",
@@ -5174,6 +5189,16 @@
       "#6 Highway 6 Loop": "TL-32",
       "#7 East Waco (Odd Hours)": "TL-8",
       "#9 South Terrace": "TL-56"
+    },
+    "washington-county-transit": {
+      "111": "7310",
+      "116": "7313",
+      "221": "7315",
+      "222": "7316",
+      "333": "7319",
+      "441": "7320",
+      "443": "7321",
+      "552": "7322"
     },
     "washington-state-ferries": {
       "Anacortes - Friday Harbor": "ana-sj",
