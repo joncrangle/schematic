@@ -33,7 +33,7 @@
       ]
     },
     {
-      "id": "7A",
+      "id": "71",
       "name": "7A Anthony",
       "color": "#1b89ca",
       "points": [
@@ -174,7 +174,7 @@
       "name": "Central Station (Bays A–H)",
       "x": 700,
       "y": 760,
-      "lines": ["81", "82", "7A", "42"],
+      "lines": ["81", "82", "71", "42"],
       "label": {
         "x": 560,
         "y": 780,
@@ -332,7 +332,7 @@
       "name": "Anthony at Eckert",
       "x": 780,
       "y": 1040,
-      "lines": ["7A"],
+      "lines": ["71"],
       "label": {
         "x": 808,
         "y": 1044,
@@ -344,7 +344,7 @@
       "name": "Southtown Centre",
       "x": 700,
       "y": 1220,
-      "lines": ["82", "7A"],
+      "lines": ["82", "71"],
       "label": {
         "x": 700,
         "y": 1266,
@@ -359,7 +359,7 @@
     "42": ["central-station", "lake-randallia", "harshman-hall"],
     "62": ["central-station-west", "hessen-cassel", "wayne-trace"],
     "82": ["central-station", "calhoun-pettit", "southtown-centre"],
-    "7A": ["central-station", "anthony-eckert", "southtown-centre"]
+    "71": ["central-station", "anthony-eckert", "southtown-centre"]
   },
   "stationAliases": {
     "id:17": "glenbrook-square",
@@ -369,7 +369,7 @@
     "id:288": "parnell-california",
     "id:417": "colony-campus",
     "id:137": "lake-randallia",
-    "id:553": "harshman-hall",
+    "id:987687": "harshman-hall",
     "id:630": "hessen-cassel",
     "id:1194": "wayne-trace",
     "id:829": "calhoun-pettit",
@@ -442,7 +442,7 @@
       "textColor": "#FFFFFF"
     },
     {
-      "line": "7A",
+      "line": "71",
       "num": "7A",
       "x": 780,
       "y": 1100,
@@ -477,9 +477,9 @@
       "name": "Anthony at Eckert",
       "lat": 41.056674,
       "lon": -85.113863,
-      "lines": ["7A"],
+      "lines": ["71"],
       "platformIds": ["1090"],
-      "departureRouteIds": ["7A"]
+      "departureRouteIds": ["71"]
     },
     {
       "id": "829",
@@ -497,7 +497,7 @@
       "name": "Central Station (Bays A–H)",
       "lat": 41.07219,
       "lon": -85.13954,
-      "lines": ["42", "7A", "81", "82"],
+      "lines": ["42", "71", "81", "82"],
       "platformIds": [
         "central-bay-A",
         "central-bay-B",
@@ -520,7 +520,7 @@
         "42",
         "61",
         "62",
-        "7A",
+        "71",
         "81",
         "82"
       ]
@@ -577,16 +577,16 @@
       "lon": -85.140148,
       "lines": ["81"],
       "platformIds": ["17"],
-      "departureRouteIds": ["211", "81"]
+      "departureRouteIds": ["251", "81"]
     },
     {
-      "id": "553",
+      "id": "987687",
       "schematicId": "harshman-hall",
       "name": "Harshman Hall",
-      "lat": 41.123728,
-      "lon": -85.096884,
+      "lat": 41.1233724,
+      "lon": -85.0954586,
       "lines": ["42"],
-      "platformIds": ["553"],
+      "platformIds": ["987687"],
       "departureRouteIds": ["42"]
     },
     {
@@ -607,7 +607,7 @@
       "lon": -85.111384,
       "lines": ["42"],
       "platformIds": ["137"],
-      "departureRouteIds": ["15", "2E", "42"]
+      "departureRouteIds": ["2E", "42"]
     },
     {
       "id": "288",
@@ -617,7 +617,7 @@
       "lon": -85.1256046,
       "lines": ["11"],
       "platformIds": ["288"],
-      "departureRouteIds": ["11", "11A", "15"]
+      "departureRouteIds": ["11", "11A"]
     },
     {
       "id": "1372",
@@ -625,9 +625,9 @@
       "name": "Southtown Centre",
       "lat": 41.013604,
       "lon": -85.118937,
-      "lines": ["7A", "82"],
+      "lines": ["71", "82"],
       "platformIds": ["1372"],
-      "departureRouteIds": ["7A", "82"]
+      "departureRouteIds": ["71", "82"]
     },
     {
       "id": "90",
@@ -667,7 +667,7 @@
       "lon": -85.138081,
       "lines": ["81"],
       "platformIds": ["66"],
-      "departureRouteIds": ["81"]
+      "departureRouteIds": ["21", "81"]
     }
   ]
 }
