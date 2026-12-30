@@ -78,6 +78,8 @@
     "feeds": [
       {
         "kind": "buswhere",
+        "untrackedTrips": "timetable",
+        "timetableDuringOutage": true,
         "format": "json",
         "url": "https://buswhere.com/columbiacountyny",
         "routes": [
