@@ -6,6 +6,7 @@ import {
   type RealtimeSource,
   type RealtimeFetchOptions,
 } from "~/domain/surface/realtimeSource";
+import type { ScheduledStopLookup } from "~/domain/surface/scheduledStopTimes";
 import type { ArrivalPrediction, LiveVehiclePosition } from "~/domain/surface/types";
 import { parseWallClock } from "../wallClock";
 import { readVendorDocument, type VendorOptions } from "../vendorDocument";
@@ -55,6 +56,10 @@ const CURRENT_ROW_MS = 3 * 60_000;
  * time, and no board was seen keeping a row much longer than this.
  */
 const SILENT_BUS_LIMIT_MS = 15 * 60_000;
+/** A bus this close is listed as it is, however early: it may be at the stop. */
+const DUE_MS = 90_000;
+/** A row's two times differ by less than this through rounding, ranges and a cached read. */
+const COUNTDOWN_GAP_MS = 5 * 60_000;
 const identity = Schema.Union([Schema.String, Schema.Number]);
 /** A field some rows don't need arrives as null on some tenants. */
 const optionalIdentity = Schema.optional(Schema.NullOr(identity));
@@ -86,6 +91,60 @@ type EtaRow = typeof etaRowSchema.Type;
  * when it was read, and its `etaR` can still say a minute.
  */
 const printsNoTime = ({ eta, etaR }: EtaRow) => eta === "--" || etaR === "";
+/** The minutes a row counts down, printed as `7`, `1h` or `1h:11m`. */
+function countdownMinutes(etaR: EtaRow["etaR"]): number | undefined {
+  const parts = /^(?=\d)(?:(\d+)h)?:?(?:(\d+)m?)?$/.exec(String(etaR ?? ""));
+  return parts ? Number(parts[1] ?? 0) * 60 + Number(parts[2] ?? 0) : undefined;
+}
+/**
+ * Whether a row counts down to one time and gives a later one as `etaUtc`. The later one is then
+ * the timetable's for that trip, and buses seldom came when the countdown said.
+ */
+function restatesTimetable({ etaR, etaUtc }: EtaRow, now: number): boolean {
+  const minutes = countdownMinutes(etaR);
+  return minutes !== undefined && etaUtc * 1000 - now > minutes * 60_000 + COUNTDOWN_GAP_MS;
+}
+/** A time from the timetable, still a bus to list. */
+const SCHEDULED_ROW = { isRealtime: false, isTimetabled: true, listedDeparture: true } as const;
+/**
+ * Gives each bus expected well before the trip it names that trip's timetable time. A trip or stop
+ * the timetable lacks keeps its estimate, and so does every row when the timetable can't be read.
+ */
+async function withoutEarlyEstimates(
+  { maxEarlyMinutes }: BoardFeed,
+  lookup: ScheduledStopLookup["callsAt"],
+  arrivals: ArrivalPrediction[],
+  now: number,
+): Promise<ArrivalPrediction[]> {
+  if (maxEarlyMinutes === undefined || !lookup) return arrivals;
+  const mayBeEarly = (row: ArrivalPrediction) =>
+    row.isRealtime && !row.isDelayed && row.predictedTime > now + DUE_MS;
+  const estimates = arrivals.filter(mayBeEarly);
+  if (estimates.length === 0) return arrivals;
+  const keyOf = ({ tripId, stopId }: { readonly tripId: string; readonly stopId?: string }) =>
+    JSON.stringify([tripId, stopId]);
+  const times = new Map<string, number[]>();
+  try {
+    for (const call of await Effect.runPromise(
+      lookup(
+        [...new Set(estimates.map((row) => row.routeId))],
+        new Set(estimates.map((row) => row.stopId!)),
+      ),
+    ))
+      times.set(keyOf(call), [...(times.get(keyOf(call)) ?? []), call.time]);
+  } catch {
+    return arrivals;
+  }
+  return arrivals.map((row) => {
+    if (!mayBeEarly(row)) return row;
+    // A loop can call twice at one stop.
+    const gap = (time: number) => Math.abs(time - row.predictedTime);
+    const [scheduled] = [...(times.get(keyOf(row)) ?? [])].sort((a, b) => gap(a) - gap(b));
+    return scheduled !== undefined && scheduled - row.predictedTime > maxEarlyMinutes * 60_000
+      ? { ...row, ...SCHEDULED_ROW, predictedTime: scheduled }
+      : row;
+  });
+}
 /** A refused or unreadable board is left alone for one poll, so callers don't retry into a throttle. */
 const refusedBoards = new WeakMap<BoardFeed, number>();
 /**
@@ -232,7 +291,11 @@ function readEtas(
           arrivals.push({
             // A bus still listed as arriving stays due, or a dwelling bus would vanish.
             ...toArrival(row, routeId, stopId, 0, quiet ? now : Math.max(time, now + interval)),
-            ...(quiet ? { isDelayed: true as const } : {}),
+            ...(quiet
+              ? { isDelayed: true as const }
+              : restatesTimetable(row, now)
+                ? SCHEDULED_ROW
+                : {}),
             pattern: {
               tripId: String(row.routeId),
               ...(Number.isInteger(position) ? { stopSequence: position } : {}),
@@ -379,6 +442,7 @@ export async function fetchPassioBoardArrivals(
       readonly requestStopIds?: ReadonlySet<string>;
       /** Each card's stops, which a split board keeps together so a card needs one request. */
       readonly stationStopIds?: readonly (readonly string[])[];
+      readonly getScheduledStopTimes?: ScheduledStopLookup;
       /** The routes that can call at each stop; a stop left out may be served by any route. */
       readonly routesByStop?: ReadonlyMap<string, ReadonlySet<string>>;
     },
@@ -543,7 +607,11 @@ export async function fetchPassioBoardArrivals(
             : Math.max(row.etaUtc * 1000, now + interval);
           const arrival: ArrivalPrediction = {
             ...toArrival(row, routeId, stopId, Number.isInteger(position) ? position : 0, due),
-            ...(quiet ? { isDelayed: true as const } : {}),
+            ...(quiet
+              ? { isDelayed: true as const }
+              : restatesTimetable(row, now)
+                ? SCHEDULED_ROW
+                : {}),
           };
           const bus = `${row.busId}|${routeId}`;
           calls.push({
@@ -769,7 +837,9 @@ export async function fetchPassioBoardArrivals(
   // With nothing current at any stop, a silent board can't be told from a frozen one.
   if (listedSilent && !listedCurrent) incomplete = true;
   return {
-    arrivals: distinctArrivals(arrivals),
+    arrivals: distinctArrivals(
+      await withoutEarlyEstimates(feed, options.getScheduledStopTimes?.callsAt, arrivals, clock()),
+    ),
     partial: reached < selected.length || incomplete,
     // The timetable lists such a bus's trip where the feed declares it.
     lacksTimes:
