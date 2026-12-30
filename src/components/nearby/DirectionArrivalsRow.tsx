@@ -59,7 +59,7 @@ export function DirectionArrivalsRow(props: DirectionArrivalsRowProps) {
         wraps() && "flex-wrap",
       )}
     >
-      <div class={cn("flex min-w-0 items-center gap-1.5", wraps() && "max-w-max grow basis-24")}>
+      <div class={cn("flex min-w-0 items-center gap-1.5", wraps() && "max-w-max grow basis-40")}>
         <Show when={props.lineId}>
           <LineBadgeCircle
             lineIds={[props.lineId!]}
