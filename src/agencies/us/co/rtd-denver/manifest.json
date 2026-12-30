@@ -127,6 +127,7 @@
         "tripDirectionSource": "static",
         "scheduleOnlyPredictions": "drop",
         "scheduleEchoLateSeconds": 60,
+        "untrackedTrips": "timetable",
         "pollIntervalSeconds": 30
       }
     ]
