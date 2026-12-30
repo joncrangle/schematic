@@ -2890,12 +2890,12 @@
       "tripBuckets": 1
     },
     "guelph": {
-      "sourceHash": "30f87bee6be183a4a69809b36051811d5f22bbb03eced2a6127b24593ab77c33",
-      "generation": "72435ca02d433a6fd92edbad56007bab81daf6a3f25e9b0232db3e91095a277f",
+      "sourceHash": "05cdec5bef0f4d2c1271619b6a04456c6e45faf7fb312943e9c7cc68937b211a",
+      "generation": "9b47cbb2a5abe9b865c2e08b4d47fb612d5646272343ee311eb8338b4c5d109f",
       "trips": {
         "0": {
-          "hash": "09ecd031726ce659eff70a022981e2e8e5fc17be9d9d910d247a5b556285415d",
-          "bytes": 65303
+          "hash": "5d20aa25767f5a9afa7ab5cf1bcad7d27cfc2e98cb478637fb075b1ea3bce4a5",
+          "bytes": 65508
         }
       },
       "tripBuckets": 1
@@ -3309,16 +3309,16 @@
       "tripBuckets": 1
     },
     "kamloops": {
-      "sourceHash": "6d3cdc770c60047da39abce86c144bb1aea9902bb463bd2818c30d6155de3c35",
-      "generation": "559bec41e5c32a4fb61c240de16098bcf02f7e13a6307059c8e68d5ecabaa554",
+      "sourceHash": "b069a4d08a0574d7555f23b67ad18b45ecca345dabedd93e7f5783f6952171bf",
+      "generation": "ade58871e829c557164ae1e98adf507e04523c4314d607d92fa2d1792d10008d",
       "trips": {
         "0": {
-          "hash": "8a494ac5f9ad805e3f0e974519487cd50385ef512c13f009c7c95e5b761fe8d3",
-          "bytes": 64679
+          "hash": "0a453b63c6051fec1d0f546163f58cdad993adb0d9c7bb168e01bf1d9e649e14",
+          "bytes": 59135
         },
         "1": {
-          "hash": "82e42c2df13414a0d7b243a3a5b9ca39a6933ac242265921fbe54a742eefb880",
-          "bytes": 64593
+          "hash": "4aa8a96630953d19957c1f4e9f2f10025808284f967d558790e8961c1f22fd6f",
+          "bytes": 59441
         }
       },
       "tripBuckets": 2
@@ -3790,12 +3790,12 @@
       "tripBuckets": 1
     },
     "lirr": {
-      "sourceHash": "74ddcbf0fc3bb874ff5657fd9b5b6a9526075ca6e5b975b9c0a9d87da38ce49f",
-      "generation": "e068299a21d30c4b1dd09594126a344f5a8dfba0944c316c63bd9613995585bc",
+      "sourceHash": "82b76a128384dac9c3028afda6bf7637f15b1dc69dcb4ca2d34db836a8f4e286",
+      "generation": "38d7b12ab990fd1b5eb60a1d60e6abcd9d84dae8acd457f3b598b31c8d28af14",
       "trips": {
         "0": {
-          "hash": "d9fa8558b0fb4f36b83c07232a95caee70fd00687b1aca50ea47c3902f8b3ff7",
-          "bytes": 29686
+          "hash": "b77d55620e1fd2cc05233056c18569be8d447d63b77b951e5f2c8a6f862cab87",
+          "bytes": 30343
         }
       },
       "tripBuckets": 1
@@ -4266,12 +4266,12 @@
       "tripBuckets": 1
     },
     "medicine-hat-transit": {
-      "sourceHash": "1c6f3a1d1772d9025aa14bf93817c4fbbd795c195f4fb1a176de995622146bbc",
-      "generation": "dbcf041b39756bc2568e36c8cd124fdd9255af47feade44dbcd63eb59301f836",
+      "sourceHash": "fc5aef05f18b4cae45bfdf9e70359be440a0c666699c1432c6a062582745e73d",
+      "generation": "39236024431dc8b2475bd771f772ff826b6ab99bebf576695a2a1aa3e9d56c3a",
       "trips": {
         "0": {
-          "hash": "713503a6e9ad8496782e053a8b0acc5690f1299e0735a7d0fcbabed042e6a8d6",
-          "bytes": 26350
+          "hash": "72b87913f7dd91f4ab2dd3581ea0093a10ad6b0f37c29f4e4609b40ecf48d8bf",
+          "bytes": 19431
         }
       },
       "tripBuckets": 1
@@ -7177,24 +7177,24 @@
       "tripBuckets": 1
     },
     "stl": {
-      "sourceHash": "5fca6f791d2c2659a9bf374036f9efd62a318a61676938b657e9f25f100ef8d3",
-      "generation": "091a5a3b7adaa99f446aab4da48f4e71b06975331db1d44b05f1864228c89c27",
+      "sourceHash": "7e0a1a2833cdee50919cbf82cb63293849326e7aa14a22010b3d7d76100759b3",
+      "generation": "332df5f7aff182bb8d76b613f6158dd68e8c77098e2cf2ded4bee04263927f48",
       "trips": {
         "0": {
-          "hash": "bbbb900ca1965fd4162b68b9b026c91deac5eb52ff916556a0805b222d777838",
+          "hash": "c7fca8cb8d6bdf01d224ef646d6441d3b4c3018fe4ced6d75e8b15fbba1e9487",
           "bytes": 55802
         },
         "1": {
-          "hash": "4b11e979e66b26237cf32ea5f55493cbd8e531c20ad91f247321ca65292b1c80",
-          "bytes": 55701
+          "hash": "622fd99a94cb94146001e2b612dfa9e0bac219cf82632cc8e6161aa568d947d4",
+          "bytes": 55714
         },
         "2": {
-          "hash": "e5664d108032f39dad8f541ced1afb57ecb5751a3156d50856220c4e2a53eda3",
+          "hash": "a5b20a9127720a5042427375521e959c6a5a5031c8e153788e65c2aa25a26fe5",
           "bytes": 53779
         },
         "3": {
-          "hash": "5cc329541396fcdf076a7d0ca481b1c2c89c140faff3f8022f42d136837d6fe8",
-          "bytes": 56571
+          "hash": "50e09b14c610d80928102068e0b553483b851c4627f8fdbd5c9e972b331251c8",
+          "bytes": 56570
         }
       },
       "tripBuckets": 4
@@ -8107,72 +8107,72 @@
       "tripBuckets": 1
     },
     "victoria": {
-      "sourceHash": "6e6e459c63a200bc970ee9f2ca8b103744977db5a8f65b42600f2f921248cbdc",
-      "generation": "7a784d8b95120a9e2269d1936a4ed1e10d885d777be8ade69bbac9fb8d14e703",
+      "sourceHash": "158ea2f48b017b2dd3f900953cfce7cfd2d9bd84d023c07d6cee494d7334fde8",
+      "generation": "0d666b663b86d465bddad8d54d3904f64fd797952010214fb29397c0c19ddbbf",
       "trips": {
         "0": {
-          "hash": "248d24d073cf2c44f42d8fdc02de0ac7a4db9f6538b4c44b8f0be9edf5047b70",
-          "bytes": 56458
+          "hash": "ada90c4c207e7529a88913e8f8773458a574ec6c4e9c5bd7132e7e599bfe7bbb",
+          "bytes": 56503
         },
         "1": {
-          "hash": "12a79ce6a81a0e5c09fee4c51138e50f24881d569adc577b44f821650313d599",
-          "bytes": 54398
+          "hash": "7551d05404f57fd8fc6d7d716c55ecef22f5a64d5ac025663f1c0ff3572587c2",
+          "bytes": 54382
         },
         "2": {
-          "hash": "4a888aa6b705a98de2d69c925e6d8395caedd0a48628120d0ad2478276872b68",
-          "bytes": 55544
+          "hash": "cf512f3abcc8c8808bdf8ed7f706d731c111ff7e4f9eb742929bd92602993d22",
+          "bytes": 55602
         },
         "3": {
-          "hash": "8b4937857b34453ea6f34c11d48cef8fe4aacfebae94fc5296f701f8d57ea180",
-          "bytes": 54311
+          "hash": "cfe1d18b6a91c0c5f416c4d045199087ca2e478797fc32dc71945711b8eed1d4",
+          "bytes": 54340
         },
         "4": {
-          "hash": "9e1ca97a7f5e6bf61611412cfb26674816fb20bc1d86d6b78adadf61758ea2c5",
-          "bytes": 54893
+          "hash": "8c93e7b74242d5786d709af82f4ce0835f6d707e663be26928af4d01d0f412e1",
+          "bytes": 54995
         },
         "5": {
-          "hash": "47d7bf819ca5cb32bfd01fc69f77179907bf2b28b4ce5d449d79f042b2a6e070",
-          "bytes": 53821
+          "hash": "cb284b8179d8616bd8b36d2b7aea3705bf370e0a5758f69cd26f66d48489ca39",
+          "bytes": 53776
         },
         "6": {
           "hash": "35aca965da66794eb81196553b189fac326a3ceee95337610dac05e27d81b324",
           "bytes": 53630
         },
         "7": {
-          "hash": "b9f719333af6cfccf95285626ba16d5875c75e5f658cd704ba1fdc152de7b666",
-          "bytes": 54677
+          "hash": "4ee1a1cadef9bb335e36a2d9eca868caa68a48c4765df66b879d2ce62096057d",
+          "bytes": 54632
         },
         "8": {
-          "hash": "0f74b26f0413bf821ee301e5db38096bd589cb42e6dd60e17764e1bbbbaf38d7",
-          "bytes": 55080
+          "hash": "5a70c2cc93785f6754fc7df6b6e3e371320587c528d8a86eb46a6fa68d08e15c",
+          "bytes": 55051
         },
         "9": {
-          "hash": "d13b5bb4eeb15c53c538b5db1749652f57e672de091010e351c62349e419ceb5",
-          "bytes": 53474
+          "hash": "504f602e8c6d1b66a5b3e178be46630e580d30b94818492c47edc981b02b8953",
+          "bytes": 53387
         },
         "10": {
-          "hash": "9e9376e777f3342ba314d3c223b10ccb4976d1c1f927c5aae1c8981d485ab3df",
-          "bytes": 54715
+          "hash": "395d1fdacbe854a694085ccccb52fbc3d832e04425ab9975ed348e616620c25d",
+          "bytes": 54760
         },
         "11": {
-          "hash": "5fa4aa91beb350c0c872cd2204f1acc2aca2f3be7d1246297474f92a021bb585",
+          "hash": "18545622b0b41b7c2f942aeccc51753b72bcb42b7aa88582e73c71dc60f4aa67",
           "bytes": 55659
         },
         "12": {
-          "hash": "d83ca281e0f4e3340f4bba43f878ed416b4a6bd68dff931307908bf0dc92351d",
-          "bytes": 53824
+          "hash": "b0de8bb647021da66727af5a77faaf32c145d7b6a5a9667a2848d71a62d4f9be",
+          "bytes": 53882
         },
         "13": {
-          "hash": "6611984d8dd3e9191b2515e40a0ce1f0d5a7ab3be400b05f99194f6fb5dd8f68",
-          "bytes": 55167
+          "hash": "7be2b204dc96f43d3197f872d300640db81cf3d0300695ca9a2df89ffc888576",
+          "bytes": 55154
         },
         "14": {
-          "hash": "d31460f5acf8a33eb6991da88a95aa29f6d8599553b8159bec9e8ceb09be38a9",
-          "bytes": 53584
+          "hash": "755928c24f7fcb22101e84c12e65a54ac5853c6aed21a1d541a18b1bd53e139f",
+          "bytes": 53600
         },
         "15": {
-          "hash": "cabccc87d9b33d4d46385f11c889561011582929c4f52d03aa393bf0964ba31b",
-          "bytes": 53199
+          "hash": "678721058e56db7c40aa954d6b34413a515fefbaa26731c6b313fb1616945b31",
+          "bytes": 53096
         }
       },
       "tripBuckets": 16

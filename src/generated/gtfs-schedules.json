@@ -372,45 +372,45 @@
     "brampton": {
       "sourceHash": "a0c6ad44a6ca56842ba94fb9504301b7d34d8217a6ae4d7d4684a9e8169bab7c",
       "serviceDates": {
-        "from": "20261227",
+        "from": "20261228",
         "to": "20270228"
       },
       "packs": [
         {
-          "hash": "4d399cb7cc0d160ad5f62042fad582baf4acb4d0698c4266d5c73662d23eaf91",
-          "bytes": 254763
+          "hash": "d5c9b1676d5840fe1103ae84f1823c094585d10cc6441aa72d7b6f9d8c31ded0",
+          "bytes": 247361
         },
         {
-          "hash": "00fb8b8dea80b30c4f2d90ecf7bb7ee10e83d4703b72ea92a505912b04e360ab",
-          "bytes": 205230
+          "hash": "cbd87279c3c286dafaa6b7c9f9f9975f53aa8dd355fab0bfe136f5020a383659",
+          "bytes": 197210
         },
         {
-          "hash": "24108b8a3ae5915ae90701e4d7036ecb21aa62b81d4cf9595f0756eabcdbaf05",
-          "bytes": 192113
+          "hash": "a5f9269f207ba368c948c0e55a004f21166849f11ed4800cd30def3c3ef693aa",
+          "bytes": 187815
         },
         {
-          "hash": "ebc1414edec1f965f79acf60d5deb94509e826bb7de5b9ca913ebc8033db2415",
-          "bytes": 238285
+          "hash": "a170b14c3eba91afcf102be273bfb636dc2302de835a23898b0590b75d8a2f59",
+          "bytes": 231572
         },
         {
-          "hash": "3737c5f6b6eb8f9b838eb1c8cadd6e2d2d22ca5530f921f7f2d029fb1f6e1dd2",
-          "bytes": 171839
+          "hash": "ed192b609fd2fb03b9d9a16a43ce1cfba7f734b295ec6d6e69fbc0d4f782f05f",
+          "bytes": 164620
         },
         {
-          "hash": "dea671ac7b28eb4c95c1d1389500a1bfe8b77e7d44fd6f1ef9bb762a0580a7f7",
-          "bytes": 241822
+          "hash": "dd0e1ed7b410e5e9f76f622dbfa308b7e7fc15ab8b30f324481381b9ff9b5355",
+          "bytes": 233410
         },
         {
-          "hash": "801c49f73142181b8f4187cd43c7e0be78c79cd99420b97dcf7e2f9ddfd020e0",
-          "bytes": 196958
+          "hash": "0a58791bdc5dd5d25958d91db938f39884e0e28c726b208596a48e5ea8db1db2",
+          "bytes": 188384
         },
         {
-          "hash": "ca5803196ed2d897605445b42fc22999805f9abfa34a7f032d185aa77a971d08",
-          "bytes": 213247
+          "hash": "70367f5c86c6895e602f50c3ad0f067680495fe11916c5b3be8795e54f507591",
+          "bytes": 203657
         },
         {
-          "hash": "9e3ea03c437761cd0ab59a9ab54a36976ddfaf4b60e8a5a5e0190b877b3f65d2",
-          "bytes": 200830
+          "hash": "907449c6700ceeb3c9117796a99224bf60f0e4b5be9481846a11bbc999b85ae6",
+          "bytes": 194901
         }
       ],
       "routes": {
@@ -696,15 +696,15 @@
       }
     },
     "bus-mont-tremblant": {
-      "sourceHash": "bb9e61d6da865b7bb73d2680b3a4b8bff1ce83c1d792e91766e818f377f3fc3e",
+      "sourceHash": "9878fb5a4fc885982149a22e25c860b248486f613f49497af9b129e27f00ab7e",
       "serviceDates": {
         "from": "20261214",
         "to": "20270228"
       },
       "packs": [
         {
-          "hash": "45eaed57620ec4bf1cb3d2d19b1b7f8743f7933d9f9e126f22dc3ee6f5cedfe3",
-          "bytes": 55595
+          "hash": "35945693e2e736b4ae67bdfa64da92d2f816ba4006265d3d0a64ed35fdde56ba",
+          "bytes": 48087
         }
       ],
       "routes": {
@@ -5167,7 +5167,7 @@
       }
     },
     "metro-stl": {
-      "sourceHash": "3fede6895b128edd2744ddd3d42d60077a05bc936c28826bb23773b272fe60e8",
+      "sourceHash": "31e591c114df26cffd2e1d666ebccd6dc7cd5fc57da7ddc9f9113baf765b8662",
       "serviceDates": {
         "from": "20261217",
         "to": "20270314"
@@ -5182,8 +5182,8 @@
           "bytes": 258856
         },
         {
-          "hash": "44784257458d8535ccaf306c7583f8f9a1ed45072fb2dbb9196bcb1f08ade464",
-          "bytes": 113023
+          "hash": "34edad34d522320a0bbcdde2ab7ca8ff7fd151eb761fe7f512e0e07efff810ed",
+          "bytes": 106540
         }
       ],
       "routes": {
@@ -5368,12 +5368,6 @@
           2
         ],
         "20008R": [
-          2
-        ],
-        "20010B": [
-          2
-        ],
-        "20010R": [
           2
         ],
         "20012B": [

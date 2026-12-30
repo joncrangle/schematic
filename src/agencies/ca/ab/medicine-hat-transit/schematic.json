@@ -495,20 +495,20 @@
       "id": "S009",
       "schematicId": "medicine-hat-mall",
       "name": "Medicine Hat Mall",
-      "lat": 50.005156,
-      "lon": -110.649228,
+      "lat": 50.005386,
+      "lon": -110.649026,
       "lines": ["30", "31"],
-      "platformIds": ["S009", "S009_1", "S009_2", "S009_3", "S009_4"],
+      "platformIds": ["S009_1", "S009_2", "S009_3", "S009_4"],
       "departureRouteIds": ["30", "31", "53", "56", "61"]
     },
     {
       "id": "C001",
       "schematicId": "transit-terminal",
       "name": "Transit Terminal",
-      "lat": 50.039448,
-      "lon": -110.674424,
+      "lat": 50.039391,
+      "lon": -110.674661,
       "lines": ["10", "11", "20", "21", "22", "30", "31"],
-      "platformIds": ["C001", "C001_1", "C001_2", "C001_3", "C001_4", "C001_5", "C001_6", "C001_7"],
+      "platformIds": ["C001_1", "C001_2", "C001_3", "C001_4", "C001_5", "C001_6", "C001_7"],
       "departureRouteIds": ["10", "11", "20", "21", "22", "30", "31", "46"]
     }
   ]

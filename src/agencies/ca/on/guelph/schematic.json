@@ -1337,7 +1337,7 @@
       "lon": -80.24709,
       "lines": ["8"],
       "platformIds": ["156"],
-      "departureRouteIds": ["17", "2", "8"]
+      "departureRouteIds": ["17", "2", "8", "NYE3 MW"]
     },
     {
       "id": "118",
@@ -1367,7 +1367,7 @@
       "lon": -80.187044,
       "lines": ["56 U"],
       "platformIds": ["5607"],
-      "departureRouteIds": ["56 U", "EdiCol"]
+      "departureRouteIds": ["56 U", "EdiCol", "NYE5 SE"]
     },
     {
       "id": "delhi-emma",
@@ -1397,7 +1397,7 @@
       "lon": -80.248243,
       "lines": ["8"],
       "platformIds": ["5934", "820"],
-      "departureRouteIds": ["8", "Sun LN", "WHanSco"]
+      "departureRouteIds": ["8", "NYE3 MW", "Sun LN", "WHanSco"]
     },
     {
       "id": "edinburgh-rodgers",
@@ -1407,7 +1407,7 @@
       "lon": -80.218619,
       "lines": ["52 U"],
       "platformIds": ["110", "164"],
-      "departureRouteIds": ["1", "2", "52 U", "EdiCol", "Sun LN", "ZehCha"]
+      "departureRouteIds": ["1", "2", "52 U", "EdiCol", "Sun LN"]
     },
     {
       "id": "6043",
@@ -1437,7 +1437,7 @@
       "lon": -80.181028,
       "lines": ["5", "56 U"],
       "platformIds": ["522", "5971"],
-      "departureRouteIds": ["5", "56 U", "EdiCol", "Sun LN"]
+      "departureRouteIds": ["5", "56 U", "EdiCol", "NYE5 SE", "Sun LN"]
     },
     {
       "id": "gordon-arkell",
@@ -1447,7 +1447,7 @@
       "lon": -80.199892,
       "lines": ["5", "56 U", "99"],
       "platformIds": ["1612", "5608"],
-      "departureRouteIds": ["5", "56 U", "99", "99Lite", "EdiCol", "Sun LN", "ZehCha"]
+      "departureRouteIds": ["5", "56 U", "99", "99Lite", "EdiCol", "NYE5 SE", "Sun LN"]
     },
     {
       "id": "gordon-clairfields",
@@ -1467,7 +1467,7 @@
       "lon": -80.203531,
       "lines": ["5", "52 U", "56 U", "99"],
       "platformIds": ["106", "168"],
-      "departureRouteIds": ["1", "2", "5", "52 U", "56 U", "99", "99Lite", "Sun LN"]
+      "departureRouteIds": ["1", "2", "5", "52 U", "56 U", "99", "99Lite", "NYE5 SE", "Sun LN"]
     },
     {
       "id": "gordon-kortright",
@@ -1488,6 +1488,8 @@
         "99",
         "99Lite",
         "EdiCol",
+        "NYE4 SW",
+        "NYE5 SE",
         "Sun LN"
       ]
     },
@@ -1532,6 +1534,10 @@
         "99Lite",
         "BREW",
         "IroHarv",
+        "NYE1 NE",
+        "NYE2 N",
+        "NYE3 MW",
+        "NYE6 NW",
         "Sun LN",
         "WHanSco"
       ]
@@ -1574,7 +1580,7 @@
       "lon": -80.216554,
       "lines": ["52 U", "58 U"],
       "platformIds": ["704", "720"],
-      "departureRouteIds": ["52 U", "58 U", "7", "EdiCol"]
+      "departureRouteIds": ["52 U", "58 U", "7", "EdiCol", "NYE4 SW"]
     },
     {
       "id": "stone-research",
@@ -1584,7 +1590,17 @@
       "lon": -80.227034,
       "lines": ["50 U", "58 U"],
       "platformIds": ["1501", "1520"],
-      "departureRouteIds": ["15", "17", "18", "50 U", "58 U", "IroHarv", "Sun LN", "WHanSco"]
+      "departureRouteIds": [
+        "15",
+        "17",
+        "18",
+        "50 U",
+        "58 U",
+        "IroHarv",
+        "NYE4 SW",
+        "Sun LN",
+        "WHanSco"
+      ]
     },
     {
       "id": "stone-victoria",
@@ -1646,9 +1662,10 @@
         "99Lite",
         "EdiCol",
         "IroHarv",
+        "NYE4 SW",
+        "NYE5 SE",
         "Sun LN",
-        "WHanSco",
-        "ZehCha"
+        "WHanSco"
       ]
     },
     {
@@ -1659,7 +1676,7 @@
       "lon": -80.260578,
       "lines": ["12"],
       "platformIds": ["1214"],
-      "departureRouteIds": ["12"]
+      "departureRouteIds": ["12", "NYE1 NE"]
     },
     {
       "id": "6055",
