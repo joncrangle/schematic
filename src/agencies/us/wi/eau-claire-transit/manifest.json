@@ -69,6 +69,7 @@
     "feeds": [
       {
         "kind": "cadavl_swiv",
+        "liveWithinMinutes": 90,
         "url": "https://swiv.ect.cadavl.com/SWIV/ECT/proxy/restWS",
         "format": "json",
         "timeZone": "America/Chicago",

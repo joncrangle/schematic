@@ -1,7 +1,9 @@
+import * as Effect from "effect/Effect";
 import { describe, expect, it } from "vitest";
 import {
   decodePeakArrivals,
   decodePeakVehicles,
+  fetchPeakTransit,
 } from "~/infrastructure/realtime/peakTransit/peakTransitSource";
 import { normalizePeakTransitNotices } from "~/infrastructure/realtime/peakTransit/peakTransitNotices";
 import contract from "../fixtures/peak-transit-notices/contract.json";
@@ -39,6 +41,61 @@ describe("Peak Transit", () => {
     ]);
     // Route 3 is not in the map, so the board is not the whole of what Peak states.
     expect(result.partial).toBe(true);
+  });
+
+  const beyondLimit = (etas: number[], calls: number[]) => {
+    const minutes = (count: number) => now + count * 60_000;
+    const call = { routeId: "A", stopId: "s1", stopSequence: 1, first: false, boardable: true };
+    const bodies = {
+      vehicles2: {
+        vehicles: [{ vehicleID: 7, routeID: 1, lat: 43, lng: -93, positionUpdated: seconds }],
+      },
+      route2: { routes: [{ routeID: 1, LastETACalc: seconds }] },
+      eta: {
+        stop: [
+          { stopID: 10, routeID: 1, ETA1: seconds + etas[0]! * 60, ETA2: seconds + etas[1]! * 60 },
+        ],
+      },
+    };
+    return fetchPeakTransit(
+      {
+        ...feed,
+        kind: "peak_transit",
+        format: "json",
+        url: `https://peak.example.test/limit-${etas.join("-")}?app_id=_RIDER`,
+        operatorId: 1,
+        liveWithinMinutes: 60,
+      },
+      {
+        now: () => now,
+        fetch: (async (input: RequestInfo | URL) => {
+          const controller = new URL(String(input)).searchParams.get("controller");
+          return Response.json(bodies[controller as keyof typeof bodies]);
+        }) as typeof fetch,
+        getScheduledStopTimes: Object.assign(() => Effect.succeed(new Map()), {
+          callsAt: () =>
+            Effect.succeed(calls.map((at) => ({ ...call, tripId: `t${at}`, time: minutes(at) }))),
+        }),
+      },
+    ).then(({ arrivals }) =>
+      arrivals.map((a) => [(a.predictedTime - now) / 60_000, a.isRealtime, a.isTimetabled]),
+    );
+  };
+
+  it("dashes times past the feed's limit, listing the timetable's and hiding neither", async () => {
+    // The first estimate becomes its call; no call is left for the second, so it stays.
+    expect(await beyondLimit([90, 150], [92])).toEqual([
+      [92, false, true],
+      [150, false, true],
+    ]);
+  });
+
+  it("keeps a bus running late past the limit live", async () => {
+    // Its only call has passed, so no later one can explain the estimate.
+    expect(await beyondLimit([75, 150], [-20, 148])).toEqual([
+      [75, true, undefined],
+      [148, false, true],
+    ]);
   });
 
   it("keeps a bus parked for five minutes, and its route's times live", () => {

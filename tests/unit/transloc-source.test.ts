@@ -108,6 +108,37 @@ it("lists the timetable's call in place of an estimate past the feed's limit", a
   expect(arrivals).toMatchObject([{ predictedTime: now + 900_000, isRealtime: false }]);
 });
 
+it("keeps a bus running late past the limit live", async () => {
+  const { fetchTranslocArrivals } =
+    await import("~/infrastructure/realtime/transloc/translocSource");
+  const minutes = (count: number) => now + count * 60_000;
+  const call = { tripId: "t1", routeId: "TL-7", stopId: "TL-12", stopSequence: 1 };
+  const { arrivals } = await fetchTranslocArrivals(
+    { ...feed, url: `${feed.url}/late`, liveWithinMinutes: 30 },
+    {
+      agencyId: "sample",
+      now: () => now,
+      getScheduledStopTimes: Object.assign(() => Effect.succeed(new Map()), {
+        // Its call has passed, so the next one can't be what it is running to.
+        callsAt: () =>
+          Effect.succeed(
+            [-10, 110].map((at) => ({
+              ...call,
+              time: minutes(at),
+              first: false,
+              boardable: true,
+            })),
+          ),
+      }),
+      fetch: (async () =>
+        Response.json([
+          { ...board[0], Times: [{ EstimateTime: `/Date(${minutes(45)})/`, VehicleId: 4 }] },
+        ])) as typeof fetch,
+    },
+  );
+  expect(arrivals.map((row) => [row.predictedTime, row.isRealtime])).toEqual([[minutes(45), true]]);
+});
+
 it("serves live platform departures through the station port and marks failed refreshes stale", async () => {
   const { vi } = await import("vitest");
   vi.useFakeTimers();

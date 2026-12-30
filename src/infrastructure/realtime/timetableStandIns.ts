@@ -78,12 +78,22 @@ export function withTimetableStandIns(
       });
     const unclaimed = [...next];
     for (const estimate of [...estimates].sort((a, b) => a.predictedTime - b.predictedTime)) {
-      if (tracked.has(estimate.vehicleId)) continue;
-      tracked.add(estimate.vehicleId);
+      // A source that names no vehicle leaves each estimate to be a bus of its own.
+      if (estimate.vehicleId !== undefined) {
+        if (tracked.has(estimate.vehicleId)) continue;
+        tracked.add(estimate.vehicleId);
+      }
       const index = unclaimed.findIndex(
         (call) => call.time <= estimate.predictedTime + STAND_IN_MS,
       );
-      if (index < 0) listed.push({ ...estimate, isRealtime: false, isTimetabled: true });
+      if (index < 0)
+        listed.push({
+          ...estimate,
+          isRealtime: false,
+          isTimetabled: true,
+          // A timetable row from the source stays one.
+          ...(estimate.isTimetabled ? {} : { dashedPastLimit: true as const }),
+        });
       else unclaimed.splice(index, 1);
     }
   }
@@ -133,7 +143,29 @@ export function unlistedCalls(
     }));
 }
 
-/** Swaps estimates past a feed's `liveWithinMinutes` for the timetable's times. */
+/**
+ * Whether a far estimate can only be a late bus: its stop and route had a call by the limit, and
+ * none past the limit that it could be running to.
+ */
+function isLateBus(
+  row: ArrivalPrediction,
+  calls: readonly ScheduledCall[],
+  limit: number,
+  now: number,
+) {
+  // Further ahead than this is no late bus, but a later trip or tomorrow's.
+  if (!row.isRealtime || row.predictedTime > now + TIMETABLE_HORIZON_MS) return false;
+  const own = calls.filter((call) => call.boardable && placeOf(call) === placeOf(row));
+  return (
+    own.some((call) => call.time <= limit && call.time >= now - TIMETABLE_HORIZON_MS) &&
+    !own.some((call) => call.time > limit && call.time <= row.predictedTime + SAME_BUS_MS)
+  );
+}
+
+/**
+ * Swaps estimates past a feed's `liveWithinMinutes` for the timetable's times. These sources state
+ * no scheduled time, so a bus running late past the limit is told apart by the timetable's calls.
+ */
 export async function listedDepartures(
   { liveWithinMinutes }: { readonly liveWithinMinutes?: number },
   lookup: ScheduledStopLookup["callsAt"],
@@ -155,5 +187,23 @@ export async function listedDepartures(
       })
     : [];
   // With no calls, each far bus keeps its own estimate, dashed.
-  return { arrivals: withTimetableStandIns(live, far, calls, now), partial };
+  // A bus already listed there is on a later lap, not late.
+  const busOf = (row: ArrivalPrediction) => JSON.stringify([placeOf(row), row.vehicleId]);
+  const listedBuses = new Set(live.filter((row) => row.vehicleId !== undefined).map(busOf));
+  const late = new Set<ArrivalPrediction>();
+  for (const row of [...far].sort((a, b) => a.predictedTime - b.predictedTime)) {
+    if (row.vehicleId !== undefined && listedBuses.has(busOf(row))) continue;
+    if (!isLateBus(row, calls, limit, now)) continue;
+    late.add(row);
+    if (row.vehicleId !== undefined) listedBuses.add(busOf(row));
+  }
+  return {
+    arrivals: withTimetableStandIns(
+      [...live, ...late],
+      far.filter((row) => !late.has(row)),
+      calls,
+      now,
+    ),
+    partial,
+  };
 }

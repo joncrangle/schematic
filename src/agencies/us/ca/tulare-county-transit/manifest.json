@@ -115,6 +115,7 @@
     "feeds": [
       {
         "kind": "peak_transit",
+        "liveWithinMinutes": 60,
         "format": "json",
         "url": "https://api.peaktransit.com/v5/index.php?app_id=_RIDER",
         "auth": {
