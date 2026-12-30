@@ -79,6 +79,7 @@
       },
       {
         "kind": "trip_updates",
+        "untrackedTrips": "timetable",
         "url": "https://www.caltrain.com/files/rt/tripupdates/CT.json",
         "format": "json",
         "jsonKeys": "pascal-case",

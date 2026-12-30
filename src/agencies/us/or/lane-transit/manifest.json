@@ -275,6 +275,7 @@
       },
       {
         "kind": "trip_updates",
+        "untrackedTrips": "timetable",
         "url": "https://feed.ltd.org/TMGTFSRealTimeWebService/tripupdate/tripupdates.pb",
         "format": "protobuf",
         "tripDirectionSource": "static",
