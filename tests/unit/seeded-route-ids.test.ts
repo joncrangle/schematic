@@ -1,12 +1,21 @@
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { Effect } from "effect";
 import { describe, expect, it } from "vitest";
-import { withSeededRouteIds } from "~/domain/surface/seededRouteIds";
+import { withRenumberedLines, withSeededRouteIds } from "~/domain/surface/seededRouteIds";
 import { createAgencyProvider } from "~/agencies/createAgencyProvider";
 import { normalizeRouteId } from "~/domain/routeId";
 import { translateRawRouteId } from "~/domain/surface/routeIds";
 import manifest from "~/agencies/ca/on/burlington/manifest.json";
-import { mergeRouteIdClaims } from "../../scripts/lib/route-id-claims";
+import { deriveAgencySeedConfig } from "../../scripts/lib/gtfs-seeder-core";
+import {
+  mergeRouteIdClaims,
+  readRouteIdCatalog,
+  recordRouteIds,
+} from "../../scripts/lib/route-id-claims";
 import { makeStationSchematic } from "../helpers/agency-fixtures";
+import { gtfsZip } from "../helpers/gtfsArchive";
 import {
   concatBuffers,
   encodeAlertEntity,
@@ -168,5 +177,76 @@ describe("raw route IDs across a timetable changeover", () => {
 
     expect(board.arrivals.map(({ routeId }) => routeId)).toEqual(["1"]);
     expect(snapshot.alerts).toMatchObject([{ affectedRouteIds: ["1"], affectedLineIds: ["1"] }]);
+  });
+});
+
+describe("a line renumbered by an agency that files routes by raw ID", () => {
+  const { routeIdField: _, ...staticTopology } = manifest.staticTopology;
+  const agency = {
+    ...manifest,
+    staticTopology,
+    alertInterpretation: { lineIds: ["Red", "1"], routeLineMap: { R1: "Red", "11": "1" } },
+  };
+  const timetable = (from: string, to: string, routes: readonly (readonly [string, string])[]) =>
+    gtfsZip({
+      "stops.txt": "stop_id,stop_name,stop_lat,stop_lon",
+      "stop_times.txt": "trip_id,stop_id,stop_sequence",
+      "routes.txt": [
+        "route_id,route_short_name,route_long_name,route_type",
+        ...routes.map(([id, name]) => `${id},${name},,3`),
+      ].join("\n"),
+      "trips.txt": ["route_id,service_id,trip_id", ...routes.map(([id]) => `${id},S,${id}`)].join(
+        "\n",
+      ),
+      "calendar.txt": `service_id,monday,tuesday,wednesday,thursday,friday,saturday,sunday,start_date,end_date\nS,1,1,1,1,1,1,1,${from},${to}`,
+    });
+
+  it("knows the new ID by the line's public name until that timetable ends", async () => {
+    const root = mkdtempSync(join(tmpdir(), "route-ids-"));
+    const providerNow = () =>
+      createAgencyProvider({
+        manifest: agency,
+        routeIdClaims: readRouteIdCatalog(root).agencies[manifest.id],
+      });
+    const nightly = (now: string, archive: Uint8Array) => {
+      const provider = providerNow();
+      const config = deriveAgencySeedConfig(provider);
+      return recordRouteIds(root, provider, [archive], config, Date.parse(now));
+    };
+    const lineOf = (rawId: string) =>
+      providerNow().manifest.alertInterpretation?.routeLineMap?.[rawId];
+    try {
+      // Two different routes are numbered 1, so that name can't identify the drawn one.
+      const old = [
+        ["R1", "MLR"],
+        ["11", "1"],
+        ["12", "1"],
+      ] as const;
+      await nightly("2026-12-01T06:00:00Z", timetable("20261201", "20261227", old));
+      const next = [
+        ["R2", "MLR"],
+        ["21", "1"],
+      ] as const;
+      await nightly("2026-12-20T06:00:00Z", timetable("20261228", "20261231", next));
+      expect([lineOf("R1"), lineOf("R2"), lineOf("21")]).toEqual(["Red", "Red", undefined]);
+
+      await nightly("2026-12-29T06:00:00Z", timetable("20270101", "20270314", [["R3", "MLR"]]));
+      expect([lineOf("R2"), lineOf("R3")]).toEqual(["Red", "Red"]);
+
+      await nightly("2027-01-03T06:00:00Z", timetable("20270101", "20270314", [["R3", "MLR"]]));
+      expect([lineOf("R2"), lineOf("R3")]).toEqual([undefined, "Red"]);
+    } finally {
+      rmSync(root, { recursive: true });
+    }
+  });
+
+  it("reads the new ID by the mode rules that name the old one", () => {
+    const { ruleRoutes } = withRenumberedLines(
+      { R2: { Red: "20270314" } },
+      { R1: "Red" },
+      (routeId) => routeId === "R1",
+    );
+
+    expect(ruleRoutes.get("R2")).toBe("R1");
   });
 });

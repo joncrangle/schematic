@@ -15,6 +15,7 @@ import {
 import * as Schema from "effect/Schema";
 import {
   routesByRawId,
+  withRenumberedLines,
   withSeededRouteIds,
   type RouteIdClaims,
 } from "~/domain/surface/seededRouteIds";
@@ -69,9 +70,14 @@ function withRouteIds(
   manifest: AgencyProvider["manifest"],
   schematic: Schematic | undefined,
   claims: RouteIdClaims | undefined,
+  filesByShortName: boolean,
 ): AgencyProvider["manifest"] {
   if (!claims) return manifest;
   const { alertInterpretation } = manifest;
+  if (!filesByShortName) {
+    const { routeLineMap } = withRenumberedLines(claims, alertInterpretation?.routeLineMap);
+    return { ...manifest, alertInterpretation: { ...alertInterpretation, routeLineMap } };
+  }
   const routeLineMap = withSeededRouteIds(claims, {
     routeLineMap: alertInterpretation?.routeLineMap,
     routeShortNames: manifest.routeShortNames,
@@ -151,7 +157,8 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
     config.schematic === undefined
       ? undefined
       : Schema.decodeUnknownSync(SchematicSchema)(config.schematic);
-  const manifest = withRouteIds(parsed.manifest, schematic, config.routeIdClaims);
+  const filesByShortName = staticTopology.routeIdField === "short_name";
+  const manifest = withRouteIds(parsed.manifest, schematic, config.routeIdClaims, filesByShortName);
   const realtimeFeeds = realtime?.feeds ?? [];
   const pollingFeeds = [
     ...realtimeFeeds.filter(
@@ -287,7 +294,8 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
     ),
   );
 
-  const { routeIdClaims } = config;
+  // Each reader below takes these for seeded route IDs, which a renumbered line's aren't.
+  const routeIdClaims = filesByShortName ? config.routeIdClaims : undefined;
   // Alert selectors name raw IDs, which the seeded route list doesn't hold.
   const scopeWithClaims = (lookup: SourceAgencyScopeLookup | undefined) =>
     lookup && (() => Effect.map(lookup(), (scope) => ({ ...scope, routeIdClaims })));
@@ -298,7 +306,13 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
     manifest.alertInterpretation?.routeLineMap,
   );
 
-  const routeOfRawId = routesByRawId(routeIdClaims);
+  const routeOfRawId = filesByShortName
+    ? routesByRawId(routeIdClaims)
+    : withRenumberedLines(
+        config.routeIdClaims ?? {},
+        parsed.manifest.alertInterpretation?.routeLineMap,
+        (routeId) => declaredRouteType(routeId, manifest.routeInterpretation) !== undefined,
+      ).ruleRoutes;
   /** The rules name routes, whose raw IDs change with the timetable. */
   const routeTypeOf = (routeId: string) =>
     declaredRouteType(routeId, manifest.routeInterpretation) ??
