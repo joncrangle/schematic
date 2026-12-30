@@ -89,6 +89,8 @@ export function cancelledTrainNumbers(
 export function untrackedTripCalls(input: {
   /** Trips the feed names itself, cancelled ones included. */
   readonly named: ReadonlySet<string>;
+  /** Where a named trip's update stops short, the last stop sequence it lists. */
+  readonly listedThrough?: ReadonlyMap<string, number>;
   /** Trips and trains that will not run. */
   readonly withdrawn: ReadonlySet<string> | undefined;
   readonly tripNumberPattern: string | undefined;
@@ -99,7 +101,8 @@ export function untrackedTripCalls(input: {
   /** How long a row outlasts its time. */
   readonly lateMs?: number;
 }): Effect.Effect<readonly (ArrivalPrediction & { readonly stopId: string })[], unknown> {
-  const { named, withdrawn, callsAt, routeIds, stopIds, now, lateMs = LATE_MS } = input;
+  const { named, listedThrough, withdrawn, callsAt, routeIds, stopIds, now } = input;
+  const { lateMs = LATE_MS } = input;
   const numberPattern = input.tripNumberPattern && new RegExp(input.tripNumberPattern, "u");
   const isWithdrawn = (tripId: string, routeId: string) => {
     if (withdrawn?.has(tripId)) return true;
@@ -112,7 +115,7 @@ export function untrackedTripCalls(input: {
         boardable &&
         time > now - lateMs &&
         time <= now + TIMETABLE_HORIZON_MS &&
-        !named.has(tripId) &&
+        (!named.has(tripId) || stopSequence > (listedThrough?.get(tripId) ?? Infinity)) &&
         !isWithdrawn(tripId, routeId) &&
         !withdrawn?.has(`${tripId}\u0000${stopId}`)
           ? [
