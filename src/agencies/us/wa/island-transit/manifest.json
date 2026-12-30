@@ -129,6 +129,7 @@
       },
       {
         "kind": "passio_boards",
+        "untrackedTrips": "timetable",
         "url": "https://www.passiogo.com/mapGetData.php",
         "format": "json",
         "userId": "5245",
@@ -162,6 +163,11 @@
         "date": "2026-12-25",
         "text": "there will be no Island Transit bus service, and our offices will be closed on Christmas Day, Friday, December 25.",
         "url": "https://www.islandtransit.org/Rider-Alert-Simplify-Transit"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Island Transit does not operate on the following holidays or days of observance: New Year's Day, Memorial Day, Independence Day, Labor Day, Thanksgiving Day, Christmas Day.",
+        "url": "https://www.islandtransit.org/How-to-Ride-the-Bus"
       }
     ],
     "lineIds": ["9404", "7918", "7922", "7923", "7919", "7913", "7915", "7916"],
