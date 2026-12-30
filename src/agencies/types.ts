@@ -1875,6 +1875,8 @@ export const RealtimeFeedConfigSchema = Schema.Union([
         Schema.Record(NonBlankStringSchema, Schema.Literals([0, 1])),
       ),
     ),
+    /** Past this, the timetable's times are listed: for a site whose far estimates restate it. */
+    liveWithinMinutes: Schema.optional(Schema.Int.check(Schema.isGreaterThan(0))),
   }),
   Schema.Struct({
     ...realtimeFeedCommonFields,
@@ -1913,6 +1915,8 @@ export const RealtimeFeedConfigSchema = Schema.Union([
     lineAliases: Schema.optional(Schema.Record(NonBlankStringSchema, NonBlankStringSchema)),
     /** SWIV `mnemo`s the timetable does not publish; the seed leaves them unmapped. */
     unmappedLines: Schema.optional(Schema.Array(NonBlankStringSchema)),
+    /** Past this, a row's own timetable time is listed: SWIV calls tomorrow's buses estimates. */
+    liveWithinMinutes: Schema.optional(Schema.Int.check(Schema.isGreaterThan(0))),
   }),
   Schema.Struct({
     ...realtimeFeedCommonFields,

@@ -56,6 +56,21 @@ describe("SWIV stop boards", () => {
     ).toBe(late + 15 * 60_000);
   });
 
+  it("dashes a row past the feed's limit at its timetable time", () => {
+    const rows = [row(at(14, 12)), row(at(19, 40), { horaireApplicable: at(19, 45) })];
+    expect(
+      decodeSwivBoard(board(rows), "stop-a", { ...feed, liveWithinMinutes: 60 }, now).arrivals,
+    ).toMatchObject([
+      { predictedTime: now + 12 * 60_000, isRealtime: true },
+      {
+        predictedTime: now + 345 * 60_000,
+        isRealtime: false,
+        isTimetabled: true,
+        dashedPastLimit: true,
+      },
+    ]);
+  });
+
   it("drops departed rows", () => {
     const extra = { horaire: at(13, 58) };
 

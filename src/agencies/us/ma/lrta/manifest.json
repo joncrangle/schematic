@@ -172,6 +172,7 @@
     "feeds": [
       {
         "kind": "cadavl_swiv",
+        "liveWithinMinutes": 90,
         "url": "https://swiv.lrta.cadavl.com/SWIV/LRTA/proxy/restWS",
         "format": "json",
         "timeZone": "America/New_York",

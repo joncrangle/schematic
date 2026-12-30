@@ -99,13 +99,14 @@ export function swivClockTime(seconds: number, timeZone: string, now: number): n
 export function decodeSwivBoard(
   body: unknown,
   stopId: string,
-  feed: Pick<Feed, "lineMap" | "timeZone">,
+  feed: Pick<Feed, "lineMap" | "timeZone" | "liveWithinMinutes">,
   now: number,
 ): { arrivals: ArrivalPrediction[]; partial: boolean } {
   const board = Schema.decodeUnknownSync(boardSchema)(body);
   const arrivals: ArrivalPrediction[] = [];
   let partial = false;
   let newest = -Infinity;
+  const liveUntil = now + (feed.liveWithinMinutes ?? Infinity) * 60_000;
   for (const line of board.listeHoraires) {
     const routeId = feed.lineMap[String(line.idLigne)];
     // A line missing from the seeded map has no route to show, so the board is incomplete.
@@ -125,6 +126,8 @@ export function decodeSwivBoard(
             ? swivClockTime(row.horaireApplicable, feed.timeZone, now)
             : predictedTime;
         const headsign = destination.libelle.replace(/\s+/gu, " ").trim();
+        // SWIV states state 1 for tomorrow's first buses too.
+        const isFar = predictedTime > liveUntil;
         arrivals.push({
           tripId: `swiv:${row.idHoraire}`,
           routeId,
@@ -132,11 +135,12 @@ export function decodeSwivBoard(
           directionId: 0,
           directionInferred: true,
           stopSequence: 0,
-          predictedTime,
-          delaySeconds: Math.round((predictedTime - scheduled) / 1000),
+          predictedTime: isFar ? scheduled : predictedTime,
+          delaySeconds: isFar ? 0 : Math.round((predictedTime - scheduled) / 1000),
           scheduleRelationship: "SCHEDULED",
           // The rider page boxes state 0 times, which are not live estimates.
-          isRealtime: row.etatHoraire !== 0 && destination.modeManu !== true,
+          isRealtime: !isFar && row.etatHoraire !== 0 && destination.modeManu !== true,
+          ...(isFar ? { isTimetabled: true as const, dashedPastLimit: true as const } : {}),
           ...(headsign ? { headsign } : {}),
         });
       }

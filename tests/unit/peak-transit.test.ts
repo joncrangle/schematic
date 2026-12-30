@@ -1,7 +1,9 @@
+import * as Effect from "effect/Effect";
 import { describe, expect, it } from "vitest";
 import {
   decodePeakArrivals,
   decodePeakVehicles,
+  fetchPeakTransit,
 } from "~/infrastructure/realtime/peakTransit/peakTransitSource";
 import { normalizePeakTransitNotices } from "~/infrastructure/realtime/peakTransit/peakTransitNotices";
 import contract from "../fixtures/peak-transit-notices/contract.json";
@@ -39,6 +41,46 @@ describe("Peak Transit", () => {
     ]);
     // Route 3 is not in the map, so the board is not the whole of what Peak states.
     expect(result.partial).toBe(true);
+  });
+
+  it("dashes times past the feed's limit, listing the timetable's and hiding neither", async () => {
+    const minutes = (count: number) => now + count * 60_000;
+    const call = { routeId: "A", stopId: "s1", stopSequence: 1, first: false, boardable: true };
+    const bodies = {
+      vehicles2: {
+        vehicles: [{ vehicleID: 7, routeID: 1, lat: 43, lng: -93, positionUpdated: seconds }],
+      },
+      route2: { routes: [{ routeID: 1, LastETACalc: seconds }] },
+      eta: {
+        stop: [{ stopID: 10, routeID: 1, ETA1: seconds + 90 * 60, ETA2: seconds + 150 * 60 }],
+      },
+    };
+    const options = {
+      now: () => now,
+      fetch: (async (input: RequestInfo | URL) => {
+        const controller = new URL(String(input)).searchParams.get("controller");
+        return Response.json(bodies[controller as keyof typeof bodies]);
+      }) as typeof fetch,
+      getScheduledStopTimes: Object.assign(() => Effect.succeed(new Map()), {
+        callsAt: () => Effect.succeed([{ ...call, tripId: "t1", time: minutes(92) }]),
+      }),
+    };
+    const { arrivals } = await fetchPeakTransit(
+      {
+        ...feed,
+        kind: "peak_transit",
+        format: "json",
+        url: "https://peak.example.test/limit?app_id=_RIDER",
+        operatorId: 1,
+        liveWithinMinutes: 60,
+      },
+      options,
+    );
+    // The first estimate becomes its call; no call is left for the second, so it stays.
+    expect(arrivals.map((a) => [a.predictedTime, a.isRealtime, a.isTimetabled])).toEqual([
+      [minutes(92), false, true],
+      [minutes(150), false, true],
+    ]);
   });
 
   it("keeps a bus parked for five minutes, and its route's times live", () => {

@@ -256,6 +256,7 @@
     "feeds": [
       {
         "kind": "cadavl_swiv",
+        "liveWithinMinutes": 90,
         "url": "https://swiv.gatra.cadavl.com/SWIV/GATRA/proxy/restWS",
         "format": "json",
         "timeZone": "America/New_York",

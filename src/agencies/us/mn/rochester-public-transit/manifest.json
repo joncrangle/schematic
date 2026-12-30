@@ -58,6 +58,7 @@
     "feeds": [
       {
         "kind": "cadavl_swiv",
+        "liveWithinMinutes": 90,
         "timetableDuringOutage": true,
         "untrackedTrips": "timetable",
         "url": "https://swiv.rpt.cadavl.com/SWIV/RPT/proxy/restWS",

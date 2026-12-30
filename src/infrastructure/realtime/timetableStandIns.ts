@@ -78,12 +78,22 @@ export function withTimetableStandIns(
       });
     const unclaimed = [...next];
     for (const estimate of [...estimates].sort((a, b) => a.predictedTime - b.predictedTime)) {
-      if (tracked.has(estimate.vehicleId)) continue;
-      tracked.add(estimate.vehicleId);
+      // A source that names no vehicle leaves each estimate to be a bus of its own.
+      if (estimate.vehicleId !== undefined) {
+        if (tracked.has(estimate.vehicleId)) continue;
+        tracked.add(estimate.vehicleId);
+      }
       const index = unclaimed.findIndex(
         (call) => call.time <= estimate.predictedTime + STAND_IN_MS,
       );
-      if (index < 0) listed.push({ ...estimate, isRealtime: false, isTimetabled: true });
+      if (index < 0)
+        listed.push({
+          ...estimate,
+          isRealtime: false,
+          isTimetabled: true,
+          // A timetable row from the source stays one.
+          ...(estimate.isTimetabled ? {} : { dashedPastLimit: true as const }),
+        });
       else unclaimed.splice(index, 1);
     }
   }
