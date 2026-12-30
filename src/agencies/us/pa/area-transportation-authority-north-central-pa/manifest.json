@@ -246,6 +246,20 @@
   "alertInterpretation": {
     "datedSentencesTimezone": "America/New_York",
     "lineIds": ["BFDR", "RWXP", "PWCL", "DUFB", "DUFR", "PXDB", "MTLP", "CLFB"],
+    "mentionedRoutes": {
+      "names": {
+        "bradford blue route": "3110",
+        "bradford red route": "3100",
+        "bradford white route": "3112",
+        "clearfield blue route": "6100",
+        "clearfield red route": "6110",
+        "clearfield white route": "6131",
+        "dubois blue route": "8100",
+        "dubois red route": "8400",
+        "clarion penn west route": "7102",
+        "penn west clarion loop": "7102"
+      }
+    },
     "routeLineMap": {
       "3100": "BFDR",
       "1300": "RWXP",

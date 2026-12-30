@@ -3046,6 +3046,11 @@ const StatedClosureSchema = Schema.Struct({
   routeIds: Schema.optional(NonEmptyStringArraySchema),
 });
 
+const MentionedRouteIdsSchema = Schema.Record(
+  NonBlankStringSchema,
+  Schema.Union([NonBlankStringSchema, NonEmptyStringArraySchema]),
+);
+
 /** Declarative Core alert interpretation and attribution policy for a manifest. */
 export const AlertInterpretationConfigSchema = Schema.Struct({
   /** Treat explicit title dates and holiday occurrence clauses as impact windows. */
@@ -3108,16 +3113,18 @@ export const AlertInterpretationConfigSchema = Schema.Struct({
    */
   openingRouteNames: Schema.optional(Schema.Union([Schema.Literal(true), Schema.Literal("only")])),
   /**
-   * Reads routes by number from an untagged notice's wording. One that may also reach other
+   * Reads routes by number or name from an untagged notice's wording. One that may also reach other
    * riders keeps its network scope.
    */
   mentionedRoutes: Schema.optional(
     Schema.Struct({
-      /** Every published route number to its static route id, drawn or not. */
-      labels: Schema.Record(NonBlankStringSchema, NonBlankStringSchema),
-      /** What the operator calls a route, singular, such as `route` or `run`. */
-      words: NonEmptyStringArraySchema,
-      /** Local road numbers. "Route 12" is then too unclear to be a bus, but "Run 12" is one. */
+      /** Every published route number or letter to its static route id or ids, drawn or not. */
+      labels: Schema.optional(MentionedRouteIdsSchema),
+      /** What the operator calls a numbered route, singular, such as `route` or `run`. */
+      words: Schema.optional(NonEmptyStringArraySchema),
+      /** Whole names that can only be a route, such as `orange line`, to its id or ids. */
+      names: Schema.optional(MentionedRouteIdsSchema),
+      /** Numbers of local roads. "Route 12" is then too unclear to be a bus, but "Run 12" is one. */
       roadNumbers: Schema.optional(NonEmptyStringArraySchema),
     }),
   ),

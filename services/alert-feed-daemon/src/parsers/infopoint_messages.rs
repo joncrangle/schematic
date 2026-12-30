@@ -196,6 +196,10 @@ pub fn normalize(
                 alert["agencyWide"] = json!(true);
             }
         }
+        // Listing no route may be an oversight; listing an unknown one is not.
+        if listed.is_empty() {
+            alert["reason"] = json!("unscoped");
+        }
         alerts.push(alert);
     }
     Ok((Value::Array(alerts), partial))

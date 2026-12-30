@@ -377,8 +377,9 @@ identity artifact the mapping reads.
 
 A message with no routes is systemwide, and so is one naming any route that
 neither the static feed nor the map resolves. If the static routes can't be read, every routed message is
-systemwide until a read that has them. Wording never narrows a notice to a route
-or station.
+systemwide until a read that has them. Wording narrows only a message with no
+routes, and only where the agency declares
+[`mentionedRoutes`](#interpretation).
 
 A notice runs from the start of its `FromDate` day through the end of its
 `ToDate` day in the agency timezone. Daily clocks and `DaysOfWeek` are ignored,
@@ -1650,14 +1651,18 @@ These run after decoding, for direct and daemon sources alike:
   Use `"only"` when the feed always lists routes but may list the wrong ones. `routeNames` then
   counts nowhere else, so "No service today. Route 11 resumes first." without a route stays
   network-wide.
-- **`mentionedRoutes`** reads route numbers from the wording of a feed that never tags routes, such as
-  a social account. `labels` maps every published route number to its static route ID, drawn or not,
-  `words` lists what the operator calls a route, such as `route` and `run`, and `roadNumbers` lists
-  local roads. The notice reaches only the routes it names, including each route of a list. It stays
-  network-wide on any doubt: a range, an unknown number, a route number without its word, a mention
-  of other service, or "Route 12" where Route 12 is also a road ("Run 12" is still the bus).
-  Declare `lineIds` too, or no drawn line is marked. Use it instead of `routeNames`, which would
-  mark only the routes it recognises in a longer list.
+- **`mentionedRoutes`** reads routes from the wording of a notice its feed leaves untagged. `labels`
+  maps every published route number or letter to its static route ID or IDs, drawn or not; leave out
+  a letter that is also a word, such as `A`. `words` lists what the operator calls a route, such as
+  `route` and `run`. `names` maps whole names that can only be a route, such as `orange line`; never
+  a bare colour or place. `roadNumbers` lists numbers that belong to something else: local roads, or
+  a neighbouring operator's buses. The notice reaches only the routes it names, including each route
+  of a list. It stays network-wide on any doubt: a range, an unknown number, a route number without
+  its word, a mention of other service, service on "only" those routes, or "Route 12" where Route 12
+  is also a road ("Run 12", "Route #12" and "trips on Route 12" are still the bus). A body its page
+  cuts short counts only when the title names the same routes. Declare `lineIds` too, or no drawn
+  line is marked. Use it instead of `routeNames`, which would mark only the routes it recognises in
+  a longer list.
 - **`stopIdPattern`** captures a feed stop ID from notices that lack a stop
   selector. Confirm the capture is the GTFS stop ID, not a public stop code, and
   bound it to the closure statement so replacement stops aren't marked closed.

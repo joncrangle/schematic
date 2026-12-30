@@ -1010,6 +1010,9 @@ function openingRoutesReader(
   };
 }
 
+/** An ellipsis that stands for missing text, not one closing a "Read more..." link. */
+const CUT_BODY = /(?<!\bread ?(?:on|more) ?|…)(?:\.{3}|…)/iu;
+
 /** Gives a notice the feed doesn't tag the routes its own words name, when they're about no more. */
 function withMentionedRoutes(
   alert: GenericAlert,
@@ -1018,7 +1021,8 @@ function withMentionedRoutes(
 ): GenericAlert {
   if (
     !config.mentionedRoutes ||
-    alert.agencyWide ||
+    // A source marks a notice that lists no route apart from one it can't map.
+    (alert.agencyWide && alert.sourceFields?.reason !== "unscoped") ||
     alert.tripScoped ||
     alert.tripIds?.length ||
     alert.routeIds?.length ||
@@ -1033,8 +1037,14 @@ function withMentionedRoutes(
   const description = alert.description?.replace(/\s+/gu, " ") ?? "";
   const text = description.includes(cut) ? description : `${alert.title}. ${description}`;
   const names = [manifest?.name, manifest?.shortName].flatMap((name) => name ?? []);
-  const routeIds = mentionedRoutes(text, config.mentionedRoutes, names);
-  return routeIds.length > 0 ? { ...alert, routeIds } : alert;
+  const { mentionedRoutes: reading } = config;
+  const routeIds = mentionedRoutes(text, reading, names);
+  // What a page cuts off could name another route, unless the title already states them all.
+  if (CUT_BODY.test(description)) {
+    const titled = new Set(mentionedRoutes(alert.title, reading, names));
+    if (!routeIds.every((id) => titled.has(id))) return alert;
+  }
+  return routeIds.length > 0 ? { ...alert, routeIds, agencyWide: undefined } : alert;
 }
 
 /**

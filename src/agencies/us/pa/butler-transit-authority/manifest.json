@@ -111,6 +111,26 @@
     ],
     "datedSentencesTimezone": "America/New_York",
     "lineIds": ["1", "2", "3", "5", "21", "22", "23", "24"],
+    "mentionedRoutes": {
+      "words": ["route", "rt"],
+      "labels": {
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "5": "5",
+        "21": "21",
+        "22": "22",
+        "23": "23",
+        "24": "24"
+      },
+      "names": {
+        "commuter route 1": "21",
+        "commuter route 2": "22",
+        "commuter route 3": "23",
+        "commuter route 4": "24"
+      },
+      "roadNumbers": ["8", "19", "28", "38", "68", "79", "108", "228", "356", "422", "528"]
+    },
     "rules": [
       {
         "priority": 200,
