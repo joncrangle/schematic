@@ -19,6 +19,9 @@ export const DEFAULT_FETCH_RETRY_DELAY_MS = 250;
 export const DEFAULT_FETCH_TIMEOUT_MS = 2_000;
 export const MAX_FETCH_ATTEMPTS = 3;
 export const MAX_FETCH_RETRY_DELAY_MS = 2_000;
+/** The longest `Retry-After` a caller that waits for refused reads sits out. */
+const MAX_REFUSAL_WAIT_MS = 5_000;
+const REFUSAL_MARGIN_MS = 200;
 export const DEFAULT_MAX_FEED_RESPONSE_BYTES = 8 * 1024 * 1024;
 /** Larger pages are not kept, so they are fetched in full every time. */
 const MAX_KEPT_PAGE_BYTES = 2 * 1024 * 1024;
@@ -54,6 +57,8 @@ export class TransportFailure extends Data.TaggedError("TransportFailure")<{
   readonly cause?: unknown;
   readonly retryable?: boolean;
   readonly timedOut?: boolean;
+  /** How long a host that limits its readers asked to be left alone. */
+  readonly retryAfterMs?: number;
 }> {}
 
 /** True when nothing arrived, including from a request the decoder made for the page's own data. */
@@ -415,6 +420,11 @@ export interface FetchDecodedFeedsOptions {
   readonly hostLimiter?: HostConcurrencyLimiter;
   /** Maximum time spent fetching one feed response, including its body. */
   readonly timeoutMs?: number;
+  /**
+   * Whether to wait, once, for a host that answers 429 and says to ask again within five seconds.
+   * Asked only then. Absent never waits.
+   */
+  readonly waitsWhenRefused?: () => Promise<boolean>;
   /** Default: 408/5xx, never 429. */
   readonly isRetryable?: (status: number) => boolean;
   /**
@@ -432,6 +442,14 @@ export interface FetchDecodedFeedsOptions {
 export interface FetchedDecodedFeeds<T, E> {
   readonly usable: readonly T[];
   readonly firstError?: E;
+}
+
+/** The wait a 429 states in whole seconds, when it is short enough to sit out. */
+export function refusalWaitMs(status: number, headers: Headers): number | undefined {
+  const seconds = headers?.get("Retry-After");
+  if (status !== 429 || !seconds || !/^\d+$/u.test(seconds)) return undefined;
+  const wait = Number(seconds) * 1_000;
+  return wait <= MAX_REFUSAL_WAIT_MS ? wait : undefined;
 }
 
 async function cancelResponseBody(response: Response): Promise<void> {
@@ -554,6 +572,7 @@ export function fetchDecodedFeeds<T, E>(
     Effect.tryPromise({
       try: async () => {
         let lastError: unknown;
+        let hasWaited = false;
         for (let attempt = 0; attempt < attempts; attempt += 1) {
           // Queue for the host before the timeout starts, so waiting never times out.
           const settled = await runInHostSlot(
@@ -629,8 +648,10 @@ export function fetchDecodedFeeds<T, E>(
                   const failure = new TransportFailure({
                     status: response.status,
                     message: `HTTP ${response.status} fetching ${redactFeedUrl(requestUrl, auth)}`,
+                    retryAfterMs: refusalWaitMs(response.status, response.headers),
                   });
-                  if (!isRetryable(response.status)) throw failure;
+                  if (failure.retryAfterMs === undefined && !isRetryable(response.status))
+                    throw failure;
                   lastError = failure;
                 }
               }
@@ -639,8 +660,18 @@ export function fetchDecodedFeeds<T, E>(
           );
           if (settled !== undefined) return settled;
 
+          const refusal =
+            lastError instanceof TransportFailure ? lastError.retryAfterMs : undefined;
+          if (refusal !== undefined) {
+            if (hasWaited || (await options.waitsWhenRefused?.()) !== true) throw lastError;
+            hasWaited = true;
+          }
           if (attempt < attempts - 1) {
-            const delay = retryDelayForAttempt(attempt, retryDelayMs);
+            // The host counts whole seconds, so asking exactly on time can still be too soon.
+            const delay =
+              refusal === undefined
+                ? retryDelayForAttempt(attempt, retryDelayMs)
+                : refusal + REFUSAL_MARGIN_MS;
             if (delay > 0) await new Promise((resolve) => setTimeout(resolve, delay));
           }
         }
