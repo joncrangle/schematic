@@ -1862,12 +1862,17 @@
     },
     "downey-link": {
       "sourceHash": "caffb78941e1071cd837ebd2289fd65a50ff52f726ce33e2d82c7778b9de94e6",
-      "generation": "2efc5886c3ecaccc1d9054504e5bd118d5f8a0191e4ea4ee475aa3bca4e16730",
+      "generation": "7bc6f4e4fea9a889e96bdbe5cc0118ed75f6333304175613a913ff715edfd47e",
       "scope": {
         "hash": "cdab78f182a5e618a60afcf24f0be531e4a5506015f888ce34d513f57674dea1",
         "bytes": 1318
       },
-      "trips": {},
+      "trips": {
+        "0": {
+          "hash": "eb53811bd19847650b228bdfa299060ecd57c4f955d60ef68f6b9a086df78709",
+          "bytes": 849
+        }
+      },
       "tripBuckets": 1
     },
     "downtown-connection": {
