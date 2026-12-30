@@ -2599,20 +2599,20 @@
       "tripBuckets": 1
     },
     "godurham": {
-      "sourceHash": "6c86f9307a855d5022bfa1f0018b75067c3cce70dca07447c758a4b384ed76b0",
-      "generation": "61db53c1833f9e854ea8144cfe30424cbd44ebf0b6c5c28685f6b329f7027133",
+      "sourceHash": "ffc44872bf639ce1075c662db5b4e93e0565d90b107637270bd569e5fa96eb16",
+      "generation": "71172437db4e61d97332e560c06eb5eb39c946168f5c52657bff07b1a3ef34bc",
       "scope": {
-        "hash": "1ce03b9785cf8f3227b6d92e3f937994b23e352d7e7bca53f5724faba900cb7d",
-        "bytes": 13860
+        "hash": "487753f6c43e9fa3df4d2513f5bc4941f1e46cf2cccabba6f030d4ebc5563fd0",
+        "bytes": 13892
       },
       "trips": {
         "0": {
-          "hash": "e157fe52cab8ca296100e62f5a371ad9f37a684972482a9d5b67c0e558933cd3",
-          "bytes": 46447
+          "hash": "04f99a8c077c91286913a88d590c44425ffdbb6d141d0baa0ca44ca31a980259",
+          "bytes": 46866
         },
         "1": {
-          "hash": "02819fc42a2a3d37d8616223b624b484c8ecd10cb0520ebf68a567b7007a0560",
-          "bytes": 47477
+          "hash": "2b8efa292199591f68f7843e82d8a008a73e8c1e191237cba98b6e3f1cf7319c",
+          "bytes": 47079
         }
       },
       "tripBuckets": 2
@@ -6485,12 +6485,12 @@
       "tripBuckets": 1
     },
     "santa-maria-regional-transit": {
-      "sourceHash": "f8454e7597b5b29fc394f87283d2007731316bafef2bc6d2c1adb12800326e4b",
-      "generation": "1f0b77da36a87ddda8d56620a17864e7ae847bb4393d2acdbfc1af55eb362b6c",
+      "sourceHash": "dd42ff1b0483277475ae3736389a35d97e18da54c476e220943bd120680ccf2c",
+      "generation": "ef9f729dc817e4221af2e5126227272ed2efa4b8aa5d2ad4f6816f6506ee9870",
       "trips": {
         "0": {
-          "hash": "0a0cd56cb718aa484453c4f38d921b77037cf98cb7f6dc05354a9ae090015a63",
-          "bytes": 22451
+          "hash": "cbc35a2c69ba08e3af04b719b8a9846252f2cc9cee48e8c2e2eea63a939a6c2d",
+          "bytes": 37700
         }
       },
       "tripBuckets": 1
