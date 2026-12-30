@@ -1540,6 +1540,36 @@
         ]
       }
     },
+    "columbia-county-public-transportation": {
+      "sourceHash": "5d1395ddeaf311314aaa8382b554355ea648b93e352ec9aa9027b09738984d75",
+      "serviceDates": {
+        "from": "20261123",
+        "to": "20271231"
+      },
+      "packs": [
+        {
+          "hash": "02957a22c9cb5592bec676ba0c8d967419a3073b97d19ae2d63105508739908f",
+          "bytes": 11751
+        }
+      ],
+      "routes": {
+        "1uvt": [
+          0
+        ],
+        "HA1": [
+          0
+        ],
+        "SS1": [
+          0
+        ],
+        "SS2": [
+          0
+        ],
+        "eznr": [
+          0
+        ]
+      }
+    },
     "comet": {
       "sourceHash": "cd259e4cb2f2e07ebcbe3aaba06bc903d78192aa8c6e1f7d523fe58745f914a4",
       "serviceDates": {

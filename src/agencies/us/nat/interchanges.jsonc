@@ -1092,6 +1092,36 @@
     ]
   },
   {
+    "id": "amtrak-columbia-county-public-transportation-via-hudsonamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Hudson Amtrak Station",
+        "feedStopIds": [
+          "HUD"
+        ]
+      },
+      {
+        "agencyId": "columbia-county-public-transportation",
+        "stationName": "Hudson Amtrak Station",
+        "stationId": "hudson-amtrak",
+        "feedStopIds": [
+          "CBM11",
+          "SS03",
+          "SS04",
+          "vb91"
+        ]
+      },
+      {
+        "agencyId": "via",
+        "stationName": "Hudson",
+        "feedStopIds": [
+          "260"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-comet-columbia",
     "endpoints": [
       {
@@ -8913,25 +8943,6 @@
         "stationName": "Buffalo–Depew",
         "feedStopIds": [
           "357"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "amtrak-via-hudsonamtrak",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Hudson Amtrak Station",
-        "feedStopIds": [
-          "HUD"
-        ]
-      },
-      {
-        "agencyId": "via",
-        "stationName": "Hudson",
-        "feedStopIds": [
-          "260"
         ]
       }
     ]
