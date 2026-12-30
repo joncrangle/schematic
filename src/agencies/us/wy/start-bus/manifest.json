@@ -125,6 +125,12 @@
   ],
   "alertInterpretation": {
     "lineIds": ["TOS", "TVL", "TVX", "SVC", "TVC"],
+    "mentionedRoutes": {
+      "names": {
+        "town shuttle": "TOS",
+        "town shuttles": "TOS"
+      }
+    },
     "rules": [
       {
         "priority": 260,

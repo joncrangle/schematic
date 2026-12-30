@@ -266,6 +266,35 @@
       "LNCN",
       "VRGN"
     ],
+    "mentionedRoutes": {
+      "words": ["route", "rt"],
+      "labels": {
+        "1": "1",
+        "2": "2",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "9": "9",
+        "11": "11",
+        "12": "12",
+        "13": "13",
+        "14": "14",
+        "15": "15",
+        "16": "16",
+        "18": "18",
+        "21": "21",
+        "54": "54",
+        "56": "56"
+      },
+      "names": {
+        "rapid virginia line": "VRGN",
+        "rapid lincoln line": "LNCN",
+        "virginia line": "VRGN",
+        "lincoln line": "LNCN"
+      },
+      "roadNumbers": ["28", "80", "341", "395", "430", "431", "445", "580"]
+    },
     "rules": [
       {
         "priority": 260,

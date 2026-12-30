@@ -187,6 +187,30 @@
   "alertInterpretation": {
     "datedSentencesTimezone": "America/Los_Angeles",
     "lineIds": ["C", "P", "X", "Y", "MC", "RP", "SE"],
+    "mentionedRoutes": {
+      "names": {
+        "c line": "C",
+        "c limited": "CL",
+        "p line": "P",
+        "x line": "X",
+        "x express": "X-EXP",
+        "x limited am": "XLIM AM",
+        "x limited pm": "XLIM PM",
+        "y line": "Y",
+        "y express": "Y-EXP",
+        "y limited am": "YLIM AM",
+        "y limited pm": "YLIM PM",
+        "mc line": "MC",
+        "rp line": "RP",
+        "hd line": "HD",
+        "ae-f line": "AE-F",
+        "cax line": "CAX",
+        "oca line": "OCA",
+        "slac line": "SLAC",
+        "shopping express line": "SE",
+        "shopping express": "SE"
+      }
+    },
     "statedClosures": [
       {
         "date": "2027-01-01",
