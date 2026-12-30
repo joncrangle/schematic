@@ -447,6 +447,98 @@ describe("Passio stop boards beside GTFS-RT vehicles", () => {
     expect(atMarket!.arrivals[0]!.timetabledTimes).toBeUndefined();
   });
 
+  describe("a loop's first stop, listed under the trip that has left it", () => {
+    const minute = 60_000;
+    /** Departures at the depot, where trip "a" was due five minutes ago. */
+    const depotTimes = async (
+      {
+        estimate,
+        next,
+        passed,
+        signed = "a",
+      }: { estimate: number; next: number[]; passed?: number; signed?: string },
+      { fix, options = { untrackedTrips: "timetable" } }: { fix?: object; options?: object } = {},
+    ) => {
+      const { provider, fetch } = setup(
+        {
+          ETAs: {
+            [depot]: [boardRow(signed, depot, estimate, at(depot, 1))],
+            [market]: passed === undefined ? [] : [boardRow("a", market, passed, at(market, 4))],
+          },
+        },
+        options,
+      );
+      const calls = [-65, -5, ...next].map((due) => ({
+        ...{ tripId: due === -5 ? "a" : `trip${due}`, stopId: depot, routeId: "10" },
+        ...{ stopSequence: 1, first: true, boardable: true, time: now + due * minute },
+      }));
+      const [card] = await stationCards(provider, {
+        fetch: ((input) =>
+          String(input).endsWith("/vehicles")
+            ? Promise.resolve(
+                new Response(
+                  encodeFeed(
+                    now / 1000,
+                    fix
+                      ? [
+                          encodeSurfaceVehiclePositionEntity({
+                            ...{ entityId: "8", vehicleId: "8", tripId: "a", routeId: "10" },
+                            ...{ latitude: 43.8, longitude: -79.9, currentStopSequence: 4 },
+                            ...{ timestampSec: now / 1000 - 20, ...fix },
+                          }),
+                        ]
+                      : [],
+                  ) as BodyInit,
+                ),
+              )
+            : fetch(input)) as typeof globalThis.fetch,
+        now: () => now,
+        getScheduledStopTimes: Object.assign(() => Effect.succeed(new Map()), {
+          callsAt: () => Effect.succeed(calls),
+        }),
+      });
+      return card!.arrivals.flatMap((group) =>
+        group.times.map(
+          (time) => `${group.timetabledTimes?.includes(time) ? "~" : ""}${(time - now) / minute}`,
+        ),
+      );
+    };
+
+    it("lists the timetable's next departure once the bus has left", async () => {
+      const isGone = { estimate: 23, next: [40] };
+      expect(await depotTimes({ ...isGone, passed: 1 })).toEqual(["~40"]);
+      expect(await depotTimes(isGone, { fix: {} })).toEqual(["~40"]);
+      // The board can sign the row with an older trip than the bus is on.
+      expect(await depotTimes({ ...isGone, signed: "trip-65" }, { fix: {} })).toEqual(["~40"]);
+      // A feed that lists no timetable of its own still names the bus's next departure.
+      const options = { maxEarlyMinutes: 10 };
+      expect(await depotTimes({ ...isGone, passed: 1 }, { options })).toEqual(["~40"]);
+    });
+
+    it("keeps the bus live for its next lap, in place of that departure", async () => {
+      expect(await depotTimes({ estimate: 23, next: [20, 60], passed: 1 })).toEqual(["23", "~60"]);
+      // It is too late for the same-bus reach, but no other bus is running that departure.
+      expect(await depotTimes({ estimate: 23, next: [8, 60], passed: 1 })).toEqual(["23", "~60"]);
+    });
+
+    it("keeps a late bus that nothing shows to have left", async () => {
+      const late = { estimate: 2, next: [40] };
+      expect(await depotTimes({ ...late, passed: 6 })).toEqual(["2", "~40"]);
+      const depotStation = schematic.stationIndex![0]!;
+      const atStop = { latitude: depotStation.lat, longitude: depotStation.lon };
+      expect(await depotTimes(late, { fix: atStop })).toEqual(["2", "~40"]);
+      expect(await depotTimes(late, { fix: { currentStopSequence: 1 } })).toEqual(["2", "~40"]);
+      const stale = { timestampSec: now / 1000 - 600 };
+      expect(await depotTimes(late, { fix: stale })).toEqual(["2", "~40"]);
+    });
+
+    it("leaves the board alone where the agency declares no timetable for it", async () => {
+      expect(
+        await depotTimes({ estimate: 23, next: [40], passed: 1 }, { fix: {}, options: {} }),
+      ).toEqual(["23"]);
+    });
+  });
+
   it("lists the departure of a bus dwelling where its loop ends and starts", async () => {
     const dwelling = [1, 5].map((position) => boardRow("a", depot, 0, at(depot, position)));
     const { provider, fetch } = setup({ ETAs: { [depot]: dwelling } });

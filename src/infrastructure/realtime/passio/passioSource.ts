@@ -11,6 +11,13 @@ import type { ArrivalPrediction, LiveVehiclePosition } from "~/domain/surface/ty
 import { parseWallClock } from "../wallClock";
 import { readVendorDocument, type VendorOptions } from "../vendorDocument";
 import { readBearing, readRows } from "../vendorRows";
+import { readsStaticSchedules } from "~/infrastructure/gtfs/schedules/artifacts";
+import {
+  mayHaveDeparted,
+  SCHEDULED_ROW,
+  withoutDepartedFirstCalls,
+  type StopLocations,
+} from "./departedFirstCalls";
 
 type Feed = Extract<RealtimeFeedConfig, { kind: "passio" }>;
 type BoardFeed = Extract<RealtimeFeedConfig, { kind: "passio_boards" }>;
@@ -109,8 +116,6 @@ function restatesTimetable({ etaR, etaUtc }: EtaRow, now: number): boolean {
   const minutes = countdownMinutes(etaR);
   return minutes !== undefined && etaUtc * 1000 - now > minutes * 60_000 + COUNTDOWN_GAP_MS;
 }
-/** A time from the timetable, still a bus to list. */
-const SCHEDULED_ROW = { isRealtime: false, isTimetabled: true, listedDeparture: true } as const;
 /**
  * Gives each bus expected well before the trip it names that trip's timetable time. A trip or stop
  * the timetable lacks keeps its estimate, and so does every row when the timetable can't be read.
@@ -118,9 +123,9 @@ const SCHEDULED_ROW = { isRealtime: false, isTimetabled: true, listedDeparture: 
 async function withoutEarlyEstimates(
   { maxEarlyMinutes }: BoardFeed,
   lookup: ScheduledStopLookup["callsAt"],
-  arrivals: ArrivalPrediction[],
+  arrivals: readonly ArrivalPrediction[],
   now: number,
-): Promise<ArrivalPrediction[]> {
+): Promise<readonly ArrivalPrediction[]> {
   if (maxEarlyMinutes === undefined || !lookup) return arrivals;
   const mayBeEarly = (row: ArrivalPrediction) =>
     row.isRealtime && !row.isDelayed && row.predictedTime > now + DUE_MS;
@@ -439,6 +444,8 @@ interface PassioBoard {
   readonly partial: boolean;
   /** Whether a stop lists only buses without a time, so its empty list isn't "no departures". */
   readonly lacksTimes: boolean;
+  /** Departures that have gone, by trip and stop, which the timetable must not list again. */
+  readonly withdrawn?: ReadonlySet<string>;
 }
 /**
  * Departures as the operator's boards print them: a row with a time counts, whatever notice it
@@ -454,6 +461,9 @@ export async function fetchPassioBoardArrivals(
       readonly getScheduledStopTimes?: ScheduledStopLookup;
       /** The routes that can call at each stop; a stop left out may be served by any route. */
       readonly routesByStop?: ReadonlyMap<string, ReadonlySet<string>>;
+      /** The agency's vehicles, read only when they could show that a listed departure has gone. */
+      readonly getVehicles?: () => Promise<readonly LiveVehiclePosition[]>;
+      readonly stopLocations?: StopLocations;
     },
 ): Promise<PassioBoard> {
   const wanted = options.stopIds ?? new Set<string>();
@@ -845,12 +855,42 @@ export async function fetchPassioBoardArrivals(
   const arrivals = kept
     .filter((row) => row.wanted && (row.arrival.isDelayed || !stackedBehind(row)))
     .map((row) => row.arrival);
+  const lookup = readsStaticSchedules(feed) ? options.getScheduledStopTimes?.callsAt : undefined;
+  /** The board as it was read, wherever the timetable can't say which departures have gone. */
+  const withoutDeparted = async (): Promise<
+    Pick<PassioBoard, "withdrawn"> & { readonly arrivals: readonly ArrivalPrediction[] }
+  > => {
+    const firsts = new Set(kept.filter((row) => row.position === 1).map((row) => row.arrival));
+    const rows = arrivals.filter((row) => firsts.has(row));
+    if (!lookup || rows.length === 0) return { arrivals };
+    const timetable = await Effect.runPromise(
+      lookup([...new Set(rows.map((row) => row.routeId))], new Set(rows.map((row) => row.stopId!))),
+    ).catch(() => []);
+    if (!mayHaveDeparted(rows, calls, timetable, clock())) return { arrivals };
+    const spare = Math.floor(options.maxSubrequests ?? 40) - selected.length - routeReads.length;
+    const vehicles = spare > 0 ? ((await options.getVehicles?.().catch(() => [])) ?? []) : [];
+    return withoutDepartedFirstCalls(
+      arrivals,
+      calls,
+      timetable,
+      vehicles,
+      options.stopLocations ?? new Map(),
+      clock(),
+    );
+  };
   // With nothing current at any stop, a silent board can't be told from a frozen one.
   if (listedSilent && !listedCurrent) incomplete = true;
+  const ahead = await withoutDeparted();
   return {
     arrivals: distinctArrivals(
-      await withoutEarlyEstimates(feed, options.getScheduledStopTimes?.callsAt, arrivals, clock()),
+      await withoutEarlyEstimates(
+        feed,
+        options.getScheduledStopTimes?.callsAt,
+        ahead.arrivals,
+        clock(),
+      ),
     ),
+    withdrawn: ahead.withdrawn,
     partial: reached < selected.length || incomplete,
     // The timetable lists such a bus's trip where the feed declares it.
     lacksTimes:

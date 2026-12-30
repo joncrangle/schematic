@@ -883,6 +883,30 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
             ...(station.departureRouteIds ?? []),
           ]),
         );
+  const passioStopLocations = new Map(
+    passioBoards
+      ? opts.stations.flatMap((station) => cardStopIds(station).map((id) => [id, station] as const))
+      : [],
+  );
+  const readPassioVehicles = async () =>
+    (
+      await Effect.runPromise(
+        fetchTrackedTripIds(
+          opts.feeds.filter((feed) => feed.kind === "vehicle_positions"),
+          {
+            fetch: opts.fetch,
+            getSecret: opts.getSecret,
+            devProxyOrigin: opts.devProxyOrigin,
+            getRoutesForTrips: opts.getRoutesForTrips,
+            restrictToSeededTrips: opts.restrictToSeededTrips,
+            fixMaxAgeMs: trackedFixMaxAgeMs(opts.feeds),
+            attempts: 1,
+            timeoutMs: 4_000,
+          },
+          opts.now ?? Date.now,
+        ),
+      )
+    ).vehicles;
   const hubup = opts.feeds.find((feed) => feed.kind === "hubup");
   const tripspark = opts.feeds.find((feed) => feed.kind === "tripspark");
   const infoweb = opts.feeds.find((feed) => feed.kind === "infoweb");
@@ -1979,6 +2003,8 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
                             stopIds: new Set(cardStopIds(station)),
                             stationStopIds: opts.stations.map(cardStopIds),
                             routesByStop: passioRoutesByStop,
+                            stopLocations: passioStopLocations,
+                            getVehicles: readPassioVehicles,
                             // Every card asks for the same stops, so they share one upstream read.
                             requestStopIds: new Set([
                               ...opts.stations.flatMap(cardStopIds),
