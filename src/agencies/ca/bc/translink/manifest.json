@@ -644,6 +644,8 @@
       },
       {
         "kind": "trip_updates",
+        "untrackedTrips": "timetable",
+        "untrackedTripRouteIds": ["30053", "30052", "13686", "WCE", "6771"],
         "url": "https://gtfsapi.translink.ca/v3/gtfsrealtime",
         "format": "protobuf",
         "auth": {
