@@ -8856,6 +8856,27 @@
     ]
   },
   {
+    "id": "amtrak-tuscaloosa-transit-tuscaloosa",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Tuscaloosa Amtrak Station",
+        "feedStopIds": [
+          "TCL"
+        ]
+      },
+      {
+        "agencyId": "tuscaloosa-transit",
+        "stationName": "Amtrak Station",
+        "stationId": "amtrak",
+        "feedStopIds": [
+          "153249",
+          "153280"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-valley-metro-roanoke-roanoke",
     "endpoints": [
       {

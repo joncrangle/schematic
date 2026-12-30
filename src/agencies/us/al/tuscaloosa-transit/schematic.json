@@ -1,0 +1,884 @@
+{
+  "viewBoxWidth": 2200,
+  "viewBoxHeight": 1550,
+  "lines": [
+    {
+      "id": "8040",
+      "name": "1: Alberta - Five Points",
+      "color": "#99258F",
+      "points": [
+        {
+          "x": 600,
+          "y": 400
+        },
+        {
+          "x": 600,
+          "y": 100
+        },
+        {
+          "x": 1300,
+          "y": 100
+        },
+        {
+          "x": 1400,
+          "y": 200
+        },
+        {
+          "x": 1400,
+          "y": 300
+        },
+        {
+          "x": 1500,
+          "y": 200
+        },
+        {
+          "x": 1850,
+          "y": 200
+        },
+        {
+          "x": 1950,
+          "y": 100
+        }
+      ]
+    },
+    {
+      "id": "5557",
+      "name": "2: McKenzie Court",
+      "color": "#F07400",
+      "points": [
+        {
+          "x": 600,
+          "y": 400
+        },
+        {
+          "x": 500,
+          "y": 300
+        },
+        {
+          "x": 150,
+          "y": 300
+        },
+        {
+          "x": 150,
+          "y": 500
+        },
+        {
+          "x": 350,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "5553",
+      "name": "3: Greensboro",
+      "color": "#009A4B",
+      "points": [
+        {
+          "x": 600,
+          "y": 400
+        },
+        {
+          "x": 600,
+          "y": 500
+        },
+        {
+          "x": 700,
+          "y": 600
+        },
+        {
+          "x": 700,
+          "y": 650
+        },
+        {
+          "x": 850,
+          "y": 800
+        },
+        {
+          "x": 1450,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "id": "5559",
+      "name": "4: VA - 15th St",
+      "color": "#198FF0",
+      "points": [
+        {
+          "x": 600,
+          "y": 400
+        },
+        {
+          "x": 800,
+          "y": 400
+        },
+        {
+          "x": 950,
+          "y": 550
+        },
+        {
+          "x": 1600,
+          "y": 550
+        },
+        {
+          "x": 1700,
+          "y": 450
+        }
+      ]
+    },
+    {
+      "id": "5555",
+      "name": "5: Shelton State",
+      "color": "#F5CD05",
+      "points": [
+        {
+          "x": 600,
+          "y": 400
+        },
+        {
+          "x": 350,
+          "y": 650
+        },
+        {
+          "x": 350,
+          "y": 1050
+        },
+        {
+          "x": 500,
+          "y": 1200
+        },
+        {
+          "x": 500,
+          "y": 1400
+        }
+      ]
+    },
+    {
+      "id": "5558",
+      "name": "6: University Shuttle",
+      "color": "#C82129",
+      "points": [
+        {
+          "x": 600,
+          "y": 400
+        },
+        {
+          "x": 700,
+          "y": 300
+        },
+        {
+          "x": 1400,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "5556",
+      "name": "7: Skyland",
+      "color": "#E34F9C",
+      "points": [
+        {
+          "x": 600,
+          "y": 400
+        },
+        {
+          "x": 600,
+          "y": 900
+        },
+        {
+          "x": 700,
+          "y": 1000
+        },
+        {
+          "x": 1500,
+          "y": 1000
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "intermodal",
+      "name": "Intermodal Facility",
+      "x": 600,
+      "y": 400,
+      "lines": ["8040", "5557", "5553", "5559", "5555", "5558", "5556"],
+      "label": {
+        "x": 574,
+        "y": 406,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "river-market",
+      "name": "Tuscaloosa River Market",
+      "x": 600,
+      "y": 200,
+      "lines": ["8040"],
+      "label": {
+        "x": 574,
+        "y": 206,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "stillman-college",
+      "name": "Stillman College",
+      "x": 400,
+      "y": 300,
+      "lines": ["5557"],
+      "label": {
+        "x": 400,
+        "y": 272,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "westgate",
+      "name": "Westgate Shopping Center",
+      "x": 150,
+      "y": 300,
+      "lines": ["5557"],
+      "label": {
+        "x": 150,
+        "y": 272,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "fosters-ferry",
+      "name": "Fosters Ferry & 29th",
+      "x": 150,
+      "y": 500,
+      "lines": ["5557"],
+      "label": {
+        "x": 124,
+        "y": 506,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "mcdonald-hughes",
+      "name": "MLK & McDonald Hughes",
+      "x": 350,
+      "y": 700,
+      "lines": ["5557", "5555"],
+      "label": {
+        "x": 324,
+        "y": 706,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "fredd-campus",
+      "name": "Shelton State Fredd Campus",
+      "x": 350,
+      "y": 900,
+      "lines": ["5555"],
+      "label": {
+        "x": 324,
+        "y": 906,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "walmart-69",
+      "name": "AL-69 S Walmart Market",
+      "x": 500,
+      "y": 1200,
+      "lines": ["5555"],
+      "label": {
+        "x": 474,
+        "y": 1206,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "shelton-state",
+      "name": "Shelton State Main Campus",
+      "x": 500,
+      "y": 1400,
+      "lines": ["5555"],
+      "label": {
+        "x": 526,
+        "y": 1406,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "amtrak",
+      "name": "Amtrak Station",
+      "x": 700,
+      "y": 600,
+      "lines": ["5553"],
+      "label": {
+        "x": 726,
+        "y": 606,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "old-mill",
+      "name": "Greensboro & Old Mill",
+      "x": 850,
+      "y": 800,
+      "lines": ["5553"],
+      "label": {
+        "x": 850,
+        "y": 838,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mcfarland-plaza",
+      "name": "McFarland Plaza",
+      "x": 1150,
+      "y": 800,
+      "lines": ["5553"],
+      "label": {
+        "x": 1150,
+        "y": 772,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "albright",
+      "name": "Albright & 34th",
+      "x": 1450,
+      "y": 800,
+      "lines": ["5553"],
+      "label": {
+        "x": 1450,
+        "y": 772,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "university-mall",
+      "name": "University Mall",
+      "x": 1100,
+      "y": 550,
+      "lines": ["5559"],
+      "label": {
+        "x": 1100,
+        "y": 588,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "health-department",
+      "name": "County Health Department",
+      "x": 1400,
+      "y": 550,
+      "lines": ["5559"],
+      "label": {
+        "x": 1400,
+        "y": 588,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "va",
+      "name": "VA Medical Center",
+      "x": 1700,
+      "y": 450,
+      "lines": ["5559"],
+      "label": {
+        "x": 1726,
+        "y": 456,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "skyland-park",
+      "name": "Skyland Park",
+      "x": 900,
+      "y": 1000,
+      "lines": ["5556"],
+      "label": {
+        "x": 900,
+        "y": 1038,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "walmart-skyland",
+      "name": "Walmart Skyland",
+      "x": 1200,
+      "y": 1000,
+      "lines": ["5556"],
+      "label": {
+        "x": 1200,
+        "y": 1038,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "cypress-creek",
+      "name": "Cypress Creek",
+      "x": 1500,
+      "y": 1000,
+      "lines": ["5556"],
+      "label": {
+        "x": 1500,
+        "y": 1038,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "campus-publix",
+      "name": "University & Campus",
+      "x": 850,
+      "y": 300,
+      "lines": ["5558"],
+      "label": {
+        "x": 850,
+        "y": 272,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ua-hub",
+      "name": "UA Bus Hub",
+      "x": 1050,
+      "y": 300,
+      "lines": ["5558"],
+      "label": {
+        "x": 1050,
+        "y": 338,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "dch",
+      "name": "DCH Hospital",
+      "x": 1250,
+      "y": 300,
+      "lines": ["5558"],
+      "label": {
+        "x": 1250,
+        "y": 272,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "bryce",
+      "name": "USC & Bryce Hospital",
+      "x": 1400,
+      "y": 300,
+      "lines": ["8040", "5558"],
+      "label": {
+        "x": 1400,
+        "y": 338,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "five-points",
+      "name": "Five Points",
+      "x": 1750,
+      "y": 200,
+      "lines": ["8040"],
+      "label": {
+        "x": 1750,
+        "y": 238,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "crescent-east",
+      "name": "Crescent East",
+      "x": 1950,
+      "y": 100,
+      "lines": ["8040"],
+      "label": {
+        "x": 1976,
+        "y": 106,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "8040": ["intermodal", "river-market", "bryce", "five-points", "crescent-east"],
+    "5557": ["intermodal", "stillman-college", "westgate", "fosters-ferry", "mcdonald-hughes"],
+    "5553": ["intermodal", "amtrak", "old-mill", "mcfarland-plaza", "albright"],
+    "5559": ["intermodal", "university-mall", "health-department", "va"],
+    "5555": ["intermodal", "mcdonald-hughes", "fredd-campus", "walmart-69", "shelton-state"],
+    "5558": ["intermodal", "campus-publix", "ua-hub", "dch", "bryce"],
+    "5556": ["intermodal", "skyland-park", "walmart-skyland", "cypress-creek"]
+  },
+  "stationAliases": {
+    "id:152921": "intermodal",
+    "id:179853": "river-market",
+    "id:153293": "stillman-college",
+    "id:153294": "westgate",
+    "id:153327": "fosters-ferry",
+    "id:153308": "mcdonald-hughes",
+    "id:153307": "fredd-campus",
+    "id:198364": "walmart-69",
+    "id:153345": "shelton-state",
+    "id:153249": "amtrak",
+    "id:153280": "amtrak",
+    "id:153260": "old-mill",
+    "id:153270": "mcfarland-plaza",
+    "id:153268": "mcfarland-plaza",
+    "id:153269": "mcfarland-plaza",
+    "id:153273": "albright",
+    "id:153272": "albright",
+    "id:152929": "university-mall",
+    "id:152940": "health-department",
+    "id:152935": "va",
+    "id:152936": "va",
+    "id:153393": "skyland-park",
+    "id:153413": "skyland-park",
+    "id:153408": "walmart-skyland",
+    "id:153404": "cypress-creek",
+    "id:198440": "campus-publix",
+    "id:154378": "campus-publix",
+    "id:153361": "ua-hub",
+    "id:153356": "dch",
+    "id:198362": "bryce",
+    "id:153373": "five-points",
+    "id:153381": "crescent-east",
+    "id:153380": "crescent-east",
+    "id:153379": "crescent-east"
+  },
+  "badges": [
+    {
+      "line": "8040",
+      "num": "1",
+      "x": 1050,
+      "y": 100,
+      "color": "#99258F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "5557",
+      "num": "2",
+      "x": 250,
+      "y": 300,
+      "color": "#F07400",
+      "textColor": "#000000"
+    },
+    {
+      "line": "5553",
+      "num": "3",
+      "x": 1300,
+      "y": 800,
+      "color": "#009A4B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "5559",
+      "num": "4",
+      "x": 1250,
+      "y": 550,
+      "color": "#198FF0",
+      "textColor": "#000000"
+    },
+    {
+      "line": "5555",
+      "num": "5",
+      "x": 350,
+      "y": 1000,
+      "color": "#F5CD05",
+      "textColor": "#000000"
+    },
+    {
+      "line": "5558",
+      "num": "6",
+      "x": 950,
+      "y": 300,
+      "color": "#C82129",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "5556",
+      "num": "7",
+      "x": 600,
+      "y": 750,
+      "color": "#E34F9C",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 2200,
+      "minY": 0,
+      "maxY": 1500
+    },
+    "minZoom": 0.6,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -87.59276,
+    "refLonEast": -87.47576,
+    "refXWest": 150,
+    "refXEast": 1950,
+    "refLatNorth": 33.216098735,
+    "refLatSouth": 33.12133,
+    "refYNorth": 200,
+    "refYSouth": 1400
+  },
+  "stationIndex": [
+    {
+      "id": "198364",
+      "schematicId": "walmart-69",
+      "name": "AL-69 S Walmart Market",
+      "lat": 33.128354602,
+      "lon": -87.550385047,
+      "lines": ["5555"],
+      "platformIds": ["198364"],
+      "departureRouteIds": ["5555"]
+    },
+    {
+      "id": "albright",
+      "schematicId": "albright",
+      "name": "Albright & 34th",
+      "lat": 33.17875,
+      "lon": -87.52594,
+      "lines": ["5553"],
+      "platformIds": ["153272", "153273"],
+      "departureRouteIds": ["5553"]
+    },
+    {
+      "id": "amtrak",
+      "schematicId": "amtrak",
+      "name": "Amtrak Station",
+      "lat": 33.194005748,
+      "lon": -87.561164169,
+      "lines": ["5553"],
+      "platformIds": ["153249", "153280"],
+      "departureRouteIds": ["5553"]
+    },
+    {
+      "id": "152940",
+      "schematicId": "health-department",
+      "name": "County Health Department",
+      "lat": 33.17949,
+      "lon": -87.50598,
+      "lines": ["5559"],
+      "platformIds": ["152940"],
+      "departureRouteIds": ["5559"]
+    },
+    {
+      "id": "crescent-east",
+      "schematicId": "crescent-east",
+      "name": "Crescent East",
+      "lat": 33.21564,
+      "lon": -87.46933,
+      "lines": ["8040"],
+      "platformIds": ["153379", "153380", "153381"],
+      "departureRouteIds": ["8040"]
+    },
+    {
+      "id": "153404",
+      "schematicId": "cypress-creek",
+      "name": "Cypress Creek",
+      "lat": 33.169047755,
+      "lon": -87.503865977,
+      "lines": ["5556"],
+      "platformIds": ["153404"],
+      "departureRouteIds": ["5556"]
+    },
+    {
+      "id": "153356",
+      "schematicId": "dch",
+      "name": "DCH Hospital",
+      "lat": 33.20613,
+      "lon": -87.526,
+      "lines": ["5558"],
+      "platformIds": ["153356"],
+      "departureRouteIds": ["5558"]
+    },
+    {
+      "id": "153373",
+      "schematicId": "five-points",
+      "name": "Five Points",
+      "lat": 33.19804,
+      "lon": -87.48083,
+      "lines": ["8040"],
+      "platformIds": ["153373"],
+      "departureRouteIds": ["8040"]
+    },
+    {
+      "id": "153327",
+      "schematicId": "fosters-ferry",
+      "name": "Fosters Ferry & 29th",
+      "lat": 33.18705,
+      "lon": -87.59276,
+      "lines": ["5557"],
+      "platformIds": ["153327"],
+      "departureRouteIds": ["5557"]
+    },
+    {
+      "id": "153260",
+      "schematicId": "old-mill",
+      "name": "Greensboro & Old Mill",
+      "lat": 33.17826,
+      "lon": -87.54866,
+      "lines": ["5553"],
+      "platformIds": ["153260"],
+      "departureRouteIds": ["5553"]
+    },
+    {
+      "id": "152921",
+      "schematicId": "intermodal",
+      "name": "Intermodal Facility",
+      "lat": 33.20892,
+      "lon": -87.56626,
+      "lines": ["5553", "5555", "5556", "5557", "5558", "5559", "8040"],
+      "platformIds": ["152921"],
+      "departureRouteIds": ["5553", "5555", "5556", "5557", "5558", "5559", "8040"]
+    },
+    {
+      "id": "mcfarland-plaza",
+      "schematicId": "mcfarland-plaza",
+      "name": "McFarland Plaza",
+      "lat": 33.18652,
+      "lon": -87.52917,
+      "lines": ["5553"],
+      "platformIds": ["153268", "153269", "153270"],
+      "departureRouteIds": ["5553"]
+    },
+    {
+      "id": "153308",
+      "schematicId": "mcdonald-hughes",
+      "name": "MLK & McDonald Hughes",
+      "lat": 33.183634886,
+      "lon": -87.577369271,
+      "lines": ["5555", "5557"],
+      "platformIds": ["153308"],
+      "departureRouteIds": ["5555", "5557"]
+    },
+    {
+      "id": "153307",
+      "schematicId": "fredd-campus",
+      "name": "Shelton State Fredd Campus",
+      "lat": 33.18139,
+      "lon": -87.57669,
+      "lines": ["5555"],
+      "platformIds": ["153307"],
+      "departureRouteIds": ["5555"]
+    },
+    {
+      "id": "153345",
+      "schematicId": "shelton-state",
+      "name": "Shelton State Main Campus",
+      "lat": 33.12133,
+      "lon": -87.56109,
+      "lines": ["5555"],
+      "platformIds": ["153345"],
+      "departureRouteIds": ["5555"]
+    },
+    {
+      "id": "skyland-park",
+      "schematicId": "skyland-park",
+      "name": "Skyland Park",
+      "lat": 33.166427341,
+      "lon": -87.537331487,
+      "lines": ["5556"],
+      "platformIds": ["153393", "153413"],
+      "departureRouteIds": ["5556"]
+    },
+    {
+      "id": "153293",
+      "schematicId": "stillman-college",
+      "name": "Stillman College",
+      "lat": 33.201069177,
+      "lon": -87.585723148,
+      "lines": ["5557"],
+      "platformIds": ["153293"],
+      "departureRouteIds": ["5557"]
+    },
+    {
+      "id": "179853",
+      "schematicId": "river-market",
+      "name": "Tuscaloosa River Market",
+      "lat": 33.216098735,
+      "lon": -87.563814168,
+      "lines": ["8040"],
+      "platformIds": ["179853"],
+      "departureRouteIds": ["8040"]
+    },
+    {
+      "id": "153361",
+      "schematicId": "ua-hub",
+      "name": "UA Bus Hub",
+      "lat": 33.212956241,
+      "lon": -87.541486735,
+      "lines": ["5558"],
+      "platformIds": ["153361"],
+      "departureRouteIds": ["5558"]
+    },
+    {
+      "id": "campus-publix",
+      "schematicId": "campus-publix",
+      "name": "University & Campus",
+      "lat": 33.21093561,
+      "lon": -87.553518047,
+      "lines": ["5558"],
+      "platformIds": ["154378", "198440"],
+      "departureRouteIds": ["5558"]
+    },
+    {
+      "id": "152929",
+      "schematicId": "university-mall",
+      "name": "University Mall",
+      "lat": 33.195792445,
+      "lon": -87.522771195,
+      "lines": ["5559"],
+      "platformIds": ["152929"],
+      "departureRouteIds": ["5559"]
+    },
+    {
+      "id": "198362",
+      "schematicId": "bryce",
+      "name": "USC & Bryce Hospital",
+      "lat": 33.209366063,
+      "lon": -87.521058189,
+      "lines": ["5558", "8040"],
+      "platformIds": ["198362"],
+      "departureRouteIds": ["5558", "8040"]
+    },
+    {
+      "id": "va",
+      "schematicId": "va",
+      "name": "VA Medical Center",
+      "lat": 33.18883,
+      "lon": -87.48983,
+      "lines": ["5559"],
+      "platformIds": ["152935", "152936"],
+      "departureRouteIds": ["5559"]
+    },
+    {
+      "id": "153408",
+      "schematicId": "walmart-skyland",
+      "name": "Walmart Skyland",
+      "lat": 33.166042446,
+      "lon": -87.51742284,
+      "lines": ["5556"],
+      "platformIds": ["153408"],
+      "departureRouteIds": ["5556"]
+    },
+    {
+      "id": "153294",
+      "schematicId": "westgate",
+      "name": "Westgate Shopping Center",
+      "lat": 33.200028882,
+      "lon": -87.590245681,
+      "lines": ["5557"],
+      "platformIds": ["153294"],
+      "departureRouteIds": ["5557"]
+    }
+  ]
+}

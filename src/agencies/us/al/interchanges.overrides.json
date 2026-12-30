@@ -1,0 +1,12 @@
+{
+  "hubs": [
+    {
+      "id": "amtrak-tuscaloosa-transit-tuscaloosa",
+      "endpoints": [
+        { "agencyId": "amtrak", "stationName": "Tuscaloosa Amtrak Station" },
+        { "agencyId": "tuscaloosa-transit", "stationId": "amtrak", "stationName": "Amtrak Station" }
+      ]
+    }
+  ],
+  "exclusions": []
+}

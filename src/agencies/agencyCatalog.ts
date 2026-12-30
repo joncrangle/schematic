@@ -941,6 +941,8 @@ import tuolumneCountyTransitManifestRaw from "./us/ca/tuolumne-county-transit/ma
 import tuolumneCountyTransitSchematicRaw from "./us/ca/tuolumne-county-transit/schematic.json";
 import tulareCountyTransitManifestRaw from "./us/ca/tulare-county-transit/manifest.json";
 import tulareCountyTransitSchematicRaw from "./us/ca/tulare-county-transit/schematic.json";
+import tuscaloosaTransitManifestRaw from "./us/al/tuscaloosa-transit/manifest.json";
+import tuscaloosaTransitSchematicRaw from "./us/al/tuscaloosa-transit/schematic.json";
 import kayakPublicTransitManifestRaw from "./us/or/kayak-public-transit/manifest.json";
 import kayakPublicTransitSchematicRaw from "./us/or/kayak-public-transit/schematic.json";
 import lincolnCountyTransitManifestRaw from "./us/or/lincoln-county-transit/manifest.json";
@@ -1685,6 +1687,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(beaumontTransitManifestRaw, beaumontTransitSchematicRaw),
   lazyDefinition(sunsetEmpireManifestRaw, sunsetEmpireSchematicRaw),
   lazyDefinition(redwoodCoastTransitManifestRaw, redwoodCoastTransitSchematicRaw),
+  lazyDefinition(tuscaloosaTransitManifestRaw, tuscaloosaTransitSchematicRaw),
   lazyDefinition(tulareCountyTransitManifestRaw, tulareCountyTransitSchematicRaw),
   lazyDefinition(tuolumneCountyTransitManifestRaw, tuolumneCountyTransitSchematicRaw),
   lazyDefinition(banningConnectManifestRaw, banningConnectSchematicRaw),
