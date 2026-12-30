@@ -499,7 +499,7 @@
       "name": "Gilbert & Lincoln",
       "x": 1060,
       "y": 980,
-      "lines": ["43", "4"],
+      "lines": ["4"],
       "label": {
         "x": 1088,
         "y": 996,
@@ -681,7 +681,6 @@
     ],
     "43": [
       "government-square",
-      "walnut-hills",
       "avondale",
       "bond-hill",
       "roselawn",
@@ -874,7 +873,7 @@
       "name": "Gilbert & Lincoln",
       "lat": 39.132248,
       "lon": -84.488098,
-      "lines": ["4", "43"],
+      "lines": ["4"],
       "platformIds": ["GILLINi", "GILLINo"],
       "departureRouteIds": ["4"]
     },

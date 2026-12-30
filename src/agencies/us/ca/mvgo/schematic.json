@@ -251,7 +251,7 @@
       "name": "Shoreline at Charleston",
       "x": 500,
       "y": 330,
-      "lines": ["B", "C", "D"],
+      "lines": ["B", "D"],
       "label": {
         "x": 522,
         "y": 330,
@@ -347,7 +347,6 @@
       "stierlin",
       "terra-bella",
       "pear",
-      "shoreline-charleston",
       "google",
       "garcia",
       "marine",
@@ -555,7 +554,7 @@
       "name": "Shoreline at Charleston",
       "lat": 37.4196843738425,
       "lon": -122.078134710428,
-      "lines": ["B", "C", "D"],
+      "lines": ["B", "D"],
       "platformIds": ["62030", "866015"],
       "departureRouteIds": ["5784", "5785", "5789", "5790"]
     },

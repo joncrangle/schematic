@@ -163,7 +163,7 @@
       "name": "City Hall",
       "x": 800,
       "y": 720,
-      "lines": ["Blue", "Green", "Red"],
+      "lines": ["Blue", "Red"],
       "label": {
         "x": 825,
         "y": 710,
@@ -307,7 +307,6 @@
     "Blue": ["path-station", "city-hall", "mama-johnson"],
     "Green": [
       "path-station",
-      "city-hall",
       "multi-service",
       "shoprite",
       "trader-joes",
@@ -424,7 +423,7 @@
       "name": "City Hall",
       "lat": 40.737521163,
       "lon": -74.031715996,
-      "lines": ["Blue", "Green", "Red"],
+      "lines": ["Blue", "Red"],
       "platformIds": ["158938", "3248"],
       "departureRouteIds": ["6091", "6094"]
     },

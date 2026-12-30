@@ -542,7 +542,7 @@
       "name": "Speers at Kerr",
       "x": 1109.95,
       "y": 663.43,
-      "lines": ["4", "14"],
+      "lines": ["4"],
       "accessible": true,
       "label": {
         "x": 1089.95,
@@ -808,7 +808,6 @@
       "bronte-village",
       "south-oakville-centre",
       "downtown-oakville",
-      "speers-kerr",
       "oakville-go"
     ],
     "19": ["uptown-core", "river-oaks-sixth", "trafalgar-mccraney", "oakville-go"]
@@ -1082,7 +1081,7 @@
       "name": "Speers at Kerr",
       "lat": 43.4465,
       "lon": -79.6869,
-      "lines": ["14", "4"],
+      "lines": ["4"],
       "platformIds": ["1246", "400", "550", "845"],
       "departureRouteIds": ["1", "10", "15", "18", "28", "4", "83"]
     },

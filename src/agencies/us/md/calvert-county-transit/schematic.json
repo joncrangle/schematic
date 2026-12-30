@@ -602,7 +602,7 @@
       "name": "Lusby Hills Shopping Center",
       "x": 700,
       "y": 1060,
-      "lines": ["Blue", "Gold", "Yellow"],
+      "lines": ["Gold"],
       "label": {
         "x": 676,
         "y": 1052,
@@ -704,7 +704,7 @@
       "csm"
     ],
     "Purple": ["pines", "csm", "veterans-home", "charlotte-hall"],
-    "Yellow": ["pines", "broomes-island", "white-sands", "holiday-inn", "lusby-giant"],
+    "Yellow": ["pines", "broomes-island", "white-sands", "holiday-inn"],
     "Blue": [
       "courthouse",
       "fox-run",
@@ -716,8 +716,7 @@
       "white-sands",
       "holiday-inn",
       "thomas-johnson",
-      "southern-pines",
-      "lusby-giant"
+      "southern-pines"
     ],
     "Gold": ["southern-pines", "little-cove", "clubhouse", "holiday-inn", "lusby-giant"]
   },
@@ -992,7 +991,7 @@
       "name": "Lusby Hills Shopping Center",
       "lat": 38.374222593,
       "lon": -76.441891656,
-      "lines": ["Blue", "Gold", "Yellow"],
+      "lines": ["Gold"],
       "platformIds": ["209448"],
       "departureRouteIds": ["8659"]
     },

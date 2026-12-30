@@ -391,7 +391,7 @@
       "name": "Chester Center",
       "x": 840,
       "y": 820,
-      "lines": ["5240", "5238"],
+      "lines": ["5240"],
       "label": {
         "x": 868,
         "y": 825,
@@ -416,7 +416,7 @@
       "name": "Essex Center",
       "x": 840,
       "y": 940,
-      "lines": ["5240", "5238"],
+      "lines": ["5238"],
       "label": {
         "x": 868,
         "y": 945,
@@ -469,8 +469,8 @@
     "19491": ["downtown", "portland", "east-hampton", "brightpath"],
     "19480": ["downtown", "medical-center", "summerhill"],
     "11126": ["downtown", "higganum", "killingworth", "clinton-crossing", "madison"],
-    "5240": ["downtown", "higganum", "chester", "essex", "old-saybrook"],
-    "5238": ["kirtland-commons", "chester", "essex", "old-saybrook"],
+    "5240": ["downtown", "higganum", "chester", "old-saybrook"],
+    "5238": ["kirtland-commons", "essex", "old-saybrook"],
     "5239": ["old-saybrook", "old-lyme", "new-london"]
   },
   "stationAliases": {
@@ -624,7 +624,7 @@
       "name": "Chester Center",
       "lat": 41.403754,
       "lon": -72.4495216,
-      "lines": ["5238", "5240"],
+      "lines": ["5240"],
       "platformIds": ["848609"],
       "departureRouteIds": ["5240"]
     },
@@ -676,7 +676,7 @@
       "name": "Essex Center",
       "lat": 41.3532002,
       "lon": -72.3909614,
-      "lines": ["5238", "5240"],
+      "lines": ["5238"],
       "platformIds": ["848451"],
       "departureRouteIds": ["5238"]
     },
