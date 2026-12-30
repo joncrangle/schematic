@@ -1,3 +1,4 @@
+import { isDrawnLive } from "~/domain/surface/timetabledTimes";
 import { staticTripFact, staticTripIdOf, terminatingPredictions } from "~/domain/surface/boarding";
 import { toClientAlert } from "~/domain/snapshotWire";
 import * as Context from "effect/Context";
@@ -659,9 +660,7 @@ function listedTimes(
   calls: readonly ArrivalPrediction[],
 ): Pick<NearbyDirectionInfo, "arrivals" | "timetabledTimes" | "hasDelayed"> {
   const timed = calls.filter((call) => !call.isDelayed);
-  const live = new Set(
-    timed.filter((call) => !call.isTimetabled).map((call) => call.predictedTime),
-  );
+  const live = new Set(timed.filter(isDrawnLive).map((call) => call.predictedTime));
   const arrivals = timed.map((call) => call.predictedTime);
   const timetabledTimes = arrivals.filter((time) => !live.has(time));
   return {
