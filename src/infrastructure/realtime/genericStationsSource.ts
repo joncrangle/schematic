@@ -1771,6 +1771,9 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
                               stopId,
                               feed.responseMapping,
                               feed.lineIds,
+                              now(),
+                              undefined,
+                              feed.liveWithinMinutes,
                             )
                           : decodeStationDeparturesJson(
                               body,

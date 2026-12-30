@@ -37,6 +37,7 @@
     "feeds": [
       {
         "kind": "station_departures",
+        "liveWithinMinutes": 90,
         "url": "https://america.transitfare.com/api/1/public/realtime/eta/stop/{stopId}/31",
         "format": "json",
         "pollIntervalSeconds": 30,

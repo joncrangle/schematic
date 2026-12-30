@@ -1618,6 +1618,11 @@ const stationDeparturesFeedSchema = Schema.Struct({
   ...realtimeFeedCommonFields,
   ...unsupportedAcceptField,
   kind: Schema.Literal("station_departures"),
+  /**
+   * Past this, a row is dashed, at its own scheduled time where the board states one: for a board
+   * that lists tomorrow's departures beside today's.
+   */
+  liveWithinMinutes: Schema.optional(Schema.Int.check(Schema.isGreaterThan(0))),
   headers: Schema.optional(Schema.Record(NonBlankStringSchema, NonBlankStringSchema)),
   /**
    * The short-lived token that the operator's public page gives every anonymous visitor: a JSON

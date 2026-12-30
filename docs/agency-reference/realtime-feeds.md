@@ -709,6 +709,10 @@ A complete answer here replaces the trip feed's calls at that stop, so compare t
 before adding one. Barrie Transit's `GetStopEstimates` left out a third of the
 departures its trip feed listed, and the buses ran, so Barrie uses the trip feed alone.
 
+Set `liveWithinMinutes` on a board that lists tomorrow's departures beside today's. Past it, a row
+is dashed, at its `scheduledTimeField` time where there is one, and otherwise at its estimate. A row
+scheduled within the limit is a late bus and stays live. No row is hidden.
+
 Set `departurePlatformIds` where the bulk trip feed lists a terminal's arriving
 trains but not what leaves next. Core asks the board about those platforms alone, one
 request each, and hides the bulk feed's calls for the same line at that station while

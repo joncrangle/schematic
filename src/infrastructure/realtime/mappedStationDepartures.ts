@@ -173,6 +173,7 @@ export function decodeMappedStationDepartures(
   lineIds: readonly string[] | undefined,
   now = Date.now(),
   boardRoutes?: BoardRoutes,
+  liveWithinMinutes?: number,
 ): readonly ArrivalPrediction[] {
   if (mapping.networkStations) {
     const network = mapping.networkStations;
@@ -198,6 +199,8 @@ export function decodeMappedStationDepartures(
       { ...fields, routesPath: "$", departuresField: "$" },
       lineIds,
       now,
+      undefined,
+      liveWithinMinutes,
     ).map((arrival) => ({
       ...arrival,
       tripId: mapping.tripIdField
@@ -213,6 +216,7 @@ export function decodeMappedStationDepartures(
   if (!Array.isArray(routes)) throw new Error("Station departures routes were not an array");
   const arrivals: ArrivalPrediction[] = [];
   const epochUnitMs = EPOCH_UNIT_MS[mapping.timeFormat ?? ""];
+  const liveUntil = now + (liveWithinMinutes ?? Infinity) * 60_000;
   for (const [routeIndex, route] of routes.entries()) {
     const routeId = mappedRouteId(route, mapping, boardRoutes);
     if (routeId === null) continue;
@@ -345,6 +349,15 @@ export function decodeMappedStationDepartures(
         (departureHeadsign !== undefined &&
           departureHeadsign ===
             trimmedString(mappedField(departure, mapping.terminalStationField)));
+      const isLive =
+        !isUnpredicted &&
+        (mapping.realtimeMarkerField
+          ? isTracked
+          : mapping.timeFormat === "countdown-seconds" ||
+            mapping.realtimePresenceField !== undefined ||
+            mappedFlag(mappedField(departure, mapping.realtimeField)));
+      // A late bus stays live: moved to its scheduled time, it could be dropped as departed.
+      const isFar = predictedTime > liveUntil && scheduledTime > liveUntil;
       arrivals.push({
         tripId:
           trimmedString(mappedField(departure, mapping.tripIdField)) ??
@@ -357,19 +370,16 @@ export function decodeMappedStationDepartures(
         stopSequence: mapping.stopSequenceField
           ? Number(mappedField(departure, mapping.stopSequenceField))
           : 0,
-        predictedTime,
-        delaySeconds: mapping.delaySecondsField
-          ? Number(mappedField(departure, mapping.delaySecondsField))
-          : (predictedTime - scheduledTime) / 1000,
+        predictedTime: isFar ? scheduledTime : predictedTime,
+        delaySeconds: isFar
+          ? 0
+          : mapping.delaySecondsField
+            ? Number(mappedField(departure, mapping.delaySecondsField))
+            : (predictedTime - scheduledTime) / 1000,
         scheduleRelationship: "SCHEDULED",
-        isRealtime:
-          !isUnpredicted &&
-          (mapping.realtimeMarkerField
-            ? isTracked
-            : mapping.timeFormat === "countdown-seconds" ||
-              mapping.realtimePresenceField !== undefined ||
-              mappedFlag(mappedField(departure, mapping.realtimeField))),
-        ...(isTimetabled ? { isTimetabled } : {}),
+        isRealtime: !isFar && isLive,
+        ...(isTimetabled || isFar ? { isTimetabled: true as const } : {}),
+        ...(isFar && isLive ? { dashedPastLimit: true as const } : {}),
         rawEntityId: `station-${stopId}-${routeIndex}-${index}|${rawDirection ?? directionId}`,
         ...(departureHeadsign ? { headsign: departureHeadsign } : {}),
         ...(endsHere ? { isTerminalCall: true } : {}),
@@ -488,6 +498,7 @@ export async function fetchMappedStationDepartures(
     feed.lineIds,
     (opts.now ?? Date.now)(),
     boardRoutes(feed, stopId, routesAt),
+    feed.liveWithinMinutes,
   );
 }
 
@@ -639,6 +650,8 @@ export async function fetchMappedStopDepartures(
               { ...feed.responseMapping!, routesPath: "$" },
               feed.lineIds,
               (opts.now ?? Date.now)(),
+              undefined,
+              feed.liveWithinMinutes,
             ),
           });
         } catch (reason) {
