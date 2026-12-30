@@ -606,6 +606,8 @@ export const es: Record<TranslationKey, TranslationEntry> = {
   " ({{note}})": " ({{note}})",
   "Some stops here couldn't be read, so departures may be missing.":
     "No se pudieron leer algunas paradas de aquí; pueden faltar salidas.",
+  "Later departures may be missing. Check the operator's timetable.":
+    "Pueden faltar salidas posteriores. Consulte el horario del operador.",
   "Only tracked departures appear. Check the operator's timetable for scheduled service.":
     "Solo aparecen las salidas con seguimiento en vivo. Consulte el horario del operador para conocer el servicio programado.",
   "Past its time, still at the dock": "Pasó su hora y sigue en el muelle",

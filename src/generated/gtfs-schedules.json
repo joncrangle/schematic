@@ -220,6 +220,33 @@
         ]
       }
     },
+    "barrie": {
+      "sourceHash": "b030d510a4d98ae4cfc7d208b02d8d4cd036574cd11f3e63a8aa07c7f4721291",
+      "serviceDates": {
+        "from": "20261213",
+        "to": "20270424"
+      },
+      "packs": [
+        {
+          "hash": "b2f84865c07aeb98aac2990f49b636ac85f4c1635ff2d6c1108b39b1ce469248",
+          "bytes": 40896
+        }
+      ],
+      "routes": {
+        "10": [
+          0
+        ],
+        "11": [
+          0
+        ],
+        "100": [
+          0
+        ],
+        "101": [
+          0
+        ]
+      }
+    },
     "bart": {
       "sourceHash": "2749cfd0242b468fa9ba253aae601fd51b3364b1213a6c11de379bcc6e1331dd",
       "serviceDates": {

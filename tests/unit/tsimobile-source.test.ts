@@ -203,3 +203,59 @@ it("makes no network request for stations absent from its index", async () => {
   expect(await Effect.runPromise(source.fetchByIds({ stationIds: ["other-town"] }))).toEqual([]);
   expect(fetch).not.toHaveBeenCalled();
 });
+
+it("lists trains that haven't left as scheduled, but never a cancelled one", async () => {
+  const at = (minutes: number) => new Date(now + minutes * 60_000).toISOString();
+  const notice = (en: string) => [{ header: { en } }];
+  const waiting = (scheduled: number, fields: object = {}, stop: object = {}) => ({
+    instance: "2026-10-07",
+    departed: false,
+    arrived: false,
+    times: [{ code: "CENT", eta: "\u2014", departure: { scheduled: at(scheduled) }, ...stop }],
+    ...fields,
+  });
+  const document = {
+    "1": waiting(30),
+    "2": waiting(40, {}, { departure: { scheduled: at(40), estimated: at(65) } }),
+    "3": waiting(50, { alerts: notice("Train 3 - Checked baggage cancelled") }),
+    "4": waiting(60, { alerts: notice("Train 4 is cancelled today") }),
+    "5": waiting(70, {}, { cancelled: true }),
+    "6": waiting(200),
+    "7": waiting(80, { alerts: notice("Trains 7 and 8 of October 7th cancelled") }),
+    "8": waiting(80, { alerts: notice("Cancellation of train 8") }),
+  };
+  const provider = createAgencyProvider({
+    manifest: makeTestManifest({
+      id: "waiting-trains",
+      modes: ["rail"],
+      stationService: { routeType: "rail" },
+      alerts: undefined,
+      realtime: {
+        feeds: [
+          {
+            ...fixtureFeed,
+            gtfsIndex: {
+              stops: { CENT: "platform-central" },
+              trains: Object.fromEntries(
+                Object.keys(document).map((number) => [number, fixtureIndex.trains["901"]]),
+              ),
+            },
+          },
+        ],
+      },
+    }),
+    schematic: makeStationSchematic(["Central"]),
+  });
+  const source = provider.createStationsSource!({
+    fetch: vi.fn(async () => new Response(JSON.stringify(document))),
+    now: () => now,
+  });
+  const [card] = await Effect.runPromise(source.fetchByIds({ stationIds: ["central"] }));
+  expect(
+    card!.arrivals.map(({ label, times, timetabledTimes }) => [label, times, timetabledTimes]),
+  ).toEqual([
+    ["Train 1 → North Town", [Date.parse(at(30))], [Date.parse(at(30))]],
+    ["Train 3 → North Town", [Date.parse(at(50))], [Date.parse(at(50))]],
+    ["Train 2 → North Town", [Date.parse(at(65))], undefined],
+  ]);
+});

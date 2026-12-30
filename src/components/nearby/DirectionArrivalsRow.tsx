@@ -184,7 +184,10 @@ export const listsTimetable = (card: {
 
 /** Tells riders what a dashed time means, wherever a card lists one. */
 export function TimetabledTimesNote(props: {
-  readonly rows: readonly { readonly timetabledTimes?: readonly number[] }[];
+  readonly rows: readonly {
+    readonly timetabledTimes?: readonly number[];
+    readonly omitsLater?: true;
+  }[];
 }) {
   const { t } = useI18n();
   const { now } = useLiveCountdown();
@@ -199,6 +202,10 @@ export function TimetabledTimesNote(props: {
         >
           {" "}
           {t("One shown as a clock time has passed: it may be late or already gone.")}
+        </Show>
+        <Show when={props.rows.some((row) => row.omitsLater)}>
+          {" "}
+          {t("Later departures may be missing. Check the operator's timetable.")}
         </Show>
       </span>
     </Show>
