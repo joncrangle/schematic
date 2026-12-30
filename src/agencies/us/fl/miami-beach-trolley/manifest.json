@@ -134,7 +134,43 @@
           "headerName": "Authorization",
           "secretName": "FEED_SWIFTLY_PUBLIC_TOKEN"
         },
-        "originEstimates": "timetable"
+        "originEstimates": "timetable",
+        "untrackedTrips": "timetable-unnamed",
+        "untrackedTripRouteIds": ["77666"]
+      }
+    ]
+  },
+  "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2027-01-01",
+        "text": "The Miami Beach Water Taxi does not operate on observed federal holidays unless otherwise noted.",
+        "url": "https://www.miamibeachfl.gov/water-taxi",
+        "routeIds": ["77666"]
+      },
+      {
+        "date": "2027-01-18",
+        "text": "The Miami Beach Water Taxi does not operate on observed federal holidays unless otherwise noted.",
+        "url": "https://www.miamibeachfl.gov/water-taxi",
+        "routeIds": ["77666"]
+      },
+      {
+        "date": "2027-02-15",
+        "text": "The Miami Beach Water Taxi does not operate on observed federal holidays unless otherwise noted.",
+        "url": "https://www.miamibeachfl.gov/water-taxi",
+        "routeIds": ["77666"]
+      },
+      {
+        "date": "2027-05-31",
+        "text": "The Miami Beach Water Taxi does not operate on observed federal holidays unless otherwise noted.",
+        "url": "https://www.miamibeachfl.gov/water-taxi",
+        "routeIds": ["77666"]
+      },
+      {
+        "date": "2027-06-18",
+        "text": "The Miami Beach Water Taxi does not operate on observed federal holidays unless otherwise noted.",
+        "url": "https://www.miamibeachfl.gov/water-taxi",
+        "routeIds": ["77666"]
       }
     ]
   }
