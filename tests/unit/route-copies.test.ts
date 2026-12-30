@@ -44,6 +44,34 @@ describe("folding a notice repeated per route", () => {
     expect(new Set(folded.map(({ id }) => id)).size).toBe(2);
   });
 
+  it("folds an elevator notice at a station, keeping each route's target there", () => {
+    const elevator = (id: string, routeId: string): AgencyAlert =>
+      copy(id, routeId, {
+        title: "The elevator at Main St is out of service.",
+        kind: "accessibility",
+        severity: "normal",
+        scope: "station",
+        affectedStations: [station],
+        targets: [{ routeId }, { routeId, station }],
+        equipmentOutages: [
+          { id, type: "elevator", equipment: "elevator", location: "Main St", rawText: "Out" },
+        ],
+      });
+    expect(foldRouteCopies([elevator("1", "8"), elevator("2", "9")])).toMatchObject([
+      {
+        scope: "station",
+        affectedRouteIds: ["8", "9"],
+        affectedStations: [station],
+        targets: [
+          { routeId: "8" },
+          { routeId: "8", station },
+          { routeId: "9" },
+          { routeId: "9", station },
+        ],
+      },
+    ]);
+  });
+
   it.each<[string, Partial<AgencyAlert>]>([
     ["other words", { title: "Route 9 is suspended." }],
     ["another severity", { severity: "severe" }],
