@@ -429,6 +429,24 @@ describe("Passio stop boards beside GTFS-RT vehicles", () => {
     expect(times(atDepot!)).toEqual([now + minute]);
   });
 
+  it("keeps the estimate of a bus whose named trip is hours away", async () => {
+    const { provider, fetch } = setup(
+      { ETAs: { [market]: [boardRow("evening", market, 20)] } },
+      { maxEarlyMinutes: 10 },
+    );
+    const call = { tripId: "evening", stopId: market, routeId: "10", stopSequence: 2 };
+    const [, atMarket] = await stationCards(provider, {
+      fetch,
+      now: () => now,
+      getScheduledStopTimes: Object.assign(() => Effect.succeed(new Map()), {
+        callsAt: () =>
+          Effect.succeed([{ ...call, first: false, boardable: true, time: now + 7 * 3_600_000 }]),
+      }),
+    });
+    expect(times(atMarket!)).toEqual([now + 20 * 60_000]);
+    expect(atMarket!.arrivals[0]!.timetabledTimes).toBeUndefined();
+  });
+
   it("marks a board incomplete when its only buses have no time", async () => {
     const card = async (row: object, options = {}) => {
       const { provider, fetch } = setup({ ETAs: { [market]: [row] } }, options);
