@@ -574,7 +574,7 @@ export function createGenericGtfsRealtimeSource(
         const [
           { usable: vehicleFeedsDecoded, firstError: vehicleError },
           { usable: tripFeedsDecoded, firstError: tripError },
-          cancelledTripIds,
+          { tripIds: cancelledTripIds },
         ] = yield* Effect.all(
           [
             readVehicles,

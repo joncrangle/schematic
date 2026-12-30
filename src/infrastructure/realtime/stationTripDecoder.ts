@@ -16,7 +16,7 @@ import {
 import { completeTripPattern } from "./completeTripPattern";
 import { namespaceFeedId } from "../gtfs/feedIdentity";
 import type { TripRoute } from "~/domain/surface/boarding";
-import { decodeTripDescriptor, cancelledTripIds } from "./gtfsTripDescriptor";
+import { cancelledTripIds, decodeTripDescriptor, feedTripStatuses } from "./gtfsTripDescriptor";
 import type { ArrivalPrediction } from "~/domain/surface/types";
 import { ProtobufReader } from "./ProtobufReader";
 import { walkFeedMessage } from "./feedMessageWalk";
@@ -37,15 +37,19 @@ export function decodeStationTripUpdates(
   options: PredictionIdentityOptions = {},
   /** Receives each running trip that calls at these stops but has no route to show it under. */
   onUnrouted?: (tripId: string) => void,
-  /** Receives each cancelled or deleted trip ID, and `tripId\0stopId` for each skipped stop. */
+  /** Receives each cancelled or deleted trip ID, and `tripId\0stopId` for each skipped call here. */
   onWithdrawn?: (key: string) => void,
   /** Receives each trip left out because nothing shows it is running or delayed. */
   onUntracked?: (tripId: string) => void,
+  /** Receives every trip the feed names, wherever it calls. */
+  onNamed?: (tripId: string) => void,
+  /** Receives the last stop sequence each trip lists, so no trip is passed over for its stops. */
+  onLastListed?: (tripId: string, stopSequence: number) => void,
 ): readonly ArrivalPrediction[] {
   const arrivals: ArrivalPrediction[] = [];
-  // Renamed stops can't be compared with the feed's bytes, and withdrawals are wanted at every stop.
+  // Renamed stops can't be compared with the feed's bytes.
   const wanted =
-    relevantStopIds && !options.idNamespace && !options.stopAliases?.size && !onWithdrawn
+    relevantStopIds && !options.idNamespace && !options.stopAliases?.size && !onLastListed
       ? stopIdBytes(relevantStopIds)
       : undefined;
 
@@ -66,14 +70,21 @@ export function decodeStationTripUpdates(
         onUnrouted,
         onWithdrawn,
         onUntracked,
+        onLastListed,
       );
       arrivals.push(...entityArrivals);
       hasReadEntity = true;
     },
   });
 
-  const cancelled = cancelledTripIds(bytes, options.idNamespace);
-  if (onWithdrawn) cancelled.forEach(onWithdrawn);
+  const statuses =
+    onWithdrawn || onNamed ? feedTripStatuses(bytes, options.idNamespace) : undefined;
+  if (onNamed) statuses?.named.forEach((tripId) => onNamed(tripId));
+  // A deleted trip often lists no stops, so the calls above may not have met it.
+  if (onWithdrawn)
+    for (const tripId of [...(statuses?.cancelled ?? []), ...(statuses?.deleted ?? [])])
+      onWithdrawn(tripId);
+  const cancelled = statuses?.cancelled ?? cancelledTripIds(bytes, options.idNamespace);
   return arrivals.filter((arrival) => !cancelled.has(arrival.tripId));
 }
 
@@ -150,6 +161,7 @@ function decodeEntity(
   onUnrouted?: (tripId: string) => void,
   onWithdrawn?: (key: string) => void,
   onUntracked?: (tripId: string) => void,
+  onLastListed?: (tripId: string, stopSequence: number) => void,
 ): void {
   const { entityId, updates } = readEntity(reader, options);
   for (const update of updates)
@@ -163,6 +175,7 @@ function decodeEntity(
       onUnrouted,
       onWithdrawn,
       onUntracked,
+      onLastListed,
     );
 }
 
@@ -230,6 +243,7 @@ function decodeTripUpdate(
   onUnrouted?: (tripId: string) => void,
   onWithdrawn?: (key: string) => void,
   onUntracked?: (tripId: string) => void,
+  onLastListed?: (tripId: string, stopSequence: number) => void,
 ): void {
   const { tripId, routeId, vehicleId, directionId, canceled, stopUpdates, descriptor } =
     readTripUpdate(
@@ -241,10 +255,14 @@ function decodeTripUpdate(
     );
 
   const normalizedTripId = tripId.trim();
-  if (onWithdrawn) {
-    if (descriptor?.deleted) onWithdrawn(normalizedTripId);
+  if (onWithdrawn)
     for (const { stopId, relationship } of stopUpdates)
       if (relationship === "SKIPPED") onWithdrawn(`${normalizedTripId}\u0000${stopId}`);
+  if (onLastListed) {
+    const sequences = stopUpdates.flatMap((stop) =>
+      stop.hasStopSequence ? stop.stopSequence : [],
+    );
+    if (sequences.length > 0) onLastListed(normalizedTripId, Math.max(...sequences));
   }
   const placed = routeId.trim() ? undefined : placeUnlistedTrip(stopUpdates, options);
   const normalizedRouteId = placed?.routeId ?? routeId.trim();

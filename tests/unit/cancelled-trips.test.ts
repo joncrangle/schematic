@@ -74,7 +74,7 @@ describe("cancelled trips from an alerts feed", () => {
         () => NOW,
       ),
     );
-    expect(cancelled.size).toBe(0);
+    expect(cancelled).toEqual({ tripIds: new Set(), withheld: new Set(), failed: true });
     expect(fetchStub).toHaveBeenCalledTimes(1);
   });
 
@@ -97,7 +97,7 @@ describe("cancelled trips from an alerts feed", () => {
       ),
     );
 
-    expect([...cancelled]).toEqual(["t1"]);
+    expect(cancelled).toMatchObject({ tripIds: new Set(["t1"]), failed: true });
     expect(warn).toHaveBeenCalledTimes(1);
     expect(warn).toHaveBeenCalledWith(
       "cancelled-trip feed skipped malformed entities",
