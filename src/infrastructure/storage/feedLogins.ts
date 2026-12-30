@@ -7,6 +7,8 @@ export const DAY_MS = 24 * 60 * 60_000;
 export interface FeedRefusal {
   /** Refusals in a row, across every isolate. */
   readonly count: number;
+  /** When this run of refusals began. Absent on a record from an earlier release. */
+  readonly since?: number;
   /** No caller reads the feed again before this. */
   readonly retryAt: number;
   /** Whether it refused a token just renewed for it, so another login would not help. */
@@ -38,9 +40,9 @@ export const backoffMs = (failures: number, { firstMs, maxMs }: FailureBackoff):
   Math.min(maxMs, firstMs * 2 ** Math.min(failures - 1, 20));
 
 /**
- * When to log in again after a failure. The first tries follow quickly. Once half the day's logins
- * are gone the rest are spread evenly until the oldest one stops counting, so an outage never
- * leaves hours without a try.
+ * When to log in again after a failure. The first tries follow quickly. Once three quarters of
+ * the day's logins are gone the rest are spread evenly until the oldest one stops counting, so an
+ * outage never leaves the whole night without a try. A new outage still gets its first retry quickly.
  */
 export function nextLoginAfterFailure(
   now: number,
@@ -51,7 +53,8 @@ export function nextLoginAfterFailure(
   const soon = now + backoffMs(failures, backoff);
   const counted = logins.filter((at) => at > now - DAY_MS);
   const left = maxLoginsPerDay - counted.length;
-  if (left * 2 >= maxLoginsPerDay || counted.length === 0) return soon;
+  const isFirst = failures === 1 && left > 1;
+  if (isFirst || left * 4 > maxLoginsPerDay || counted.length === 0) return soon;
   const freed = Math.min(...counted) + DAY_MS;
   return Math.max(soon, now + Math.ceil((freed - now) / (Math.max(left, 0) + 1)));
 }

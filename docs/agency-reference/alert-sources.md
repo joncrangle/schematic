@@ -191,8 +191,8 @@ trusted. [Coverage](#agency-level-coverage) and `emptyIsStale` still apply.
 - **`repeatsPerRoute: true`** for a publisher that lists one notice again, under a
   new ID, for each route it covers. Copies about whole routes, equal in
   everything but ID and routes, become one notice about all their routes. Copies
-  that name a station stay apart, because a stretch reaches each route differently. Its ID
-  comes from the wording, so it holds while routes join or leave. A header that is
+  that name a station stay apart, because a stretch reaches each route differently.
+  Elevator and escalator notices at one station do fold. The notice's ID comes from the wording, so it holds while routes join or leave. A header that is
   only the notice's own route reads as absent, as with `placeholderHeaders`.
   This is for screens only: pushes go by the notices as published, except that one
   rider due the same words for several routes gets one push that names them,

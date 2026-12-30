@@ -1214,16 +1214,19 @@ feed, alert source and static archive of that login, and `pollIntervalSeconds` o
 - One token is shared by every isolate, data centre and refresh job. It sits in the transit
   database's `feed_logins`, encrypted under the password.
 - One caller logs in at a time, and the others wait for its token.
-- A token refused with HTTP 401 or 403, or with an "invalid token" JSON message, is replaced at most
-  every 10 minutes.
+- A token refused with HTTP 401, or with an "invalid token" JSON message, is replaced at most
+  every 10 minutes. A 403 without that message more likely means the host is down, so the token is
+  tried again every minute and replaced only after 30 minutes.
 - One feed's refusal never takes the token from the others. While another feed accepts the token,
   the refusing feed asks for no login and backs off alone, from 30 seconds to at most 30 minutes.
   `feed_logins` records this for every isolate.
 - When no feed accepts even a new token, the host may be down. Its feeds are asked again every
   minute, and the login counts as failed. If the host then changes from refusing the request to
   calling the token invalid, it is back, and a login follows at once.
-- A failed login waits 10 minutes, then doubles to at most 4 hours. Once half the day's logins are
-  used, the rest are spread over the time left, so tries continue through a long outage.
+- A failed login waits 10 minutes, and one whose new token no feed accepts waits 20. Each then
+  doubles to at most 4 hours. Once three quarters of the day's logins are used, the rest are spread
+  over the time left, so tries continue through a long outage. A new outage still gets one quick
+  retry while more than one login is left.
 - `maxLoginsPerDay` holds in any 24 hours, however the logins end. Set it below the operator's
   limit.
 - A script without `--d1-config` keeps its own count, so `refresh-schedule-assets.ts` skips these
