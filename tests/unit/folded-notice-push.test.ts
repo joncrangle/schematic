@@ -7,6 +7,7 @@ import { createMockVapidClient } from "~/infrastructure/notifications/VapidClien
 import {
   createMemorySubscriptionRepository,
   SubscriptionRepository,
+  SubscriptionStorageError,
 } from "~/infrastructure/storage/SubscriptionRepository";
 import {
   AlertEvaluatorService,
@@ -90,12 +91,42 @@ const follows = (routes: readonly string[], station?: string): PushSubscriptionR
 async function pushes(
   reads: readonly (readonly Copy[])[],
   rider: PushSubscriptionRecord,
-  { repeatsPerRoute = true, refusedReads = [] as readonly number[] } = {},
+  {
+    repeatsPerRoute = true,
+    refusedReads = [] as readonly number[],
+    failsOnce = undefined as "recordDeliveries" | "completeDeliveryClaim" | undefined,
+  } = {},
 ) {
   const sent: string[][] = reads.map(() => []);
   let read = 0;
   vi.spyOn(Date, "now").mockImplementation(() => NOW + read * MINUTE);
-  const repository = createMemorySubscriptionRepository();
+  let hasFailed = false;
+  /** Storage that loses the first write of one kind, as a dropped database call does. */
+  const failOnce = <A extends readonly unknown[], B>(
+    write: (...args: A) => Effect.Effect<B, SubscriptionStorageError>,
+  ) => {
+    return (...args: A) =>
+      Effect.suspend(() => {
+        if (hasFailed) return write(...args);
+        hasFailed = true;
+        return Effect.fail(new SubscriptionStorageError({ message: "Write lost" }));
+      });
+  };
+  const repository = Layer.effect(
+    SubscriptionRepository,
+    Effect.gen(function* () {
+      const memory = yield* SubscriptionRepository;
+      return {
+        ...memory,
+        ...(failsOnce === "recordDeliveries"
+          ? { recordDeliveries: failOnce(memory.recordDeliveries) }
+          : {}),
+        ...(failsOnce === "completeDeliveryClaim"
+          ? { completeDeliveryClaim: failOnce(memory.completeDeliveryClaim) }
+          : {}),
+      } satisfies typeof memory;
+    }).pipe(Effect.provide(createMemorySubscriptionRepository())),
+  );
   const vapid = createMockVapidClient(async (_subscription, payload: PushPayload) => {
     if (refusedReads.includes(read)) return { success: false, statusCode: 503, expired: false };
     sent[read]!.push(payload.title);
@@ -200,6 +231,17 @@ describe.each([
     const sent = await pushes(reads, follows(["62", "10"]), { refusedReads: [1] });
     expect(sent.slice(1).flat()).toEqual([back("62", "10")]);
   });
+
+  it.each(["recordDeliveries", "completeDeliveryClaim"] as const)(
+    "clears every route it named when saving the push fails once in %s",
+    async (failsOnce) => {
+      const reads = [listed(["62", "10"], 0, effect), [], [], []];
+      const sent = await pushes(reads, follows(["62", "10"]), { failsOnce });
+      const cleared = sent.slice(1).flat().join(", ");
+      expect(cleared).toContain("Route 62");
+      expect(cleared).toContain("Route 10");
+    },
+  );
 
   it("leaves out a route another notice still suspends", async () => {
     const snow = { id: "s", route: "62", text: "Service is suspended due to snow.", effect };
