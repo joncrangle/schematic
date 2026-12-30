@@ -262,6 +262,7 @@ describe("Passio stop boards beside GTFS-RT vehicles", () => {
       collapseStackedCalls?: boolean;
       stopsPerRequest?: number;
       readPatternBoards?: boolean;
+      maxEarlyMinutes?: number;
     } = {},
     drawing: Parameters<typeof makeTestProvider>[1] = schematic,
   ) {
@@ -387,6 +388,45 @@ describe("Passio stop boards beside GTFS-RT vehicles", () => {
       { tripId: "later", isRealtime: false, isTimetabled: true },
       { tripId: "tracked", isRealtime: true },
     ]);
+  });
+
+  it("lists a bus well ahead of the trip it names at that trip's timetable time", async () => {
+    const minute = 60_000;
+    const { provider, fetch } = setup(
+      {
+        ETAs: {
+          [market]: [
+            boardRow("early", market, 6, { busId: 1 }),
+            boardRow("late", market, 7, { busId: 2 }),
+            boardRow("unlisted", market, 8, { busId: 3 }),
+          ],
+          [depot]: [boardRow("early", depot, 1, { busId: 1 })],
+        },
+      },
+      { maxEarlyMinutes: 10 },
+    );
+    const call = (tripId: string, stopId: string, minutes: number) => ({
+      ...{ tripId, stopId, routeId: "10", stopSequence: 2, first: false, boardable: true },
+      time: now + minutes * minute,
+    });
+    const [atDepot, atMarket] = await stationCards(provider, {
+      fetch,
+      now: () => now,
+      getScheduledStopTimes: Object.assign(() => Effect.succeed(new Map()), {
+        callsAt: () =>
+          Effect.succeed([
+            call("early", market, 30),
+            call("late", market, -40),
+            call("early", depot, 25),
+          ]),
+      }),
+    });
+    expect(atMarket!.arrivals[0]).toMatchObject({
+      times: [now + 7 * minute, now + 8 * minute, now + 30 * minute],
+      timetabledTimes: [now + 30 * minute],
+    });
+    // A bus about to arrive is listed as it is.
+    expect(times(atDepot!)).toEqual([now + minute]);
   });
 
   it("marks a board incomplete when its only buses have no time", async () => {

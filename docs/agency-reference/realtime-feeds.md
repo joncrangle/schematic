@@ -1011,6 +1011,12 @@ static trip on the same route and stop position.
   card stop set, and nearby and saved reads all ask for every seeded stop, so
   riders share reads within a poll. Passio publishes no rate limit, and a burst
   of reads has returned HTML, so never fan out one request per stop.
+- **`maxEarlyMinutes`** lists a bus expected more than that many minutes before the trip it names at
+  the trip's timetable time, dashed. Such a bus is usually still finishing an earlier trip. On
+  2026-12-30, over 85 minutes of a weekday morning at eight tenants, such estimates 1.5 to 25 minutes
+  ahead were within 5 minutes of a pass 18% of the time, and the timetable's time was 88%. A bus due
+  within 90 seconds keeps its estimate, and so does a trip the timetable lacks. Never limit late buses
+  this way. Reseed after declaring it, because the seed publishes the timetable it reads.
 - **`stopsPerRequest`** splits a slow tenant's board into small requests. Some
   tenants answer in time that grows with the stops holding live rows: on
   2026-12-22 Island Transit took 4 to 5 seconds for its 21 card stops, about 1

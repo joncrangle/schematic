@@ -113,6 +113,7 @@ export function readsStaticSchedules(feed: RealtimeFeedConfig): boolean {
       feed.kind === "transloc" ||
       feed.kind === "swiftly") &&
       feed.liveWithinMinutes !== undefined) ||
+    (feed.kind === "passio_boards" && feed.maxEarlyMinutes !== undefined) ||
     (feed.kind === "trip_updates" &&
       (feed.predictionTimeSource === "static-with-delay" ||
         feed.scheduleOnlyPredictions === "drop" ||

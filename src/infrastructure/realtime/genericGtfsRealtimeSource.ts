@@ -348,6 +348,7 @@ export function createGenericGtfsRealtimeSource(
               stopIds,
               requestStopIds,
               routesByStop,
+              getScheduledStopTimes: opts.getScheduledStopTimes,
             }),
           ),
         ),

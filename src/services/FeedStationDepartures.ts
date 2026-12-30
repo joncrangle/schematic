@@ -189,6 +189,7 @@ export function fetchFeedStationDepartures(
                 feed.kind === "transloc" ||
                 feed.kind === "swiftly") &&
                 feed.liveWithinMinutes !== undefined) ||
+              (feed.kind === "passio_boards" && feed.maxEarlyMinutes !== undefined) ||
               listsTimetableCalls(feed) ||
               feed.kind === "coachtracker_boards" ||
               feed.kind === "arrival_pages" ||
