@@ -568,6 +568,7 @@
     "id:236": "westchester-community-college",
     "id:1382": "westchester-community-college",
     "id:4384": "medical-center",
+    "id:4385": "medical-center",
     "id:4990": "white-plains",
     "id:4991": "white-plains",
     "id:4992": "white-plains",
@@ -777,7 +778,7 @@
       "lat": 41.090019,
       "lon": -73.806552,
       "lines": ["40"],
-      "platformIds": ["4384"],
+      "platformIds": ["4384", "4385"],
       "departureRouteIds": ["1", "40", "41", "43"]
     },
     {

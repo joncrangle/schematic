@@ -629,6 +629,8 @@
   },
   "stationAliases": {
     "id:3025": "willow-lawn",
+    "id:3081": "willow-lawn",
+    "id:3465": "willow-lawn",
     "id:3040": "staples-mill",
     "id:3093": "staples-mill",
     "id:3027": "scotts-addition",
@@ -1013,8 +1015,8 @@
       "lat": 37.58458,
       "lon": -77.49725,
       "lines": ["19", "BRT"],
-      "platformIds": ["3025"],
-      "departureRouteIds": ["BRT"]
+      "platformIds": ["3025", "3081", "3465"],
+      "departureRouteIds": ["19", "76", "BRT"]
     }
   ]
 }

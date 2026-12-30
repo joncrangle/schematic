@@ -700,11 +700,11 @@
       "id": "3460921",
       "schematicId": "barkman-library",
       "name": "Barkman Library",
-      "lat": 38.29012099,
-      "lon": -104.5953373,
+      "lat": 38.29009755,
+      "lon": -104.5955982,
       "lines": ["9"],
-      "platformIds": ["3460921"],
-      "departureRouteIds": ["10", "13"]
+      "platformIds": ["3460677", "3460921"],
+      "departureRouteIds": ["10", "13", "9"]
     },
     {
       "id": "3460690",
@@ -823,6 +823,7 @@
     "code:5213": "eighth-amarillo",
     "code:5225": "eighth-fountain",
     "code:5256": "barkman-library",
+    "id:3460677": "barkman-library",
     "code:6209": "csu-pueblo",
     "code:5134": "parkview",
     "code:5133": "parkview",
