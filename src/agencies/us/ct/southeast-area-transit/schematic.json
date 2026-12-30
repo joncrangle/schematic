@@ -90,6 +90,14 @@
         },
         {
           "x": 760,
+          "y": 300
+        },
+        {
+          "x": 800,
+          "y": 260
+        },
+        {
+          "x": 800,
           "y": 180
         }
       ]
@@ -121,6 +129,33 @@
         {
           "x": 1020,
           "y": 80
+        }
+      ]
+    },
+    {
+      "id": "12455-3",
+      "name": "9 Norwich - Lisbon Landing",
+      "color": "#9F8958",
+      "points": [
+        {
+          "x": 760,
+          "y": 360
+        },
+        {
+          "x": 800,
+          "y": 320
+        },
+        {
+          "x": 800,
+          "y": 260
+        },
+        {
+          "x": 880,
+          "y": 180
+        },
+        {
+          "x": 1020,
+          "y": 180
         }
       ]
     },
@@ -173,7 +208,7 @@
       "name": "Norwich Transportation Center",
       "x": 760,
       "y": 360,
-      "lines": ["12447-3", "12448-3", "12450-3", "12452-3"],
+      "lines": ["12447-3", "12448-3", "12450-3", "12452-3", "12455-3"],
       "label": {
         "x": 732,
         "y": 365,
@@ -186,7 +221,7 @@
       "name": "Lisbon Landing",
       "x": 1020,
       "y": 180,
-      "lines": ["12454-3"],
+      "lines": ["12454-3", "12455-3"],
       "label": {
         "x": 1048,
         "y": 185,
@@ -208,13 +243,25 @@
       "terminal": true
     },
     {
+      "id": "taft-station",
+      "name": "Taft Station",
+      "x": 800,
+      "y": 260,
+      "lines": ["12450-3", "12455-3"],
+      "label": {
+        "x": 772,
+        "y": 255,
+        "anchor": "end"
+      }
+    },
+    {
       "id": "taftville",
       "name": "Taftville",
-      "x": 760,
+      "x": 800,
       "y": 180,
       "lines": ["12450-3"],
       "label": {
-        "x": 732,
+        "x": 772,
         "y": 185,
         "anchor": "end"
       },
@@ -386,9 +433,10 @@
     "12447-3": ["norwich", "mohegan-sun", "montville", "connecticut-college", "new-london"],
     "12448-3": ["norwich", "subbase", "groton", "new-london"],
     "12449-3": ["new-london", "waterford", "niantic"],
-    "12450-3": ["norwich", "taftville"],
+    "12450-3": ["norwich", "taft-station", "taftville"],
     "12452-3": ["norwich", "norwich-walmart"],
     "12454-3": ["lisbon", "jewett-city"],
+    "12455-3": ["norwich", "taft-station", "lisbon"],
     "12458-3": ["new-london", "nl-shopping", "crystal-mall"],
     "12462-3": ["new-london", "mystic-aquarium", "foxwoods"]
   },
@@ -413,7 +461,9 @@
     "id:2508350": "crystal-mall",
     "id:2508765": "nl-shopping",
     "id:2508552": "jewett-city",
-    "id:2508554": "jewett-city"
+    "id:2508554": "jewett-city",
+    "id:2508262": "taft-station",
+    "id:2508403": "taft-station"
   },
   "badges": [
     {
@@ -444,7 +494,7 @@
       "line": "12450-3",
       "num": "4",
       "x": 725,
-      "y": 265,
+      "y": 325,
       "color": "#955EC8",
       "textColor": "#000000"
     },
@@ -462,6 +512,14 @@
       "x": 990,
       "y": 130,
       "color": "#1EAECD",
+      "textColor": "#000000"
+    },
+    {
+      "line": "12455-3",
+      "num": "9",
+      "x": 945,
+      "y": 215,
+      "color": "#9F8958",
       "textColor": "#000000"
     },
     {
@@ -568,7 +626,7 @@
       "name": "Lisbon Landing",
       "lat": 41.5834098,
       "lon": -71.9904549,
-      "lines": ["12454-3"],
+      "lines": ["12454-3", "12455-3"],
       "platformIds": ["2508545"],
       "departureRouteIds": ["12454-3", "12455-3"]
     },
@@ -647,7 +705,7 @@
       "name": "Norwich Transportation Center",
       "lat": 41.5244197,
       "lon": -72.0821536,
-      "lines": ["12447-3", "12448-3", "12450-3", "12452-3"],
+      "lines": ["12447-3", "12448-3", "12450-3", "12452-3", "12455-3"],
       "platformIds": ["2508339"],
       "departureRouteIds": [
         "12447-3",
@@ -690,6 +748,16 @@
       "lines": ["12454-3"],
       "platformIds": ["2508552", "2508554"],
       "departureRouteIds": ["12454-3"]
+    },
+    {
+      "id": "taft-station",
+      "schematicId": "taft-station",
+      "name": "Taft Station",
+      "lat": 41.555302,
+      "lon": -72.050717,
+      "lines": ["12450-3", "12455-3"],
+      "platformIds": ["2508262", "2508403"],
+      "departureRouteIds": ["12450-3", "12455-3"]
     }
   ]
 }
