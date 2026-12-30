@@ -158,6 +158,7 @@
     "Charlotte / Du Roi": "centre-ville",
     "Stationnement incitatif de la Plaza Tracy": "plaza-tracy",
     "Cégep de Sorel-Tracy": "cegep",
+    "id:zenbus:StopArea:SA:774310012:LOC": "cegep",
     "Terminus Longueuil (porte A7)": "longueuil"
   },
   "viewport": {
@@ -185,10 +186,10 @@
       "id": "zenbus:StopArea:SA:783540023:LOC",
       "schematicId": "cegep",
       "name": "Cégep de Sorel-Tracy",
-      "lat": 46.01548,
-      "lon": -73.15016,
+      "lat": 46.01573,
+      "lon": -73.14895,
       "lines": ["10"],
-      "platformIds": ["zenbus:StopPoint:SP:787170058:LOC"],
+      "platformIds": ["zenbus:StopPoint:SP:769950013:LOC", "zenbus:StopPoint:SP:787170058:LOC"],
       "departureRouteIds": ["10"]
     },
     {

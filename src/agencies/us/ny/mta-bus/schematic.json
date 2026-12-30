@@ -2036,14 +2036,17 @@
     "id:307026": "b46-sbs-utica-av-eastern-pkwy",
     "id:303696": "b46-sbs-utica-av-avenue-h",
     "id:901093": "b46-sbs-kings-plaza",
+    "id:307920": "b46-sbs-kings-plaza",
     "id:304083": "b82-sbs-seaview-av-pennsylvania-av",
     "id:300614": "b82-sbs-flatlands-av-e-82-st",
     "id:300472": "b82-sbs-kings-hwy-e-16-st",
     "id:300497": "b82-sbs-cropsey-av-24-av",
+    "id:801192": "b82-sbs-cropsey-av-24-av",
     "id:802025": "bx12-sbs-bay-plaza-blvd-j-c-penny",
     "id:103028": "bx12-sbs-pelham-pkwy-stillwell-av",
     "id:100849": "bx12-sbs-east-fordham-rd-valentine-av",
     "id:404144": "bx12-sbs-broadway-w-207-st",
+    "id:402611": "bx12-sbs-broadway-w-207-st",
     "id:103980": "bx41-sbs-3-av-148-st",
     "id:104554": "bx41-sbs-webster-av-claremont-pkwy",
     "id:102750": "bx41-sbs-webster-av-bedford-park-blvd",
@@ -2056,6 +2059,7 @@
     "id:403320": "m14a-sbs-avenue-a-east-houston-st",
     "id:403906": "m14a-sbs-e-14-st-irving-pl",
     "id:401388": "m14a-sbs-hudson-st-w-12-st",
+    "id:401608": "m14a-sbs-hudson-st-w-12-st",
     "id:404329": "m14d-sbs-w-18-st-11-av",
     "id:404271": "m14d-sbs-e-14-st-university-pl",
     "id:401589": "m14d-sbs-avenue-c-e-12-st",
@@ -2072,6 +2076,7 @@
     "id:404280": "m34-sbs-w-34-st-7-av",
     "id:401827": "m34-sbs-e-34-st-2-av",
     "id:903027": "m34-sbs-waterside-waterside",
+    "id:401857": "m34-sbs-waterside-waterside",
     "id:401497": "m34a-sbs-9-av-w-42-st",
     "id:401821": "m34a-sbs-w-34-st-broadway",
     "id:405336": "m34a-sbs-2-av-e-28-st",
@@ -2079,6 +2084,7 @@
     "id:405417": "m60-sbs-w-125-st-malcolm-x-blvd",
     "id:504423": "m60-sbs-astoria-blvd-77-st",
     "id:904418": "m60-sbs-lga-terminal-b",
+    "id:904417": "m60-sbs-lga-terminal-b",
     "id:401880": "m79-sbs-e-79-st-east-end-av",
     "id:401884": "m79-sbs-e-79-st-3-av",
     "id:401890": "m79-sbs-w-81-st-central-park-west",
@@ -2302,10 +2308,10 @@
       "id": "bx12-sbs-broadway-w-207-st",
       "schematicId": "bx12-sbs-broadway-w-207-st",
       "name": "Broadway / W 207 St",
-      "lat": 40.867837,
-      "lon": -73.920569,
+      "lat": 40.868072,
+      "lon": -73.919801,
       "lines": ["BX12+"],
-      "platformIds": ["404144", "404249", "404250"],
+      "platformIds": ["402611", "404144", "404249", "404250"],
       "departureRouteIds": ["BX12", "BX12+", "BX20", "BX7", "BXM1"]
     },
     {
@@ -2315,7 +2321,7 @@
       "lat": 40.593924,
       "lon": -73.994851,
       "lines": ["B82+"],
-      "platformIds": ["300497"],
+      "platformIds": ["300497", "801192"],
       "departureRouteIds": ["B82", "B82+"]
     },
     {
@@ -2518,8 +2524,8 @@
       "lat": 40.73767,
       "lon": -74.005766,
       "lines": ["M14A+"],
-      "platformIds": ["401388"],
-      "departureRouteIds": ["M14A+"]
+      "platformIds": ["401388", "401608"],
+      "departureRouteIds": ["M14A+", "M20"]
     },
     {
       "id": "203698",
@@ -2566,10 +2572,10 @@
       "id": "901093",
       "schematicId": "b46-sbs-kings-plaza",
       "name": "Kings Plaza",
-      "lat": 40.60914,
-      "lon": -73.921443,
+      "lat": 40.609564,
+      "lon": -73.921817,
       "lines": ["B46+"],
-      "platformIds": ["901093"],
+      "platformIds": ["307920", "901093"],
       "departureRouteIds": ["B46", "B46+"]
     },
     {
@@ -2606,10 +2612,10 @@
       "id": "904418",
       "schematicId": "m60-sbs-lga-terminal-b",
       "name": "Lga / Terminal B",
-      "lat": 40.772977,
-      "lon": -73.87232,
+      "lat": 40.773042,
+      "lon": -73.872651,
       "lines": ["M60+"],
-      "platformIds": ["904418"],
+      "platformIds": ["904417", "904418"],
       "departureRouteIds": ["M60+", "Q90"]
     },
     {
@@ -2849,10 +2855,10 @@
       "id": "903027",
       "schematicId": "m34-sbs-waterside-waterside",
       "name": "Waterside / Waterside",
-      "lat": 40.737552,
-      "lon": -73.973846,
+      "lat": 40.738058,
+      "lon": -73.973463,
       "lines": ["M34+", "M34A+"],
-      "platformIds": ["903027"],
+      "platformIds": ["401857", "903027"],
       "departureRouteIds": ["M34+", "M34A+"]
     },
     {
