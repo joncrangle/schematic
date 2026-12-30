@@ -114,6 +114,13 @@
   "alertInterpretation": {
     "closureNames": ["Hop"],
     "lineIds": ["Blue", "Green", "Red"],
+    "mentionedRoutes": {
+      "names": {
+        "red hop": "6094",
+        "blue hop": "6091",
+        "green hop": "6092"
+      }
+    },
     "routeLineMap": {
       "6091": "Blue",
       "6092": "Green",

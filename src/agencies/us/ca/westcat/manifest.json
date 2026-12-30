@@ -164,6 +164,23 @@
       }
     ],
     "lineIds": ["J", "JX", "JPX", "Lynx", "C3", "30Z", "11"],
+    "mentionedRoutes": {
+      "words": ["route", "rt"],
+      "labels": {
+        "10": "10",
+        "11": "11",
+        "12": "12",
+        "15": "15",
+        "16": "16",
+        "19": "19",
+        "30Z": "30Z",
+        "J": "J",
+        "JPX": "JPX",
+        "JX": "JX",
+        "Lynx": "Lynx"
+      },
+      "roadNumbers": ["4", "80", "123"]
+    },
     "rules": [
       {
         "priority": 260,

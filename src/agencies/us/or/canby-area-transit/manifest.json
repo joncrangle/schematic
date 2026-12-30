@@ -140,6 +140,13 @@
   ],
   "alertInterpretation": {
     "lineIds": ["99X", "LOOP"],
+    "mentionedRoutes": {
+      "words": ["route", "rt"],
+      "labels": {
+        "99X": ["9434", "9436", "9437", "9438"]
+      },
+      "roadNumbers": ["5", "35", "99E", "170", "205", "211", "213", "214"]
+    },
     "routeLineMap": {
       "9434": "99X",
       "9436": "99X",
