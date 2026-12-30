@@ -1133,6 +1133,30 @@
         ]
       }
     },
+    "cecil-transit": {
+      "sourceHash": "feca3acd9adede09355fbd920d95502bff83014290300300a11b924a231b1eb3",
+      "serviceDates": {
+        "from": "20241201",
+        "to": "20271231"
+      },
+      "packs": [
+        {
+          "hash": "62da584286d7a70b1acce0db15d82afeea2dd52163d7f9a494d2564eb8806a7d",
+          "bytes": 29883
+        }
+      ],
+      "routes": {
+        "7731": [
+          0
+        ],
+        "7732": [
+          0
+        ],
+        "7733": [
+          0
+        ]
+      }
+    },
     "champaign-urbana-mtd": {
       "sourceHash": "058ab8b5ff2a133df65087c954dfc5dfe460b3349098cf6860b2fa0285c3f2ef",
       "serviceDates": {
@@ -12371,6 +12395,27 @@
           0
         ],
         "26A": [
+          0
+        ]
+      }
+    },
+    "spot-bus": {
+      "sourceHash": "c9e558c44ff8c1179f73ee907b7b4e5bd94305c648f950500ac9c62f8ab9fb0c",
+      "serviceDates": {
+        "from": "20241101",
+        "to": "20280930"
+      },
+      "packs": [
+        {
+          "hash": "f560dc973c8e1bb18677f868cfc3123696fc8b5e9b896b210444aba298732c37",
+          "bytes": 2632
+        }
+      ],
+      "routes": {
+        "7402": [
+          0
+        ],
+        "7403": [
           0
         ]
       }
