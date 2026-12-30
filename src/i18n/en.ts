@@ -600,6 +600,8 @@ export const en = {
   " ({{note}})": " ({{note}})",
   "Some stops here couldn't be read, so departures may be missing.":
     "Some stops here couldn't be read, so departures may be missing.",
+  "Later departures may be missing. Check the operator's timetable.":
+    "Later departures may be missing. Check the operator's timetable.",
   "Only tracked departures appear. Check the operator's timetable for scheduled service.":
     "Only tracked departures appear. Check the operator's timetable for scheduled service.",
   "Past its time, still at the dock": "Past its time, still at the dock",
