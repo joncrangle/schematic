@@ -124,6 +124,8 @@
     "feeds": [
       {
         "kind": "trip_updates",
+        "untrackedTrips": "timetable",
+        "untrackedTripRouteIds": ["L1", "B1", "B2", "B3"],
         "url": "https://www3.septa.org/gtfsrt/septa-pa-us/Trip/rtTripUpdates.pb",
         "format": "protobuf",
         "pollIntervalSeconds": 30

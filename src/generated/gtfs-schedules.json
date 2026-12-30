@@ -1732,6 +1732,75 @@
         ]
       }
     },
+    "duluth-transit": {
+      "sourceHash": "02fb1177c35f398d16c9fa3fae0fb4e16f00e0de3a8900b32a94ad6469534ef1",
+      "serviceDates": {
+        "from": "20261206",
+        "to": "20270327"
+      },
+      "packs": [
+        {
+          "hash": "8fa7c9573fad204c3da3e192056abf63a889cf99f33be7431748f73a1e0002ec",
+          "bytes": 109912
+        }
+      ],
+      "routes": {
+        "1": [
+          0
+        ],
+        "101": [
+          0
+        ],
+        "102": [
+          0
+        ],
+        "103": [
+          0
+        ],
+        "104": [
+          0
+        ],
+        "105": [
+          0
+        ],
+        "106": [
+          0
+        ],
+        "107": [
+          0
+        ],
+        "108": [
+          0
+        ],
+        "109": [
+          0
+        ],
+        "110": [
+          0
+        ],
+        "111": [
+          0
+        ],
+        "112": [
+          0
+        ],
+        "113": [
+          0
+        ],
+        "114": [
+          0
+        ],
+        "210": [
+          0
+        ],
+        "211": [
+          0
+        ],
+        "404": [
+          0
+        ]
+      }
+    },
     "dutchess-county-transit": {
       "sourceHash": "bd97a338b7721c39b1afc2984c88ae0f2bdb18ad430e6507fd0f0402736cb97c",
       "serviceDates": {
@@ -3879,6 +3948,24 @@
         ]
       }
     },
+    "kenosha-area-transit": {
+      "sourceHash": "e9678e5b39c969fa27173d25778775d91ea5bf5e105109aee1ea450d0436b9e6",
+      "serviceDates": {
+        "from": "20261222",
+        "to": "20991231"
+      },
+      "packs": [
+        {
+          "hash": "9b75cc5fcb1ab33527b5169db216151cbebc29aa77cb796c92ab4783820b0380",
+          "bytes": 2166
+        }
+      ],
+      "routes": {
+        "6075": [
+          0
+        ]
+      }
+    },
     "kings-area-rural-transit": {
       "sourceHash": "1153f102a72645da79a290bba827e244ca9f8cbb51c52664f40e2a05fd81e0fd",
       "serviceDates": {
@@ -5607,6 +5694,41 @@
         ],
         "SG": [
           0
+        ]
+      }
+    },
+    "oc-transpo": {
+      "sourceHash": "1c3a36b0ff98b63bdc71b508e0d6bfc931939fc4ef59aa8bf694927713984c14",
+      "serviceDates": {
+        "from": "20261224",
+        "to": "20270124"
+      },
+      "packs": [
+        {
+          "hash": "84b697680e78309200f8bfb3547983f63e1a9dacf9446049b0ceea7632e7edd8",
+          "bytes": 73253
+        }
+      ],
+      "routes": {
+        "1-373": [
+          0
+        ],
+        "2-354": [
+          0
+        ],
+        "4-354": [
+          0
+        ]
+      },
+      "routeAliases": {
+        "1": [
+          "1-373"
+        ],
+        "2": [
+          "2-354"
+        ],
+        "4": [
+          "4-354"
         ]
       }
     },
@@ -10287,6 +10409,33 @@
           0
         ],
         "8746": [
+          0
+        ]
+      }
+    },
+    "septa": {
+      "sourceHash": "31ee6ad8d79bc7df480328481b2903e6830314ad8523e1a7eb862d4ea2baa6b9",
+      "serviceDates": {
+        "from": "20261220",
+        "to": "20270220"
+      },
+      "packs": [
+        {
+          "hash": "e5705a7ec0f4c0ecacabd0ee9132648258921096a68a63c50b71aec96501dc16",
+          "bytes": 59850
+        }
+      ],
+      "routes": {
+        "B1": [
+          0
+        ],
+        "B2": [
+          0
+        ],
+        "B3": [
+          0
+        ],
+        "L1": [
           0
         ]
       }
