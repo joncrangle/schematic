@@ -1,0 +1,131 @@
+{
+  "id": "gtrans",
+  "name": "GTrans",
+  "shortName": "GTrans",
+  "serviceArea": "Gardena, California",
+  "brandColor": "#00843D",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 33.875,
+      "maxLat": 33.91,
+      "minLon": -118.33,
+      "maxLon": -118.28
+    },
+    {
+      "minLat": 33.86,
+      "maxLat": 33.875,
+      "minLon": -118.31,
+      "maxLon": -118.28
+    }
+  ],
+  "focus": {
+    "lat": 33.89,
+    "lon": -118.3
+  },
+  "cityPresets": [
+    {
+      "name": "Harbor Gateway Transit Center",
+      "lat": 33.87,
+      "lon": -118.287
+    },
+    {
+      "name": "Vermont & Gardena",
+      "lat": 33.882,
+      "lon": -118.291
+    },
+    {
+      "name": "Redondo Beach & Western",
+      "lat": 33.889,
+      "lon": -118.309
+    }
+  ],
+  "popularSurfaceRoutes": ["2", "3", "5", "1X", "4"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "GTrans, City of Gardena",
+    "url": "https://gtrans.gardenaca.gov/about-us/developer-resources/",
+    "license": "No explicit data licence was found. The city publishes its timetable for developers. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "GTrans GTFS",
+        "url": "https://gtrans.gardenaca.gov/gtfs.zip",
+        "cacheFileName": "gtrans-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#00843D",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://mygtbus.ridegtrans.com/gtfsrt/vehicles",
+        "format": "protobuf"
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://mygtbus.ridegtrans.com/gtfsrt/trips",
+        "format": "protobuf"
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://mygtbus.ridegtrans.com/gtfsrt/alerts",
+      "format": "protobuf",
+      "coverage": "partial",
+      "language": "en"
+    },
+    {
+      "type": "rss",
+      "url": "https://gtrans.gardenaca.gov/feed/",
+      "maxAgeMinutes": 64800,
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "language": "en",
+      "pollIntervalSeconds": 900
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["1X", "2", "2SCH", "3", "3SCH", "4", "5"],
+    "rules": [
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": ["\\bno (?:bus )?service\\b"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 520,
+        "match": {
+          "textPatterns": ["\\b(?:closure|detour)\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}

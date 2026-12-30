@@ -1,0 +1,636 @@
+{
+  "viewBoxWidth": 1900,
+  "viewBoxHeight": 1400,
+  "lines": [
+    {
+      "id": "1X",
+      "name": "Line 1X",
+      "color": "#EF4137",
+      "points": [
+        {
+          "x": 1150,
+          "y": 300
+        },
+        {
+          "x": 1150,
+          "y": 500
+        },
+        {
+          "x": 1100,
+          "y": 550
+        },
+        {
+          "x": 1000,
+          "y": 550
+        },
+        {
+          "x": 900,
+          "y": 650
+        },
+        {
+          "x": 200,
+          "y": 650
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Line 2",
+      "color": "#800080",
+      "points": [
+        {
+          "x": 850,
+          "y": 1250
+        },
+        {
+          "x": 850,
+          "y": 1100
+        },
+        {
+          "x": 1000,
+          "y": 950
+        },
+        {
+          "x": 1000,
+          "y": 300
+        },
+        {
+          "x": 950,
+          "y": 250
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Line 3",
+      "color": "#F8941E",
+      "points": [
+        {
+          "x": 1550,
+          "y": 800
+        },
+        {
+          "x": 750,
+          "y": 800
+        },
+        {
+          "x": 650,
+          "y": 900
+        },
+        {
+          "x": 350,
+          "y": 900
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Line 4",
+      "color": "#8A5D3B",
+      "points": [
+        {
+          "x": 1000,
+          "y": 950
+        },
+        {
+          "x": 700,
+          "y": 950
+        },
+        {
+          "x": 500,
+          "y": 750
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "Line 5",
+      "color": "#1B75BB",
+      "points": [
+        {
+          "x": 1550,
+          "y": 300
+        },
+        {
+          "x": 1450,
+          "y": 400
+        },
+        {
+          "x": 400,
+          "y": 400
+        },
+        {
+          "x": 200,
+          "y": 200
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "lax",
+      "name": "LAX Transit Center",
+      "x": 200,
+      "y": 200,
+      "lines": ["5"],
+      "label": {
+        "x": 200,
+        "y": 238,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "hawthorne-el-segundo",
+      "name": "El Segundo & Hawthorne",
+      "x": 400,
+      "y": 400,
+      "lines": ["5"],
+      "label": {
+        "x": 374,
+        "y": 406,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "western-el-segundo",
+      "name": "El Segundo & Western",
+      "x": 750,
+      "y": 400,
+      "lines": ["5"],
+      "label": {
+        "x": 750,
+        "y": 372,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "vermont-el-segundo",
+      "name": "El Segundo & Vermont",
+      "x": 1000,
+      "y": 400,
+      "lines": ["5"],
+      "label": {
+        "x": 1000,
+        "y": 372,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "willowbrook",
+      "name": "Willowbrook / Rosa Parks",
+      "x": 1550,
+      "y": 300,
+      "lines": ["5"],
+      "label": {
+        "x": 1550,
+        "y": 272,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "harbor-fwy",
+      "name": "Harbor Freeway Station",
+      "x": 1150,
+      "y": 300,
+      "lines": ["1X"],
+      "label": {
+        "x": 1150,
+        "y": 272,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "vermont-green-line",
+      "name": "Vermont / C Line",
+      "x": 950,
+      "y": 250,
+      "lines": ["2"],
+      "label": {
+        "x": 950,
+        "y": 222,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "vermont-rosecrans",
+      "name": "Vermont & Rosecrans",
+      "x": 1000,
+      "y": 550,
+      "lines": ["1X", "2"],
+      "label": {
+        "x": 1026,
+        "y": 528,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "redondo-k-line",
+      "name": "Redondo Beach K Line",
+      "x": 200,
+      "y": 650,
+      "lines": ["1X"],
+      "label": {
+        "x": 200,
+        "y": 688,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "marine-western",
+      "name": "Marine & Western",
+      "x": 750,
+      "y": 650,
+      "lines": ["1X"],
+      "label": {
+        "x": 750,
+        "y": 622,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "vermont-gardena",
+      "name": "Vermont & Gardena",
+      "x": 1000,
+      "y": 800,
+      "lines": ["2", "3"],
+      "label": {
+        "x": 1026,
+        "y": 778,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "redondo-western",
+      "name": "Redondo Beach & Western",
+      "x": 750,
+      "y": 800,
+      "lines": ["3"],
+      "label": {
+        "x": 750,
+        "y": 772,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mlk",
+      "name": "MLK Transit Center",
+      "x": 1550,
+      "y": 800,
+      "lines": ["3"],
+      "label": {
+        "x": 1550,
+        "y": 772,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "redondo-tc",
+      "name": "Redondo Beach Transit Center",
+      "x": 350,
+      "y": 900,
+      "lines": ["3"],
+      "label": {
+        "x": 350,
+        "y": 938,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "manhattan-crenshaw",
+      "name": "Manhattan Beach & Crenshaw",
+      "x": 500,
+      "y": 750,
+      "lines": ["4"],
+      "label": {
+        "x": 474,
+        "y": 756,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "harbor-gateway",
+      "name": "Harbor Gateway Transit Center",
+      "x": 1000,
+      "y": 950,
+      "lines": ["2", "4"],
+      "label": {
+        "x": 1026,
+        "y": 956,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "normandie-carson",
+      "name": "Normandie & Carson",
+      "x": 850,
+      "y": 1100,
+      "lines": ["2"],
+      "label": {
+        "x": 824,
+        "y": 1106,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "kaiser",
+      "name": "Kaiser Hospital",
+      "x": 850,
+      "y": 1250,
+      "lines": ["2"],
+      "label": {
+        "x": 850,
+        "y": 1288,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1X": ["harbor-fwy", "vermont-rosecrans", "marine-western", "redondo-k-line"],
+    "2": [
+      "kaiser",
+      "normandie-carson",
+      "harbor-gateway",
+      "vermont-gardena",
+      "vermont-rosecrans",
+      "vermont-green-line"
+    ],
+    "3": ["mlk", "vermont-gardena", "redondo-western", "redondo-tc"],
+    "4": ["harbor-gateway", "manhattan-crenshaw"],
+    "5": ["willowbrook", "vermont-el-segundo", "western-el-segundo", "hawthorne-el-segundo", "lax"]
+  },
+  "stationAliases": {
+    "id:548": "lax",
+    "id:232": "hawthorne-el-segundo",
+    "id:245": "western-el-segundo",
+    "id:390": "vermont-el-segundo",
+    "id:392": "willowbrook",
+    "id:557": "harbor-fwy",
+    "id:160": "vermont-green-line",
+    "id:357": "vermont-rosecrans",
+    "id:418": "vermont-rosecrans",
+    "id:556": "redondo-k-line",
+    "id:183": "marine-western",
+    "id:530": "vermont-gardena",
+    "id:534": "redondo-western",
+    "id:381": "mlk",
+    "id:376": "redondo-tc",
+    "id:382": "manhattan-crenshaw",
+    "id:369": "harbor-gateway",
+    "id:368": "normandie-carson",
+    "id:402": "kaiser"
+  },
+  "badges": [
+    {
+      "line": "1X",
+      "num": "1X",
+      "x": 350,
+      "y": 650,
+      "color": "#EF4137",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 850,
+      "y": 1180,
+      "color": "#800080",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 1350,
+      "y": 800,
+      "color": "#F8941E",
+      "textColor": "#000000"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 700,
+      "y": 950,
+      "color": "#8A5D3B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "5",
+      "num": "5",
+      "x": 1300,
+      "y": 400,
+      "color": "#1B75BB",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1850,
+      "minY": 100,
+      "maxY": 1350
+    },
+    "minZoom": 0.6,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -118.37814,
+    "refLonEast": -118.223258,
+    "refXWest": 200,
+    "refXEast": 1550,
+    "refLatNorth": 33.951202,
+    "refLatSouth": 33.788719,
+    "refYNorth": 200,
+    "refYSouth": 1250
+  },
+  "stationIndex": [
+    {
+      "id": "232",
+      "schematicId": "hawthorne-el-segundo",
+      "name": "El Segundo & Hawthorne",
+      "lat": 33.916552,
+      "lon": -118.352237,
+      "lines": ["5"],
+      "platformIds": ["232"],
+      "departureRouteIds": ["5"]
+    },
+    {
+      "id": "390",
+      "schematicId": "vermont-el-segundo",
+      "name": "El Segundo & Vermont",
+      "lat": 33.916543,
+      "lon": -118.291339,
+      "lines": ["5"],
+      "platformIds": ["390"],
+      "departureRouteIds": ["5"]
+    },
+    {
+      "id": "245",
+      "schematicId": "western-el-segundo",
+      "name": "El Segundo & Western",
+      "lat": 33.916572,
+      "lon": -118.308729,
+      "lines": ["5"],
+      "platformIds": ["245"],
+      "departureRouteIds": ["5"]
+    },
+    {
+      "id": "557",
+      "schematicId": "harbor-fwy",
+      "name": "Harbor Freeway Station",
+      "lat": 33.928693,
+      "lon": -118.281866,
+      "lines": ["1X"],
+      "platformIds": ["557"],
+      "departureRouteIds": ["1X"]
+    },
+    {
+      "id": "369",
+      "schematicId": "harbor-gateway",
+      "name": "Harbor Gateway Transit Center",
+      "lat": 33.869574,
+      "lon": -118.287197,
+      "lines": ["2", "4"],
+      "platformIds": ["369"],
+      "departureRouteIds": ["2", "2SCH", "4"]
+    },
+    {
+      "id": "402",
+      "schematicId": "kaiser",
+      "name": "Kaiser Hospital",
+      "lat": 33.788719,
+      "lon": -118.297449,
+      "lines": ["2"],
+      "platformIds": ["402"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "548",
+      "schematicId": "lax",
+      "name": "LAX Transit Center",
+      "lat": 33.951202,
+      "lon": -118.37814,
+      "lines": ["5"],
+      "platformIds": ["548"],
+      "departureRouteIds": ["5"]
+    },
+    {
+      "id": "382",
+      "schematicId": "manhattan-crenshaw",
+      "name": "Manhattan Beach & Crenshaw",
+      "lat": 33.887311,
+      "lon": -118.326071,
+      "lines": ["4"],
+      "platformIds": ["382"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "183",
+      "schematicId": "marine-western",
+      "name": "Marine & Western",
+      "lat": 33.89476,
+      "lon": -118.309823,
+      "lines": ["1X"],
+      "platformIds": ["183"],
+      "departureRouteIds": ["1X"]
+    },
+    {
+      "id": "381",
+      "schematicId": "mlk",
+      "name": "MLK Transit Center",
+      "lat": 33.898112,
+      "lon": -118.223258,
+      "lines": ["3"],
+      "platformIds": ["381"],
+      "departureRouteIds": ["3", "3SCH"]
+    },
+    {
+      "id": "368",
+      "schematicId": "normandie-carson",
+      "name": "Normandie & Carson",
+      "lat": 33.831282,
+      "lon": -118.299114,
+      "lines": ["2"],
+      "platformIds": ["368"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "534",
+      "schematicId": "redondo-western",
+      "name": "Redondo Beach & Western",
+      "lat": 33.888761,
+      "lon": -118.308782,
+      "lines": ["3"],
+      "platformIds": ["534"],
+      "departureRouteIds": ["3", "3SCH"]
+    },
+    {
+      "id": "556",
+      "schematicId": "redondo-k-line",
+      "name": "Redondo Beach K Line",
+      "lat": 33.894518,
+      "lon": -118.369928,
+      "lines": ["1X"],
+      "platformIds": ["556"],
+      "departureRouteIds": ["1X"]
+    },
+    {
+      "id": "376",
+      "schematicId": "redondo-tc",
+      "name": "Redondo Beach Transit Center",
+      "lat": 33.86808,
+      "lon": -118.357314,
+      "lines": ["3"],
+      "platformIds": ["376"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "vermont-green-line",
+      "schematicId": "vermont-green-line",
+      "name": "Vermont / C Line",
+      "lat": 33.928865,
+      "lon": -118.29149,
+      "lines": ["2"],
+      "platformIds": ["160", "558"],
+      "departureRouteIds": ["2", "2SCH"]
+    },
+    {
+      "id": "530",
+      "schematicId": "vermont-gardena",
+      "name": "Vermont & Gardena",
+      "lat": 33.881851,
+      "lon": -118.29122,
+      "lines": ["2", "3"],
+      "platformIds": ["530"],
+      "departureRouteIds": ["1X", "2", "2SCH", "3", "3SCH"]
+    },
+    {
+      "id": "vermont-rosecrans",
+      "schematicId": "vermont-rosecrans",
+      "name": "Vermont & Rosecrans",
+      "lat": 33.901505,
+      "lon": -118.292068,
+      "lines": ["1X", "2"],
+      "platformIds": ["357", "418"],
+      "departureRouteIds": ["1X", "2", "2SCH"]
+    },
+    {
+      "id": "392",
+      "schematicId": "willowbrook",
+      "name": "Willowbrook / Rosa Parks",
+      "lat": 33.928608,
+      "lon": -118.238286,
+      "lines": ["5"],
+      "platformIds": ["392"],
+      "departureRouteIds": ["5"]
+    }
+  ]
+}
