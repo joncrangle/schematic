@@ -151,7 +151,7 @@
           "y": 320
         },
         {
-          "x": 270,
+          "x": 150,
           "y": 200
         }
       ]
@@ -292,7 +292,7 @@
       "name": "Huntington Mall",
       "x": 270,
       "y": 200,
-      "lines": ["8947", "8943"],
+      "lines": ["8947"],
       "label": {
         "x": 270,
         "y": 172,
@@ -411,6 +411,19 @@
       }
     },
     {
+      "id": "himg",
+      "name": "HIMG",
+      "x": 150,
+      "y": 200,
+      "lines": ["8943"],
+      "label": {
+        "x": 150,
+        "y": 170,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
       "id": "lesage",
       "name": "Lesage",
       "x": 420,
@@ -464,7 +477,7 @@
     "8948": ["hurricane-walmart", "hamlin", "alum-creek", "southridge"],
     "8942": ["wharton", "boone-courthouse", "alum-creek", "southridge", "trace-fork"],
     "8945": ["man", "logan-courthouse", "logan-walmart"],
-    "8943": ["wayne-courthouse", "wayne-walmart", "huntington-mall"],
+    "8943": ["wayne-courthouse", "wayne-walmart", "himg"],
     "8944": ["lesage", "point-pleasant", "new-haven"]
   },
   "badges": [
@@ -592,7 +605,7 @@
       "name": "Huntington Mall",
       "lat": 38.42133,
       "lon": -82.26502,
-      "lines": ["8943", "8947"],
+      "lines": ["8947"],
       "platformIds": ["217169"],
       "departureRouteIds": ["8947", "9053"]
     },
@@ -765,6 +778,16 @@
       "lines": ["8946", "8948"],
       "platformIds": ["217217"],
       "departureRouteIds": ["8946", "8948"]
+    },
+    {
+      "id": "217167",
+      "schematicId": "himg",
+      "name": "HIMG",
+      "lat": 38.414542,
+      "lon": -82.345598,
+      "lines": ["8943"],
+      "platformIds": ["217167"],
+      "departureRouteIds": ["8943"]
     }
   ],
   "stationAliases": {
@@ -790,6 +813,7 @@
     "id:217156": "wayne-courthouse",
     "id:217158": "wayne-walmart",
     "id:217136": "wharton",
-    "id:217217": "hamlin"
+    "id:217217": "hamlin",
+    "id:217167": "himg"
   }
 }
