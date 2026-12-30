@@ -543,6 +543,7 @@
     "id:177443": "somerville-circle",
     "id:177435": "north-plainfield",
     "id:177395": "bound-brook",
+    "id:177386": "bound-brook",
     "id:177398": "davidson",
     "id:177402": "easton-north",
     "id:177431": "george-st",
@@ -563,11 +564,11 @@
       "id": "177395",
       "schematicId": "bound-brook",
       "name": "Bound Brook Train Station",
-      "lat": 40.561451,
-      "lon": -74.530257,
+      "lat": 40.561634,
+      "lon": -74.530123,
       "lines": ["851", "852", "CAT1R", "SR1", "SR2"],
-      "platformIds": ["177395"],
-      "departureRouteIds": ["6659", "6661", "6662", "6664"]
+      "platformIds": ["177386", "177395"],
+      "departureRouteIds": ["6659", "6661", "6662", "6664", "6665"]
     },
     {
       "id": "177374",

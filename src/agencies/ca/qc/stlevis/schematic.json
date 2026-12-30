@@ -659,7 +659,8 @@
     "École Les Etchemins": "etchemins",
     "Station J.-Demers": "j-demers",
     "J.-Demers / des Rivières": "j-demers",
-    "Lallemand / des Riveurs": "lallemand"
+    "Lallemand / des Riveurs": "lallemand",
+    "id:110284": "lallemand"
   },
   "viewport": {
     "bounds": {
@@ -980,8 +981,8 @@
       "lat": 46.815252,
       "lon": -71.104385,
       "lines": ["L4"],
-      "platformIds": ["110245"],
-      "departureRouteIds": ["11", "111", "119", "L4"]
+      "platformIds": ["110245", "110284"],
+      "departureRouteIds": ["11", "111", "119", "11A", "L4"]
     },
     {
       "id": "j-demers",

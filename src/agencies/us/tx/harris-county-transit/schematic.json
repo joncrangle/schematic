@@ -419,6 +419,7 @@
     "id:140370": "garth-park",
     "id:140304": "baker-village",
     "id:140493": "garth-independence",
+    "id:148151": "garth-independence",
     "id:140507": "thompson-i10",
     "id:140496": "thompson-i10",
     "id:140383": "freeport-walmart",
@@ -560,8 +561,8 @@
       "lat": 29.797930907,
       "lon": -94.979647424,
       "lines": ["01", "13"],
-      "platformIds": ["140493"],
-      "departureRouteIds": ["5461", "5795"]
+      "platformIds": ["140493", "148151"],
+      "departureRouteIds": ["5461", "5479", "5795"]
     },
     {
       "id": "garth-park",

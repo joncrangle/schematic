@@ -1044,6 +1044,7 @@
     "id:51020": "bruns",
     "id:51018": "jcsu",
     "id:51016": "french",
+    "id:02420": "french",
     "id:38620": "eastway",
     "id:45103": "eastland",
     "id:45106": "eastland",
@@ -1346,11 +1347,11 @@
       "id": "51016",
       "schematicId": "french",
       "name": "French St",
-      "lat": 35.246023,
-      "lon": -80.856886,
+      "lat": 35.247159,
+      "lon": -80.856841,
       "lines": ["510", "7"],
-      "platformIds": ["51016"],
-      "departureRouteIds": ["510"]
+      "platformIds": ["02420", "51016"],
+      "departureRouteIds": ["510", "7"]
     },
     {
       "id": "51028",
