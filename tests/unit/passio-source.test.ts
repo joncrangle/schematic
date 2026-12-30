@@ -262,6 +262,7 @@ describe("Passio stop boards beside GTFS-RT vehicles", () => {
       collapseStackedCalls?: boolean;
       stopsPerRequest?: number;
       readPatternBoards?: boolean;
+      maxEarlyMinutes?: number;
     } = {},
     drawing: Parameters<typeof makeTestProvider>[1] = schematic,
   ) {
@@ -364,6 +365,68 @@ describe("Passio stop boards beside GTFS-RT vehicles", () => {
     } finally {
       vi.useRealTimers();
     }
+  });
+
+  it("lists a time its own countdown contradicts as scheduled, on both readers", async () => {
+    // The bus counts down to now, while its time is the timetable's for a later trip.
+    const later = { eta: "arriving", etaR: "0" };
+    const board = {
+      ETAs: {
+        [market]: [
+          boardRow("later", market, 90, later),
+          boardRow("tracked", market, 71, { busId: 9, eta: "1h 11min ", etaR: "1h:11m" }),
+        ],
+      },
+    };
+    const { provider, fetch } = setup(board);
+    const cards = await stationCards(provider, { fetch, now: () => now });
+    expect(cards[1]!.arrivals[0]).toMatchObject({
+      times: [now + 71 * 60_000, now + 90 * 60_000],
+      timetabledTimes: [now + 90 * 60_000],
+    });
+    expect(decodePassioEtas(board, { pattern: "10" }, "America/Toronto", now)).toMatchObject([
+      { tripId: "later", isRealtime: false, isTimetabled: true },
+      { tripId: "tracked", isRealtime: true },
+    ]);
+  });
+
+  it("lists a bus well ahead of the trip it names at that trip's timetable time", async () => {
+    const minute = 60_000;
+    const { provider, fetch } = setup(
+      {
+        ETAs: {
+          [market]: [
+            boardRow("early", market, 6, { busId: 1 }),
+            boardRow("late", market, 7, { busId: 2 }),
+            boardRow("unlisted", market, 8, { busId: 3 }),
+          ],
+          [depot]: [boardRow("early", depot, 1, { busId: 1 })],
+        },
+      },
+      { maxEarlyMinutes: 10 },
+    );
+    const call = (tripId: string, stopId: string, minutes: number) => ({
+      ...{ tripId, stopId, routeId: "10", stopSequence: 2, first: false, boardable: true },
+      time: now + minutes * minute,
+    });
+    const [atDepot, atMarket] = await stationCards(provider, {
+      fetch,
+      now: () => now,
+      getScheduledStopTimes: Object.assign(() => Effect.succeed(new Map()), {
+        callsAt: () =>
+          Effect.succeed([
+            call("early", market, 30),
+            call("late", market, -40),
+            call("early", depot, 25),
+          ]),
+      }),
+    });
+    expect(atMarket!.arrivals[0]).toMatchObject({
+      times: [now + 7 * minute, now + 8 * minute, now + 30 * minute],
+      timetabledTimes: [now + 30 * minute],
+    });
+    // A bus about to arrive is listed as it is.
+    expect(times(atDepot!)).toEqual([now + minute]);
   });
 
   it("marks a board incomplete when its only buses have no time", async () => {
