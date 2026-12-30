@@ -114,16 +114,12 @@
           "y": 440
         },
         {
-          "x": 900,
+          "x": 1080,
           "y": 440
         },
         {
-          "x": 1000,
-          "y": 540
-        },
-        {
           "x": 1160,
-          "y": 380
+          "y": 360
         },
         {
           "x": 1160,
@@ -134,12 +130,20 @@
           "y": 300
         },
         {
-          "x": 920,
+          "x": 900,
           "y": 300
         },
         {
-          "x": 740,
-          "y": 120
+          "x": 880,
+          "y": 320
+        },
+        {
+          "x": 760,
+          "y": 320
+        },
+        {
+          "x": 660,
+          "y": 220
         },
         {
           "x": 660,
@@ -147,15 +151,15 @@
         },
         {
           "x": 660,
-          "y": 260
+          "y": 220
         },
         {
-          "x": 720,
+          "x": 760,
           "y": 320
         },
         {
-          "x": 840,
-          "y": 320
+          "x": 760,
+          "y": 440
         }
       ]
     },
@@ -376,7 +380,7 @@
       "name": "Schwartz St & S Bell St",
       "x": 1000,
       "y": 540,
-      "lines": ["2", "3"],
+      "lines": ["2"],
       "label": {
         "x": 1028,
         "y": 550,
@@ -396,15 +400,28 @@
       }
     },
     {
-      "id": "lincoln-middle-school",
-      "name": "Lincoln Middle School",
-      "x": 700,
+      "id": "foster-coliseum",
+      "name": "Foster Coliseum",
+      "x": 660,
       "y": 120,
       "lines": ["3"],
       "label": {
-        "x": 700,
+        "x": 660,
         "y": 90,
         "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "library-north-branch",
+      "name": "Library North Branch",
+      "x": 660,
+      "y": 220,
+      "lines": ["3"],
+      "label": {
+        "x": 685,
+        "y": 215,
+        "anchor": "start"
       }
     },
     {
@@ -417,8 +434,7 @@
         "x": 840,
         "y": 355,
         "anchor": "middle"
-      },
-      "terminal": true
+      }
     },
     {
       "id": "walmart-north",
@@ -580,10 +596,10 @@
     "2": ["san-angelo-transit-center", "schwartz-bell", "nelson-paint-rock", "station-618", "mhmr"],
     "3": [
       "san-angelo-transit-center",
-      "schwartz-bell",
       "parole-office",
-      "lincoln-middle-school",
-      "baptist-memorials"
+      "baptist-memorials",
+      "foster-coliseum",
+      "library-north-branch"
     ],
     "4": [
       "san-angelo-transit-center",
@@ -604,7 +620,6 @@
     "id:133112": "nelson-paint-rock",
     "id:133108": "schwartz-bell",
     "id:133155": "parole-office",
-    "id:133166": "lincoln-middle-school",
     "id:133175": "baptist-memorials",
     "id:133208": "walmart-north",
     "id:133214": "austin-elementary",
@@ -619,7 +634,9 @@
     "id:133239": "asu",
     "id:197640": "asu",
     "id:133131": "plaza-verde",
-    "id:133144": "walmart-super-center"
+    "id:133144": "walmart-super-center",
+    "id:133167": "foster-coliseum",
+    "id:133170": "library-north-branch"
   },
   "badges": [
     {
@@ -751,16 +768,6 @@
       "departureRouteIds": ["4368", "4370"]
     },
     {
-      "id": "133166",
-      "schematicId": "lincoln-middle-school",
-      "name": "Lincoln Middle School",
-      "lat": 31.508585828,
-      "lon": -100.451576748,
-      "lines": ["3"],
-      "platformIds": ["133166"],
-      "departureRouteIds": []
-    },
-    {
       "id": "133125",
       "schematicId": "mhmr",
       "name": "MHMR",
@@ -816,7 +823,7 @@
       "name": "Schwartz St & S Bell St",
       "lat": 31.456745864,
       "lon": -100.413644314,
-      "lines": ["2", "3"],
+      "lines": ["2"],
       "platformIds": ["133108"],
       "departureRouteIds": ["4361"]
     },
@@ -899,6 +906,26 @@
       "lines": ["21"],
       "platformIds": ["133144"],
       "departureRouteIds": ["4363"]
+    },
+    {
+      "id": "133167",
+      "schematicId": "foster-coliseum",
+      "name": "Foster Coliseum",
+      "lat": 31.503815844,
+      "lon": -100.460846653,
+      "lines": ["3"],
+      "platformIds": ["133167"],
+      "departureRouteIds": ["4365"]
+    },
+    {
+      "id": "133170",
+      "schematicId": "library-north-branch",
+      "name": "Library North Branch",
+      "lat": 31.49063508,
+      "lon": -100.455171317,
+      "lines": ["3"],
+      "platformIds": ["133170"],
+      "departureRouteIds": ["4365"]
     }
   ]
 }
