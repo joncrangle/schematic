@@ -61,6 +61,7 @@
     "feeds": [
       {
         "kind": "cadavl_swiv",
+        "liveWithinMinutes": 90,
         "url": "https://swiv.citilink.cadavl.com/SWIV/CITILINK/proxy/restWS",
         "format": "json",
         "timeZone": "America/Indiana/Indianapolis",

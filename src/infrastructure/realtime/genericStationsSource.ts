@@ -2810,6 +2810,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
         readonly endsByTimetable?: true;
         /** Nothing says the trip ends here, so only another live row for the line outranks it. */
         readonly isAssumedArrival?: boolean;
+        readonly dashedPastLimit?: true;
       }[]
     >();
     // Metros and trams turn back within minutes; a commuter train or bus may go out of service.
@@ -2957,6 +2958,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
           isDelayed: prediction.isDelayed,
           routeNumber: routeNumber(prediction.routeId),
           isAssumedArrival: prediction.stopSequence === 0 && prediction.statedZeroSequence !== true,
+          dashedPastLimit: prediction.dashedPastLimit,
         });
         turnaroundArrivals.set(routeKey, times);
         continue;
@@ -3094,7 +3096,9 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
         for (const turnaround of times ?? []) {
           const { time, isTimetabled, routeNumber: number, endsByTimetable } = turnaround;
           if (endsByTimetable && listed.length > 0) continue;
-          if (departures.length > 0 && (isTimetabled || !turnaround.isAssumedArrival)) continue;
+          // A timetable arrival is no departure, unless it is a bus's estimate past the limit.
+          const isListedArrival = !isTimetabled || turnaround.dashedPastLimit;
+          if (departures.length > 0 && !(isListedArrival && turnaround.isAssumedArrival)) continue;
           const key = JSON.stringify([
             id,
             number,
