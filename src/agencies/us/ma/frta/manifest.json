@@ -85,6 +85,7 @@
       },
       {
         "kind": "passio_boards",
+        "untrackedTrips": "timetable",
         "maxEarlyMinutes": 10,
         "format": "json",
         "url": "https://www.passiogo.com/mapGetData.php",
