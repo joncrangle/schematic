@@ -89,6 +89,7 @@ import { createStationTimetablesStationsSource } from "./stationTimetables/stati
 import { createFerrySailingStationsSource } from "./ferrySailings/ferrySailingSource";
 import { createVesselSailingsStationsSource } from "./ferrySailings/vesselSailingsSource";
 import { decodeStationTripUpdates, readStationCallStatus } from "./stationTripDecoder";
+import { decodeGtfsRealtimeSync } from "./gtfsRealtimeDecoder";
 import {
   awaitsDeparture,
   departureGraceMs,
@@ -241,11 +242,13 @@ type StationArrivalsResult = {
   /** The only feeds a partial read lacks, so stations none of them covers stay current. */
   readonly unreadFeeds?: readonly StationTripFeed[];
   readonly namedTripIds?: KeptArrivals["namedTripIds"];
+  readonly listedThrough?: KeptArrivals["listedThrough"];
   readonly withdrawn?: KeptArrivals["withdrawn"];
 };
 type StationArrivalsState = {
   readonly byStop: StationArrivals;
   readonly namedTripIds?: KeptArrivals["namedTripIds"];
+  readonly listedThrough?: KeptArrivals["listedThrough"];
   readonly withdrawn?: KeptArrivals["withdrawn"];
   readonly unplacedStopIds?: ReadonlySet<string>;
   readonly generatedAt: number;
@@ -580,6 +583,8 @@ interface KeptArrivals {
   readonly byStop: StationArrivals;
   /** Every trip the feed names, cancelled ones included, where a board or the timetable adds to it. */
   readonly namedTripIds?: ReadonlySet<string>;
+  /** The last stop sequence listed for a trip, past which the timetable lists its calls. */
+  readonly listedThrough?: ReadonlyMap<string, number>;
   /**
    * The trips and calls the feed says will not run, as `decodeStationTripUpdates` keys them, and
    * the trains an alert's wording cancels, as `trainKey` does.
@@ -587,13 +592,26 @@ interface KeptArrivals {
   readonly withdrawn?: ReadonlySet<string>;
 }
 
+function lastListedSequences(bytes: Uint8Array): ReadonlyMap<string, number> {
+  const last = new Map<string, number>();
+  for (const { tripId, stopSequence } of decodeGtfsRealtimeSync(bytes).tripUpdates)
+    if (stopSequence > (last.get(tripId) ?? 0)) last.set(tripId, stopSequence);
+  return last;
+}
+
 type StationCalls = readonly (readonly [string, readonly ArrivalPrediction[]])[];
 
-function serializeStationArrivals({ byStop, namedTripIds, withdrawn }: KeptArrivals): string {
+function serializeStationArrivals(kept: KeptArrivals): string {
+  const { byStop, namedTripIds, listedThrough, withdrawn } = kept;
   const calls: StationCalls = [...byStop];
   return JSON.stringify(
     namedTripIds
-      ? { calls, namedTripIds: [...namedTripIds], withdrawn: [...(withdrawn ?? [])] }
+      ? {
+          calls,
+          namedTripIds: [...namedTripIds],
+          listedThrough: [...(listedThrough ?? [])],
+          withdrawn: [...(withdrawn ?? [])],
+        }
       : calls,
   );
 }
@@ -604,12 +622,14 @@ function parseStationArrivals(text: string): KeptArrivals | undefined {
     | {
         readonly calls: StationCalls;
         readonly namedTripIds: readonly string[];
+        readonly listedThrough?: readonly (readonly [string, number])[];
         readonly withdrawn?: readonly string[];
       };
   if ("calls" in read)
     return {
       byStop: new Map(read.calls),
       namedTripIds: new Set(read.namedTripIds),
+      listedThrough: new Map(read.listedThrough),
       withdrawn: new Set(read.withdrawn),
     };
   return Array.isArray(read) ? { byStop: new Map(read) } : undefined;
@@ -1213,6 +1233,11 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
                                         staticTripIds,
                                       )?.filter((id) => !unnamed.has(id))
                                     : undefined,
+                                  listedThrough:
+                                    tripFeed.kind === "trip_updates" &&
+                                    tripFeed.untrackedCallsAfterLast
+                                      ? lastListedSequences(bytes)
+                                      : undefined,
                                   withdrawn,
                                   arrivals: opts.restrictToSeededTrips
                                     ? selectSeededTrips(arrivals, tripRoutes, opts.routeIdClaims)
@@ -1398,6 +1423,9 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
     const namedTripIds = namesTrips
       ? new Set(usable.flatMap((read) => [...(read.namedTripIds ?? [])]))
       : undefined;
+    const listedThrough = namesTrips
+      ? new Map(usable.flatMap((read) => [...(read.listedThrough ?? [])]))
+      : undefined;
     const withdrawn = keepsTripNames
       ? new Set([
           ...cancelledTripIds,
@@ -1407,10 +1435,10 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
       : undefined;
     if (!partial) {
       const read = {
-        calls: serializeStationArrivals({ byStop, namedTripIds, withdrawn }),
+        calls: serializeStationArrivals({ byStop, namedTripIds, listedThrough, withdrawn }),
         readAt: Date.now(),
       };
-      lastComplete = { byStop, namedTripIds, withdrawn, readAt: read.readAt };
+      lastComplete = { byStop, namedTripIds, listedThrough, withdrawn, readAt: read.readAt };
       yield* Effect.promise(() =>
         Promise.all([
           writeEdgeCachedArrivals(opts.agencyId, tripFeeds, declaredPlatformIds, read).catch(
@@ -1431,6 +1459,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
       unplacedStopIds: new Set(usable.flatMap((feed) => [...(feed.unplacedStopIds ?? [])])),
       retains,
       namedTripIds,
+      listedThrough,
       withdrawn,
       unreadFeeds: vehiclesFailed || unrouted || noticesFailed ? undefined : unreadFeeds,
     } satisfies StationArrivalsResult;
@@ -1510,6 +1539,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
             : refreshed.byStop,
           unplacedStopIds: refreshed.unplacedStopIds,
           namedTripIds: refreshed.namedTripIds,
+          listedThrough: refreshed.listedThrough,
           withdrawn: refreshed.withdrawn,
           generatedAt: Date.now(),
           stale: refreshed.stale,
@@ -1530,11 +1560,13 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
         stale,
         unplacedStopIds,
         namedTripIds,
+        listedThrough,
         withdrawn,
         unreadFeeds,
       }): StationArrivalsResult => ({
         byStop,
         namedTripIds,
+        listedThrough,
         withdrawn,
         stale: stale === true,
         unplacedStopIds,
@@ -2458,6 +2490,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
       if ((timetableFeed || timetableRouteIds.size > 0) && callsAt && tripArrivals.namedTripIds) {
         const timetabled = yield* untrackedTripCalls({
           named: tripArrivals.namedTripIds,
+          listedThrough: tripArrivals.listedThrough,
           withdrawn: tripArrivals.withdrawn,
           tripNumberPattern: trainNotices?.tripNumberPattern,
           callsAt,
