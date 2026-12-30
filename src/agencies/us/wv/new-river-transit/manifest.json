@@ -111,6 +111,16 @@
   ],
   "alertInterpretation": {
     "lineIds": ["4685", "4618", "4683", "4684", "4682", "8029"],
+    "mentionedRoutes": {
+      "names": {
+        "blue route": "4682",
+        "gold route": "4684",
+        "green route": "4618",
+        "purple route": "4683",
+        "red route": "4685",
+        "white route": "8029"
+      }
+    },
     "closureNames": ["New River Transit"],
     "datedSentencesTimezone": "America/New_York",
     "rules": [

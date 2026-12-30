@@ -145,6 +145,17 @@
     ],
     "datedSentencesTimezone": "America/Los_Angeles",
     "lineIds": ["EXP", "CTC", "EVS", "VS", "SS", "MHX"],
+    "mentionedRoutes": {
+      "names": {
+        "mt hood express (mhx)": "3996",
+        "mt hood express": "3996",
+        "mt. hood express": "3996",
+        "mhx": "3996",
+        "estacada village shuttle": "8169",
+        "village shuttle": "9556",
+        "shopper shuttle": "5973"
+      }
+    },
     "routeLineMap": {
       "3994": "EXP",
       "8747": "CTC",

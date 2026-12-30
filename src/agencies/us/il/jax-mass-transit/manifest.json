@@ -94,6 +94,17 @@
   ],
   "alertInterpretation": {
     "lineIds": ["8178", "6808", "6805", "6807", "6806", "9399"],
+    "mentionedRoutes": {
+      "names": {
+        "big muddy route": "8178",
+        "nile route": "6808",
+        "pyramid route": "6805",
+        "sahara route": "6807",
+        "sahara": "6807",
+        "saluki route": "6806",
+        "saluki night life": "9399"
+      }
+    },
     "rules": [
       {
         "priority": 200,

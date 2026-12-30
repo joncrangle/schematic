@@ -169,6 +169,14 @@
   "alertInterpretation": {
     "datedSentencesTimezone": "America/Indiana/Indianapolis",
     "lineIds": ["B", "E", "F", "W"],
+    "mentionedRoutes": {
+      "names": {
+        "b route": "8",
+        "e route": ["10", "25"],
+        "f route": ["7", "34"],
+        "w route": ["2", "35_"]
+      }
+    },
     "routeLineMap": {
       "8": "B",
       "10": "E",

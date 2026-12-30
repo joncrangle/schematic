@@ -142,6 +142,23 @@
   "alertInterpretation": {
     "datedSentencesTimezone": "America/New_York",
     "lineIds": ["R1", "R2", "R3", "R5", "R7", "R8", "R9", "R16"],
+    "mentionedRoutes": {
+      "words": ["route", "rt"],
+      "labels": {
+        "1": "R1",
+        "2": "R2",
+        "3": "R3",
+        "5": "R5",
+        "7": "R7",
+        "8": "R8",
+        "9": "R9",
+        "15": "R15",
+        "16": "R16",
+        "17": "RT 17",
+        "18": "RT18"
+      },
+      "roadNumbers": ["13", "30", "39", "42", "71", "181", "309", "314", "430", "545"]
+    },
     "rules": [
       {
         "priority": 200,

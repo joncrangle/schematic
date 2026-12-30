@@ -130,6 +130,13 @@
   ],
   "alertInterpretation": {
     "lineIds": ["IH", "LKS"],
+    "mentionedRoutes": {
+      "names": {
+        "island hopper": "9636",
+        "lower keys shuttle": "5918",
+        "lks": "5918"
+      }
+    },
     "routeLineMap": {
       "9636": "IH",
       "5918": "LKS"
