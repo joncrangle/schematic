@@ -240,8 +240,10 @@
   "stationAliases": {
     "code:134021": "oyster-river",
     "code:112038": "erickson",
+    "id:110891": "erickson",
     "code:112000": "college",
     "code:112097": "campbellton",
+    "id:112075": "campbellton",
     "code:111001": "community",
     "code:111003": "community"
   },
@@ -270,10 +272,10 @@
       "id": "112097",
       "schematicId": "campbellton",
       "name": "16th & Willow",
-      "lat": 50.03076,
-      "lon": -125.27428,
+      "lat": 50.03091,
+      "lon": -125.2743,
       "lines": ["1-CAM", "2-CAM", "8-CAM"],
-      "platformIds": ["112097"],
+      "platformIds": ["112075", "112097"],
       "departureRouteIds": ["1-CAM", "2-CAM", "4-CAM", "7-CAM", "8-CAM"]
     },
     {
@@ -290,10 +292,10 @@
       "id": "112038",
       "schematicId": "erickson",
       "name": "Erickson Exchange",
-      "lat": 49.96647,
-      "lon": -125.20982,
+      "lat": 49.96686,
+      "lon": -125.20908,
       "lines": ["1-CAM", "2-CAM", "3-CAM", "6-CAM"],
-      "platformIds": ["112038"],
+      "platformIds": ["110891", "112038"],
       "departureRouteIds": ["1-CAM", "2-CAM", "3-CAM", "6-CAM"]
     },
     {
