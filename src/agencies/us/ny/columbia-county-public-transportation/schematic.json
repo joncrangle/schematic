@@ -343,7 +343,7 @@
     "id:r33w": "fairview-plaza",
     "id:CBM10": "walmart",
     "id:SS10": "hudson-high-school",
-    "id:CBT04": "germantown",
+    "id:CBT02": "germantown",
     "id:CBW03": "copake",
     "id:CBM01": "philmont",
     "id:okru": "chatham",
@@ -470,11 +470,11 @@
       "id": "CBT04",
       "schematicId": "germantown",
       "name": "Germantown",
-      "lat": 42.134445,
-      "lon": -73.891638,
+      "lat": 42.130683,
+      "lon": -73.878962,
       "lines": ["County"],
-      "platformIds": ["CBT04"],
-      "departureRouteIds": []
+      "platformIds": ["CBT02"],
+      "departureRouteIds": ["eznr"]
     },
     {
       "id": "SS04",
