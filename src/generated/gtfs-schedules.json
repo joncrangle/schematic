@@ -12521,6 +12521,45 @@
         ]
       }
     },
+    "translink": {
+      "sourceHash": "58cb33b20dce2ee18380b05e5ec9a5a3f4f182d313b4c067df70493bd1aeb9eb",
+      "serviceDates": {
+        "from": "20260907",
+        "to": "20270418"
+      },
+      "packs": [
+        {
+          "hash": "a595c62c6f27609ac8971e088e3e622ab921da3287456e5ab64e39cb58f6fd4f",
+          "bytes": 172102
+        },
+        {
+          "hash": "8ddce8e12b34aaa039df69e5273a69a99d49572c462b937e7f26fb356cbabb07",
+          "bytes": 189864
+        }
+      ],
+      "routes": {
+        "6770": [
+          1
+        ],
+        "6771": [
+          1
+        ],
+        "13686": [
+          0
+        ],
+        "30052": [
+          0
+        ],
+        "30053": [
+          1
+        ]
+      },
+      "routeAliases": {
+        "WCE": [
+          "6770"
+        ]
+      }
+    },
     "tri-rail": {
       "sourceHash": "bb4c84498eb8dd525982d0939939db39c5f21fbd373f7bb3ac48675e1b3e8559",
       "serviceDates": {
