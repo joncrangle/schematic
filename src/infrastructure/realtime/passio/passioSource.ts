@@ -256,7 +256,10 @@ function toArrival(
 }
 const distinctArrivals = (arrivals: readonly ArrivalPrediction[]) => [
   ...new Map(
-    arrivals.map((a) => [JSON.stringify([a.tripId, a.stopId, a.predictedTime]), a]),
+    arrivals.map((a) => [
+      JSON.stringify([a.tripId, a.stopId, a.predictedTime, a.isTerminalCall]),
+      a,
+    ]),
   ).values(),
 ];
 /** Reads each row alone. A board with rows and none that reads is no board. */
@@ -618,6 +621,8 @@ export async function fetchPassioBoardArrivals(
               : restatesTimetable(row, now)
                 ? SCHEDULED_ROW
                 : {}),
+            // A bus dwelling where a loop ends and starts is due at one time for both calls.
+            ...(position === 1 ? { isTerminalCall: false } : {}),
           };
           const bus = `${row.busId}|${routeId}`;
           calls.push({
