@@ -10650,6 +10650,23 @@
     ]
   },
   {
+    "id": "kings-area-rural-transit-tulare-county-transit-noblemooney",
+    "endpoints": [
+      {
+        "agencyId": "kings-area-rural-transit",
+        "stationName": "Noble & Mooney Blvd (COS)",
+        "feedStopIds": [
+          "656"
+        ]
+      },
+      {
+        "agencyId": "tulare-county-transit",
+        "stationName": "Noble & Mooney",
+        "stationId": "mooney"
+      }
+    ]
+  },
+  {
     "id": "la-metro-rail-ladot-103rdstreetwattstowers",
     "endpoints": [
       {
