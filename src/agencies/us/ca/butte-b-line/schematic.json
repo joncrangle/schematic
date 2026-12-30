@@ -473,6 +473,7 @@
     "id:296": "forest-transfer",
     "id:444": "paradise",
     "id:614": "lakeridge",
+    "id:618": "lakeridge",
     "id:39": "county-center",
     "id:52": "oroville",
     "id:66": "oroville-hospital",
@@ -686,7 +687,7 @@
       "lat": 39.8144836613228,
       "lon": -121.590960418639,
       "lines": ["41"],
-      "platformIds": ["614"],
+      "platformIds": ["614", "618"],
       "departureRouteIds": ["41"]
     },
     {

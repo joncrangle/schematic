@@ -353,9 +353,11 @@
     "Terminus Panama": "panama",
     "Kimber / Léonard": "kimber",
     "4055 pl. de Java": "java",
+    "id:5511": "java",
     "Terminus Brossard": "brossard",
     "Terminus Radisson": "radisson",
     "1011 St-Bruno": "saint-bruno",
+    "id:6155": "saint-bruno",
     "Terminus Georges-Gagné": "georges-gagne"
   },
   "viewport": {
@@ -555,7 +557,7 @@
       "lat": 45.4321647760582,
       "lon": -73.45748092465,
       "lines": ["21"],
-      "platformIds": ["5510"],
+      "platformIds": ["5510", "5511"],
       "departureRouteIds": ["21", "77"]
     },
     {
@@ -572,10 +574,10 @@
       "id": "6172",
       "schematicId": "saint-bruno",
       "name": "Saint-Bruno",
-      "lat": 45.5024434255416,
-      "lon": -73.3841730566917,
+      "lat": 45.5044635592566,
+      "lon": -73.3828623223106,
       "lines": ["8"],
-      "platformIds": ["6172"],
+      "platformIds": ["6155", "6172"],
       "departureRouteIds": ["60", "8"]
     }
   ]
