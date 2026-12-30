@@ -2311,6 +2311,11 @@ export const RealtimeFeedConfigSchema = Schema.Union([
     ...gtfsRtFeedFields,
     ...socketFeedField,
     kind: Schema.Literal("trip_updates"),
+    /**
+     * For a host that answers each feed once every few seconds, whoever asks: Worker instances share
+     * one copy of the document through D1 for `pollIntervalSeconds`. Opt-in.
+     */
+    sharedCopies: Schema.optional(Schema.Literal(true)),
     /** For a feed too large to arrive within the default 2 seconds. Riders wait this long. Opt-in. */
     ...requestTimeoutField,
     /**

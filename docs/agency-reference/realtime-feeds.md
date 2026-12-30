@@ -643,6 +643,13 @@ compare the last three letters of `cf-ray` on failed and good reads.
 stale mark to stations a failed feed covers. exo reads four sectors with one shared
 key, and a 429 on a bus sector says nothing of a station that has only trains.
 
+**`sharedCopies: true`** on a trip feed whose host answers each document once every few seconds,
+whoever asks. exo and RTL answer once in five seconds, so instances that read at the same moment
+refused each other. Each instance now looks in D1 for a copy younger than `pollIntervalSeconds`
+before it asks. One that is still refused with a short `Retry-After` looks for the other reader's
+copy for up to two seconds. A read costs one D1 query for all of an agency's feeds, and each new
+document one write, so declare it only for a host that refuses this way.
+
 ## Sources that don't answer
 
 A shared poll that times out after 7.5 seconds is remembered for 30 seconds in that

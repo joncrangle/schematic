@@ -1,4 +1,4 @@
-import { registerPolledResponse } from "./polledResponse";
+import { polledObservedAt, registerPolledResponse } from "./polledResponse";
 import {
   conditionalCacheKey,
   isRetryableFeedStatus,
@@ -250,7 +250,8 @@ export function createFeedPollingFetch(
           status: upstream.status,
           statusText: upstream.statusText,
           headers: [...upstream.headers],
-          observedAt: now(),
+          // Another instance's copy keeps the age it had.
+          observedAt: polledObservedAt(upstream) ?? now(),
         };
         return document;
       })();
