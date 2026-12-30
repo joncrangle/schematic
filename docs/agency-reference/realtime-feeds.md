@@ -939,6 +939,9 @@ static trip on the same route and stop position.
   time. It isn't called delayed, since a parked bus gets one too. A stop
   that lists only such rows marks its station board incomplete, unless the feed lists the timetable. Seneca Transit's own timetable stands in
   for it through `untrackedTrips`.
+- A row can count down to one time (`etaR`) and give another, more than five minutes later, as `etaUtc`.
+  That later time is nearly always the timetable's for the row's own trip, and the bus seldom comes when
+  the countdown says. The row is listed at `etaUtc`, dashed, never as live.
 - A bus still listed with a time under one poll interval away, or just past, is
   shown as due in one interval, so a dwelling bus doesn't drop off the card.
 - A row more than three minutes old is from a bus gone quiet. It is listed as

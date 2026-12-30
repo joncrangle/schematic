@@ -55,6 +55,8 @@ const CURRENT_ROW_MS = 3 * 60_000;
  * time, and no board was seen keeping a row much longer than this.
  */
 const SILENT_BUS_LIMIT_MS = 15 * 60_000;
+/** A row's two times differ by less than this through rounding, ranges and a cached read. */
+const COUNTDOWN_GAP_MS = 5 * 60_000;
 const identity = Schema.Union([Schema.String, Schema.Number]);
 /** A field some rows don't need arrives as null on some tenants. */
 const optionalIdentity = Schema.optional(Schema.NullOr(identity));
@@ -86,6 +88,21 @@ type EtaRow = typeof etaRowSchema.Type;
  * when it was read, and its `etaR` can still say a minute.
  */
 const printsNoTime = ({ eta, etaR }: EtaRow) => eta === "--" || etaR === "";
+/** The minutes a row counts down, printed as `7`, `1h` or `1h:11m`. */
+function countdownMinutes(etaR: EtaRow["etaR"]): number | undefined {
+  const parts = /^(?=\d)(?:(\d+)h)?:?(?:(\d+)m?)?$/.exec(String(etaR ?? ""));
+  return parts ? Number(parts[1] ?? 0) * 60 + Number(parts[2] ?? 0) : undefined;
+}
+/**
+ * Whether a row counts down to one time and gives a later one as `etaUtc`. The later one is then
+ * the timetable's for that trip, and buses seldom came when the countdown said.
+ */
+function restatesTimetable({ etaR, etaUtc }: EtaRow, now: number): boolean {
+  const minutes = countdownMinutes(etaR);
+  return minutes !== undefined && etaUtc * 1000 - now > minutes * 60_000 + COUNTDOWN_GAP_MS;
+}
+/** A time from the timetable, still a bus to list. */
+const SCHEDULED_ROW = { isRealtime: false, isTimetabled: true, listedDeparture: true } as const;
 /** A refused or unreadable board is left alone for one poll, so callers don't retry into a throttle. */
 const refusedBoards = new WeakMap<BoardFeed, number>();
 /**
@@ -232,7 +249,11 @@ function readEtas(
           arrivals.push({
             // A bus still listed as arriving stays due, or a dwelling bus would vanish.
             ...toArrival(row, routeId, stopId, 0, quiet ? now : Math.max(time, now + interval)),
-            ...(quiet ? { isDelayed: true as const } : {}),
+            ...(quiet
+              ? { isDelayed: true as const }
+              : restatesTimetable(row, now)
+                ? SCHEDULED_ROW
+                : {}),
             pattern: {
               tripId: String(row.routeId),
               ...(Number.isInteger(position) ? { stopSequence: position } : {}),
@@ -543,7 +564,11 @@ export async function fetchPassioBoardArrivals(
             : Math.max(row.etaUtc * 1000, now + interval);
           const arrival: ArrivalPrediction = {
             ...toArrival(row, routeId, stopId, Number.isInteger(position) ? position : 0, due),
-            ...(quiet ? { isDelayed: true as const } : {}),
+            ...(quiet
+              ? { isDelayed: true as const }
+              : restatesTimetable(row, now)
+                ? SCHEDULED_ROW
+                : {}),
           };
           const bus = `${row.busId}|${routeId}`;
           calls.push({

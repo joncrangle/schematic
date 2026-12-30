@@ -366,6 +366,29 @@ describe("Passio stop boards beside GTFS-RT vehicles", () => {
     }
   });
 
+  it("lists a time its own countdown contradicts as scheduled, on both readers", async () => {
+    // The bus counts down to now, while its time is the timetable's for a later trip.
+    const later = { eta: "arriving", etaR: "0" };
+    const board = {
+      ETAs: {
+        [market]: [
+          boardRow("later", market, 90, later),
+          boardRow("tracked", market, 71, { busId: 9, eta: "1h 11min ", etaR: "1h:11m" }),
+        ],
+      },
+    };
+    const { provider, fetch } = setup(board);
+    const cards = await stationCards(provider, { fetch, now: () => now });
+    expect(cards[1]!.arrivals[0]).toMatchObject({
+      times: [now + 71 * 60_000, now + 90 * 60_000],
+      timetabledTimes: [now + 90 * 60_000],
+    });
+    expect(decodePassioEtas(board, { pattern: "10" }, "America/Toronto", now)).toMatchObject([
+      { tripId: "later", isRealtime: false, isTimetabled: true },
+      { tripId: "tracked", isRealtime: true },
+    ]);
+  });
+
   it("marks a board incomplete when its only buses have no time", async () => {
     const card = async (row: object, options = {}) => {
       const { provider, fetch } = setup({ ETAs: { [market]: [row] } }, options);
