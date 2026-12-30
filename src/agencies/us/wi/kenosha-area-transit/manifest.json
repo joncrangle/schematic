@@ -87,6 +87,8 @@
       },
       {
         "kind": "trip_updates",
+        "untrackedTrips": "timetable",
+        "untrackedTripRouteIds": ["6075"],
         "url": "https://www.kenoshatransit.com/gtfs-rt/TripUpdates",
         "format": "protobuf",
         "tripDirectionSource": "static",
