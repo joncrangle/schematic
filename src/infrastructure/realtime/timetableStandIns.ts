@@ -163,15 +163,14 @@ function isLateBus(
 }
 
 /**
- * Swaps estimates past a feed's `liveWithinMinutes` for the timetable's times. A source whose rows
- * state no scheduled time sets `keepLate`, so a bus running past the limit is not swapped away.
+ * Swaps estimates past a feed's `liveWithinMinutes` for the timetable's times. These sources state
+ * no scheduled time, so a bus running late past the limit is told apart by the timetable's calls.
  */
 export async function listedDepartures(
   { liveWithinMinutes }: { readonly liveWithinMinutes?: number },
   lookup: ScheduledStopLookup["callsAt"],
   arrivals: readonly ArrivalPrediction[],
   now: number,
-  { keepLate = false } = {},
 ) {
   if (liveWithinMinutes === undefined) return { arrivals, partial: false };
   const limit = now + liveWithinMinutes * 60_000;
@@ -188,7 +187,16 @@ export async function listedDepartures(
       })
     : [];
   // With no calls, each far bus keeps its own estimate, dashed.
-  const late = new Set(keepLate ? far.filter((row) => isLateBus(row, calls, limit, now)) : []);
+  // A bus already listed there is on a later lap, not late.
+  const busOf = (row: ArrivalPrediction) => JSON.stringify([placeOf(row), row.vehicleId]);
+  const listedBuses = new Set(live.filter((row) => row.vehicleId !== undefined).map(busOf));
+  const late = new Set<ArrivalPrediction>();
+  for (const row of [...far].sort((a, b) => a.predictedTime - b.predictedTime)) {
+    if (row.vehicleId !== undefined && listedBuses.has(busOf(row))) continue;
+    if (!isLateBus(row, calls, limit, now)) continue;
+    late.add(row);
+    if (row.vehicleId !== undefined) listedBuses.add(busOf(row));
+  }
   return {
     arrivals: withTimetableStandIns(
       [...live, ...late],

@@ -1989,8 +1989,9 @@ no estimates.
 
 Far estimates mostly restate the timetable, so set `liveWithinMinutes` from recordings of the
 operator. Past it, a stop lists the timetable's times, and an estimate no call can stand for stays,
-dashed. Peak states no scheduled time, so an estimate stays live where the stop had a call by the
-limit and has none past it that the bus could be running to: it is late. Reseed after declaring it.
+dashed. Peak, TransLoc and Downtowner state no scheduled time, so under this option their estimate
+stays live where the stop had a call by the limit and has none past it that the bus could be running
+to: it is late. Reseed after declaring it.
 
 Peak states no direction. For a route that runs two ways, `stopDirections` gives the static
 `direction_id` at each Peak stop the timetable serves one way only, keyed by Peak route then stop.

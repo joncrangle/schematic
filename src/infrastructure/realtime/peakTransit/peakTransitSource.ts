@@ -189,7 +189,6 @@ export async function fetchPeakTransit(
     options.getScheduledStopTimes?.callsAt,
     wantedArrivals,
     now,
-    { keepLate: true },
   );
   return {
     arrivals: [...listed.arrivals],
