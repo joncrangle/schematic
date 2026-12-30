@@ -199,14 +199,18 @@ export function createFerrySailingStationsSource(
               lon: station.lon,
               distanceMeters,
               walkingMinutes: calculateWalkingMinutes(distanceMeters),
-              arrivals: [...groups.values()].map((group) => ({
-                directionId: group[0].directionId,
-                label: group[0].status
-                  ? `→ ${group[0].headsign} · ${group[0].status}`
-                  : `→ ${group[0].headsign}`,
-                lineId: lineOf(group[0].routeId),
-                times: group.slice(0, 3).map((sailing) => sailing.scheduledTime),
-              })),
+              arrivals: [...groups.values()].map((group) => {
+                const times = group.slice(0, 3).map((sailing) => sailing.scheduledTime);
+                return {
+                  directionId: group[0].directionId,
+                  label: group[0].status
+                    ? `→ ${group[0].headsign} · ${group[0].status}`
+                    : `→ ${group[0].headsign}`,
+                  lineId: lineOf(group[0].routeId),
+                  times,
+                  timetabledTimes: times,
+                };
+              }),
               arrivalsStale: stationReads.some((read) => read.stale) ? true : undefined,
               // Some terminals publish no board, so an empty card is not a sailing-free day.
               livePredictionsOnly: true,

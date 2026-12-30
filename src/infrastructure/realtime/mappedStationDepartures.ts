@@ -358,6 +358,11 @@ export function decodeMappedStationDepartures(
             mappedFlag(mappedField(departure, mapping.realtimeField)));
       // A late bus stays live: moved to its scheduled time, it could be dropped as departed.
       const isFar = predictedTime > liveUntil && scheduledTime > liveUntil;
+      const isUnstated =
+        !isUnpredicted &&
+        (mapping.realtimeMarkerField
+          ? marker === undefined
+          : mappedField(departure, mapping.realtimeField) == null);
       const isUnmarked = mapping.unmarkedIsScheduled === true && marker === undefined;
       // Rows Core dashes of its own accord stay departures at a terminus.
       const isDashed = isUnmarked || isFar;
@@ -381,6 +386,7 @@ export function decodeMappedStationDepartures(
             : (predictedTime - scheduledTime) / 1000,
         scheduleRelationship: "SCHEDULED",
         isRealtime: !isFar && isLive,
+        ...(!isLive && !isDashed && isUnstated ? { livenessUnknown: true as const } : {}),
         ...(isTimetabled || isDashed ? { isTimetabled: true as const } : {}),
         ...(isDashed && !isTimetabled ? { listedDeparture: true as const } : {}),
         rawEntityId: `station-${stopId}-${routeIndex}-${index}|${rawDirection ?? directionId}`,

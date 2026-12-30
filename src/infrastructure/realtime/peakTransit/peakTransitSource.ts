@@ -141,7 +141,6 @@ export function decodePeakArrivals(
               delaySeconds: 0,
               scheduleRelationship: "SCHEDULED",
               isRealtime: tracked.has(routeId),
-              // Boards read this, not `isRealtime`, to show a time as the timetable's.
               ...(tracked.has(routeId) ? {} : { isTimetabled: true }),
             } satisfies ArrivalPrediction,
           ]

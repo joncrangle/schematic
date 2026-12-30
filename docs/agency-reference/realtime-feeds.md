@@ -772,8 +772,12 @@ board states as scheduled, to show it dashed. Where a board fills the marker for
 A marker that is `true` or `false` is matched as that word. A trip listed live at one kerb and
 untracked at another shows once, live: by its ID, or where the board names no trip, by pairing the
 closest calls of one route, direction and destination. A call with no `timeField` takes its
-`scheduledTimeField` time and is never live. `cancelledField` also drops the words `canceled`,
+`scheduledTimeField` time, dashed. `cancelledField` also drops the words `canceled`,
 `cancelled` and `skipped`.
+
+Every card dashes a call its source says isn't live, such as one whose `realtimeField` is false. A call
+that only lacks the marker, or the `realtimeField`, says nothing either way, so it isn't dashed. A dashed
+call keeps its place: it still counts as one of the row's three times, and at a terminus.
 
 Some boards need more than paths:
 

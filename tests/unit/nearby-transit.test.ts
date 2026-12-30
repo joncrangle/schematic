@@ -384,6 +384,7 @@ describe("NearbyTransit grouping (ported from the former arrival-assembly servic
                   minutes === 31 ? "Steeles Ave" : "Elm Falls",
                 ),
                 ...(timetabled.includes(minutes) ? { isTimetabled: true } : {}),
+                ...(minutes === 45 ? { isRealtime: false } : {}),
               })),
             ],
           ],
@@ -392,7 +393,8 @@ describe("NearbyTransit grouping (ported from the former arrival-assembly servic
       return route!;
     };
 
-    const before = await read([31, 45]);
+    // The source says 45 isn't live, without calling it a timetable time.
+    const before = await read([31]);
     const [direction] = before.directions!;
     expect(direction).toMatchObject({
       arrivals: [at(10), at(31), at(45)],
@@ -409,7 +411,7 @@ describe("NearbyTransit grouping (ported from the former arrival-assembly servic
       ],
     });
 
-    const after = await read([45]);
+    const after = await read([]);
     expect(after.directions![0]!.arrivals).toEqual(direction!.arrivals);
     expect(routeArrivalEqual(before, after)).toBe(false);
   });

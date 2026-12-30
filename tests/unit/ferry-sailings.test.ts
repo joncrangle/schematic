@@ -125,12 +125,15 @@ describe("ferry sailing stations source", () => {
       );
     });
     expect(urls).toEqual(["https://example.test/boards/nth/route07"]);
+    const times = [Date.parse("2026-07-01T13:00:00Z"), Date.parse("2026-07-01T14:00:00Z")];
     expect(card.arrivals).toEqual([
       {
         directionId: 1,
         label: "→ South Point",
         lineId: "crossing",
-        times: [Date.parse("2026-07-01T13:00:00Z"), Date.parse("2026-07-01T14:00:00Z")],
+        times,
+        // The board gives only scheduled times, so none is drawn as live.
+        timetabledTimes: times,
       },
     ]);
     expect(card.arrivalsStale).toBeUndefined();
