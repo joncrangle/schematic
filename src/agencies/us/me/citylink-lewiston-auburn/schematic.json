@@ -457,7 +457,7 @@
       "name": "Auburn Target",
       "x": 620,
       "y": 190,
-      "lines": ["8489", "8498"],
+      "lines": ["8489"],
       "label": {
         "x": 620,
         "y": 162,
@@ -608,7 +608,7 @@
       "spring-hannaford",
       "barker-arms"
     ],
-    "8498": ["oak-street", "bates", "target", "auburn-walmart", "cmcc"],
+    "8498": ["oak-street", "bates", "auburn-walmart", "cmcc"],
     "8493": [
       "oak-street",
       "great-falls",
@@ -722,7 +722,7 @@
       "name": "Auburn Target",
       "lat": 44.12393268,
       "lon": -70.22340334,
-      "lines": ["8489", "8498"],
+      "lines": ["8489"],
       "platformIds": ["192040"],
       "departureRouteIds": ["8488", "8489", "8501"]
     },

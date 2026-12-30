@@ -658,7 +658,7 @@
       "name": "Main St & Joaquin Rd",
       "x": 440,
       "y": 800,
-      "lines": ["765", "6178", "76755", "76756", "76991", "76998", "76999"],
+      "lines": ["765", "6178", "76755", "76756", "76991"],
       "label": {
         "x": 440,
         "y": 772,
@@ -670,7 +670,7 @@
       "name": "Old Mammoth Rd & Main St",
       "x": 600,
       "y": 800,
-      "lines": ["765", "6178", "76755", "76991", "76998", "76999"],
+      "lines": ["765", "6178", "76755", "76991"],
       "label": {
         "x": 600,
         "y": 772,
@@ -903,7 +903,7 @@
       "name": "Tom's Place",
       "x": 900,
       "y": 1170,
-      "lines": ["76999", "561-1", "562-1", "563"],
+      "lines": ["561-1", "562-1", "563"],
       "label": {
         "x": 928,
         "y": 1174,
@@ -1055,17 +1055,8 @@
       "woodmen"
     ],
     "76991": ["village", "main-joaquin", "main-old-mammoth", "om-meridian", "rec-center"],
-    "76998": ["village", "main-joaquin", "main-old-mammoth", "park-ride", "mammoth-airport"],
-    "76999": [
-      "village",
-      "main-joaquin",
-      "main-old-mammoth",
-      "park-ride",
-      "crowley",
-      "toms-place",
-      "bishop",
-      "bishop-airport"
-    ],
+    "76998": ["village", "park-ride", "mammoth-airport"],
+    "76999": ["village", "park-ride", "crowley", "bishop", "bishop-airport"],
     "561-1": [
       "reno",
       "reno-airport",
@@ -1513,7 +1504,7 @@
       "name": "Main St & Joaquin Rd",
       "lat": 37.6487124,
       "lon": -118.9769677,
-      "lines": ["6178", "765", "76755", "76756", "76991", "76998", "76999"],
+      "lines": ["6178", "765", "76755", "76756", "76991"],
       "platformIds": ["20311"],
       "departureRouteIds": ["6178", "765", "76755", "76756", "76991"]
     },
@@ -1553,7 +1544,7 @@
       "name": "Old Mammoth Rd & Main St",
       "lat": 37.6458089,
       "lon": -118.9659782,
-      "lines": ["6178", "765", "76755", "76991", "76998", "76999"],
+      "lines": ["6178", "765", "76755", "76991"],
       "platformIds": ["20286", "20315"],
       "departureRouteIds": ["6178", "765", "76991"]
     },
@@ -1654,7 +1645,7 @@
       "name": "Tom's Place",
       "lat": 37.5612816,
       "lon": -118.6811727,
-      "lines": ["561-1", "562-1", "563", "76999"],
+      "lines": ["561-1", "562-1", "563"],
       "platformIds": ["20262"],
       "departureRouteIds": ["561-1", "562-1", "563"]
     },
