@@ -1,7 +1,26 @@
+import type { ArrivalPrediction } from "./types";
+
 /** Long enough that a line running every two hours always shows its next departure. */
 export const TIMETABLE_HORIZON_MS = 3 * 3_600_000;
 /** Departures this close together read as one time on a board. */
 const SAME_TIME_MS = 60_000;
+
+/** Whether a board draws this time as live. Which rows it lists, and where, is `isTimetabled`'s. */
+export function isDrawnLive({
+  isRealtime,
+  livenessUnknown,
+  isTimetabled,
+}: ArrivalPrediction): boolean {
+  return !isTimetabled && (isRealtime || livenessUnknown === true);
+}
+
+/** The listed times to dash. One listed for a live departure in the same minute stays live. */
+export function dashedTimes(times: readonly number[], drawnLive: ReadonlySet<number>): number[] {
+  return times.filter(
+    (time) =>
+      !drawnLive.has(time) && ![...drawnLive].some((live) => Math.abs(live - time) < SAME_TIME_MS),
+  );
+}
 
 /**
  * The soonest times a board row lists. Times within a minute are one departure, and a live one
