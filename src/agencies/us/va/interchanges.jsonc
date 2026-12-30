@@ -3232,6 +3232,38 @@
     ]
   },
   {
+    "id": "grtc-petersburg-area-transit-brightpointcollege",
+    "endpoints": [
+      {
+        "agencyId": "grtc",
+        "stationName": "Brightpoint College",
+        "stationId": "brightpoint",
+        "feedStopIds": [
+          "3728"
+        ]
+      },
+      {
+        "agencyId": "petersburg-area-transit",
+        "stationName": "Brightpoint Community College",
+        "stationId": "brightpoint",
+        "feedStopIds": [
+          "4258470",
+          "4258547"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "grtc": {
+        "dx": -49.65,
+        "dy": 0
+      },
+      "petersburg-area-transit": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
     "id": "hrt-suffolk-transit-chesapeakesquare",
     "endpoints": [
       {
@@ -3345,5 +3377,52 @@
         "dy": -28
       }
     }
+  },
+  {
+    "id": "petersburg-area-transit-amtrak-petersburgamtrak",
+    "endpoints": [
+      {
+        "agencyId": "petersburg-area-transit",
+        "stationName": "Amtrak Train Station",
+        "feedStopIds": [
+          "2740452"
+        ]
+      },
+      {
+        "agencyId": "amtrak",
+        "stationName": "Petersburg Amtrak Station",
+        "feedStopIds": [
+          "PTB"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "petersburg-area-transit-flixbus-us-petersburgstation",
+    "endpoints": [
+      {
+        "agencyId": "petersburg-area-transit",
+        "stationName": "Petersburg Station",
+        "stationId": "petersburg-station",
+        "feedStopIds": [
+          "2740281",
+          "4248856"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Petersburg Transportation Center",
+        "feedStopIds": [
+          "4ae0cc58-7803-43b8-abcc-64ee6b671633"
+        ]
+      },
+      {
+        "agencyId": "grtc",
+        "stationName": "PETERSBURG TRANSIT CENTER",
+        "feedStopIds": [
+          "2588"
+        ]
+      }
+    ]
   }
 ]

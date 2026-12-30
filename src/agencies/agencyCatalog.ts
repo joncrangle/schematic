@@ -222,6 +222,8 @@ import mountainLineFlagstaffManifestRaw from "./us/az/mountain-line-flagstaff/ma
 import mountainLineFlagstaffSchematicRaw from "./us/az/mountain-line-flagstaff/schematic.json";
 import valleyMetroManifestRaw from "./us/az/valley-metro/manifest.json";
 import valleyMetroSchematicRaw from "./us/az/valley-metro/schematic.json";
+import petersburgAreaTransitManifestRaw from "./us/va/petersburg-area-transit/manifest.json";
+import petersburgAreaTransitSchematicRaw from "./us/va/petersburg-area-transit/schematic.json";
 import harrisonburgTransitManifestRaw from "./us/va/harrisonburg-transit/manifest.json";
 import harrisonburgTransitSchematicRaw from "./us/va/harrisonburg-transit/schematic.json";
 import gopascoManifestRaw from "./us/fl/gopasco/manifest.json";
@@ -1504,6 +1506,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(coastRtaManifestRaw, coastRtaSchematicRaw),
   lazyDefinition(cartaManifestRaw, cartaSchematicRaw),
   lazyDefinition(harrisonburgTransitManifestRaw, harrisonburgTransitSchematicRaw),
+  lazyDefinition(petersburgAreaTransitManifestRaw, petersburgAreaTransitSchematicRaw),
   lazyDefinition(mmvtaManifestRaw, mmvtaSchematicRaw),
   lazyDefinition(camtranManifestRaw, camtranSchematicRaw),
   lazyDefinition(coltsManifestRaw, coltsSchematicRaw),
