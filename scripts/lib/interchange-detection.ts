@@ -41,6 +41,16 @@ export interface InterchangeStation {
 
 /** Normalizes only upstream station naming noise; overrides own true aliases. */
 export function normalizeInterchangeName(name: string): string {
+  let normalized = normalizedNames.get(name);
+  if (normalized === undefined)
+    normalizedNames.set(name, (normalized = compileInterchangeName(name)));
+  return normalized;
+}
+
+/** A compile asks for the same names millions of times. */
+const normalizedNames = new Map<string, string>();
+
+function compileInterchangeName(name: string): string {
   return name
     .normalize("NFKD")
     .replace(/[\u0300-\u036f]/g, "")
@@ -53,6 +63,49 @@ export function normalizeInterchangeName(name: string): string {
     )
     .replace(/[^\p{L}\p{N}]+/gu, "")
     .trim();
+}
+
+const HUB_RADIUS_METERS = 350;
+/** Slightly under the metres in a degree of latitude, so a pair in range is never rejected. */
+const latitudeSpan = (meters: number) => meters / 110_000;
+
+/**
+ * Finds the places within a span of latitude of a point, in their original order. Comparing every
+ * pair of the continent's stations took minutes on the refresh runner. A place without a position
+ * is always returned.
+ */
+function indexByLatitude<Place extends { readonly lat?: number }>(
+  places: readonly Place[],
+  span: number,
+): (lat: number) => readonly Place[] {
+  // Wider than the span, so rounding can't put a place in range beyond the next band.
+  const bandOf = (lat: number) => Math.floor(lat / (span * 1.01));
+  const bands = new Map<number | undefined, number[]>();
+  places.forEach(({ lat }, index) => {
+    const band = lat === undefined ? undefined : bandOf(lat);
+    const members = bands.get(band);
+    if (members) members.push(index);
+    else bands.set(band, [index]);
+  });
+  return (lat) => {
+    const band = bandOf(lat);
+    return [undefined, band - 1, band, band + 1]
+      .flatMap((key) => bands.get(key) ?? [])
+      .sort((first, second) => first - second)
+      .map((index) => places[index]!);
+  };
+}
+
+type RegionalStationIndex = (lat: number) => readonly CanonicalStationIdentity[];
+/** One compile passes the same list for every agency. */
+const regionalIndexes = new WeakMap<readonly CanonicalStationIdentity[], RegionalStationIndex>();
+function regionalStationIndex(stations: readonly CanonicalStationIdentity[]): RegionalStationIndex {
+  let index = regionalIndexes.get(stations);
+  if (!index) {
+    index = indexByLatitude(stations, latitudeSpan(HUB_RADIUS_METERS));
+    regionalIndexes.set(stations, index);
+  }
+  return index;
 }
 
 export function stationsFromSeededTables(
@@ -125,6 +178,7 @@ export function stationsFromSeededTables(
     grouped.set(groupId, group);
   }
 
+  const regionalNear = regionalStationIndex(regionalStations);
   const servedStopIds = new Set([...grouped.values()].flatMap((group) => group.stopIds));
   return [...grouped.entries()]
     .map(([id, group]): InterchangeStation | undefined => {
@@ -132,13 +186,13 @@ export function stationsFromSeededTables(
         station.lat === undefined ||
         station.lon === undefined ||
         // Latitude alone rejects nearly every station on the continent, and costs far less.
-        (Math.abs(group.lat / group.count - station.lat) <= 350 / 110_000 &&
+        (Math.abs(group.lat / group.count - station.lat) <= latitudeSpan(HUB_RADIUS_METERS) &&
           calculateHaversineMeters(
             group.lat / group.count,
             group.lon / group.count,
             station.lat,
             station.lon,
-          ) <= 350);
+          ) <= HUB_RADIUS_METERS);
       const indexedMatches = canonicalStations.filter((station) =>
         station.platformIds?.some((stopId) => group.stopIds.includes(stopId)),
       );
@@ -151,7 +205,7 @@ export function stationsFromSeededTables(
           : canonicalStationForGroup(
               group.names,
               canonicalStations,
-              regionalStations.filter(nearby),
+              regionalNear(group.lat / group.count).filter(nearby),
               canonicalAliases,
             );
       const identity =
@@ -242,7 +296,7 @@ function stationMatchesEndpoint(
  */
 export function discoverInterchanges(
   candidates: readonly InterchangeStation[],
-  maxDistanceMeters = 350,
+  maxDistanceMeters = HUB_RADIUS_METERS,
   exclusions: readonly InterchangeExclusion[] = [],
   isolated: readonly InterchangeEndpoint[] = [],
   boardingIdentityAgencyIds: readonly string[] = [],
@@ -256,14 +310,15 @@ export function discoverInterchanges(
   const distance = (first: InterchangeStation, second: InterchangeStation) =>
     calculateHaversineMeters(first.lat, first.lon, second.lat, second.lon);
   // Degrees alone reject most pairs, so they run before the costlier exclusion and distance checks.
-  const maxLatitudeDelta = maxDistanceMeters / 110_000;
+  const maxLatitudeDelta = latitudeSpan(maxDistanceMeters);
   const maxLongitudeDelta = ({ lat }: InterchangeStation) =>
     maxLatitudeDelta / Math.cos(((Math.abs(lat) + maxLatitudeDelta) * Math.PI) / 180);
-  for (let i = 0; i < anchors.length; i += 1) {
-    const first = anchors[i]!;
+  const anchorsNear = indexByLatitude(anchors, maxLatitudeDelta);
+  const anchorOrder = new Map(anchors.map((anchor, index) => [anchor, index]));
+  for (const [order, first] of anchors.entries()) {
     const longitudeDelta = maxLongitudeDelta(first);
-    for (let j = i + 1; j < anchors.length; j += 1) {
-      const second = anchors[j]!;
+    for (const second of anchorsNear(first.lat)) {
+      if (anchorOrder.get(second)! <= order) continue;
       if (first.agencyId === second.agencyId) continue;
       if (Math.abs(first.lat - second.lat) > maxLatitudeDelta) continue;
       if (Math.abs(first.lon - second.lon) > longitudeDelta) continue;
@@ -277,7 +332,7 @@ export function discoverInterchanges(
     let closest: InterchangeStation | undefined;
     let nearest = maxDistanceMeters;
     const longitudeDelta = maxLongitudeDelta(stop);
-    for (const anchor of anchors) {
+    for (const anchor of anchorsNear(stop.lat)) {
       if (stop.agencyId === anchor.agencyId) continue;
       if (Math.abs(stop.lat - anchor.lat) > maxLatitudeDelta) continue;
       if (Math.abs(stop.lon - anchor.lon) > longitudeDelta) continue;
@@ -932,6 +987,12 @@ function resolveOverrideIdentities(
   overrides: InterchangeOverrides,
   stations: readonly InterchangeStation[],
 ): InterchangeOverrides {
+  const stationsByAgency = new Map<string, InterchangeStation[]>();
+  for (const station of stations) {
+    const members = stationsByAgency.get(station.agencyId);
+    if (members) members.push(station);
+    else stationsByAgency.set(station.agencyId, [station]);
+  }
   const resolveEndpoint = (endpoint: InterchangeEndpoint): InterchangeEndpoint => {
     if (endpoint.stationId || stations.length === 0) return endpoint;
     const normalizedName = normalizeInterchangeName(endpoint.stationName);
@@ -939,10 +1000,9 @@ function resolveOverrideIdentities(
     const declaredStopIds = new Set(endpoint.feedStopIds ?? []);
     const candidates = [
       ...new Map(
-        stations
+        (stationsByAgency.get(endpoint.agencyId) ?? [])
           .filter(
             (station) =>
-              station.agencyId === endpoint.agencyId &&
               normalizeInterchangeName(station.name) === normalizedName &&
               ownsAnyStop(station, declaredStopIds),
           )
