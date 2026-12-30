@@ -145,6 +145,7 @@ describe("Passio stop reads", () => {
                 at("dwelling", -10, ["Bus dwelling", 0]),
                 at("noted", 300, ["route configuration issue (0>5400)"]),
                 at("untimed", 300, null, ""),
+                { ...at("unplaced", 0, ["No valid GPS from the bus"]), eta: "--" },
               ],
             },
           }),

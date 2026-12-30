@@ -2501,11 +2501,17 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
         (listsOutageTimetable && stationResults[index]?.stale === true);
       const listsUnnamed =
         stopBoard && "untrackedTrips" in stopBoard && stopBoard.untrackedTrips === "timetable";
+      const boardRouteIds =
+        stopBoard && "untrackedTripRouteIds" in stopBoard
+          ? stopBoard.untrackedTripRouteIds
+          : undefined;
       const filled = listsUnnamed ? stations : stations.filter(isUnread);
       if (callsAt && filled.length > 0) {
         const calls = yield* callsAt(
           [...new Set(filled.flatMap((entry) => entry.departureRouteIds ?? entry.lines))].filter(
-            (id) => timetableRouteIds.has(id) || (untrackedRouteIds?.has(id) ?? true),
+            (id) =>
+              timetableRouteIds.has(id) ||
+              ((untrackedRouteIds?.has(id) ?? true) && (boardRouteIds?.includes(id) ?? true)),
           ),
           new Set(filled.flatMap(cardStopIds)),
         ).pipe(

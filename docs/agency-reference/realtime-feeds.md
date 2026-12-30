@@ -686,8 +686,9 @@ alert and never in the feed, or the timetable would list that trip as scheduled.
 tracker that leaves out running buses or answers an unknown stop with an empty board. Station boards then
 list, dashed, the coming calls that no live row stands for. These boards name no timetable trip, so a
 live row stands for the call of its route and stop nearest it, within ten minutes. They can't say a trip
-is cancelled either, so record the days without service in `statedClosures` first. Reseed after
-declaring it.
+is cancelled either, so record the days without service in `statedClosures` first. Name the regular
+routes in `untrackedTripRouteIds` where the timetable also holds ones run only on some days, such as
+Seneca Transit's bad-weather routes. Reseed after declaring it.
 
 An agency whose alert sources all fail answers its snapshot with HTTP 200,
 `freshness: "unavailable"` and no alerts. That is never an all-clear, and an open app keeps
@@ -920,7 +921,9 @@ The boards sign some trip IDs negative; Core drops the sign, which leaves the
 static trip on the same route and stop position.
 
 - A row with a time counts, whatever notice it carries (dwelling, route
-  configuration, no valid GPS). A row the board prints as `--` is skipped.
+  configuration, no valid GPS). A row the board prints as `--` is skipped: its `etaUtc` is only the read
+  time. It isn't called delayed, since a parked bus gets one too. Seneca Transit's own timetable stands in
+  for it through `untrackedTrips`.
 - A bus still listed with a time under one poll interval away, or just past, is
   shown as due in one interval, so a dwelling bus doesn't drop off the card.
 - A row more than three minutes old is from a bus gone quiet. It is listed as

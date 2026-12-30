@@ -64,6 +64,7 @@ const etaRowSchema = Schema.Struct({
   routeId: optionalIdentity,
   routeGroupId: optionalIdentity,
   etaUtc: Schema.Number,
+  eta: optionalIdentity,
   etaR: optionalIdentity,
   created: Schema.String,
   outdated: identity,
@@ -80,6 +81,11 @@ const isNoVehicles = Schema.is(
   Schema.Tuple([Schema.Struct({ eta: Schema.Literal("no vehicles") })]),
 );
 type EtaRow = typeof etaRowSchema.Type;
+/**
+ * Whether the board prints no time for a row, which then lists no departure. Its `etaUtc` is only
+ * when it was read, and its `etaR` can still say a minute.
+ */
+const printsNoTime = ({ eta, etaR }: EtaRow) => eta === "--" || etaR === "";
 /** A refused or unreadable board is left alone for one poll, so callers don't retry into a throttle. */
 const refusedBoards = new WeakMap<BoardFeed, number>();
 /**
@@ -207,8 +213,7 @@ function readEtas(
       rows++;
       try {
         const row = decodeEtaRow(value);
-        // The board prints no time for this row, so it lists no departure.
-        if (row.etaR === "") continue;
+        if (printsNoTime(row)) continue;
         const routeId = routeMap[String(row.routeId)];
         const state = rowState(row, timeZone, now);
         const quiet = state === "silent";
@@ -496,8 +501,7 @@ export async function fetchPassioBoardArrivals(
         if (asksFor) rows++;
         try {
           const row = decodeEtaRow(value);
-          // The board prints no time for this row, so it lists no departure.
-          if (row.etaR === "") continue;
+          if (printsNoTime(row)) continue;
           // A tenant without route groups sends null and names the static route itself.
           const group = row.routeGroupId;
           const routeId = String((group === null ? row.routeId : group) ?? "");
