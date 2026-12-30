@@ -94,6 +94,7 @@
     "feeds": [
       {
         "kind": "station_departures",
+        "liveWithinMinutes": 90,
         "format": "json",
         "url": "https://sunrail.com/wp-json/sunrail/v1/station_feed",
         "pollIntervalSeconds": 30,

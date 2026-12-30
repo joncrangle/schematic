@@ -243,8 +243,8 @@ export interface ArrivalPrediction {
   readonly isRealtime: boolean;
   /** The source gives this call its timetable time, so the row must say so. */
   readonly isTimetabled?: boolean;
-  /** An estimate dashed only for being past its feed's `liveWithinMinutes`: still a bus to list. */
-  readonly dashedPastLimit?: true;
+  /** A departure dashed by Core's own rule rather than taken from a timetable: still one to list. */
+  readonly listedDeparture?: true;
   /** The operator lists the vehicle as delayed with no time; `predictedTime` is when it said so. */
   readonly isDelayed?: boolean;
   /** The upstream explicitly confirms boarding at this call, including a loop origin. */

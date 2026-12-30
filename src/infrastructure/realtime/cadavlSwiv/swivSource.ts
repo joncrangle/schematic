@@ -143,7 +143,7 @@ export function decodeSwivBoard(
           // The rider page boxes state 0 times, which are not live estimates.
           isRealtime: !isFar && tracked,
           ...(isFar ? { isTimetabled: true as const } : {}),
-          ...(isFar && tracked ? { dashedPastLimit: true as const } : {}),
+          ...(isFar && tracked ? { listedDeparture: true as const } : {}),
           ...(headsign ? { headsign } : {}),
         });
       }

@@ -1771,6 +1771,9 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
                               stopId,
                               feed.responseMapping,
                               feed.lineIds,
+                              now(),
+                              undefined,
+                              feed.liveWithinMinutes,
                             )
                           : decodeStationDeparturesJson(
                               body,
@@ -2810,7 +2813,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
         readonly endsByTimetable?: true;
         /** Nothing says the trip ends here, so only another live row for the line outranks it. */
         readonly isAssumedArrival?: boolean;
-        readonly dashedPastLimit?: true;
+        readonly listedDeparture?: true;
       }[]
     >();
     // Metros and trams turn back within minutes; a commuter train or bus may go out of service.
@@ -2958,7 +2961,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
           isDelayed: prediction.isDelayed,
           routeNumber: routeNumber(prediction.routeId),
           isAssumedArrival: prediction.stopSequence === 0 && prediction.statedZeroSequence !== true,
-          dashedPastLimit: prediction.dashedPastLimit,
+          listedDeparture: prediction.listedDeparture,
         });
         turnaroundArrivals.set(routeKey, times);
         continue;
@@ -3096,8 +3099,8 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
         for (const turnaround of times ?? []) {
           const { time, isTimetabled, routeNumber: number, endsByTimetable } = turnaround;
           if (endsByTimetable && listed.length > 0) continue;
-          // A timetable arrival is no departure, unless it is a bus's estimate past the limit.
-          const isListedArrival = !isTimetabled || turnaround.dashedPastLimit;
+          // A timetable arrival is no departure, unless Core dashed a departure the source listed.
+          const isListedArrival = !isTimetabled || turnaround.listedDeparture;
           if (departures.length > 0 && !(isListedArrival && turnaround.isAssumedArrival)) continue;
           const key = JSON.stringify([
             id,

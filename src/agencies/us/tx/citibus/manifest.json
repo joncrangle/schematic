@@ -67,6 +67,7 @@
     "feeds": [
       {
         "kind": "station_departures",
+        "liveWithinMinutes": 90,
         "url": "https://api.us.sparelabs.com/v1/fixedRoute/public/7d762b49-17a7-400a-b4bc-eeb204534a32/transitTracker/departures?stopId={stopId}&limit=100",
         "format": "json",
         "pollIntervalSeconds": 30,
@@ -84,6 +85,7 @@
           "stopSequenceField": "stopSequence",
           "delaySecondsField": "delaySeconds",
           "realtimeMarkerField": "predictedTime",
+          "unmarkedIsScheduled": true,
           "cancelledField": "status"
         }
       }

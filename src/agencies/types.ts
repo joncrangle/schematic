@@ -1586,6 +1586,8 @@ export const StationDeparturesResponseMappingSchema = Schema.Struct({
   keyedGroups: Schema.optional(Schema.Literal(true)),
   /** Marker values that name no tracked vehicle; a call holding one is a timetable call too. */
   untrackedPattern: Schema.optional(IncidentIdentityPatternSchema),
+  /** A call without the marker is one the board states as scheduled, so it is dashed too. */
+  unmarkedIsScheduled: Schema.optional(Schema.Literal(true)),
   routesPath: NonBlankStringSchema,
   routeIdField: NonBlankStringSchema,
   departuresField: NonBlankStringSchema,
@@ -1618,6 +1620,11 @@ const stationDeparturesFeedSchema = Schema.Struct({
   ...realtimeFeedCommonFields,
   ...unsupportedAcceptField,
   kind: Schema.Literal("station_departures"),
+  /**
+   * Past this, a row is dashed, at its own scheduled time where the board states one: for a board
+   * that lists tomorrow's departures beside today's.
+   */
+  liveWithinMinutes: Schema.optional(Schema.Int.check(Schema.isGreaterThan(0))),
   headers: Schema.optional(Schema.Record(NonBlankStringSchema, NonBlankStringSchema)),
   /**
    * The short-lived token that the operator's public page gives every anonymous visitor: a JSON
@@ -1770,6 +1777,11 @@ const stationDeparturesFeedSchema = Schema.Struct({
     if (feed.responseMapping?.untrackedPattern && !feed.responseMapping.realtimeMarkerField)
       return {
         path: ["responseMapping", "untrackedPattern"],
+        issue: "requires realtimeMarkerField",
+      };
+    if (feed.responseMapping?.unmarkedIsScheduled && !feed.responseMapping.realtimeMarkerField)
+      return {
+        path: ["responseMapping", "unmarkedIsScheduled"],
         issue: "requires realtimeMarkerField",
       };
     if (feed.responseMapping?.terminalPattern && !feed.responseMapping.terminalField)
