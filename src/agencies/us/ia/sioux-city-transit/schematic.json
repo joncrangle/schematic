@@ -642,6 +642,8 @@
     "id:181271": "fieldcrest-dr-and-ascot-st",
     "id:168954": "paul-ave-nash-st",
     "id:213484": "telco-triad-mcdonalds",
+    "id:168702": "telco-triad-mcdonalds",
+    "id:168812": "telco-triad-mcdonalds",
     "id:168703": "indian-hills-dr-outer-dr",
     "id:168801": "indian-hills-dr-outer-dr",
     "id:168826": "indian-hills-dr-outer-dr",
@@ -729,11 +731,11 @@
       "id": "213484",
       "schematicId": "telco-triad-mcdonalds",
       "name": "Telco Triad",
-      "lat": 42.530096,
-      "lon": -96.372716,
+      "lat": 42.530830328,
+      "lon": -96.374525807,
       "lines": ["Indian", "Leeds"],
-      "platformIds": ["213484"],
-      "departureRouteIds": ["6392"]
+      "platformIds": ["168702", "168812", "213484"],
+      "departureRouteIds": ["6392", "6396", "6399"]
     },
     {
       "id": "indian-hills-dr-outer-dr",
