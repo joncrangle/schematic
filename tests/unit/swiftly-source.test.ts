@@ -34,6 +34,7 @@ function setup(
   feedOptions: {
     readonly originEstimates?: "timetable" | "timetable-trip";
     readonly untrackedTrips?: "timetable" | "timetable-unnamed";
+    readonly untrackedTripRouteIds?: readonly string[];
     readonly liveWithinMinutes?: number;
   } = {},
 ) {
@@ -317,31 +318,35 @@ describe("Swiftly JSON through Core ports", () => {
       startsAt: now,
       serviceDate: "20261229",
       baseSeconds: 0,
-      calls: [...calls, ["end", calls.at(-1)![1] + 20] as const].map(([stopId, minutes], index) => ({
-        sequence: index + 1,
-        stopId,
-        arrival: minutes * 60,
-        departure: minutes * 60,
-      })),
+      calls: [...calls, ["end", calls.at(-1)![1] + 20] as const].map(
+        ([stopId, minutes], index) => ({
+          sequence: index + 1,
+          stopId,
+          arrival: minutes * 60,
+          departure: minutes * 60,
+        }),
+      ),
     });
     const timetable = (trips: readonly ScheduledTrip[]): ScheduledStopLookup =>
       Object.assign(() => Effect.succeed(new Map()), {
         tripsBetween: () => Effect.succeed(trips),
-        callsAt: (_: readonly string[], stopIds: ReadonlySet<string>) =>
+        callsAt: (routeIds: readonly string[], stopIds: ReadonlySet<string>) =>
           Effect.succeed(
-            trips.flatMap(({ tripId, routeId, calls }) =>
-              calls
-                .filter(({ stopId }) => stopIds.has(stopId))
-                .map(({ stopId, sequence, departure }) => ({
-                  tripId,
-                  routeId,
-                  stopId,
-                  stopSequence: sequence,
-                  time: now + departure! * 1000,
-                  first: sequence === 1,
-                  boardable: sequence < calls.length,
-                })),
-            ),
+            trips
+              .filter(({ routeId }) => routeIds.includes(routeId))
+              .flatMap(({ tripId, routeId, calls }) =>
+                calls
+                  .filter(({ stopId }) => stopIds.has(stopId))
+                  .map(({ stopId, sequence, departure }) => ({
+                    tripId,
+                    routeId,
+                    stopId,
+                    stopSequence: sequence,
+                    time: now + departure! * 1000,
+                    first: sequence === 1,
+                    boardable: sequence < calls.length,
+                  })),
+              ),
           ),
       });
     const row = (tripId: string, minutes: number, rest: object = {}) => ({
@@ -366,7 +371,12 @@ describe("Swiftly JSON through Core ports", () => {
               success: true,
               data: {
                 vehicles: [
-                  { id: "9", routeId: "r1", loc: { lat: 45, lon: -63, time: now / 1000 }, ...vehicle },
+                  {
+                    id: "9",
+                    routeId: "r1",
+                    loc: { lat: 45, lon: -63, time: now / 1000 },
+                    ...vehicle,
+                  },
                 ],
               },
             })
@@ -442,6 +452,23 @@ describe("Swiftly JSON through Core ports", () => {
       },
     );
 
+    it("lists timetable times only for the routes named", async () => {
+      const board = async (routeId: string) => {
+        const { options } = setup([row("live", 9), row("vendor", 20, untracked)], [], {
+          untrackedTrips: "timetable-unnamed",
+          untrackedTripRouteIds: [routeId],
+        });
+        const source = createGenericGtfsRealtimeSource({
+          ...options,
+          getScheduledStopTimes: timetable([trip("unnamed", ["s1", 40])]),
+        });
+        const { arrivals } = await Effect.runPromise(source.fetchRealtime(topology));
+        return arrivals.map(({ tripId }) => tripId);
+      };
+      expect(await board("r1")).toEqual(["live", "vendor", "unnamed"]);
+      expect(await board("other")).toEqual(["live"]);
+    });
+
     it("lists a trip it adds in the vendor's own row for that direction", async () => {
       const { options } = setup([row("live", 9)], [], { untrackedTrips: "timetable-unnamed" });
       const [station] = makeStationSchematic(["Hub"]).stationIndex!;
@@ -461,9 +488,7 @@ describe("Swiftly JSON through Core ports", () => {
         getScheduledStopTimes: timetable([trip("unnamed", ["s1", 40])]),
       });
       const [card] = await Effect.runPromise(source.fetchByIds({ stationIds: [station!.id] }));
-      expect(card!.arrivals).toMatchObject([
-        { times: [at(9), at(40)], timetabledTimes: [at(40)] },
-      ]);
+      expect(card!.arrivals).toMatchObject([{ times: [at(9), at(40)], timetabledTimes: [at(40)] }]);
     });
 
     it("adds nothing at a stop whose predictions can't be read", async () => {
