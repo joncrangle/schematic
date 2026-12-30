@@ -76,6 +76,8 @@
     "feeds": [
       {
         "kind": "buswhere",
+        "untrackedTrips": "timetable",
+        "timetableDuringOutage": true,
         "format": "json",
         "url": "https://buswhere.com/RIDEPAT",
         "routes": [
@@ -1614,6 +1616,13 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2027-01-01",
+        "text": "January 1, 2027 • New Year’s Day: Closed",
+        "url": "https://www.ridepat.com/"
+      }
+    ],
     "lineIds": ["1", "2", "3", "4", "5", "6", "10", "11", "12", "14", "21", "22", "23", "24", "25"],
     "rules": [
       {
