@@ -202,6 +202,10 @@ newest such row, so the next departures stay listed. While the trip feed can't b
 [`timetableDuringOutage`](#sources-that-dont-answer). The feed's trip IDs must be the timetable's. Reseed after declaring it, because the seed publishes the timetable it
 reads. Nearby's route cards don't use it. [Swiftly](#swiftly) has its own form of the setting.
 
+It works beside `tripJoin` and `loneCallJoin`. A trip then counts as named under the ID the feed gives
+it or the one the join finds. A `tripJoin` feed gains timetable rows only while most of its joined trips
+carry the timetable's own IDs, because a cancelled trip can only be recognised by its ID.
+
 Beside `scheduleOnlyPredictions: "drop-untracked"` it also lists, dashed, the trips that mode hides.
 **`untrackedTripRouteIds`** limits it to the named routes. Declare the regular routes there when the
 timetable also runs school-only ones on days without school, so a school route added later stays out.
@@ -394,8 +398,8 @@ Station boards list such a trip's calls in the next three hours at their timetab
 time, dashed rather than live. Without them a hub is empty until its buses report,
 as Ocala SunTran's was at 07:14 on 2026-12-29 with six routes leaving in 66 minutes.
 Once the trip is tracked its live times take the place of those rows. A board lists
-the soonest three times per direction, live or not. If none of them is live and a later
-one is, the first live time takes the third place. A cancelled or deleted trip, a skipped stop, a call the timetable can't place
+the soonest three times per direction, live or not, and the soonest three live ones
+whatever is scheduled before them. A cancelled or deleted trip, a skipped stop, a call the timetable can't place
 and a day the operator says it is closed get no row, and neither does a call whose time
 has passed. Nearby's route cards list live departures only.
 

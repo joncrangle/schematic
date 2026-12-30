@@ -10164,6 +10164,33 @@
         ]
       }
     },
+    "san-diego-mts": {
+      "sourceHash": "b76580bde7ed80258ee94f98ea468ec9c7808949d9c103c54f8e411533901396",
+      "serviceDates": {
+        "from": "20260906",
+        "to": "20270130"
+      },
+      "packs": [
+        {
+          "hash": "7f3c805af64b025f9df8029144a3acbde88619eda80e88d3b29a25628c73e187",
+          "bytes": 59976
+        }
+      ],
+      "routes": {
+        "510": [
+          0
+        ],
+        "520": [
+          0
+        ],
+        "530": [
+          0
+        ],
+        "535": [
+          0
+        ]
+      }
+    },
     "santa-clarita-transit": {
       "sourceHash": "eac739ea77e82a7f214f390fa0c1c7545e56eed5c29b6698d955a0a7a7fe07a3",
       "serviceDates": {

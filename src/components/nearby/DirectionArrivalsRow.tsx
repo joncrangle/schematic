@@ -47,21 +47,19 @@ export function DirectionArrivalsRow(props: DirectionArrivalsRowProps) {
   const clock = (time: number) =>
     formatTime(time, { hour: "numeric", minute: "2-digit", timeZone: timeZone() });
 
+  // Three times and "Delayed", or more than three times, outgrow a station card, so they drop
+  // below a label this short.
+  const wraps = () => props.hasDelayed || props.times.length > 3;
+
   const row = () => (
     <div
       data-testid="direction-arrivals-row"
       class={cn(
         "flex min-w-0 items-center gap-x-2 gap-y-1 overflow-hidden",
-        props.hasDelayed && "flex-wrap",
+        wraps() && "flex-wrap",
       )}
     >
-      {/* Three times and "Delayed" outgrow a station card, so they drop below a label this short. */}
-      <div
-        class={cn(
-          "flex min-w-0 items-center gap-1.5",
-          props.hasDelayed && "max-w-max grow basis-24",
-        )}
-      >
+      <div class={cn("flex min-w-0 items-center gap-1.5", wraps() && "max-w-max grow basis-24")}>
         <Show when={props.lineId}>
           <LineBadgeCircle
             lineIds={[props.lineId!]}
@@ -75,7 +73,13 @@ export function DirectionArrivalsRow(props: DirectionArrivalsRowProps) {
           </span>
         </Show>
       </div>
-      <div data-testid="arrival-times" class="flex shrink-0 items-center gap-1.5">
+      <div
+        data-testid="arrival-times"
+        class={cn(
+          "flex items-center gap-1.5",
+          props.times.length > 3 ? "max-w-full flex-wrap" : "shrink-0",
+        )}
+      >
         {/* A sailing past its time or cancelled has nothing to count down to. */}
         <Show when={props.sailing && props.sailing.state !== "boat-late"}>
           <For each={props.sailing!.scheduledTimes}>
