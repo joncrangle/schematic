@@ -107,7 +107,12 @@ import {
 } from "./trackedTrips";
 import { feedTripIds } from "./gtfsTripDescriptor";
 import { nextBlockDepartures } from "./nextBlockDepartures";
-import { listedDepartureTimes, TIMETABLE_HORIZON_MS } from "~/domain/surface/timetabledTimes";
+import {
+  dashedTimes,
+  isDrawnLive,
+  listedDepartureTimes,
+  TIMETABLE_HORIZON_MS,
+} from "~/domain/surface/timetabledTimes";
 import { unlistedCalls } from "./timetableStandIns";
 import { createHostConcurrencyLimiter } from "~/infrastructure/http/hostConcurrency";
 import { cancelledTrainNumbers, untrackedTripCalls } from "./untrackedTrips";
@@ -2787,6 +2792,8 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
       times: number[];
       /** Times at least one tracked vehicle is due at. */
       trackedTimes: Set<number>;
+      /** Those of them the source gives as live, which decides only how each is drawn. */
+      liveTimes: Set<number>;
       hasDelayed?: true;
       /**
        * Every prediction in this bucket had its direction inferred rather than
@@ -2807,6 +2814,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
       {
         readonly time: number;
         readonly isTimetabled?: boolean;
+        readonly isLive: boolean;
         readonly isDelayed?: boolean;
         readonly routeNumber: string | undefined;
         /** The timetable says the trip ends here, so any listed row for the line outranks it. */
@@ -2883,6 +2891,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
           times.push({
             time: prediction.predictedTime,
             isTimetabled: prediction.isTimetabled,
+            isLive: isDrawnLive(prediction),
             isDelayed: prediction.isDelayed,
             routeNumber: routeNumber(prediction.routeId),
             endsByTimetable: true,
@@ -2958,6 +2967,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
         times.push({
           time: prediction.predictedTime,
           isTimetabled: prediction.isTimetabled,
+          isLive: isDrawnLive(prediction),
           isDelayed: prediction.isDelayed,
           routeNumber: routeNumber(prediction.routeId),
           isAssumedArrival: prediction.stopSequence === 0 && prediction.statedZeroSequence !== true,
@@ -3065,6 +3075,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
         headsign,
         times: [],
         trackedTimes: new Set(),
+        liveTimes: new Set(),
         directionInferred: prediction.directionInferred === true,
         headsignPreferred: prediction.headsignPreferred === true || !stated,
         ...(scheduledDestination ? { scheduledDestination } : {}),
@@ -3076,6 +3087,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
       else {
         group.times.push(prediction.predictedTime);
         if (!prediction.isTimetabled) group.trackedTimes.add(prediction.predictedTime);
+        if (isDrawnLive(prediction)) group.liveTimes.add(prediction.predictedTime);
       }
       grouped.set(key, group);
     }
@@ -3120,6 +3132,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
             routeNumber: number,
             times: [],
             trackedTimes: new Set(),
+            liveTimes: new Set(),
             // Turnaround buckets reuse schematic topology, which *did* establish
             // the direction, so this is a real direction and not an inference.
             directionInferred: false,
@@ -3130,6 +3143,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
           else {
             group.times.push(time);
             if (!isTimetabled) group.trackedTimes.add(time);
+            if (turnaround.isLive) group.liveTimes.add(time);
           }
           grouped.set(key, group);
         }
@@ -3225,7 +3239,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
           ...(isLoop ? { isLoop } : {}),
           times,
           hasDelayed: group.hasDelayed,
-          timetabledTimes: times.filter((time) => !group.trackedTimes.has(time)),
+          timetabledTimes: dashedTimes(times, group.liveTimes),
           directionName: group.directionName,
           lineId: group.lineId,
           routeNumber: group.routeNumber,

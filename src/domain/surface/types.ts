@@ -241,6 +241,8 @@ export interface ArrivalPrediction {
   readonly delaySeconds: number;
   readonly scheduleRelationship: "SCHEDULED" | "ADDED" | "SKIPPED" | "NO_DATA";
   readonly isRealtime: boolean;
+  /** `isRealtime` is false only because the source doesn't say, so the time isn't called scheduled. */
+  readonly livenessUnknown?: true;
   /** The source gives this call its timetable time, so the row must say so. */
   readonly isTimetabled?: boolean;
   /** A departure dashed by Core's own rule rather than taken from a timetable: still one to list. */
