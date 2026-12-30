@@ -2665,7 +2665,7 @@
     ]
   },
   {
-    "id": "beach-cities-transit-big-blue-bus-culver-citybus-la-metro-rail-ladot-torrance-transit-laxtransitcenter",
+    "id": "beach-cities-transit-big-blue-bus-culver-citybus-gtrans-la-metro-rail-ladot-torrance-transit-laxtransitcenter",
     "endpoints": [
       {
         "agencyId": "beach-cities-transit",
@@ -2694,6 +2694,11 @@
         ]
       },
       {
+        "agencyId": "gtrans",
+        "stationName": "LAX Transit Center",
+        "stationId": "lax"
+      },
+      {
         "agencyId": "la-metro-rail",
         "stationName": "LAX / Metro Transit Center",
         "stationId": "lax-metro-transit-center"
@@ -2713,22 +2718,28 @@
       }
     ],
     "badgeOffsets": {
+      "culver-citybus": {
+        "dx": 100,
+        "dy": -72,
+        "layout": "vertical"
+      },
       "la-metro-rail": {
         "dx": 102,
-        "dy": -68,
+        "dy": -80,
+        "layout": "vertical"
+      },
+      "torrance-transit": {
+        "dx": -92,
+        "dy": 28,
         "layout": "vertical"
       },
       "big-blue-bus": {
         "dx": 0,
         "dy": 28
       },
-      "culver-citybus": {
-        "dx": 0,
-        "dy": 28
-      },
-      "torrance-transit": {
-        "dx": -92,
-        "dy": 28,
+      "gtrans": {
+        "dx": -100,
+        "dy": -28,
         "layout": "vertical"
       },
       "beach-cities-transit": {
@@ -2738,24 +2749,7 @@
     }
   },
   {
-    "id": "beach-cities-transit-la-metro-rail-douglas",
-    "endpoints": [
-      {
-        "agencyId": "beach-cities-transit",
-        "stationName": "Douglas St. / Park Pl",
-        "feedStopIds": [
-          "5726829"
-        ]
-      },
-      {
-        "agencyId": "la-metro-rail",
-        "stationName": "Douglas",
-        "stationId": "douglas"
-      }
-    ]
-  },
-  {
-    "id": "beach-cities-transit-la-metro-rail-ladot-metroklineredondobeach",
+    "id": "beach-cities-transit-gtrans-la-metro-rail-ladot-metroklineredondobeach",
     "endpoints": [
       {
         "agencyId": "beach-cities-transit",
@@ -2765,6 +2759,11 @@
           "5726763",
           "5726764"
         ]
+      },
+      {
+        "agencyId": "gtrans",
+        "stationName": "Redondo Beach K Line",
+        "stationId": "redondo-k-line"
       },
       {
         "agencyId": "la-metro-rail",
@@ -2792,44 +2791,15 @@
       "beach-cities-transit": {
         "dx": 0,
         "dy": -28
+      },
+      "gtrans": {
+        "dx": 0,
+        "dy": -28
       }
     }
   },
   {
-    "id": "beach-cities-transit-la-metro-rail-ladot-torrance-transit-aviationcentury",
-    "endpoints": [
-      {
-        "agencyId": "beach-cities-transit",
-        "stationName": "Aviation Blvd. / Century Blvd.",
-        "feedStopIds": [
-          "5726859"
-        ]
-      },
-      {
-        "agencyId": "la-metro-rail",
-        "stationName": "Aviation / Century",
-        "stationId": "aviation-century"
-      },
-      {
-        "agencyId": "ladot",
-        "stationName": "Aviation Blvd & Century Blvd (Southbound)",
-        "feedStopIds": [
-          "11726496",
-          "11726498"
-        ]
-      },
-      {
-        "agencyId": "torrance-transit",
-        "stationName": "Aviation Bl at Century Bl",
-        "feedStopIds": [
-          "987",
-          "988"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "beach-cities-transit-la-metro-rail-ladot-torrance-transit-aviationimperial",
+    "id": "beach-cities-transit-gtrans-la-metro-rail-ladot-torrance-transit-aviationimperial",
     "endpoints": [
       {
         "agencyId": "beach-cities-transit",
@@ -2838,6 +2808,14 @@
           "5726856",
           "5726857",
           "5726870"
+        ]
+      },
+      {
+        "agencyId": "gtrans",
+        "stationName": "Aviation Blvd and Imperial Hwy",
+        "feedStopIds": [
+          "549",
+          "550"
         ]
       },
       {
@@ -2877,6 +2855,117 @@
         "dy": 0
       }
     }
+  },
+  {
+    "id": "beach-cities-transit-gtrans-torrance-transit-artesiahawthorne",
+    "endpoints": [
+      {
+        "agencyId": "beach-cities-transit",
+        "stationName": "Hawthorne Blvd. / Artesia Blvd.",
+        "feedStopIds": [
+          "5726745"
+        ]
+      },
+      {
+        "agencyId": "gtrans",
+        "stationName": "Hawthorne Bl & Artesia Bl",
+        "feedStopIds": [
+          "292",
+          "482"
+        ]
+      },
+      {
+        "agencyId": "torrance-transit",
+        "stationName": "Artesia & Hawthorne",
+        "stationId": "artesia-hawthorne"
+      }
+    ]
+  },
+  {
+    "id": "beach-cities-transit-gtrans-torrance-transit-redondobeachtransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "beach-cities-transit",
+        "stationName": "Redondo Beach Transit Center",
+        "stationId": "redondo-beach-transit-center"
+      },
+      {
+        "agencyId": "gtrans",
+        "stationName": "Redondo Beach Transit Center",
+        "stationId": "redondo-tc",
+        "feedStopIds": [
+          "289",
+          "376"
+        ]
+      },
+      {
+        "agencyId": "torrance-transit",
+        "stationName": "Redondo Beach Transit Center",
+        "feedStopIds": [
+          "949"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "beach-cities-transit": {
+        "dx": 61.2,
+        "dy": 0
+      },
+      "gtrans": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "beach-cities-transit-la-metro-rail-douglas",
+    "endpoints": [
+      {
+        "agencyId": "beach-cities-transit",
+        "stationName": "Douglas St. / Park Pl",
+        "feedStopIds": [
+          "5726829"
+        ]
+      },
+      {
+        "agencyId": "la-metro-rail",
+        "stationName": "Douglas",
+        "stationId": "douglas"
+      }
+    ]
+  },
+  {
+    "id": "beach-cities-transit-la-metro-rail-ladot-torrance-transit-aviationcentury",
+    "endpoints": [
+      {
+        "agencyId": "beach-cities-transit",
+        "stationName": "Aviation Blvd. / Century Blvd.",
+        "feedStopIds": [
+          "5726859"
+        ]
+      },
+      {
+        "agencyId": "la-metro-rail",
+        "stationName": "Aviation / Century",
+        "stationId": "aviation-century"
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Aviation Blvd & Century Blvd (Southbound)",
+        "feedStopIds": [
+          "11726496",
+          "11726498"
+        ]
+      },
+      {
+        "agencyId": "torrance-transit",
+        "stationName": "Aviation Bl at Century Bl",
+        "feedStopIds": [
+          "987",
+          "988"
+        ]
+      }
+    ]
   },
   {
     "id": "beach-cities-transit-ladot-manhattanave10thst",
@@ -3074,23 +3163,6 @@
     ]
   },
   {
-    "id": "beach-cities-transit-torrance-transit-artesiahawthorne-cd3e8b9505e9",
-    "endpoints": [
-      {
-        "agencyId": "beach-cities-transit",
-        "stationName": "Hawthorne Blvd. / Artesia Blvd.",
-        "feedStopIds": [
-          "5726745"
-        ]
-      },
-      {
-        "agencyId": "torrance-transit",
-        "stationName": "Artesia & Hawthorne",
-        "stationId": "artesia-hawthorne"
-      }
-    ]
-  },
-  {
     "id": "beach-cities-transit-torrance-transit-artesiahawthorne-f8c8346e4cc7",
     "endpoints": [
       {
@@ -3105,23 +3177,6 @@
         "agencyId": "torrance-transit",
         "stationName": "Artesia & Hawthorne",
         "stationId": "artesia-hawthorne"
-      }
-    ]
-  },
-  {
-    "id": "beach-cities-transit-torrance-transit-redondobeachtransitcenter",
-    "endpoints": [
-      {
-        "agencyId": "beach-cities-transit",
-        "stationName": "Redondo Beach Transit Center",
-        "stationId": "redondo-beach-transit-center"
-      },
-      {
-        "agencyId": "torrance-transit",
-        "stationName": "Redondo Beach Transit Center",
-        "feedStopIds": [
-          "949"
-        ]
       }
     ]
   },
@@ -10095,6 +10150,291 @@
     ]
   },
   {
+    "id": "gtrans-la-metro-rail-ladot-torrance-transit-harborfreeway",
+    "endpoints": [
+      {
+        "agencyId": "gtrans",
+        "stationName": "Harbor Freeway Station",
+        "stationId": "harbor-fwy"
+      },
+      {
+        "agencyId": "la-metro-rail",
+        "stationName": "Harbor Freeway",
+        "stationId": "harbor-freeway"
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Harbor/Century Transitway Station (Northbound)",
+        "feedStopIds": [
+          "433064",
+          "433065"
+        ]
+      },
+      {
+        "agencyId": "torrance-transit",
+        "stationName": "Harbor Freeway Station",
+        "stationId": "harbor-freeway",
+        "feedStopIds": [
+          "371",
+          "403",
+          "47",
+          "49"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "la-metro-rail": {
+        "dx": 28,
+        "dy": 28
+      },
+      "torrance-transit": {
+        "dx": -79,
+        "dy": -48,
+        "layout": "vertical"
+      },
+      "gtrans": {
+        "dx": 100,
+        "dy": 28,
+        "layout": "vertical"
+      }
+    }
+  },
+  {
+    "id": "gtrans-la-metro-rail-mlktransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "gtrans",
+        "stationName": "MLK Transit Center",
+        "stationId": "mlk",
+        "feedStopIds": [
+          "351",
+          "381"
+        ]
+      },
+      {
+        "agencyId": "la-metro-rail",
+        "stationName": "Compton",
+        "stationId": "compton"
+      }
+    ],
+    "badgeOffsets": {
+      "gtrans": {
+        "dx": 0,
+        "dy": 28
+      },
+      "la-metro-rail": {
+        "dx": -61.2,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "gtrans-la-metro-rail-vermontcline",
+    "endpoints": [
+      {
+        "agencyId": "gtrans",
+        "stationName": "Vermont / C Line",
+        "stationId": "vermont-green-line",
+        "feedStopIds": [
+          "159",
+          "160",
+          "349",
+          "371",
+          "558"
+        ]
+      },
+      {
+        "agencyId": "la-metro-rail",
+        "stationName": "Vermont / Athens",
+        "stationId": "vermont-athens"
+      }
+    ],
+    "badgeOffsets": {
+      "gtrans": {
+        "dx": -76.6,
+        "dy": 0
+      },
+      "la-metro-rail": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "gtrans-la-metro-rail-willowbrookrosaparks",
+    "endpoints": [
+      {
+        "agencyId": "gtrans",
+        "stationName": "Willowbrook / Rosa Parks",
+        "stationId": "willowbrook",
+        "feedStopIds": [
+          "17",
+          "392"
+        ]
+      },
+      {
+        "agencyId": "la-metro-rail",
+        "stationName": "Willowbrook / Rosa Parks",
+        "stationId": "willowbrook-rosa-parks"
+      }
+    ],
+    "badgeOffsets": {
+      "la-metro-rail": {
+        "dx": 0,
+        "dy": -36
+      },
+      "gtrans": {
+        "dx": 76.6,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "gtrans-ladot-kaiserhospital",
+    "endpoints": [
+      {
+        "agencyId": "gtrans",
+        "stationName": "Kaiser Hospital",
+        "stationId": "kaiser"
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Pacific Coast Hwy & Normandie Ave (Westbound)",
+        "feedStopIds": [
+          "486157",
+          "486163",
+          "486164"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gtrans-torrance-transit-artesiahawthorne",
+    "endpoints": [
+      {
+        "agencyId": "gtrans",
+        "stationName": "Redondo Beach & Hawthorne Blvd",
+        "feedStopIds": [
+          "116",
+          "395"
+        ]
+      },
+      {
+        "agencyId": "torrance-transit",
+        "stationName": "Artesia & Hawthorne",
+        "stationId": "artesia-hawthorne"
+      }
+    ]
+  },
+  {
+    "id": "gtrans-torrance-transit-harborgatewaytransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "gtrans",
+        "stationName": "Harbor Gateway Transit Center",
+        "stationId": "harbor-gateway"
+      },
+      {
+        "agencyId": "torrance-transit",
+        "stationName": "Harbor Gateway Transit Center",
+        "stationId": "harbor-gateway",
+        "feedStopIds": [
+          "31",
+          "530",
+          "564",
+          "65",
+          "916"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "torrance-transit": {
+        "dx": -63.2,
+        "dy": -28
+      },
+      "gtrans": {
+        "dx": -101.7,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "gtrans-torrance-transit-manhattanbeachcrenshaw",
+    "endpoints": [
+      {
+        "agencyId": "gtrans",
+        "stationName": "Manhattan Beach & Crenshaw",
+        "stationId": "manhattan-crenshaw",
+        "feedStopIds": [
+          "382",
+          "413"
+        ]
+      },
+      {
+        "agencyId": "torrance-transit",
+        "stationName": "El Camino College",
+        "stationId": "el-camino",
+        "feedStopIds": [
+          "127",
+          "128",
+          "150",
+          "151",
+          "447",
+          "478"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "torrance-transit": {
+        "dx": -61.2,
+        "dy": 0
+      },
+      "gtrans": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "gtrans-torrance-transit-normandiecarson",
+    "endpoints": [
+      {
+        "agencyId": "gtrans",
+        "stationName": "Normandie & Carson",
+        "stationId": "normandie-carson"
+      },
+      {
+        "agencyId": "torrance-transit",
+        "stationName": "Carson St at Normandie Av",
+        "feedStopIds": [
+          "18",
+          "78",
+          "79"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gtrans-torrance-transit-vermontgardena",
+    "endpoints": [
+      {
+        "agencyId": "gtrans",
+        "stationName": "Vermont & Gardena",
+        "stationId": "vermont-gardena"
+      },
+      {
+        "agencyId": "torrance-transit",
+        "stationName": "Vermont Av at Gardena Bl",
+        "feedStopIds": [
+          "33",
+          "34",
+          "62",
+          "63"
+        ]
+      }
+    ]
+  },
+  {
     "id": "humboldt-transit-mendocino-transit-ukiah",
     "endpoints": [
       {
@@ -11142,45 +11482,6 @@
         ]
       }
     ]
-  },
-  {
-    "id": "la-metro-rail-ladot-torrance-transit-harborfreeway",
-    "endpoints": [
-      {
-        "agencyId": "la-metro-rail",
-        "stationName": "Harbor Freeway",
-        "stationId": "harbor-freeway"
-      },
-      {
-        "agencyId": "ladot",
-        "stationName": "Harbor/Century Transitway Station (Northbound)",
-        "feedStopIds": [
-          "433064",
-          "433065"
-        ]
-      },
-      {
-        "agencyId": "torrance-transit",
-        "stationName": "Harbor Freeway Station",
-        "stationId": "harbor-freeway",
-        "feedStopIds": [
-          "371",
-          "403",
-          "47",
-          "49"
-        ]
-      }
-    ],
-    "badgeOffsets": {
-      "la-metro-rail": {
-        "dx": 0,
-        "dy": 28
-      },
-      "torrance-transit": {
-        "dx": -78.6,
-        "dy": 0
-      }
-    }
   },
   {
     "id": "la-metro-rail-ladot-torrance-transit-jeffersonusc",
