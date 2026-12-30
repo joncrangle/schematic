@@ -84,6 +84,9 @@
         "url": "https://passio3.com/conchovt/passioTransit/gtfs/realtime/tripUpdates",
         "format": "protobuf",
         "tripDirectionSource": "static",
+        "untrackedTrips": "timetable",
+        "untrackedTripRouteIds": ["4370"],
+        "timetableRouteIds": ["4365", "4369"],
         "pollIntervalSeconds": 30
       }
     ]

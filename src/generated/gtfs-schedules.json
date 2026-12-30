@@ -1896,6 +1896,45 @@
         ]
       }
     },
+    "concho-valley-transit": {
+      "sourceHash": "b19c53615927b417044cdf396a2a6c9a437ddc48afcfda4251af29b5ab80e0c3",
+      "serviceDates": {
+        "from": "20250101",
+        "to": "20271231"
+      },
+      "packs": [
+        {
+          "hash": "f449acbaad4a593b9b5c2a078981da74309a4f16cd59dda9954bf38fd7bdca6f",
+          "bytes": 11766
+        }
+      ],
+      "routes": {
+        "4361": [
+          0
+        ],
+        "4362": [
+          0
+        ],
+        "4363": [
+          0
+        ],
+        "4365": [
+          0
+        ],
+        "4367": [
+          0
+        ],
+        "4368": [
+          0
+        ],
+        "4369": [
+          0
+        ],
+        "4370": [
+          0
+        ]
+      }
+    },
     "connect-douglas": {
       "sourceHash": "421475f2120f4e7d2a295625bfe0b13c732150b1ac24dae088c5ac7989310107",
       "serviceDates": {
