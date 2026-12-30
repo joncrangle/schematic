@@ -128,7 +128,7 @@ export function scheduleScope<Scope extends object>(
   const named = new Set<string>();
   for (const feed of feeds.filter(readsStaticSchedules)) {
     if (
-      feed.kind !== "trip_updates" ||
+      (feed.kind !== "trip_updates" && feed.kind !== "swiftly") ||
       !feed.untrackedTripRouteIds ||
       readsStaticSchedules({ ...feed, untrackedTrips: undefined })
     )

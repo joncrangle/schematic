@@ -440,6 +440,8 @@ export async function fetchSwiftlyArrivals(
   // Ahead of the clock until the next poll, or a board would drop a vehicle still at the stop.
   const dueNow = now + Math.max(10, feed.pollIntervalSeconds ?? 10) * 1000;
   const listsUnnamed = feed.untrackedTrips === "timetable-unnamed";
+  const listsUntracked = (routeId: string) =>
+    feed.untrackedTrips !== undefined && (feed.untrackedTripRouteIds?.includes(routeId) ?? true);
   let budget = Math.max(0, Math.min(38, (options.maxSubrequests ?? 39) - 1));
   const named = new Set<string>();
   const untracked = new Set<string>();
@@ -465,7 +467,7 @@ export async function fetchSwiftlyArrivals(
             for (const p of predictions) {
               const isUntracked =
                 p.scheduleBased === true || p.vehicleId.endsWith("_schedBasedVehicle");
-              if (isUntracked && feed.untrackedTrips === undefined) continue;
+              if (isUntracked && !listsUntracked(routeId)) continue;
               if (isUntracked) untracked.add(p.tripId);
               if (p.atEndOfTrip === true && p.departure !== true) continue;
               const overdueMs = now - p.time * 1000;
@@ -540,7 +542,9 @@ export async function fetchSwiftlyArrivals(
     ? await unnamedTripCalls(feed, options, {
         named,
         untracked,
-        routeIds: options.routeIds?.size ? [...options.routeIds] : [...listedRoutes],
+        routeIds: [...(options.routeIds?.size ? options.routeIds : listedRoutes)].filter(
+          listsUntracked,
+        ),
         stopIds: new Set([...options.stopIds].filter((stopId) => !unanswered.has(stopId))),
         now,
       })

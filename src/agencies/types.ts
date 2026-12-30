@@ -2233,6 +2233,8 @@ export const RealtimeFeedConfigSchema = Schema.Union([
      * declaring it.
      */
     untrackedTrips: Schema.optional(Schema.Literals(["timetable", "timetable-unnamed"])),
+    /** Limits `untrackedTrips` to these routes, where the others run to a headway. */
+    untrackedTripRouteIds: Schema.optional(NonEmptyStringArraySchema),
     /** Past this, a trip's own timetable time is listed: for a feed whose far estimates run early. */
     liveWithinMinutes: Schema.optional(Schema.Int.check(Schema.isGreaterThan(0))),
     /** The static feed's pattern of the same name, for live route ids that carry the version too. */
@@ -2243,7 +2245,13 @@ export const RealtimeFeedConfigSchema = Schema.Union([
     stopIdOverrides: Schema.optional(StopIdOverridesSchema),
     /** The feed numbers every route's directions the opposite way to the schedule. */
     directionsReversed: Schema.optional(Schema.Literal(true)),
-  }),
+  }).check(
+    Schema.makeFilter((feed) =>
+      feed.untrackedTripRouteIds && !feed.untrackedTrips
+        ? { path: ["untrackedTripRouteIds"], issue: "requires untrackedTrips" }
+        : undefined,
+    ),
+  ),
   ferrySailingBoardsFeedSchema,
   ferryVesselSailingsFeedSchema,
   Schema.Struct({
