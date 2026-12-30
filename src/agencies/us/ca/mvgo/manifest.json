@@ -83,6 +83,7 @@
         "format": "protobuf",
         "tripDirectionSource": "static",
         "scheduleOnlyPredictions": "drop",
+        "untrackedTrips": "timetable",
         "pollIntervalSeconds": 30
       }
     ]
