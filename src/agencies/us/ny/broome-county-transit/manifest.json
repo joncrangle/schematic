@@ -147,6 +147,7 @@
       },
       {
         "kind": "trip_updates",
+        "cancelsOnlyInAlerts": true,
         "url": "https://broomecounty.connexionz.net/rtt/public/utility/gtfsrealtime.aspx/tripupdate",
         "format": "protobuf",
         "tripDirectionSource": "static",
