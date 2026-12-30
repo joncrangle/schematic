@@ -182,7 +182,7 @@
       "name": "Grant Line Rd & Corral Hollow Rd",
       "x": 360,
       "y": 200,
-      "lines": ["A", "5599"],
+      "lines": ["A"],
       "label": {
         "x": 360,
         "y": 234,
@@ -317,13 +317,7 @@
       "west-valley-mall"
     ],
     "C": ["tracy-transit-station", "eastlake", "tracy-blvd-valpico", "corral-hollow-krohn"],
-    "5599": [
-      "tracy-hills",
-      "corral-hollow-krohn",
-      "lowell-corral-hollow",
-      "corral-hollow-grant-line",
-      "west-valley-mall"
-    ],
+    "5599": ["tracy-hills", "corral-hollow-krohn", "lowell-corral-hollow", "west-valley-mall"],
     "5600": [
       "adams-park",
       "tracy-blvd-valpico",
@@ -487,7 +481,7 @@
       "name": "Grant Line Rd & Corral Hollow Rd",
       "lat": 37.75429153442383,
       "lon": -121.45159149169922,
-      "lines": ["5599", "A"],
+      "lines": ["A"],
       "platformIds": ["112711", "112823"],
       "departureRouteIds": ["A"]
     },

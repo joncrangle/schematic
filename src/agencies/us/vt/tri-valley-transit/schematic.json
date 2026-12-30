@@ -499,7 +499,7 @@
       "name": "New Haven Park & Ride",
       "x": 300,
       "y": 580,
-      "lines": ["1429", "1438", "1439"],
+      "lines": ["1438", "1439"],
       "label": {
         "x": 272,
         "y": 585,
@@ -888,7 +888,7 @@
     "77822": ["mt-ellen", "lincoln-peak"],
     "77821": ["lincoln-peak", "sugarbush-village"],
     "77820": ["lincoln-peak", "german-flats"],
-    "1429": ["burlington", "shelburne", "vergennes", "new-haven", "middlebury"],
+    "1429": ["burlington", "shelburne", "vergennes", "middlebury"],
     "1440": ["burlington", "hinesburg", "starksboro", "bristol", "middlebury"],
     "1438": ["middlebury", "new-haven", "bristol"],
     "1439": ["middlebury", "new-haven", "vergennes"],
@@ -1350,7 +1350,7 @@
       "name": "New Haven Park & Ride",
       "lat": 44.126036,
       "lon": -73.153116,
-      "lines": ["1429", "1438", "1439"],
+      "lines": ["1438", "1439"],
       "platformIds": ["771370"],
       "departureRouteIds": ["1438", "1439"]
     },
