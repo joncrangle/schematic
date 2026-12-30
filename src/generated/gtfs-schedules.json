@@ -11267,6 +11267,39 @@
         ]
       }
     },
+    "santa-fe-trails": {
+      "sourceHash": "805040cd21d75f679f92148abffe96f0c81cce5d2859e59f9bb4c62cbf5584e5",
+      "serviceDates": {
+        "from": "20250101",
+        "to": "20271231"
+      },
+      "packs": [
+        {
+          "hash": "d155b345ec8d1e4b868802f3d9740de1f31fd9d89317be02da8fbe2f1bcaf59d",
+          "bytes": 16493
+        }
+      ],
+      "routes": {
+        "7551": [
+          0
+        ],
+        "7552": [
+          0
+        ],
+        "7553": [
+          0
+        ],
+        "7558": [
+          0
+        ],
+        "7559": [
+          0
+        ],
+        "7561": [
+          0
+        ]
+      }
+    },
     "santa-maria-regional-transit": {
       "sourceHash": "dd42ff1b0483277475ae3736389a35d97e18da54c476e220943bd120680ccf2c",
       "serviceDates": {

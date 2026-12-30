@@ -395,23 +395,6 @@
     ]
   },
   {
-    "id": "ncrtd-nmdot-park-and-ride-anayacomplex",
-    "endpoints": [
-      {
-        "agencyId": "ncrtd",
-        "stationName": "Cerrillos Road & Camino Carlos Rey",
-        "feedStopIds": [
-          "142"
-        ]
-      },
-      {
-        "agencyId": "nmdot-park-and-ride",
-        "stationName": "Anaya Complex",
-        "stationId": "anaya"
-      }
-    ]
-  },
-  {
     "id": "ncrtd-nmdot-park-and-ride-citiesofgoldparkride",
     "endpoints": [
       {
@@ -482,6 +465,31 @@
         "agencyId": "nmdot-park-and-ride",
         "stationName": "Santa Fe Depot",
         "stationId": "santa-fe-depot"
+      },
+      {
+        "agencyId": "santa-fe-trails",
+        "stationName": "Guadalupe & Garfield",
+        "stationId": "guadalupe-garfield",
+        "feedStopIds": [
+          "192406",
+          "192407",
+          "192413",
+          "192414",
+          "192493",
+          "192588",
+          "192589",
+          "192630",
+          "192637",
+          "192638",
+          "192639",
+          "192640",
+          "192641",
+          "192642",
+          "192658",
+          "192660",
+          "192755",
+          "192756"
+        ]
       }
     ],
     "badgeOffsets": {
@@ -492,6 +500,11 @@
       "nmdot-park-and-ride": {
         "dx": 0,
         "dy": 28
+      },
+      "santa-fe-trails": {
+        "dx": -90,
+        "dy": -48,
+        "layout": "vertical"
       }
     }
   },
@@ -507,13 +520,32 @@
         "agencyId": "nmdot-park-and-ride",
         "stationName": "Sandoval and Water",
         "feedStopIds": [
-          "TL-314",
-          "TL-315",
           "TL-316",
           "TL-317"
         ]
+      },
+      {
+        "agencyId": "santa-fe-trails",
+        "stationName": "Downtown Transit Center",
+        "stationId": "downtown-transit-center",
+        "feedStopIds": [
+          "192619",
+          "192696",
+          "192757",
+          "192758"
+        ]
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "ncrtd": {
+        "dx": 97.85,
+        "dy": 28
+      },
+      "santa-fe-trails": {
+        "dx": 0,
+        "dy": -44
+      }
+    }
   },
   {
     "id": "ncrtd-nmdot-park-and-ride-espanolatransitcenter",
@@ -573,7 +605,57 @@
     ]
   },
   {
-    "id": "ncrtd-nmdot-park-and-ride-santafeplace",
+    "id": "ncrtd-nmdot-park-and-ride-santa-fe-trails-anayacomplex",
+    "endpoints": [
+      {
+        "agencyId": "ncrtd",
+        "stationName": "Cerrillos Road & Camino Carlos Rey",
+        "feedStopIds": [
+          "142"
+        ]
+      },
+      {
+        "agencyId": "nmdot-park-and-ride",
+        "stationName": "Anaya Complex",
+        "stationId": "anaya"
+      },
+      {
+        "agencyId": "santa-fe-trails",
+        "stationName": "Cerrillos @ Harrison OB",
+        "feedStopIds": [
+          "192565",
+          "192574"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ncrtd-nmdot-park-and-ride-santa-fe-trails-sandovalalameda",
+    "endpoints": [
+      {
+        "agencyId": "ncrtd",
+        "stationName": "Downtown Santa Fe",
+        "stationId": "sf-downtown"
+      },
+      {
+        "agencyId": "nmdot-park-and-ride",
+        "stationName": "Sandoval and Alameda",
+        "feedStopIds": [
+          "TL-314",
+          "TL-315"
+        ]
+      },
+      {
+        "agencyId": "santa-fe-trails",
+        "stationName": "Sandoval @ Alameda OB",
+        "feedStopIds": [
+          "192754"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ncrtd-nmdot-park-and-ride-santa-fe-trails-santafeplace",
     "endpoints": [
       {
         "agencyId": "ncrtd",
@@ -586,11 +668,26 @@
         "agencyId": "nmdot-park-and-ride",
         "stationName": "Santa Fe Place",
         "stationId": "santa-fe-place"
+      },
+      {
+        "agencyId": "santa-fe-trails",
+        "stationName": "Santa Fe Place",
+        "stationId": "santa-fe-place"
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "santa-fe-trails": {
+        "dx": -50,
+        "dy": -54
+      },
+      "nmdot-park-and-ride": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
   },
   {
-    "id": "ncrtd-nmdot-park-and-ride-southcapitol",
+    "id": "ncrtd-nmdot-park-and-ride-santa-fe-trails-southcapitol",
     "endpoints": [
       {
         "agencyId": "ncrtd",
@@ -628,18 +725,90 @@
           "TL-95",
           "TL-96"
         ]
+      },
+      {
+        "agencyId": "santa-fe-trails",
+        "stationName": "South Capitol Station",
+        "stationId": "south-capitol",
+        "feedStopIds": [
+          "192558",
+          "192569",
+          "192604",
+          "192605",
+          "192788",
+          "192795",
+          "192797"
+        ]
       }
     ],
     "badgeOffsets": {
       "ncrtd": {
-        "dx": -90.15,
-        "dy": -28
+        "dx": -98,
+        "dy": -28,
+        "layout": "vertical"
       },
       "nmdot-park-and-ride": {
-        "dx": -74.9,
-        "dy": -28
+        "dx": -102,
+        "dy": -56,
+        "layout": "vertical"
+      },
+      "santa-fe-trails": {
+        "dx": -90,
+        "dy": -48,
+        "layout": "vertical"
       }
     }
+  },
+  {
+    "id": "ncrtd-nmdot-park-and-ride-santa-fe-trails-visitorcenter",
+    "endpoints": [
+      {
+        "agencyId": "ncrtd",
+        "stationName": "Capitol Lot",
+        "feedStopIds": [
+          "141",
+          "408",
+          "465"
+        ]
+      },
+      {
+        "agencyId": "nmdot-park-and-ride",
+        "stationName": "Capitol",
+        "feedStopIds": [
+          "TL-100",
+          "TL-104",
+          "TL-205",
+          "TL-221",
+          "TL-225",
+          "TL-241",
+          "TL-305",
+          "TL-309",
+          "TL-85"
+        ]
+      },
+      {
+        "agencyId": "santa-fe-trails",
+        "stationName": "Visitor Center",
+        "stationId": "visitor-center"
+      }
+    ]
+  },
+  {
+    "id": "ncrtd-santa-fe-trails-fashionoutlets",
+    "endpoints": [
+      {
+        "agencyId": "ncrtd",
+        "stationName": "Santa Fe Outlet Mall",
+        "feedStopIds": [
+          "231"
+        ]
+      },
+      {
+        "agencyId": "santa-fe-trails",
+        "stationName": "Fashion Outlets",
+        "stationId": "fashion-outlets"
+      }
+    ]
   },
   {
     "id": "scrtd-sun-metro-mccombsus54",
