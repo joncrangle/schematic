@@ -181,6 +181,12 @@
         "url": "https://www.ozark.org/"
       },
       {
+        "date": "2026-12-31",
+        "text": "Route 16 will be out of service all day Thursday, 12/31/26.",
+        "url": "https://ozark.passiogo.com/",
+        "routeIds": ["71389"]
+      },
+      {
         "date": "2027-01-01",
         "text": "Closed New Year's Day, Memorial Day, Independence Day, Labor Day, Thanksgiving Day and Christmas Day",
         "url": "https://www.ozark.org/"
