@@ -75,6 +75,8 @@
         "format": "json",
         "userId": "2035",
         "timeZone": "America/New_York",
+        "untrackedTrips": "timetable",
+        "untrackedTripRouteIds": ["49796", "49824", "49829"],
         "pollIntervalSeconds": 30
       }
     ]
@@ -122,6 +124,33 @@
   ],
   "alertInterpretation": {
     "datedSentencesTimezone": "America/New_York",
+    "statedClosures": [
+      {
+        "date": "2027-01-01",
+        "text": "Please note that Seneca Transit System public transit buses will not operate on the following federal holidays: New Year Day",
+        "url": "https://senecatransit.com/holiday-schedule/"
+      },
+      {
+        "date": "2027-05-31",
+        "text": "Please note that Seneca Transit System public transit buses will not operate on the following federal holidays: Memorial Day",
+        "url": "https://senecatransit.com/holiday-schedule/"
+      },
+      {
+        "date": "2027-09-06",
+        "text": "Please note that Seneca Transit System public transit buses will not operate on the following federal holidays: Labor Day",
+        "url": "https://senecatransit.com/holiday-schedule/"
+      },
+      {
+        "date": "2027-11-25",
+        "text": "Please note that Seneca Transit System public transit buses will not operate on the following federal holidays: Thanksgiving Day",
+        "url": "https://senecatransit.com/holiday-schedule/"
+      },
+      {
+        "date": "2027-12-25",
+        "text": "Please note that Seneca Transit System public transit buses will not operate on the following federal holidays: Christmas Day",
+        "url": "https://senecatransit.com/holiday-schedule/"
+      }
+    ],
     "lineIds": ["M", "C"],
     "routeLineMap": {
       "49796": "M",
