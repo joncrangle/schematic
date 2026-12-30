@@ -643,6 +643,13 @@ compare the last three letters of `cf-ray` on failed and good reads.
 stale mark to stations a failed feed covers. exo reads four sectors with one shared
 key, and a 429 on a bus sector says nothing of a station that has only trains.
 
+**`sharedCopies: true`** on a trip feed whose host answers each document once every few seconds,
+whoever asks. exo and RTL answer once in five seconds, so instances that read at the same moment
+refused each other. Each instance now looks in D1 for a copy younger than `pollIntervalSeconds`
+before it asks. One that is still refused with a short `Retry-After` looks for the other reader's
+copy for up to two seconds. A read costs one D1 query for all of an agency's feeds, and each new
+document one write, so declare it only for a host that refuses this way.
+
 ## Sources that don't answer
 
 A shared poll that times out after 7.5 seconds is remembered for 30 seconds in that
@@ -670,8 +677,10 @@ failed sector feed adds no rows. Trips the last read cancelled stay off for up t
 Worker instance. Reseed after declaring it, because the seed publishes the timetable it reads.
 
 Without the setting, a board that no trip feed has ever answered for lists the timetable the same way if
-the agency publishes one for another setting and nothing else has filled the board. `untrackedTrips: "hide"`
-and `cancelledTrainNotices` keep such a board empty.
+the agency publishes one for another setting and nothing else has filled the board. `untrackedTrips: "hide"`,
+`cancelledTrainNotices` and `cancelsOnlyInAlerts` keep such a board empty. Declare
+**`cancelsOnlyInAlerts: true`** on each trip feed of an operator that announces a cancelled trip in an
+alert and never in the feed, or the timetable would list that trip as scheduled.
 
 `cadavl_swiv`, `transloc`, `passio_boards`, `etaspot` and `buswhere` also take **`untrackedTrips: "timetable"`**, for a
 tracker that leaves out running buses or answers an unknown stop with an empty board. Station boards then

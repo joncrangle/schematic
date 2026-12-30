@@ -948,7 +948,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
   const listsUnreadTimetable = tripFeeds.every(
     (feed) =>
       feed.kind !== "trip_updates" ||
-      (!feed.cancelledTrainNotices && feed.untrackedTrips !== "hide"),
+      (!feed.cancelsOnlyInAlerts && !feed.cancelledTrainNotices && feed.untrackedTrips !== "hide"),
   );
   const keepsTripNames =
     boardsAddTrips || listsTripOutage || timetableFeed !== undefined || timetableRouteIds.size > 0;
