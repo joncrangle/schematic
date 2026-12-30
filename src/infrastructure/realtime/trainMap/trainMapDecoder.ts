@@ -3,10 +3,12 @@ import type { TrainMapDecryption, TrainMapGtfsIndex } from "~/agencies/types";
 import type { ArrivalPrediction, LiveVehiclePosition } from "~/domain/surface/types";
 import { calculateFreshness } from "~/domain/freshness";
 import { parseWallClock } from "../wallClock";
-import type { NetworkTrainSnapshot } from "../networkTrains";
+import { waitingTrainCall, type NetworkTrainSnapshot } from "../networkTrains";
 
 /** Records older than this are frozen positions, not a train being tracked. */
 const MAX_RECORD_AGE_MS = 15 * 60_000;
+/** A waiting train's record is written once, half an hour before it leaves. */
+const MAX_WAITING_RECORD_AGE_MS = 2 * 3_600_000;
 const MPH_TO_METRES_PER_SECOND = 0.44704;
 const HEADINGS: Readonly<Record<string, number>> = {
   N: 0,
@@ -148,8 +150,9 @@ export function decodeTrainMapDocument(
 }
 
 /**
- * A current, active train. One the archive does not know has a position and no departures,
- * unless the archive lists its number under another operator: the map itself names none.
+ * A current train, running or about to leave. One about to leave has no vehicle yet. One the
+ * archive does not know has a position and no departures, unless the archive lists its number under
+ * another operator: the map itself names none.
  */
 function decodeTrain(
   feature: (typeof DocumentSchema.Type)["features"][number],
@@ -160,7 +163,8 @@ function decodeTrain(
   const arrivals: ArrivalPrediction[] = [];
   let vehicle: LiveVehiclePosition | undefined;
   const properties = feature.properties;
-  if (properties.TrainState !== "Active") return undefined;
+  const isWaiting = properties.TrainState === "Predeparture";
+  if (!isWaiting && properties.TrainState !== "Active") return undefined;
   const number = text(properties.TrainNum);
   const trip = number ? index.trains[number] : undefined;
   const updatedAt = text(properties.updated_at);
@@ -168,7 +172,8 @@ function decodeTrain(
   if (!number || !updatedAt || !originDeparture) return undefined;
   if (!trip && index.outOfScopeTrains?.includes(number)) return undefined;
   const timestamp = parseLocal(updatedAt, recordTimeZone);
-  if (now - timestamp > MAX_RECORD_AGE_MS || timestamp > now + 60_000) return undefined;
+  const maxAgeMs = isWaiting ? MAX_WAITING_RECORD_AGE_MS : MAX_RECORD_AGE_MS;
+  if (now - timestamp > maxAgeMs || timestamp > now + 60_000) return undefined;
   const originDate = /^(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(originDeparture);
   if (!originDate) throw new Error(`Invalid train origin departure: ${originDeparture}`);
   const identity = `${number}:${originDate[3]}-${originDate[1].padStart(2, "0")}-${originDate[2].padStart(2, "0")}`;
@@ -179,7 +184,7 @@ function decodeTrain(
   const freshness = freshnessState === "unavailable" ? "stale" : freshnessState;
 
   const [longitude, latitude] = feature.geometry.coordinates;
-  if (Math.abs(latitude) <= 90 && Math.abs(longitude) <= 180) {
+  if (!isWaiting && Math.abs(latitude) <= 90 && Math.abs(longitude) <= 180) {
     const velocity = Number(properties.Velocity);
     const heading = text(properties.Heading);
     vehicle = {
@@ -213,20 +218,22 @@ function decodeTrain(
     const scheduled = text(call.schdep);
     if (!estimated || !scheduled) continue;
     const predictedTime = parseLocal(estimated, stop.timeZone);
-    if (predictedTime <= now) continue;
+    const scheduledTime = parseLocal(scheduled, stop.timeZone);
+    const waiting = isWaiting ? waitingTrainCall(scheduledTime, predictedTime, now) : undefined;
+    if (isWaiting ? !waiting : predictedTime <= now) continue;
     arrivals.push({
       tripId: identity,
-      vehicleId: identity,
+      ...(isWaiting ? {} : { vehicleId: identity, freshness }),
       routeId: trip.routeId,
       directionId: trip.directionId,
       stopSequence: sequence + 1,
       stopId: stop.stopId,
       predictedTime,
-      delaySeconds: (predictedTime - parseLocal(scheduled, stop.timeZone)) / 1000,
+      delaySeconds: (predictedTime - scheduledTime) / 1000,
       scheduleRelationship: "SCHEDULED",
       isRealtime: true,
       headsign,
-      freshness,
+      ...waiting,
     });
   }
   return { vehicle, arrivals };

@@ -539,6 +539,8 @@ export interface NearbyStationArrivalGroup {
   readonly times: readonly number[];
   /** Those of `times` the board marks as timetable times, shown apart from live ones. */
   readonly timetabledTimes?: readonly number[];
+  /** Its timetable times stop short of what the board covers, so a rider is told more may run. */
+  readonly omitsLater?: true;
   /** A tracked vehicle is also coming that the operator calls delayed and gives no time for. */
   readonly hasDelayed?: boolean;
   /** Optional line ID representing this direction's service (e.g. "1", "2"). */

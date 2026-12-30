@@ -21,6 +21,7 @@ interface SourceOptions {
 
 const protocol = (feed: TrainMapFeed): NetworkTrainProtocol => ({
   prepare: (wire) => decryptTrainMapDocument(wire, feed.decryption),
+  omitsLaterTrains: true,
   decode: (bytes, now) => decodeTrainMapDocument(bytes, feed.gtfsIndex, feed.recordTimeZone, now),
 });
 

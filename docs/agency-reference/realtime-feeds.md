@@ -1044,10 +1044,13 @@ endpoint) and a generated `gtfsIndex`. The seed command rebuilds the index from
 `stationIndex`, even ones the schematic omits. Change the drawn subset with
 aliases and sequences, then reseed. Never hand-copy opaque stop IDs into a
 prediction join. The adapter shares one document across station and vehicle
-queries and shows a tracked-trains-only notice. Trains and station codes the
-archive does not know are skipped, not failed, so one temporary stop cannot hide
-every other train. Omit `alerts` when the operator
-has no live network alert feed.
+queries and shows a tracked-trains-only notice until a dashed time is listed. A
+train that hasn't left is listed at the document's own scheduled time for the
+next three hours, dashed unless its estimate differs from the timetable by over a
+minute. One whose stop or notice says it is cancelled is left out. Trains and
+station codes the archive does not know are skipped, not failed, so one temporary
+stop cannot hide every other train. Omit `alerts` when the operator has no live
+network alert feed.
 
 ## Train map
 
@@ -1058,12 +1061,13 @@ the offset-free `updated_at` stamps, and a generated `gtfsIndex`. The seed
 command builds the index from `stop_code`, each stop's `stop_timezone` (or the
 agency zone), and the rail `trip_short_name` numbers of `sourceAgencyIds`. It
 fails if one number belongs to two routes or directions. Station times are read
-in each station's own zone. Only `Active` trains whose record is under 15
-minutes old count. A station becomes a prediction only if it has a future
-estimated departure and no recorded departure. Trains and station codes the
-archive does not know are skipped, not failed, because the map also tracks
-services outside the static feed. Station cards show tracked trains only, as for
-`tsimobile`.
+in each station's own zone. `Active` trains count while their record is under 15
+minutes old. `Predeparture` trains are listed as for `tsimobile`. The map adds one
+only about half an hour before it leaves, so a card with a dashed time also says
+later departures may be missing. A station becomes a prediction only if it has a
+future estimated departure and no recorded departure. Trains and station codes
+the archive does not know are skipped, not failed, because the map also tracks
+services outside the static feed.
 
 ## Station timetables
 

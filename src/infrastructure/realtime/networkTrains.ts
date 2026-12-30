@@ -13,11 +13,13 @@ import type {
 } from "~/domain/surface/types";
 import { calculateHaversineMeters } from "~/domain/map/MapGeometry";
 import { calculateWalkingMinutes } from "~/domain/proximity";
+import { TIMETABLE_HORIZON_MS } from "~/domain/surface/timetabledTimes";
 import { fetchDecodedFeeds, TransportFailure } from "./fetchDecodedFeeds";
 import { createSwrFeedCache } from "./swrFeedCache";
+import { LATE_MS } from "./untrackedTrips";
 import { readSharedLineNumbers, type RouteNameSource } from "./routeNames";
 
-/** Every tracked train in one network-wide document, already joined to GTFS identities. */
+/** Every train in one network-wide document, already joined to GTFS identities. */
 export interface NetworkTrainSnapshot {
   readonly vehicles: readonly LiveVehiclePosition[];
   readonly arrivals: readonly ArrivalPrediction[];
@@ -47,6 +49,8 @@ export interface NetworkTrainProtocol {
   /** Station card row label; trains default to their number. */
   readonly routeType?: "rail" | "bus";
   readonly label?: (arrival: ArrivalPrediction) => string;
+  /** The document names a waiting train only shortly before it leaves. */
+  readonly omitsLaterTrains?: true;
   /** Decodes a stored document; throws when it cannot establish live predictions. */
   readonly decode: (bytes: Uint8Array, now: number) => NetworkTrainSnapshot;
 }
@@ -55,6 +59,23 @@ export interface NetworkTrainProtocol {
 export interface NetworkTrainDocuments {
   readonly forStation: (station: SchematicStationIndexEntry) => readonly string[];
   readonly forFilter: (filter: RealtimeFetchOptions | undefined) => readonly string[];
+}
+
+/**
+ * How a board lists a train that hasn't left. Its time is dashed, because an operator repeats the
+ * timetable until it tracks the train, unless it already states another time.
+ */
+export function waitingTrainCall(scheduled: number, estimated: number | undefined, now: number) {
+  const predictedTime = estimated ?? scheduled;
+  const isEstimate = Math.abs(predictedTime - scheduled) > 60_000;
+  if (predictedTime <= (isEstimate ? now : now - LATE_MS)) return undefined;
+  if (!isEstimate && predictedTime > now + TIMETABLE_HORIZON_MS) return undefined;
+  return {
+    predictedTime,
+    delaySeconds: (predictedTime - scheduled) / 1000,
+    isRealtime: isEstimate,
+    ...(isEstimate ? {} : { isTimetabled: true as const, departureHold: { graceMs: LATE_MS } }),
+  };
 }
 
 interface SourceOptions {
@@ -372,6 +393,12 @@ export function createNetworkTrainsStationsSource(
                     (station.lines.includes(arrival.routeId) ? arrival.routeId : undefined),
                   ...(number ? { routeNumber: number } : {}),
                   times: [arrival.predictedTime],
+                  ...(arrival.isTimetabled
+                    ? {
+                        timetabledTimes: [arrival.predictedTime],
+                        ...(options.protocol.omitsLaterTrains ? { omitsLater: true as const } : {}),
+                      }
+                    : {}),
                 };
               }),
               arrivalsStale:
