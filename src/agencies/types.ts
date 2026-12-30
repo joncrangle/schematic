@@ -2311,6 +2311,11 @@ export const RealtimeFeedConfigSchema = Schema.Union([
     ...gtfsRtFeedFields,
     ...socketFeedField,
     kind: Schema.Literal("trip_updates"),
+    /**
+     * For a host that answers each feed once every few seconds, whoever asks: Worker instances share
+     * one copy of the document through D1 for `pollIntervalSeconds`. Opt-in.
+     */
+    sharedCopies: Schema.optional(Schema.Literal(true)),
     /** For a feed too large to arrive within the default 2 seconds. Riders wait this long. Opt-in. */
     ...requestTimeoutField,
     /**
@@ -2463,6 +2468,11 @@ export const RealtimeFeedConfigSchema = Schema.Union([
      */
     readsInTurn: Schema.optional(Schema.Literal(true)),
     /**
+     * The operator cancels trips only in its alerts' wording, never in this feed, so the timetable
+     * never stands in for a board that couldn't be read. A cancelled trip would show as scheduled.
+     */
+    cancelsOnlyInAlerts: Schema.optional(Schema.Literal(true)),
+    /**
      * Routes whose estimates are too far off to call live. Their updates are not read: station
      * boards list their timetabled calls instead, marked as timetable times. Needs the
      * timetable's trip IDs. Opt-in; reseed after declaring it.
@@ -2531,6 +2541,16 @@ export const RealtimeFeedConfigSchema = Schema.Union([
         };
       if (feed.cancelledTrainNotices && feed.untrackedTrips !== "timetable")
         return { path: ["cancelledTrainNotices"], issue: 'requires untrackedTrips "timetable"' };
+      if (
+        feed.cancelsOnlyInAlerts &&
+        (feed.timetableDuringOutage ||
+          feed.timetableRouteIds ||
+          (feed.untrackedTrips === "timetable" && !feed.cancelledTrainNotices))
+      )
+        return {
+          path: ["cancelsOnlyInAlerts"],
+          issue: "can't be combined with a timetable that would list its cancelled trips",
+        };
       if (feed.untrackedTripRouteIds && feed.untrackedTrips !== "timetable")
         return { path: ["untrackedTripRouteIds"], issue: 'requires untrackedTrips "timetable"' };
       if (feed.untrackedTrips === "hide" && feed.scheduleOnlyPredictions !== "drop")
