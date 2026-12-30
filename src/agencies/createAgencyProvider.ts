@@ -315,9 +315,16 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
         (routeId) => declaredRouteType(routeId, manifest.routeInterpretation) !== undefined,
       ).ruleRoutes;
   /** The rules name routes, whose raw IDs change with the timetable. */
-  const routeTypeOf = (routeId: string) =>
+  const findRouteType = (routeId: string) =>
     declaredRouteType(routeId, manifest.routeInterpretation) ??
     inferRouteType(routeOfRawId.get(routeId) ?? routeId, manifest.routeInterpretation);
+  // Every board asks for every call of the feed, whose routes are few.
+  const routeTypes = new Map<string, ReturnType<typeof findRouteType>>();
+  const routeTypeOf = (routeId: string) => {
+    const type = routeTypes.get(routeId) ?? findRouteType(routeId);
+    routeTypes.set(routeId, type);
+    return type;
+  };
 
   return {
     manifest,

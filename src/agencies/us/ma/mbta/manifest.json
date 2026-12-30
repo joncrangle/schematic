@@ -239,7 +239,26 @@
         "url": "https://cdn.mbta.com/realtime/TripUpdates.pb",
         "format": "protobuf",
         "pollIntervalSeconds": 30,
-        "stopSequenceZero": "published"
+        "stopSequenceZero": "published",
+        "cancelledTripsFrom": "https://cdn.mbta.com/realtime/Alerts.pb",
+        "untrackedTrips": "timetable",
+        "untrackedCallsAfterLast": true,
+        "untrackedTripRouteIds": [
+          "CR-Fairmount",
+          "CR-NewBedford",
+          "CR-Fitchburg",
+          "CR-Worcester",
+          "CR-Franklin",
+          "CR-Greenbush",
+          "CR-Haverhill",
+          "CR-Kingston",
+          "CR-Lowell",
+          "CR-Needham",
+          "CR-Newburyport",
+          "CR-Providence",
+          "CR-Foxboro",
+          "CapeFlyer"
+        ]
       }
     ]
   },

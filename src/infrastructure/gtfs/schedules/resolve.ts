@@ -55,18 +55,27 @@ function serviceEpoch(id: string, timezone: string): number {
 /** A call this near its matched time belongs to that trip's service day, even past midnight. */
 const MATCHED_CALL_REACH_MS = 6 * 3600000;
 
+/** How many boards' timetabled calls to hold, since a busy one is read again within seconds. */
+const MAX_KEPT_BOARDS = 16;
+
 /** A cron run shares its subrequests, so an agency with more packs loads them over several runs. */
 const MAX_NEW_PACK_READS_FOR_DAYS = 4;
 
+/** Every board reads today's date, and building a formatter costs far more than using one. */
+const dateFormats = new Map<string, Intl.DateTimeFormat>();
+
 function localDateId(time: number, timezone: string): string {
-  return new Intl.DateTimeFormat("en-CA", {
-    timeZone: timezone,
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  })
-    .format(time)
-    .replaceAll("-", "");
+  let format = dateFormats.get(timezone);
+  if (!format) {
+    format = new Intl.DateTimeFormat("en-CA", {
+      timeZone: timezone,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    });
+    dateFormats.set(timezone, format);
+  }
+  return format.format(time).replaceAll("-", "");
 }
 
 function localMidnight(id: string, timezone: string): number {
@@ -130,6 +139,7 @@ export function createStaticScheduleResolver(options: {
 }): (agencyId: string, timezone: string, now: () => number) => ScheduledStopLookup {
   const catalog = Schema.decodeUnknownSync(ScheduleCatalogSchema)(options.catalog);
   const windows = new Map<string, ReturnType<typeof publishedWindow>>();
+  const boards = new Map<string, readonly ScheduledCall[]>();
   return (agencyId, timezone, now) => {
     // Whole trips resolve many calls on one date, and each epoch costs several formatter passes.
     const epochs = new Map<string, number>();
@@ -317,25 +327,35 @@ export function createStaticScheduleResolver(options: {
     };
     const callsAt = (routeIds: readonly string[], stopIds: ReadonlySet<string>) =>
       Effect.tryPromise(async () => {
-        const calls: ScheduledCall[] = [];
-        await eachRun(routeIds, (routeId, tripId, startsAt, timing) =>
-          timing.calls.forEach((call, index) => {
-            const seconds = call.departure ?? call.arrival;
-            if (seconds === null || !stopIds.has(call.stopId)) return;
-            const time = startsAt + seconds * 1000;
-            if (Math.abs(time - now()) > 12 * 3600000) return;
-            calls.push({
-              tripId,
-              routeId,
-              stopId: call.stopId,
-              stopSequence: call.sequence,
-              time,
-              first: index === 0,
-              boardable: call.pickup && index < timing.calls.length - 1,
-            });
-          }),
-        );
-        return calls;
+        const key = JSON.stringify([
+          agencyId,
+          localDateId(now(), timezone),
+          [...routeIds].sort(),
+          [...stopIds].sort(),
+        ]);
+        let calls = boards.get(key);
+        if (!calls) {
+          const found: ScheduledCall[] = [];
+          await eachRun(routeIds, (routeId, tripId, startsAt, timing) =>
+            timing.calls.forEach((call, index) => {
+              const seconds = call.departure ?? call.arrival;
+              if (seconds === null || !stopIds.has(call.stopId)) return;
+              found.push({
+                tripId,
+                routeId,
+                stopId: call.stopId,
+                stopSequence: call.sequence,
+                time: startsAt + seconds * 1000,
+                first: index === 0,
+                boardable: call.pickup && index < timing.calls.length - 1,
+              });
+            }),
+          );
+          calls = found;
+          if (boards.size >= MAX_KEPT_BOARDS) boards.delete(boards.keys().next().value!);
+          boards.set(key, calls);
+        }
+        return calls.filter(({ time }) => Math.abs(time - now()) <= 12 * 3600000);
       }).pipe(Effect.mapError((error) => (error.cause instanceof Error ? error.cause : error)));
     const tripsBetween: ScheduledStopLookup["tripsBetween"] = (routeIds, from, to, ignore) =>
       Effect.tryPromise(async () => {

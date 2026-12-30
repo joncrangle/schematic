@@ -5384,6 +5384,60 @@
         ]
       }
     },
+    "mbta": {
+      "sourceHash": "2408ad84468d819cab1965e742f9d1db2fe421134c0d20d1b5f56761d56ac724",
+      "serviceDates": {
+        "from": "20261221",
+        "to": "20270403"
+      },
+      "packs": [
+        {
+          "hash": "7bc7adb22964d9d56f7f5d20a60fb0ec3170acb821a2afb29e3ff181fd357c0c",
+          "bytes": 142416
+        }
+      ],
+      "routes": {
+        "CR-Fairmount": [
+          0
+        ],
+        "CR-Fitchburg": [
+          0
+        ],
+        "CR-Foxboro": [
+          0
+        ],
+        "CR-Franklin": [
+          0
+        ],
+        "CR-Greenbush": [
+          0
+        ],
+        "CR-Haverhill": [
+          0
+        ],
+        "CR-Kingston": [
+          0
+        ],
+        "CR-Lowell": [
+          0
+        ],
+        "CR-Needham": [
+          0
+        ],
+        "CR-NewBedford": [
+          0
+        ],
+        "CR-Newburyport": [
+          0
+        ],
+        "CR-Providence": [
+          0
+        ],
+        "CR-Worcester": [
+          0
+        ]
+      }
+    },
     "mcat": {
       "sourceHash": "72f3bc826dafdb33b1587ab75652aafca95fa619f27aa9354196edae8b24153e",
       "serviceDates": {

@@ -361,6 +361,20 @@ export function feedTripIds(bytes: Uint8Array, idNamespace?: string): readonly s
   );
 }
 
+/** The trips a feed names, and those of them it cancels or deletes, from one walk. */
+export function feedTripStatuses(bytes: Uint8Array, idNamespace?: string) {
+  const named = new Set<string>();
+  const cancelled = new Set<string>();
+  const deleted = new Set<string>();
+  for (const trip of collectTripDescriptors(bytes, { 3: { 1: true } }, idNamespace)) {
+    if (!trip.tripId) continue;
+    named.add(trip.tripId);
+    if (trip.canceled) cancelled.add(trip.tripId);
+    if (trip.deleted) deleted.add(trip.tripId);
+  }
+  return { named, cancelled, deleted };
+}
+
 /** A cancellation wins across duplicate TripUpdate entities regardless of their order. */
 export function cancelledTripIds(bytes: Uint8Array, idNamespace?: string): ReadonlySet<string> {
   return new Set(
