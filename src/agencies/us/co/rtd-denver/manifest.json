@@ -273,7 +273,7 @@
       }
     ],
     "routeIdNormalization": {
-      "caseSensitiveRouteIds": ["AT"]
+      "caseSensitiveRouteIds": ["A", "AT"]
     }
   },
   "alerts": [

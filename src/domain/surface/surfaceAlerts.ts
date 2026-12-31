@@ -309,6 +309,24 @@ const caseSensitiveWordPattern = createPatternCache(
   (key) => new RegExp(`(?<!${WORD_CHAR})${key}(?!${WORD_CHAR})`, "u"),
 );
 
+// A declared single letter also counts in lower case beside "line" ("the a line", "a/b lines",
+// "línea a"), unless it is plainly an article, as in "a line of cars" or "a line will form".
+const letterLinePattern = createPatternCache((key) => {
+  const letter = `(?<!${WORD_CHAR})${key}(?!${WORD_CHAR}|\\.m)`;
+  const listed = String.raw`[ \t]*(?:,[ \t]*and\b|,|/|&|\band\b)[ \t]*`;
+  const line = String.raw`l(?:ine|[ií]nea)s?(?!${WORD_CHAR})`;
+  const article = String.raw`(?<!\bthe[ \t]+)${letter}[ \t]+line[ \t]+(?:of|(?:(?:will|may|might|could|can)[ \t]+)?form(?:s|ed|ing)?)\b`;
+  return new RegExp(
+    `(?!${article})${letter}(?:${listed}\\p{L}(?!${WORD_CHAR}))*[ \\t-]+lines?(?!${WORD_CHAR})` +
+      `|(?<!${WORD_CHAR})${line}[ \\t:-]+(?:\\p{L}${listed})*${letter}`,
+    "iu",
+  );
+});
+
+const ownRoutePattern = createPatternCache(
+  (key) => new RegExp(`(?<![\\p{L}\\p{N}])${key}(?![\\p{L}\\p{N}])`, "giu"),
+);
+
 /**
  * Text-pattern matcher linking alerts to a surface route for ROUTE CHIPS and
  * banners. Alerts carrying structured `routeIds` attribution (populated at
@@ -378,16 +396,37 @@ function readText(text: string): ReadText {
 function readAlertWords(alert: AgencyAlert) {
   // A line break keeps a title's last word from labelling the description's first number.
   const published = readText(`${alert.title}\n${alert.description || ""}`);
+  const routesOnly = once(() => {
+    const text = withoutOtherNumbers(published.text);
+    return text === published.text ? published : readText(text);
+  });
   return {
     published,
     aboutEquipment: ["elevator", "escalator", "accessibility alert"].some((word) =>
       published.lowered.includes(word),
     ),
-    routesOnly: once(() => {
-      const text = withoutOtherNumbers(published.text);
-      return text === published.text ? published : readText(text);
+    routesOnly,
+    /** What a route that starts with a digit is read from. */
+    numberedRoutesOnly: once(() => {
+      const { text } = routesOnly();
+      const rest = withoutOwnRouteNames(text, alert.affectedRouteIds);
+      return rest === text ? routesOnly() : readText(rest);
     }),
   };
+}
+
+/** An id such as "AB3", but not a label glued to a number, as in "RT3". */
+const LETTERED_ID =
+  /^(?!(?:routes?|rtes?|rts?|lines?|lignes?|l[ií]neas?|rutas?|tram|no|bus|buses|shuttles?|and)\d)\p{L}+\d+\p{L}*$/iu;
+
+/** Blanks the lettered routes a notice is filed under, as the 3 in "AB3" is no Route 3. */
+function withoutOwnRouteNames(text: string, routeIds: readonly string[] | undefined): string {
+  return (routeIds ?? [])
+    .filter((id) => LETTERED_ID.test(id))
+    .reduce(
+      (rest, id) => rest.replace(ownRoutePattern(id), (found) => "\u0000".repeat(found.length)),
+      text,
+    );
 }
 
 /** Every route is matched against the same notices, so each notice's text is read once. */
@@ -472,14 +511,17 @@ function matchRouteAlerts(
       }
     }
 
-    const { published, aboutEquipment, routesOnly } = alertWords(alert);
+    const { published, aboutEquipment, routesOnly, numberedRoutesOnly } = alertWords(alert);
 
     // Secondary text safety check for elevator/escalator outages
     if (aboutEquipment) continue;
 
     const isNamedIn = ({ text, lowered, bays }: ReadText): boolean => {
       if (routeIdNormalization?.caseSensitiveRouteIds?.includes(routeNum)) {
-        return caseSensitiveWordPattern(routeNum).test(text);
+        return (
+          caseSensitiveWordPattern(routeNum).test(text) ||
+          (/^\p{L}$/u.test(routeNum) && letterLinePattern(routeNum).test(text))
+        );
       }
       if (routeIdNormalization?.wholeWordRouteIds) {
         return namesRouteWord(text, routeNum, routeIdNormalization);
@@ -487,7 +529,9 @@ function matchRouteAlerts(
       return Array.from(lowered.matchAll(routeToken)).some((match) => !bays().has(match.index));
     };
     // Most texts never mention the route, so only one that does is read for what its numbers are.
-    if (isNamedIn(published) && isNamedIn(routesOnly())) matching.push(alert);
+    if (!isNamedIn(published)) continue;
+    const words = /^\d/.test(routeNum) ? numberedRoutesOnly() : routesOnly();
+    if (isNamedIn(words)) matching.push(alert);
   }
 
   return matching;
