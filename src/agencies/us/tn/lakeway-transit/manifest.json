@@ -99,6 +99,18 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-31",
+        "text": "Holidays: New Years Eve, New Year’s Day, Martin Luther King Day, Presidents Day, Memorial Day, Good Friday, Veterans Day, Independence Day, Labor Day, Thanksgiving, Thanksgiving Friday and Christmas Day and Eve.",
+        "url": "https://www.lakewaytransit.com/routes"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Holidays: New Years Eve, New Year’s Day, Martin Luther King Day, Presidents Day, Memorial Day, Good Friday, Veterans Day, Independence Day, Labor Day, Thanksgiving, Thanksgiving Friday and Christmas Day and Eve.",
+        "url": "https://www.lakewaytransit.com/routes"
+      }
+    ],
     "datedSentencesTimezone": "America/New_York",
     "lineIds": ["6040", "6041", "6042"],
     "rules": [
