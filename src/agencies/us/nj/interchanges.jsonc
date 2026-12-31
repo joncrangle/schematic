@@ -1363,7 +1363,8 @@
           "19046-Univ_St",
           "19047",
           "19219",
-          "19220"
+          "19220",
+          "32396"
         ]
       },
       {
@@ -1383,6 +1384,23 @@
         "dy": 0
       }
     }
+  },
+  {
+    "id": "njt-bus-njt-rail-newarklibertyairport",
+    "endpoints": [
+      {
+        "agencyId": "njt-bus",
+        "stationName": "NEWARK AIRPORT RAIL STATION",
+        "feedStopIds": [
+          "33507"
+        ]
+      },
+      {
+        "agencyId": "njt-rail",
+        "stationName": "Newark Liberty Airport",
+        "stationId": "newark-liberty-airport"
+      }
+    ]
   },
   {
     "id": "njt-bus-njt-rail-newbridgelanding",
@@ -1476,7 +1494,8 @@
           "13504",
           "30321",
           "32097",
-          "32098"
+          "32098",
+          "33099"
         ]
       },
       {
