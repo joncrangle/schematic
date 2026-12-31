@@ -310,10 +310,17 @@ Worker, and must move to a new feed together with that agency's D1 rows. The
 5. After a successful publish, `scripts/apply-station-data.ts` writes the
    regenerated agencies' rows to D1 once their files match `HEAD` and the
    publish step has confirmed production runs `HEAD`, so D1 never leads the
-   Worker bundle, and fails while production does not run `HEAD`. It retries a
-   failed Wrangler command twice and refuses a
-   write larger than the one its run admitted. A failed write is retried by
+   Worker bundle, and fails while production does not run `HEAD`. It reads the
+   schema, feed hashes and changed tables for many agencies at once, and up to
+   50 agencies share an import of at most 5,000 estimated writes. A larger
+   agency gets its own import. A shared import that fails twice is replaced by
+   one write per agency. Each of those retries a failed Wrangler command twice
+   and reads D1 afresh, so repeating a half-applied import is safe. An agency's
+   write larger than the one its run admitted is refused. A failed write is retried by
    the next run, a morning one included, which finds D1 still on the older feed hash.
+   Afterwards it reads the hashes back, and fails for any agency whose new hash
+   is not stored. Don't seed remote D1 by hand while this step runs: it plans
+   its writes from hashes read at its start.
 
 6. `scripts/check-cloudflare-usage.ts` then prints one line each for Workers CPU
    time, Workers requests, D1 rows written and D1 rows read across the account:
