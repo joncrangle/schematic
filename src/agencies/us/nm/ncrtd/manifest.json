@@ -393,6 +393,12 @@
           "340",
           "360"
         ]
+      },
+      {
+        "date": "2026-12-31",
+        "text": "810 Mora is suspended for Thursday, December 31, 2026.",
+        "url": "https://bluebustracker.availtec.com/InfoPoint/",
+        "routeIds": ["810"]
       }
     ],
     "datedSentencesTimezone": "America/Denver",
