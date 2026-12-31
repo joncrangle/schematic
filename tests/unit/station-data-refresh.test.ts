@@ -876,6 +876,19 @@ describe("applyStationData", () => {
     );
   });
 
+  it("shares one import between agencies whose tables did and did not change", async () => {
+    plan(["same", "alike"]);
+    await run();
+    await storeOlderFeed("changed");
+    db.exec("UPDATE seed_topology_meta SET feed_hash = 'older'");
+    plan(["same", "alike", "changed", "new"]);
+    const { status, imports } = await run();
+
+    expect(status).toBe(0);
+    expect(applied()).toEqual(["alike next", "changed next", "new next", "same next"]);
+    expect(imports).toHaveLength(1);
+  });
+
   it("writes an agency by itself when its recorded rows are gone", async () => {
     await storeOlderFeed("wiped", "two", "three");
     db.exec("DELETE FROM stops WHERE agency_id = 'wiped'");
