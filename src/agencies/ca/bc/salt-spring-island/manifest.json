@@ -134,10 +134,26 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2027-01-01",
+        "text": "New Year’s Day Friday, January 1 No Service",
+        "url": "https://www.bctransit.com/salt-spring-island/schedules-and-maps/holiday/"
+      }
+    ],
     "datedSentencesTimezone": "America/Vancouver",
     "closureNames": ["Salt Spring Transit"],
     "lineIds": ["1-SSI", "2-SSI", "3-SSI", "4-SSI", "5-SSI", "7-SSI"],
     "rules": [
+      {
+        "priority": 220,
+        "match": {
+          "textPatterns": [
+            "^(?:no service )+(?:please be advised that due to the new year['’]?s day holiday on friday, january 1st, salt spring transit will be operating on the following schedule: no service\\. regular transit service will resume on january 2nd\\. bc transit thanks you for your patience and apologizes for any inconvenience this may cause\\. for information on schedules and to sign up for alerts, please visit salt spring island region bus schedules & route maps \\| bc transit[ .]*)+(?:[a-z_-]+)?$"
+          ]
+        },
+        "result": { "kind": "information", "severity": "normal" }
+      },
       {
         "priority": 210,
         "match": {
