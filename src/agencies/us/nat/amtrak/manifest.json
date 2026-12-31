@@ -3172,6 +3172,20 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-31",
+        "text": "Due to heavy rain and potential flooding, there will be no Pacific Surfliner train service between Los Angeles Union Station and San Luis Obispo on Thursday, December 31, and Friday, January 1.",
+        "url": "https://www.pacificsurfliner.com/plan-your-trip/alerts/travel-advisories/",
+        "routeIds": ["78"]
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Due to heavy rain and potential flooding, there will be no Pacific Surfliner train service between Los Angeles Union Station and San Luis Obispo on Thursday, December 31, and Friday, January 1.",
+        "url": "https://www.pacificsurfliner.com/plan-your-trip/alerts/travel-advisories/",
+        "routeIds": ["78"]
+      }
+    ],
     "lineIds": [
       "NE",
       "ML",
@@ -3190,6 +3204,15 @@
       "PS"
     ],
     "rules": [
+      {
+        "priority": 625,
+        "match": {
+          "textPatterns": [
+            "^(?:winter storm cancellations - december 31, 2026 to january 1, 2027 )+(?:due to heavy rain and potential flooding, there will be no pacific surfliner train service between los angeles union station and san luis obispo on thursday, december 31, and friday, january 1\\. amtrak['’]s coast starlight service will also be suspended during the storm\\. as a result, the rail 2 rail \\(r2r\\)/codeshare program between los angeles and ventura will be suspended on both days\\. pacific surfliner service between los angeles union station and san diego['’]s santa fe depot will continue\\. amtrak connection buses will not be provided as an alternative due to the unsafe road conditions anticipated during the storm\\. please make other travel arrangements\\. amtrak is reaching out to impacted ticketed riders to adjust reservations\\. call 800-usa-rail, check the amtrak app or amtrak\\.com for your train['’]s status before you travel\\. amtrak\\.com ?)+(?:notice-blocks)?$"
+          ]
+        },
+        "result": { "kind": "delay", "severity": "degraded" }
+      },
       {
         "priority": 630,
         "match": {
