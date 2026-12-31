@@ -137,6 +137,66 @@ it.each([
 });
 
 it.each([
+  // Sentences that only say service runs give the stop no days.
+  ["REMINDER: No bus service on Christmas Day. Service will be reduced on Christmas Eve.", ["25"]],
+  [
+    "All buses will end at 6pm on Thursday December 24th. // There will be no bus service on Friday December 25th. // Service…",
+    ["25"],
+  ],
+  [
+    "Christmas Eve, - Regular Services. We are closed on Friday, 12/25/2026- Christmas Day. Bus, Flex services resume on 12/26/2026.",
+    ["25"],
+  ],
+  ["All service suspended today. Holiday schedule December 25.", ["23"]],
+  ["All service suspended until further notice. Holiday schedule December 25.", ["23", "24", "25", "26", "27"]],
+  [
+    "All service suspended December 24. Buses will run on a holiday schedule December 25.",
+    ["24"],
+  ],
+  // Every other sentence may add, end or extend it.
+  ["No bus service on December 24. We will also be closed December 25.", ["24", "25"]],
+  ["No bus service on December 24. The same holiday schedule applies December 25.", ["24", "25"]],
+  ["All service suspended beginning December 24. Service resumes December 27.", ["24", "25", "26"]],
+  [
+    "All service suspended December 24. The suspension is extended through December 26.",
+    ["24", "25", "26"],
+  ],
+  // Without a day of its own, the stop starts on the last day that service runs.
+  ["Buses will end at 6pm December 24. No bus service until further notice.", ["24", "25", "26", "27"]],
+])("takes the days of the title %j from the sentences that may stop service", (title, expected) => {
+  const posted = Date.parse("2026-12-23T14:00:00Z");
+  const isSevereOn = (day: string) => {
+    const now = Date.parse(`2026-12-${day}T17:00:00Z`);
+    return interpretSnapshot(
+      {
+        header: { version: "test", timestamp: now },
+        tripUpdates: [],
+        vehiclePositions: [],
+        alerts: [{ id: "a", title, startsAt: posted, updatedAt: posted }],
+      },
+      {
+        agencyId: "fictional",
+        now,
+        manifest: {
+          name: "Elm Transit",
+          timezone: timeZone,
+          alertInterpretation: {
+            rules: [
+              {
+                priority: 900,
+                match: { textPatterns: ["."] },
+                result: { kind: "delay", severity: "degraded" },
+              },
+            ],
+          },
+        },
+      },
+    ).alerts.some(({ lifecycle, severity }) => lifecycle === "active" && severity === "severe");
+  };
+  expect(["23", "24", "25", "26", "27"].filter(isSevereOn)).toEqual(expected);
+});
+
+it.each([
   ["ETA ferry service will be suspended on December 25"],
   ["ETA paratransit will not operate on December 25"],
   ["ETA offices will be closed on December 25"],
