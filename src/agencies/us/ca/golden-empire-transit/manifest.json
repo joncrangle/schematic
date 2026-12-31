@@ -196,6 +196,15 @@
     "lineIds": ["21", "22", "42", "43", "44", "61", "82"],
     "rules": [
       {
+        "priority": 510,
+        "match": {
+          "textPatterns": [
+            "^(?:toucan trolley service ends )+(?:january 2 is the last day of the toucan trolley\\. thank you for the support\\. ?)+(?:service calendar)?$"
+          ]
+        },
+        "result": { "kind": "information", "severity": "normal" }
+      },
+      {
         "priority": 505,
         "match": {
           "sourceField": "category",
