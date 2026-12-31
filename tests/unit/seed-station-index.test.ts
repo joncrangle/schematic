@@ -95,6 +95,42 @@ describe("station-index seed steps", () => {
   });
 });
 
+it.each([
+  ["before", ["1:7,7,Hub,43.65,-79.38,1,", "0:7,7,Hub,43.65,-79.38,0,1:7"]],
+  ["after", ["0:7,7,Hub,43.65,-79.38,0,1:7", "1:7,7,Hub,43.65,-79.38,1,"]],
+])(
+  "keeps a platform that a stop id rewrite joins with the station listed %s it",
+  async (_, stops) => {
+    const config = {
+      ...getAgencySeedConfig("sample")!,
+      routeIdField: "id" as const,
+      feedIdentities: [{ stopIdRewrite: { pattern: "^[01]:", replacement: "1-" } }],
+    };
+    const provider = allProviders().find((candidate) => candidate.manifest.id === "sample")!;
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    vi.stubGlobal("Bun", { spawnSync: vi.fn(() => ({ exitCode: 0 })) });
+    const archive = gtfsZip({
+      "routes.txt": "route_id,route_short_name,route_long_name,route_type\nroute,1,Local,1\n",
+      "trips.txt":
+        "route_id,service_id,trip_id,direction_id,trip_headsign\nroute,weekday,trip,0,Hub\n",
+      "stop_times.txt":
+        "trip_id,arrival_time,departure_time,stop_id,stop_sequence\ntrip,08:00:00,08:00:00,0:7,1\n",
+      "stops.txt": `stop_id,stop_code,stop_name,stop_lat,stop_lon,location_type,parent_station\n${stops.join("\n")}\n`,
+    });
+    const topology = await staticTopology.projectGtfsTopology([archive], config);
+    const dir = mkdtempSync(join(tmpdir(), "station-index-fixture-"));
+    onTestFinished(() => rmSync(dir, { recursive: true, force: true }));
+    const schematicPath = join(dir, "schematic.json");
+    writeFileSync(schematicPath, JSON.stringify(provider.schematic));
+
+    await compileStaticStationIndex(config, [Buffer.from(archive)], { topology, schematicPath });
+
+    expect(JSON.parse(readFileSync(schematicPath, "utf8")).stationIndex).toContainEqual(
+      expect.objectContaining({ schematicId: "hub", platformIds: ["1-7"] }),
+    );
+  },
+);
+
 it("keeps undrawn streetcar stations, but not bus-only stops, in the geographic index", async () => {
   const mode = "streetcar";
   const gtfsType = 0;
