@@ -13,6 +13,7 @@ import {
   runEvaluationCycle,
 } from "~/services/notifications/ProductionScheduler";
 import {
+  closedDayClock,
   endedClosureIdentities,
   recordedClosureSnapshot,
 } from "~/services/notifications/recordedClosures";
@@ -350,7 +351,11 @@ const direct: OpenDriver = async (read, send, manifests) => {
             evaluator.evaluateAndDispatch(
               recordedClosureSnapshot(manifests.get(agency)!, read(agency, locale), now)!,
               now,
-              { locale, endedClosures: endedClosureIdentities(manifests.get(agency)!, now) },
+              {
+                locale,
+                endedClosures: endedClosureIdentities(manifests.get(agency)!, now),
+                closedDayToday: closedDayClock(manifests.get(agency)!, now),
+              },
             ),
           );
     },
