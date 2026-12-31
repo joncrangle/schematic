@@ -1245,7 +1245,7 @@
       "lon": -85.8891301743,
       "lines": ["46"],
       "platformIds": ["9092"],
-      "departureRouteIds": ["46", "86"]
+      "departureRouteIds": ["46"]
     },
     {
       "id": "kroc-center",
@@ -1285,7 +1285,7 @@
       "lon": -85.887817,
       "lines": ["46"],
       "platformIds": ["9479", "9485"],
-      "departureRouteIds": ["46", "86"]
+      "departureRouteIds": ["46"]
     },
     {
       "id": "maynard-avenue",

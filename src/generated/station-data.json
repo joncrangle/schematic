@@ -564,11 +564,8 @@
       "lastServiceDate": "20270531"
     },
     "ellensburg-central-transit": {
-      "waiting": {
-        "feedHash": "",
-        "since": "2026-12-30",
-        "runs": 0
-      }
+      "feedHash": "ffdcc1572b8e56cd53a7f7db8266e5cf6aeb0c0aedd64d42c46808dc935cf611",
+      "lastServiceDate": "20270301"
     },
     "embark": {
       "feedHash": "35fd6f85f66480045d8556671ba5ea331950df103056e926cde1127a3312e39f",
@@ -689,11 +686,8 @@
       "lastServiceDate": "20270620"
     },
     "go-como": {
-      "waiting": {
-        "feedHash": "",
-        "since": "2026-12-30",
-        "runs": 0
-      }
+      "feedHash": "92bd22bd017d6f0d2c5b1bcc4b64567528bc266e74745db82289725abf7d910e",
+      "lastServiceDate": "20271209"
     },
     "goapex": {
       "feedHash": "ba5c0a8460f83d5a5f4d1237edd85c301d33d2d3bd588dedd6711664bb986021",
@@ -772,11 +766,8 @@
       "lastServiceDate": "20271219"
     },
     "greater-bridgeport-transit": {
-      "waiting": {
-        "feedHash": "",
-        "since": "2026-12-30",
-        "runs": 0
-      }
+      "feedHash": "2b7a586021525667b7d74fc760378002cf5d10b494e22100a7f71e401a52e018",
+      "lastServiceDate": "20270627"
     },
     "greater-portland-metro": {
       "feedHash": "37142157f5df4f6e6037d6569cb68d3085ad61311f227002017d43255ddc6852",
@@ -1211,7 +1202,7 @@
       "lastServiceDate": "20270228"
     },
     "merced-the-bus": {
-      "feedHash": "66e72e6bd04282091b9a86a51008e02b4c52da854de5bc3a2e26b257530205e0",
+      "feedHash": "41e74a0d42c47acbcbed49e24965fae0035ed2fad73d032afc58ea58e7db6f30",
       "lastServiceDate": "20991231"
     },
     "merritt": {
@@ -1247,7 +1238,7 @@
       "lastServiceDate": "20270410"
     },
     "meva": {
-      "feedHash": "24ccd84d979f01a3da5e9fe1a9254e425eabd8996f078539fcb0d7827da49ad5",
+      "feedHash": "c3270149f7945e2ab85c7cc45710c248d9f9236404ebc0e268350d5f78b6638f",
       "lastServiceDate": "20991231"
     },
     "miami-beach-trolley": {
@@ -1356,11 +1347,8 @@
       "lastServiceDate": "20280630"
     },
     "nctd": {
-      "waiting": {
-        "feedHash": "",
-        "since": "2026-12-30",
-        "runs": 0
-      }
+      "feedHash": "d738c62df11e7e4b8ba8f75804f71401177a158662724dfe1d94f5a82d8d4170",
+      "lastServiceDate": "20270131"
     },
     "neo-transit": {
       "feedHash": "0cd69a776c1d465ad8aca81400c3d2402d25a4a7da01aa63a5df4f9c8c3cc6ac",
@@ -1379,11 +1367,8 @@
       "lastServiceDate": "20270109"
     },
     "njt-bus": {
-      "waiting": {
-        "feedHash": "",
-        "since": "2026-12-30",
-        "runs": 0
-      }
+      "feedHash": "22355560174c7daa5512bb432bbb3f9776e8b378ce08009f4d341538b3cd2714",
+      "lastServiceDate": "20270129"
     },
     "njt-rail": {
       "feedHash": "f03bff571622bd503996e497563752668e1e394607090c6a040ab5742398dc29",
@@ -1436,13 +1421,8 @@
       "lastServiceDate": "20270227"
     },
     "oc-transpo": {
-      "feedHash": "1c3a36b0ff98b63bdc71b508e0d6bfc931939fc4ef59aa8bf694927713984c14",
-      "lastServiceDate": "20270124",
-      "pending": {
-        "feedHash": "6d3da79c84bcd7b7fec7bcf99f8d021d01b47d09c300e7f4dfddcd45cd3bb617",
-        "effective": "20261231",
-        "estimatedWrites": 4080
-      }
+      "feedHash": "6d3da79c84bcd7b7fec7bcf99f8d021d01b47d09c300e7f4dfddcd45cd3bb617",
+      "lastServiceDate": "20270305"
     },
     "ocala-suntran": {
       "failingSince": "2026-12-30"
@@ -1584,7 +1564,7 @@
       "lastServiceDate": "20270521"
     },
     "presidio-go": {
-      "feedHash": "b39801f160376c42f54af1766e8d1d53bba156fbab9c725e315e5c7a891f635a",
+      "feedHash": "f4581c5696e62b6a0f15d6db0c95254584b4d53ea2f7dbc3bf98c3d7b8e10725",
       "lastServiceDate": "20991231"
     },
     "prince-albert": {
@@ -1943,11 +1923,8 @@
       "lastServiceDate": "20270306"
     },
     "sound-transit-rail": {
-      "waiting": {
-        "feedHash": "",
-        "since": "2026-12-30",
-        "runs": 0
-      }
+      "feedHash": "bc063e6f2aba0a5987eb68b8c6b3c339efd461aebcf1688966dbbc7f404440b9",
+      "lastServiceDate": "20270328"
     },
     "south-bend-transpo": {
       "feedHash": "d4b0b98a8db482cf13ffd0861eefc9744cedc131cf0391597b5bd9d082fecbee",
@@ -2140,13 +2117,8 @@
       "lastServiceDate": "20280330"
     },
     "the-rapid": {
-      "feedHash": "f631fb8e54640bd61674b8fb262759f3004cd23388f50d04aaf69f3cde17c577",
-      "lastServiceDate": "20270110",
-      "pending": {
-        "feedHash": "d75a319070f4c2d8b95212b01a30799de99814a96186fc7d3bf06fe9ae70b6b5",
-        "effective": "20261231",
-        "estimatedWrites": 1499
-      }
+      "feedHash": "d75a319070f4c2d8b95212b01a30799de99814a96186fc7d3bf06fe9ae70b6b5",
+      "lastServiceDate": "20270110"
     },
     "thebus-oahu": {
       "feedHash": "ee713d2018d919c30950f7a54763743cdde5d38df0dc0b9d74865720f712b42b",
@@ -2244,7 +2216,7 @@
       "lastServiceDate": "20270418"
     },
     "valley-express": {
-      "feedHash": "cefd05c5e27920e84fd1729a4de5f8085880c48e2b9374013375c348d63f01fc",
+      "feedHash": "359b4cb77a4e9b64768bdf9257ec01a27c9032b11a445e1146dd66d5d91b8997",
       "lastServiceDate": "20991231"
     },
     "valley-metro": {
@@ -2288,11 +2260,8 @@
       "lastServiceDate": "20301231"
     },
     "via-metropolitan-transit": {
-      "waiting": {
-        "feedHash": "",
-        "since": "2026-12-30",
-        "runs": 0
-      }
+      "feedHash": "85cf7785ed5401c7d7d64540c69f483bc9884f3d7bcf3de5256631c78fd87fba",
+      "lastServiceDate": "20270110"
     },
     "victor-valley-transit": {
       "feedHash": "0b5b8d51f2864327542675a147f0bc8124f36ecf844607ddd0bce6dee6aafc7d",
@@ -2320,11 +2289,8 @@
       "failingSince": "2026-12-31"
     },
     "washington-state-ferries": {
-      "waiting": {
-        "feedHash": "",
-        "since": "2026-12-30",
-        "runs": 0
-      }
+      "feedHash": "25ee7d03329f1268370c3d7e571bdd74411bf8c8da9da7636bd86fa537c5a773",
+      "lastServiceDate": "20270214"
     },
     "watertown-citibus": {
       "feedHash": "4247175e1e66baacacdbbbdbafd98cf88e39700c95d515c7523f679f047cb942",
@@ -2396,8 +2362,8 @@
       "lastServiceDate": "20271231"
     },
     "williamsburg-wata": {
-      "feedHash": "f219883ea53e66293bd768050223bf181d19e7f8b883402d200c06f50ac2cc75",
-      "lastServiceDate": "20270130"
+      "feedHash": "65c41b65b35a42c59711d10f0408fa6fad6dd379b6b3c3e8e1346ad42d2d56f7",
+      "lastServiceDate": "20270131"
     },
     "wilsonville-smart": {
       "feedHash": "9345706a6ae696e58a6cb6b3d76a719f4d8b58d1ea053df83c00a88a3df49b15",
