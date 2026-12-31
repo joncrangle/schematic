@@ -253,9 +253,9 @@ export interface RemoteSeedSyncStore extends SeedSyncStore {
     statements: readonly SeedStatement[],
     maxEstimatedWrites?: number,
   ) => Promise<void>;
-  /** Several agencies' applied hashes, in one read; one without usable hashes is left out. */
+  /** The given agencies' applied hashes, or every agency's, in one read; one without usable hashes is left out. */
   readonly readMetaForAgencies: (
-    agencyIds: readonly string[],
+    agencyIds?: readonly string[],
   ) => Promise<ReadonlyMap<string, SeedSyncMeta>>;
   /** Every agency's applied feed hash, in one read. */
   readonly readFeedHashes: () => Promise<ReadonlyMap<string, string>>;
@@ -399,9 +399,10 @@ export function createRemoteSeedSyncStore(options: {
           : [],
       ),
     readMetaForAgencies: async (ids) => {
-      if (!ids.length || !(await hasTable("seed_topology_meta"))) return new Map();
+      if (ids?.length === 0 || !(await hasTable("seed_topology_meta"))) return new Map();
+      const wanted = ids ? ` WHERE agency_id IN (${ids.map(escapeSqlValue).join(", ")})` : "";
       const rows = await query(
-        `SELECT agency_id, feed_hash, table_hashes_json FROM seed_topology_meta WHERE agency_id IN (${ids.map(escapeSqlValue).join(", ")})`,
+        `SELECT agency_id, feed_hash, table_hashes_json FROM seed_topology_meta${wanted}`,
       );
       return new Map(
         rows.flatMap((row) => {
