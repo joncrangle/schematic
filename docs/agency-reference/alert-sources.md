@@ -1539,8 +1539,10 @@ current cancellations and emergency detours still affect the map.
 Declare `minimumSeverity: "severe"` when an operator's free text can't be
 trusted to rate lower. Every active notice then reads as a severe suspension,
 whatever its wording, effect or closed platforms, so rewording a notice never
-lowers its rating. Only a matching [`plainImpact`](#interpretation) rule goes below it, for a notice
-that plainly loses no service. Rules still supply `serviceChange`,
+lowers its rating. Two kinds of rule go below it: a matching [`plainImpact`](#interpretation) rule,
+for a notice that plainly loses no service, and one marked `belowMinimum`, for a notice whose exact
+wording you have read. Give that one the notice's whole text as an anchored `textPatterns` entry, and
+`effects` that leave out `NO_SERVICE`, so any other wording stays severe. Rules still supply `serviceChange`,
 as does a `DETOUR` effect. Published scope still applies: station notices cap
 line status at degraded, trip-only notices stay capped, and upcoming notices rate
 normal until they start. It over-alerts by design, including information and

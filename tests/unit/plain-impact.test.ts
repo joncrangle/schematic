@@ -184,3 +184,48 @@ describe("a notice that plainly states a delay or a changed schedule", () => {
     );
   });
 });
+
+describe("a schedule change at an agency with a severe floor", () => {
+  const change = "Service hours will be extended to 9 p.m. on weekdays and Saturdays.";
+  const reason = "Provide later evening service.";
+  const survey = "Out of 16 respondents, 76.9% reported positive impact from the change.";
+  const notice = (parts: { change?: string; reason?: string; survey?: string } = {}) =>
+    `Change\n${parts.change ?? change}\nReason\n${parts.reason ?? reason}\nSurvey Results\n${parts.survey ?? survey}`;
+  const rate = (body: string, { effect = "UNKNOWN_EFFECT", belowMinimum = true } = {}) =>
+    interpret(effect, "Route 5 service change: beginning Sun Jan 3.", body, {
+      config: {
+        ...floor,
+        rules: [
+          ...plainRules,
+          {
+            priority: 520,
+            ...(belowMinimum ? { belowMinimum } : {}),
+            match: {
+              effects: ["UNKNOWN_EFFECT", "OTHER_EFFECT"],
+              textPatterns: [
+                String.raw`^(?:route 5 service change: beginning sun jan 3\. )+(?:change service hours will be extended to 9 p\.m\. on weekdays and saturdays\. reason provide later evening service\. survey results out of \d+ respondents, [\d.]+% reported positive impact from the change\. ?)+$`,
+              ],
+            },
+            result: { kind: "information", severity: "normal" },
+          },
+        ],
+      },
+    });
+
+  it("reads as its rule says only where that rule may go below the floor", async () => {
+    expect(await rate(notice())).toEqual(["normal"]);
+    expect(await rate(notice(), { belowMinimum: false })).toEqual(["severe"]);
+  });
+
+  it("stays severe with a loss anywhere in it or a published loss of service", async () => {
+    const loss = "Route 5 will be merged into Route 8.";
+    const ratings = await Promise.all([
+      rate(notice({ change: `${loss} ${change}` })),
+      rate(notice({ change: `${change} ${loss}` })),
+      rate(notice({ reason: `${reason} ${loss}` })),
+      rate(notice({ survey: `${survey} ${loss}` })),
+      rate(notice(), { effect: "NO_SERVICE" }),
+    ]);
+    expect(ratings).toEqual(Array(5).fill(["severe"]));
+  });
+});
