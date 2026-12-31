@@ -86,9 +86,25 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2027-01-01",
+        "text": "No service New Year's Day.",
+        "url": "https://tcatbus.com/holidays/"
+      }
+    ],
     "datedSentencesTimezone": "America/New_York",
     "lineIds": ["30", "32", "11", "13", "14", "15", "81", "82"],
     "rules": [
+      {
+        "priority": 220,
+        "match": {
+          "textPatterns": [
+            "^(?:final departures no later than ~?6:30 ?pm tonight, new year['\u2019]s eve\\. check your route: http\\S*(?: no service new year['\u2019]s day\\. happy 2027!)?\\s*)+(?:[a-z_-]+)?$"
+          ]
+        },
+        "result": { "kind": "delay", "severity": "degraded" }
+      },
       {
         "priority": 210,
         "match": {

@@ -185,6 +185,15 @@
     "lineIds": ["1", "2", "3", "4", "11", "22", "33", "44"],
     "rules": [
       {
+        "priority": 630,
+        "match": {
+          "textPatterns": [
+            "^reduce holiday service routes: [0-9a-z, &]+ reduce holiday service ?(?:new)? effective 12/31/2026 only: routes 1, 2, 3, 4, 11, and 33 are not running today\\. routes 22 and 44 are on saturday service schedules\\.(?: ?service calendar)?$"
+          ]
+        },
+        "result": { "kind": "delay", "severity": "degraded" }
+      },
+      {
         "priority": 505,
         "match": {
           "sourceField": "category",
