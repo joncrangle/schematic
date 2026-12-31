@@ -61,7 +61,7 @@ import { labelledStopClosure } from "~/domain/alerts/labelledStopClosure";
 import { besideLaterLosses, mayBeInForce } from "~/domain/alerts/laterLosses";
 import { isOutdatedNotice } from "~/domain/alerts/outdatedNotice";
 import { partialImpactOf, plainImpactOf } from "~/domain/alerts/plainImpact";
-import { PLACEHOLDER_ALERT_TITLE } from "~/domain/alerts/placeholderTitle";
+import { PLACEHOLDER_ALERT_TITLE, UNEXPLAINED_LOSS } from "~/domain/alerts/placeholderTitle";
 import { normalizedNoticeText } from "~/domain/alerts/noticeText";
 import {
   alertPeriodsSignature,
@@ -86,10 +86,12 @@ import {
 } from "~/domain/alerts/rules";
 import {
   alertDisplayStationReferences,
+  alertNamedStationReferences,
   alertStationKey,
   alertStationReferences,
   alertStationRouteImpact,
   resolveAgencyStationReference,
+  wholeRoutes,
   type StationReferenceResolutionOptions,
 } from "~/domain/stationAlerts";
 import { normalizeRouteIdList } from "~/domain/routeId";
@@ -1346,6 +1348,45 @@ function statesNetworkLoss(alert: PreparedAlert): boolean {
     );
 }
 
+/**
+ * Whether closed stops are all a severe notice may state, so the routes at them still run. Any
+ * wording that could be a wider loss, or that says nothing of stops, leaves it unproven.
+ */
+function closesOnlySomeStops(alert: PreparedAlert, stops: ReadonlySet<string>): boolean {
+  const { networkLossPatterns, stopChangeWording } = ALERT_LANGUAGE_DATA;
+  const words = [...statedTexts(alert), alert.noticeText ?? ""]
+    .filter((text) => text !== UNEXPLAINED_LOSS.title && text !== UNEXPLAINED_LOSS.description)
+    .flatMap(sentencesOf)
+    .filter(Boolean);
+  // With no words, only the stops it selects say what is closed: here one place, both ways.
+  if (words.length === 0) return stops.size === 1 || stops.size === 2;
+  return (
+    words.some((sentence) => stopChangeWording.some(({ change }) => change.test(sentence))) &&
+    !words.some(
+      (sentence) =>
+        networkLossPatterns.some(({ loss, exempt }) => loss.test(sentence.replace(exempt, " "))) ||
+        stopChangeWording.some(({ widerLoss }) => widerLoss.test(sentence)),
+    )
+  );
+}
+
+/** Whether a line has at most one station left open, so it can't run whatever the words say. */
+function closesWholeLine(
+  closed: ReadonlySet<string>,
+  stationIndex: readonly SchematicStationIndexEntry[] | undefined,
+): boolean {
+  const open = new Map<string, number>();
+  const hit = new Set<string>();
+  for (const { id, schematicId, name, lines } of stationIndex ?? []) {
+    const isClosed = [id, schematicId, name].some((key) => key !== undefined && closed.has(key));
+    for (const line of lines) {
+      if (isClosed) hit.add(line);
+      else open.set(line, (open.get(line) ?? 0) + 1);
+    }
+  }
+  return [...hit].some((line) => (open.get(line) ?? 0) < 2);
+}
+
 /** A route or line named by its number. */
 const ROUTE_LABEL =
   /\b(?:routes?|lines?|lignes?|circuits?) (?:(?:\d+[a-z]?|and|et|&)(?:[\s,/&-]+|$))+/gu;
@@ -2215,9 +2256,24 @@ function toAgencyAlert(
     !copyStationScopes &&
     !severeCopies?.some((copy) => copy.scope !== "station") &&
     statesOnlyStopChange(normalizedAlert);
+  const stops = alertNamedStationReferences(interpreted);
+  const leavesRoutesRunning =
+    interpreted.scope === "station" &&
+    interpreted.severity === "severe" &&
+    !interpreted.hasUnknownLines &&
+    wholeRoutes({ ...interpreted, wholeRouteIds }).length === 0 &&
+    !severeCopies?.some((copy) => copy.scope !== "station") &&
+    closesOnlySomeStops(normalizedAlert, new Set(stops.map(({ stationName }) => stationName))) &&
+    !closesWholeLine(
+      new Set(
+        stops.flatMap(({ stationId, stationName }) => [stationId ?? stationName, stationName]),
+      ),
+      options.stationIndex,
+    );
   return {
     ...interpreted,
     ...(onlyClosesStop ? { onlyClosesStop } : {}),
+    ...(leavesRoutesRunning ? { leavesRoutesRunning } : {}),
     ...(unplacedLoss ? { severeCopies: unplacedLoss } : {}),
     ...(copyStationScopes ? { copyStationScopes } : {}),
     ...(wholeRouteIds.length > 0 ? { wholeRouteIds } : {}),
@@ -2327,6 +2383,7 @@ function severeCopyEvidence(readings: readonly AgencyAlert[]): AgencyAlert["seve
       unresolvedTrips: reading.unresolvedTrips,
       hasUnknownLines: reading.hasUnknownLines,
       raisedFrom: reading.raisedFrom,
+      leavesRoutesRunning: reading.leavesRoutesRunning,
     }));
   const unique = new Map(evidence.map((copy) => [JSON.stringify(copy), copy]));
   return unique.size > 0 ? [...unique.values()] : undefined;

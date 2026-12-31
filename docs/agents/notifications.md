@@ -913,10 +913,14 @@ hears at the end of the day. If a later day of the run is withdrawn once the fir
 pushed, the all-clear still waits for that later day to end. It can be late, never false.
 Rows are recognised for 45 days.
 
-The all-clear waits while a severe notice still stops the rider's service, whichever source
-lists it, and goes out once that notice ends or leaves its page. A notice about stops the
-rider doesn't follow never holds it, as the line still runs and the notice can stay up for
-years.
+The all-clear waits while a severe notice still reaches the rider, whichever source lists it,
+and goes out once that notice ends or leaves its page. One kind of notice doesn't hold it:
+`leavesRoutesRunning` marks a notice that proves only closed stops, as those can stay listed for
+years. It is absent when any wording may be a wider loss, a route is selected apart from its
+stops, a line has at most one stop left open, or a notice with no words selects more than two
+stops. A marked notice still holds for a rider who follows one of its stops, or who follows any
+station when it names a stop we can't identify. On a partial read, a pushed notice holds unless
+every notice behind it is listed and marked.
 
 Other severe notices push and end as any disruption does, but their all-clear follows the
 same table when they state a closed day: a notice of an agency whose sources are all

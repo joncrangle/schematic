@@ -67,6 +67,15 @@ export interface AlertLanguageCatalog {
   readonly directionalScopePatterns?: readonly AlertDirectionalScopePattern[];
   /** Lowercase, accent-free wording that tells a route badge what a notice says. */
   readonly badgeWording?: AlertBadgeWording;
+  /** Lowercase, accent-free wording that tells closed stops from a route that is out. */
+  readonly stopChangeWording?: AlertStopChangeWording;
+}
+
+export interface AlertStopChangeWording {
+  /** Closes, moves or skips stops, or sends the route around them. */
+  readonly change: RegExp;
+  /** May be a loss beyond those stops. It errs wide, as doubt keeps an all-clear waiting. */
+  readonly widerLoss: RegExp;
 }
 
 export interface AlertBadgeWording {
@@ -358,6 +367,12 @@ export const ALERT_LANGUAGE_CATALOGS: Readonly<Record<string, AlertLanguageCatal
       otherChange:
         /\b(?:stops?|stations?|platforms?|bays?|terminals?)\b[^.]{0,80}\b(?:clos(?:ed|es|ing|ures?)|relocat\w*|moved|moving|removed|discontinued|skipp(?:ed|ing)|bypass\w*|missed|not (?:be )?(?:served|serviced))\b|\b(?:clos(?:ed|ing|ures? of)|relocat\w*|moved|moving|temporary|skip(?:s|ping)?|bypass\w*|miss(?:es|ing)?)\b[^.]{0,40}\bstops?\b|\b(?:routes?|schedules?|timetables?|service) (?:changes?|adjustments?)\b|\b(?:holiday|weekday|saturday|sunday|weekend|special|modified|reduced|new) (?:[\w-]+ ){0,2}(?:schedules?|timetables?|service)\b|\bcancel/u,
     },
+    stopChangeWording: {
+      change:
+        /\b(?:stops?|stations?|platforms?|bays?)\b[^.]{0,80}\b(?:clos(?:ed|ures?)|relocat\w*|moved|removed|skipped|bypassed|out of service|not be (?:served|serviced))\b|\b(?:closed|closures? of|relocated|moved|skip(?:s|ping)?|bypass(?:es|ing)?|not (?:be )?(?:serv(?:e|ing)|stop(?:ping)?))\b[^.]{0,40}\b(?:stops?|at)\b|\bdetour(?:s|ed|ing)?\b/u,
+      widerLoss:
+        /\b(?:unavailable|discontinu\w*|interrupt\w*|eliminat\w*|ceas\w*|ended)\b|(?<!\bstops? (?:(?!\b(?:routes?|lines?)\b)[^.,]){0,80})\bout of service\b|\b(?:no|zero|without)(?: [\p{L}\p{N}#-]+){0,3} (?:buses|bus|trains?|trams?|streetcars?|ferries|trolleys?|routes?|lines?|trips?|services?)\b|\b(?:all|every|any|entire|whole)(?: [\p{L}\p{N}#-]+){0,3} (?:stops?|stations?|buses|trains?|trips?|routes?|lines?)\b|\b(?:routes?|lines?|services?|branch|buses|trains?|streetcars?|ferry)(?: (?!(?:bus )?(?:stops?|stations?|platforms?|bays?)\b)[^\s:,]+){0,4} (?:closed|closures?|down)\b|\b(?:not|never)(?: [\p{L}-]+){0,2} (?:run|running|operat\w+|in service|available)\b|n['’]t (?:be )?(?:run|running|operat\w+)\b/u,
+    },
     directionalScopePatterns: [
       {
         scope: "both",
@@ -486,6 +501,12 @@ export const ALERT_LANGUAGE_CATALOGS: Readonly<Record<string, AlertLanguageCatal
       otherChange:
         /\b(?:arrets?|stations?|quais?|terminus)\b[^.]{0,80}\b(?:ferme\w*|deplace\w*|supprime\w*|non desservie?s?)|\b(?:fermeture|deplacement|relocalisation)\b[^.]{0,40}\barrets?\b|\b(?:horaires?|service) (?:special|modifie|reduit|adapte|des fetes|du (?:samedi|dimanche))|\bannul/u,
     },
+    stopChangeWording: {
+      change:
+        /\b(?:arrets?|stations?|quais?)\b[^.]{0,80}\b(?:fermee?s?|deplacee?s?|supprimee?s?|non desservie?s?)\b|\b(?:fermeture|deplacement|relocalisation)\b[^.]{0,40}\barrets?\b|\b(?:detours?|deviee?s?|deviations?)\b/u,
+      widerLoss:
+        /\b(?:interromp\w*|interruptions?|hors service|indisponibles?|cess\w*|abandonnee?s?)\b|\b(?:aucune?|sans|pas de|pas d['’])(?: ?[\p{L}\p{N}-]+){0,3} (?:autobus|bus|trains?|circuits?|lignes?|services?|trajets?)\b|\b(?:tous les|toutes les|aucun|chaque)(?: [\p{L}\p{N}-]+){0,3} (?:arrets?|stations?|autobus|bus|trains?|circuits?|lignes?|trajets?)\b|\b(?:circuits?|lignes?|parcours|services?|trains?|autobus)(?: (?!(?:arrets?|stations?|quais?)\b)[^\s:,]+){0,4} (?:fermee?s?|supprimee?s?|retiree?s?)\b|\bne (?:circul|roul|fonctionn|passe)\w* (?:pas|plus)\b/u,
+    },
     directionalScopePatterns: [
       {
         scope: "both",
@@ -536,6 +557,12 @@ export const ALERT_LANGUAGE_CATALOGS: Readonly<Record<string, AlertLanguageCatal
       otherChange:
         /\b(?:paradas?|estacion(?:es)?|andenes)\b[^.]{0,80}\b(?:cerrad[oa]s?|se suspenderan?|no (?:sera|seran|estara|estaran) atendidas?)|\bhorario (?:de fin de semana|del? (?:sabado|domingo)|festivo|reducido)|\bcancelad[oa]s?\b/u,
     },
+    stopChangeWording: {
+      change:
+        /\b(?:paradas?|estacion(?:es)?|andenes)\b[^.]{0,80}\b(?:cerrad[oa]s?|reubicad[oa]s?|no (?:sera|seran|estara|estaran) atendidas?)|\bdesv(?:ios?|iad[oa]s?)\b/u,
+      widerLoss:
+        /\b(?:suspen\w*|cancel\w*|interr\w*|discontinu\w*|fuera de servicio|(?:no hay|sin) (?:servicio|autobuses|trenes|rutas?)|no (?:circul|oper|funcion|corr)\w*)\b|\b(?:todas?|todos?|ningun[ao]?|cada)\b[^.]{0,30}\b(?:paradas?|estacion(?:es)?|rutas?|lineas?|autobuses|trenes)\b|\b(?:rutas?|lineas?|servicio)(?: (?!(?:paradas?|estacion(?:es)?)\b)[^\s:,]+){0,4} cerrad[oa]s?\b/u,
+    },
   },
 };
 
@@ -552,6 +579,7 @@ export interface ComposedAlertLanguageData {
   }[];
   readonly directionalScopePatterns: readonly AlertDirectionalScopePattern[];
   readonly badgeWording: readonly AlertBadgeWording[];
+  readonly stopChangeWording: readonly AlertStopChangeWording[];
   readonly stopClosurePatterns: readonly AlertStopClosurePattern[];
   readonly networkLossPatterns: readonly AlertNetworkLossPattern[];
   readonly shuttleWords: readonly string[];
@@ -588,6 +616,7 @@ export function composeAlertLanguageData(): ComposedAlertLanguageData {
     stationSpanConnectors: catalogs.flatMap((catalog) => catalog.stationSpanConnectors),
     directionalScopePatterns: catalogs.flatMap((catalog) => catalog.directionalScopePatterns ?? []),
     badgeWording: catalogs.flatMap((catalog) => catalog.badgeWording ?? []),
+    stopChangeWording: catalogs.flatMap((catalog) => catalog.stopChangeWording ?? []),
     stopClosurePatterns: catalogs.flatMap((catalog) => catalog.stopClosurePatterns ?? []),
     networkLossPatterns: catalogs.flatMap((catalog) => catalog.networkLossPatterns ?? []),
     shuttleWords: catalogs.flatMap((catalog) => catalog.shuttleWords ?? []),

@@ -34,6 +34,7 @@ const SevereCopiesSchema = Schema.Array(
     /** A copy about a line the agency doesn't list: it holds every all-clear too. */
     hasUnknownLines: Schema.optional(Schema.Literal(true)),
     raisedFrom: Schema.optional(SeveritySchema),
+    leavesRoutesRunning: Schema.optional(Schema.Literal(true)),
   }),
 );
 
@@ -47,6 +48,7 @@ export const ServerAgencySnapshotSchema = snapshotSchema(
     severeCopies: Schema.optional(SevereCopiesSchema),
     copyIds: Schema.optional(Schema.Array(NonBlankStringSchema)),
     wholeModes: Schema.optional(Schema.Literal(true)),
+    leavesRoutesRunning: Schema.optional(Schema.Literal(true)),
     closedDay: Schema.optional(NonBlankStringSchema),
     sharedText: Schema.optional(WordingSchema),
     otherWordings: Schema.optional(Schema.Array(WordingSchema)),
