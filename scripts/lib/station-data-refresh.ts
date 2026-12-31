@@ -53,9 +53,16 @@ import {
   seedAgencySqlite,
   type AgencySeedConfig,
   type SeedTableRows,
+  TRANSIT_SEED_SCHEMA_STATEMENTS,
 } from "./gtfs-seeder-core";
 import { describeInterchangeLoss, keepLostHubs } from "./interchange-losses";
 import { measureStage } from "./refresh-timings";
+import {
+  createRemoteSeedSyncStore,
+  runWrangler,
+  type RemoteSeedCommandRunner,
+} from "./remote-seed-store";
+import { TRANSIT_BINDING_NAME } from "~/infrastructure/storage/RuntimeBindings";
 import {
   assertNotCollapsed,
   compileManifestIndexes,
@@ -628,6 +635,25 @@ export async function updateAgencyInterchanges(input: {
   }
 }
 
+/** The refresher a scheduled run uses: one store, so the schema is read once and must be complete. */
+export function createRemoteStationDataRefresher({
+  configPath,
+  commandRunner = runWrangler,
+  ...options
+}: Omit<Parameters<typeof createStationDataRefresher>[0], "store"> & {
+  readonly configPath: string;
+  readonly commandRunner?: RemoteSeedCommandRunner;
+}): StationDataRefresher {
+  const store = createRemoteSeedSyncStore({
+    bindingName: TRANSIT_BINDING_NAME,
+    schema: TRANSIT_SEED_SCHEMA_STATEMENTS,
+    configPath,
+    requiresTopology: true,
+    commandRunner: (args) => measureStage("D1 reads", () => commandRunner(args)),
+  });
+  return createStationDataRefresher({ ...options, store: () => store });
+}
+
 /** Station data refreshed against remote D1, which holds every peer agency's stations. */
 export function createStationDataRefresher(options: {
   readonly root: string;
@@ -692,7 +718,7 @@ export function createStationDataRefresher(options: {
 
   /**
    * Every agency's applied hashes, read once; undefined when each agency's must be read.
-   * A manual seed can outdate them mid-run, so a skip or refusal confirms them and finish() rechecks
+   * A manual seed can outdate them mid-run, so every decision but a queued write confirms them, and finish() rechecks
    * every queued write. The D1 step reads them afresh before it writes.
    */
   const loadMetas = (store: StationDataStore) =>
@@ -984,6 +1010,15 @@ export function createStationDataRefresher(options: {
         };
       };
 
+      /** Plans again when the agency's own hashes differ from the shared read's. */
+      const confirm = async (planned: Awaited<ReturnType<typeof plan>>) => {
+        if (!planned.isShared) return planned;
+        const meta = await store.readMeta(config.id);
+        return same(meta, planned.meta)
+          ? planned
+          : { ...planned, ...(await planFrom(planned.tables, meta)) };
+      };
+
       // A feed without service dates, such as one built from a vendor API, is always in effect.
       const window = await serviceWindow(archives, config);
       // With nothing stored there is no feed in use to wait beside.
@@ -1007,7 +1042,7 @@ export function createStationDataRefresher(options: {
         const estimatedWrites =
           pending?.feedHash === sourceHash && pending.estimatedWrites !== undefined
             ? pending.estimatedWrites
-            : (await plan()).estimatedWrites;
+            : (await confirm(await plan())).estimatedWrites;
         removeProjection(sqlitePath);
         record(config.id, {
           ...settled,
@@ -1040,15 +1075,9 @@ export function createStationDataRefresher(options: {
       const largestWrite = Math.max(STATION_DATA_MAX_WRITES, options.maxWrites ?? 0);
       const reserved = reservedForPending(config.id, now);
       const available = (await runLimit()) - admittedWrites - reserved;
-      if (
-        planned.isShared &&
-        (leavesNetwork() || planned.estimatedWrites > Math.min(largestWrite, available))
-      ) {
-        // finish() rechecks only queued writes, so a skip or refusal confirms the shared hashes.
-        const meta = await store.readMeta(config.id);
-        if (!same(meta, planned.meta))
-          planned = { ...planned, ...(await planFrom(planned.tables, meta)) };
-      }
+      // finish() rechecks only queued writes, so a skip or refusal confirms the shared hashes.
+      if (leavesNetwork() || planned.estimatedWrites > Math.min(largestWrite, available))
+        planned = await confirm(planned);
       if (leavesNetwork()) {
         removeProjection(sqlitePath);
         if (waiting) record(config.id, settled);

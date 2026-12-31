@@ -57,27 +57,21 @@ import {
   deriveAgencySeedConfig,
   FeedFetchError,
   fetchAllAgencyArchives,
-  TRANSIT_SEED_SCHEMA_STATEMENTS,
 } from "./lib/gtfs-seeder-core";
 import { verifyScheduleAgency } from "./lib/schedule-asset-check";
 import { publishCompiledSchedules, pruneObsoleteSchedules } from "./lib/schedule-publication";
 import { remoteFeedLogins, useFeedLogins } from "./lib/feed-logins";
 import { createRefreshTimings, measureStage, type RefreshTimings } from "./lib/refresh-timings";
-import {
-  createRemoteSeedSyncStore,
-  readD1RowsWrittenToday,
-  runWrangler,
-} from "./lib/remote-seed-store";
+import { readD1RowsWrittenToday } from "./lib/remote-seed-store";
 import {
   appliesStationDataOnRefresh,
-  createStationDataRefresher,
+  createRemoteStationDataRefresher,
   CALENDAR_ENDING_DAYS,
   STATION_DATA_FEED_FAILURE_DAYS,
   type StationDataDecision,
   type StationDataRefresher,
 } from "./lib/station-data-refresh";
 import { VendorLookupError } from "./lib/manifest-indexes";
-import { TRANSIT_BINDING_NAME } from "~/infrastructure/storage/RuntimeBindings";
 import { RemoteCommandError } from "~/infrastructure/storage/surfaceStore/remoteCommandError";
 
 const DOWNLOAD_CONCURRENCY = 4;
@@ -226,16 +220,18 @@ export async function refreshScheduleAssets(
     )
     .map((p) => p.manifest.id);
 
-  await options.stationData?.start?.();
-  if (options.stationDataOnly)
-    await options.stationData?.findDue?.(
-      options.providers.filter(
-        (provider) =>
-          owned(provider) &&
-          (!options.agencyIds || options.agencyIds.includes(provider.manifest.id)),
-      ),
-      now,
-    );
+  await timings.shared(async () => {
+    await options.stationData?.start?.();
+    if (options.stationDataOnly)
+      await options.stationData?.findDue?.(
+        options.providers.filter(
+          (provider) =>
+            owned(provider) &&
+            (!options.agencyIds || options.agencyIds.includes(provider.manifest.id)),
+        ),
+        now,
+      );
+  });
   const selected = options.providers.filter((provider) => {
     const { id } = provider.manifest;
     if (options.agencyIds && !options.agencyIds.includes(id)) return false;
@@ -504,7 +500,7 @@ export async function refreshScheduleAssets(
     }),
   );
 
-  await options.stationData?.finish?.(now);
+  await timings.shared(async () => options.stationData?.finish?.(now));
 
   pruneObsoleteSchedules({ catalogFile, publicDir, eligible: readsSchedules });
   identities.prune();
@@ -677,14 +673,6 @@ async function main(args: readonly string[]): Promise<number> {
   const cache = mkdtempSync(join(tmpdir(), "schedule-refresh-"));
   process.env.DATA_DIR = cache;
   if (configPath) useFeedLogins(remoteFeedLogins(configPath));
-  // One store for the run, so the schema is read once and must be complete.
-  const store = createRemoteSeedSyncStore({
-    bindingName: TRANSIT_BINDING_NAME,
-    schema: TRANSIT_SEED_SCHEMA_STATEMENTS,
-    configPath,
-    requiresTopology: true,
-    commandRunner: (args) => measureStage("D1 reads", () => runWrangler(args)),
-  });
   const timings = createRefreshTimings();
   try {
     const result = await refreshScheduleAssets({
@@ -698,8 +686,9 @@ async function main(args: readonly string[]): Promise<number> {
       ...(deadlineMinutes === undefined ? {} : { deadline: Date.now() + deadlineMinutes * 60_000 }),
       ...(configPath && workDir
         ? {
-            stationData: createStationDataRefresher({
+            stationData: createRemoteStationDataRefresher({
               root,
+              configPath,
               workDir,
               seedMissing,
               maxWrites,
@@ -709,7 +698,6 @@ async function main(args: readonly string[]): Promise<number> {
                   apiToken: process.env.CLOUDFLARE_API_TOKEN,
                   accountId: process.env.CLOUDFLARE_ACCOUNT_ID,
                 }),
-              store: () => store,
             }),
           }
         : {}),

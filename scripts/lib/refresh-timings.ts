@@ -40,6 +40,8 @@ export async function measureStage<T>(stage: RefreshStage, work: () => Promise<T
 export interface RefreshTimings {
   /** Runs one agency's refresh, whose stages are measured; waiting between them is not. */
   readonly agency: <T>(agencyId: string, work: () => Promise<T>) => Promise<T>;
+  /** Runs work done for every agency, whose stages count only in the totals. */
+  readonly shared: <T>(work: () => Promise<T>) => Promise<T>;
   readonly summary: () => string[];
 }
 
@@ -47,31 +49,37 @@ const duration = (ms: number) => {
   const seconds = Math.round(ms / 1_000);
   return seconds < 60 ? `${seconds}s` : `${Math.floor(seconds / 60)}m ${seconds % 60}s`;
 };
-const total = (times: StageTimes) => STAGES.reduce((sum, stage) => sum + times[stage], 0);
+/** Without downloads: one can't be seen to end while another agency is being processed. */
+const ownTime = (times: StageTimes) => times.projection + times["D1 reads"] + times.publishing;
 const describe = (times: StageTimes) =>
-  STAGES.map((stage) => `${stage} ${duration(times[stage])}`).join(", ");
+  `projection ${duration(times.projection)}, D1 reads ${duration(times["D1 reads"])}, publishing ${duration(times.publishing)}; download with waiting ${duration(times.download)}`;
 const noTime = (): StageTimes => ({ download: 0, projection: 0, "D1 reads": 0, publishing: 0 });
 
 export function createRefreshTimings(now: () => number = () => performance.now()): RefreshTimings {
   const started = now();
   const agencies = new Map<string, StageTimes>();
+  const forAll = noTime();
+  const measure = <T>(times: StageTimes, work: () => Promise<T>) =>
+    current.run({ now, times, active: [], since: now() }, work);
   return {
     agency: (agencyId, work) => {
       const times = noTime();
       agencies.set(agencyId, times);
-      return current.run({ now, times, active: [], since: now() }, work);
+      return measure(times, work);
     },
+    shared: (work) => measure(forAll, work),
     summary: () => {
       const all = noTime();
-      for (const times of agencies.values()) for (const stage of STAGES) all[stage] += times[stage];
+      for (const times of [forAll, ...agencies.values()])
+        for (const stage of STAGES) all[stage] += times[stage];
       const slowest = [...agencies]
-        .filter(([, times]) => total(times) > 0)
-        .sort(([, a], [, b]) => total(b) - total(a))
+        .filter(([, times]) => ownTime(times) > 0)
+        .sort(([, a], [, b]) => ownTime(b) - ownTime(a))
         .slice(0, SLOWEST);
       return [
-        `Refresh time: ${duration(now() - started)} for ${agencies.size} agencies; ${describe(all)} (downloads overlap)`,
-        ...(slowest.length ? [`Slowest agencies (${slowest.length}):`] : []),
-        ...slowest.map(([id, times]) => `  ${id}: ${duration(total(times))}; ${describe(times)}`),
+        `Refresh time: ${duration(now() - started)} for ${agencies.size} agencies; ${describe(all)}`,
+        ...(slowest.length ? [`Slowest agencies, downloads aside (${slowest.length}):`] : []),
+        ...slowest.map(([id, times]) => `  ${id}: ${duration(ownTime(times))}; ${describe(times)}`),
       ];
     },
   };

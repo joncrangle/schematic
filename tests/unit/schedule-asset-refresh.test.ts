@@ -65,7 +65,7 @@ const applied: StationDataRefresher = {
 const refresh = (
   archives: Record<string, Uint8Array>,
   stationData: StationDataRefresher = applied,
-  options: { stationDataOnly?: boolean; deadline?: number } = {},
+  options: Partial<Parameters<typeof refreshScheduleAssets>[0]> = {},
 ) =>
   refreshScheduleAssets({
     root,
@@ -411,17 +411,17 @@ it.each([["more assets than one refresh may read", manyTrips(9000, 800, 1), "rea
   30_000,
 );
 
-it("sums each agency's time by stage without its waits, and lists only the slowest", async () => {
+it("sums time by stage without waits between them, and ranks agencies without downloads", async () => {
   let now = 0;
   const spend = async (seconds: number) => void (now += seconds * 1_000);
   const timings = createRefreshTimings(() => now);
   for (let index = 1; index <= 12; index++)
     await timings.agency(`agency-${index}`, async () => {
-      await measureStage("download", () => spend(index));
-      // Waiting for its turn belongs to no stage.
+      // The quickest agency has the longest download.
+      await measureStage("download", () => spend(13 - index));
       await spend(5);
       await measureStage("projection", async () => {
-        await spend(1);
+        await spend(index);
         await measureStage("D1 reads", () => spend(2));
         await measureStage("publishing", async () => {
           await spend(3);
@@ -433,11 +433,33 @@ it("sums each agency's time by stage without its waits, and lists only the slowe
 
   const [totals, heading, ...slowest] = timings.summary();
   expect(totals).toBe(
-    "Refresh time: 3m 54s for 12 agencies; download 1m 18s, projection 12s, D1 reads 48s, publishing 36s (downloads overlap)",
+    "Refresh time: 5m 0s for 12 agencies; projection 1m 18s, D1 reads 48s, publishing 36s; download with waiting 1m 18s",
   );
-  expect(heading).toBe("Slowest agencies (10):");
+  expect(heading).toBe("Slowest agencies, downloads aside (10):");
   expect(slowest).toHaveLength(10);
   expect(slowest[0]).toBe(
-    "  agency-12: 20s; download 12s, projection 1s, D1 reads 4s, publishing 3s",
+    "  agency-12: 19s; projection 12s, D1 reads 4s, publishing 3s; download with waiting 1s",
   );
+});
+
+it("rechecks the queued writes last, and counts D1 reads made for every agency", async () => {
+  let now = 0;
+  const timings = createRefreshTimings(() => now);
+  const read = (seconds: number) =>
+    measureStage("D1 reads", async () => void (now += seconds * 1_000));
+  const steps: string[] = [];
+
+  await refresh(
+    both("20270630"),
+    {
+      ...applied,
+      findDue: async () => read(4),
+      prepare: async ({ config }) => (steps.push(config.id), { status: "current" }),
+      finish: async () => (steps.push("finish"), read(3)),
+    },
+    { stationDataOnly: true, timings },
+  );
+
+  expect(steps).toEqual([expect.any(String), expect.any(String), "finish"]);
+  expect(timings.summary()[0]).toContain("for 2 agencies; projection 0s, D1 reads 7s,");
 });
