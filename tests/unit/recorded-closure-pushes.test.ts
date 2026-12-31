@@ -1,9 +1,17 @@
 import { Effect, Layer } from "effect";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { agencyDate } from "~/domain/alerts/manifestClosures";
-import type { AgencyAlert, AgencyManifest, AgencySnapshot, AlertSource } from "~/agencies/types";
+import type {
+  AgencyAlert,
+  AgencyManifest,
+  AgencySnapshot,
+  AlertSource,
+  GenericAlert,
+} from "~/agencies/types";
+import { MERGED_ALERT_ID_LIMIT } from "~/domain/notifications/types";
 import type { PushPayload, PushSubscriptionRecord } from "~/domain/notifications/types";
 import { createMockVapidClient } from "~/infrastructure/notifications/VapidClient";
+import { interpretSnapshot } from "~/domain/interpretSnapshot";
 import { fetchAgencyAlerts } from "~/infrastructure/realtime/fetchAgencyAlerts";
 import {
   createMemorySubscriptionRepository,
@@ -404,6 +412,235 @@ it("waits while any other severe alert reaches the rider, even one that can't pu
     [0, 0],
     [0, 1],
   ]);
+});
+
+describe("a severe stop notice that stays listed after a closed day", () => {
+  const names = ["Hub", "Elm Street", "Oak Street", "Pine Street", "Mill Road"];
+  const stationIndex = names.map((name, index) => ({
+    id: `S${index}`,
+    name,
+    lat: 43,
+    lon: -79,
+    // Line 2 stops at the first three alone.
+    lines: index < 3 ? ["1", "2"] : ["1"],
+    platformIds: [`S${index}`],
+  }));
+  const ELM = { routeId: "1", stopId: "S1" };
+  const CLOSED = "Elm Street stop closed until further notice";
+  /** A notice as the app reads it from a feed that says these stops have no service. */
+  const read = (
+    title: string,
+    targets: readonly { routeId?: string; stopId?: string }[] = [ELM],
+    more: Partial<GenericAlert> = {},
+    copies: readonly string[] = [],
+  ): AgencyAlert =>
+    interpretSnapshot(
+      {
+        header: { version: "2.0", timestamp: at("2027-01-01T17:00:00Z") },
+        tripUpdates: [],
+        vehiclePositions: [],
+        alerts: [title, ...copies].map((words) => ({
+          id: "stop",
+          title: words,
+          effect: "NO_SERVICE",
+          routeIds: ["1"],
+          targets,
+          startsAt: at("2026-06-01T04:00:00Z"),
+          updatedAt: at("2026-06-01T04:00:00Z"),
+          partialSourceOnly: true,
+          ...more,
+        })),
+      },
+      {
+        agencyId: "fictional",
+        now: at("2027-01-01T17:00:00Z"),
+        manifest: unrecorded,
+        lineIds: ["1", "2"],
+        stationIndex,
+        schematic: { lines: [{ id: "1" }, { id: "2" }], stations: [] },
+      } as unknown as Parameters<typeof interpretSnapshot>[1],
+    ).alerts[0]!;
+  const all = names.map((_, index) => ({ routeId: "1", stopId: `S${index}` }));
+  const follows = (stationName: string, line = true): Partial<PushSubscriptionRecord> => ({
+    favouriteStations: [{ agencyId: "fictional", stationName }],
+    ...(line ? {} : { favouriteLines: [] }),
+  });
+  const pushable = { partialSourceOnly: undefined };
+
+  it.each<[string, AgencyAlert, Partial<PushSubscriptionRecord>, number]>([
+    ["a closed stop", read(CLOSED), {}, 1],
+    ["a pushed closed stop", read(CLOSED, [ELM], pushable), {}, 1],
+    ["a detour round stops", read("Route 1 detoured, Elm Street stop closed"), {}, 1],
+    ["a pair of stops and no words", read("Transit Alert", all.slice(3)), {}, 1],
+    ["a closed stop beside another station", read(CLOSED), follows("Oak Street"), 1],
+    ["two copies of a closed stop", read(CLOSED, [ELM], {}, ["Elm Street stop closed"]), {}, 1],
+    ["a closed stop merged with a loss", read(CLOSED, [ELM], {}, ["Route 1 suspended"]), {}, 0],
+    ["the rider's own stop", read(CLOSED), follows("Elm Street"), 0],
+    [
+      "a stop it can't name",
+      read("Stop 99 closed", [{ routeId: "1", stopId: "99" }]),
+      follows("Elm Street"),
+      0,
+    ],
+    ["a suspended route at every stop", read("Route 1 suspended", all), {}, 0],
+    ["a suspended route at one stop", read("Route 1 suspended"), {}, 0],
+    ["a route selected beside a stop", read(CLOSED, [{ routeId: "1" }, { stopId: "S1" }]), {}, 0],
+    [
+      "a route selected beside a stop, for another station",
+      read(CLOSED, [{ routeId: "1" }, { stopId: "S1" }]),
+      follows("Hub", false),
+      0,
+    ],
+    [
+      "no trains at a line's stations",
+      read("No trains are running at Hub, Elm Street and Oak Street", all.slice(0, 3)),
+      {},
+      0,
+    ],
+    [
+      "every station of a line",
+      read("Hub, Elm Street and Oak Street stations closed", all.slice(0, 3)),
+      {},
+      0,
+    ],
+    [
+      "a route out from one stop",
+      read("No Service on #1 East 79 South", [ELM], {
+        description: "STOPS AFFECTED: BROADWAY & UNION AV",
+      }),
+      {},
+      0,
+    ],
+    [
+      "a route out, said only in its text",
+      read(CLOSED, [ELM], { description: "Route 1 is out of service." }),
+      {},
+      0,
+    ],
+    ["several stops and no words", read("Transit Alert", all.slice(0, 3)), {}, 0],
+  ])("%s", async (_, extra, rides, clears) => {
+    expect(extra).toMatchObject({ severity: "severe", scope: "station", affectedLineIds: ["1"] });
+    const { sent } = await replay(
+      [
+        { now: "2027-01-01T17:00:00Z", extra },
+        { now: "2027-01-02T06:00:00Z", extra },
+      ],
+      { follows: rides },
+    );
+    expect(sent[1]).toEqual([0, clears]);
+  });
+
+  it.each([
+    // Said in words we know as a loss, or in words we don't know at all.
+    "Shuttle buses replace trains between Hub and Mill Road.",
+    "Bus bridge in effect. Trains are turning back at Hub.",
+    "Trains are stopped until further notice.",
+    "Route ends at Hub",
+    "Trains terminate at Hub",
+    "Trains cannot run past Hub",
+    "Service has stopped",
+    "Route 1 is withdrawn",
+    "Route 1 no longer runs",
+    "Line 1 is shut",
+    "Line 1: closed",
+    "Line 1: closed at Elm Street station",
+    "Closure on Route 1",
+    "Major outage on Route 1",
+    "Buses will take passengers between Hub and Mill Road.",
+    "No stops on Route 1 are served",
+    "Route 1 is having a rest",
+    "Des navettes remplacent le train jusqu'à nouvel ordre.",
+    "Le circuit 1 n'est pas en service",
+    "Service arrêté",
+    "Le circuit 1 se termine à Hub",
+    "Autobuses reemplazan los trenes",
+    "Servicio detenido",
+    "La ruta 1 no estará disponible",
+    "La ruta 1 dejará de funcionar",
+  ])("holds beside a closed stop for: %s", (description) => {
+    for (const title of [CLOSED, "Station Elm Street fermée", "Parada Elm Street cerrada"]) {
+      expect(read(title, [ELM], { description }).leavesRoutesRunning).toBeUndefined();
+    }
+  });
+
+  it.each([
+    [
+      "pairs",
+      Array.from({ length: 16 }, (_, i) => `Routes ${2 * i + 1} & ${2 * i + 2}`).join(", "),
+    ],
+    ["routes joined by &", `Routes ${Array.from({ length: 24 }, (_, i) => i + 1).join(" & ")}`],
+  ])("reads a long list of %s without stalling", (_, routes) => {
+    const started = performance.now();
+    read(CLOSED, [ELM], { description: `${routes} are affected` });
+    // Milliseconds normally, and several seconds if the pattern backtracks.
+    expect(performance.now() - started).toBeLessThan(2_000);
+  });
+
+  it.each(["1 & 2", "1, 2 & 3", "1, 2, & 3", "1/2", "1 and 2"])(
+    "knows only a stop is closed on Routes %s",
+    (routes) => {
+      expect(read(`Stop Closure on Routes ${routes}`).leavesRoutesRunning).toBe(true);
+    },
+  );
+
+  it("holds for a detour that skips most stops", () => {
+    const description = "Buses will skip most stops until further notice.";
+    expect(read("Route 1 detour", [ELM], { description }).leavesRoutesRunning).toBeUndefined();
+  });
+
+  it.each([
+    [CLOSED, "Affected routes:\n1\nGet on/off buses at:\nOak Street"],
+    ["Stop Closure on Routes 1 and 2", "On Routes 1 and 2, stop Elm Street will be closed."],
+    ["Line 1: Elm Street station closed", "Stop #1 (northbound) is closed for Route 1."],
+    [
+      "Stop Closure @ 1",
+      "Affected routes 1, 2\nRoute 1 Hub Inbound - Elm Street (1) - stop is closed for construction",
+    ],
+    ["Bus Stop ID# 1 Closed Until Further Notice", "For service walk north to the bus stop sign."],
+    [
+      "1 HUB LINE detoured effective May 1 until further notice",
+      "The following bus stops will be closed during the service disruption:\nElm Street",
+    ],
+    ["Station Elm Street fermée", "Circuits touchés : 1, 2\nArrêt d'autobus fermé."],
+    ["Parada de autobús Elm Street cerrada", "Rutas afectadas: 1 y 2"],
+  ])("knows only stops are closed in: %s", (title, description) => {
+    expect(read(title, [ELM], { description }).leavesRoutesRunning).toBe(true);
+  });
+
+  it("holds for more closed stops than a route may have", () => {
+    const stops = (count: number) =>
+      Array.from({ length: count }, (_, index) => ({ routeId: "1", stopId: `X${index}` }));
+    expect(read(CLOSED, stops(15)).leavesRoutesRunning).toBe(true);
+    expect(read(CLOSED, stops(16)).leavesRoutesRunning).toBeUndefined();
+  });
+
+  it("holds while a pushed row may have dropped a notice it merged", async () => {
+    const merged = {
+      ...read(CLOSED, [ELM], pushable),
+      mergedAlertIds: Array.from({ length: MERGED_ALERT_ID_LIMIT + 8 }, (_, index) => `c${index}`),
+    };
+    const { sent } = await replay([
+      { now: "2027-01-01T17:00:00Z", extra: merged },
+      { now: "2027-01-02T06:00:00Z", extra: merged },
+    ]);
+    expect(sent[1]).toEqual([0, 0]);
+  });
+
+  it.each(["Route 1 suspended", CLOSED])(
+    "holds while a source of the pushed notice is unread, when the other says %s",
+    async (title) => {
+      const merged = {
+        ...read("Route 1 suspended", [ELM], pushable),
+        id: "route",
+        mergedAlertIds: ["stop"],
+      };
+      const { sent } = await replay([
+        { now: "2027-01-01T17:00:00Z", extra: merged },
+        { now: "2027-01-02T06:00:00Z", extra: read(title) },
+      ]);
+      expect(sent[1]).toEqual([0, 0]);
+    },
+  );
 });
 
 const notice = (title: string, text: string) =>
