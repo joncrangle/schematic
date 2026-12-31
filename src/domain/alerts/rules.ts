@@ -269,12 +269,12 @@ const ROUTINE_EN = new RegExp(
     // "Rt." alone, before the number its full stop cuts off.
     String.raw`^rts?$`,
     // Detours, and one planner's sentence for them.
-    String.raw`\b(?:${ROUTES_EN}|\p{L}+ (?:route|line)|connector)(?=(?:,? (?:and|&|/|is|are|will(?: be)?|in|on|${ROUTES_EN}|${ROUTE_NUMBER}|\p{L}+ route|council bluffs|downtown|-|[neswio]b|\p{L}+bound))* (?:detour|affected by a service disruption$))`,
+    String.raw`\b(?:${ROUTES_EN}|\p{L}+ (?:route|line)|connector)(?=(?:,? (?:and|&|/|is|are|will(?: be)?|in|on|(?:routes?|rts?\.?|lines?) ${ROUTE_NUMBER}|${ROUTE_NUMBER}|\p{L}+ route(?! #?\p{L}{0,3}\d)|council bluffs|downtown|-|[neswio]b|\p{L}+bound))* (?:detour|affected by a service disruption$))`,
     String.raw`(?<=^effective .* will be )affected by a service disruption$`,
     String.raw`^this direction is not affected by the service disruption$`,
     String.raw`(?<=\bstops? will be closed during the )service disruption:?$`,
     String.raw`\b(?:resume )?regular route\b|\ball impacted services will travel as follows:?$`,
-    String.raw`\bbuses will (?:take(?! over| the place)|detour)\b`,
+    String.raw`\bbuses will (?:take(?! over| the place| (?:passengers|customers|riders|people|you)\b)|detour)\b`,
     // Where to board instead.
     String.raw`\b(?:get|board|catch|exit)(?: on/off| on| off)?(?: the| your)?(?: ${ROUTES_EN})? bus(?:es)?(?= (?:at|from)\b)`,
     String.raw`^for (?:\p{L}+bound )?(?:${ROUTES_EN}|rapidride \p{L} line)(?=(?: to [^:]*)?:$|.* get (?:on|off)\b)`,

@@ -546,6 +546,7 @@ describe("a severe stop notice that stays listed after a closed day", () => {
     "Line 1: closed at Elm Street station",
     "Closure on Route 1",
     "Major outage on Route 1",
+    "Buses will take passengers between Hub and Mill Road.",
     "No stops on Route 1 are served",
     "Route 1 is having a rest",
     "Des navettes remplacent le train jusqu'à nouvel ordre.",
@@ -560,6 +561,14 @@ describe("a severe stop notice that stays listed after a closed day", () => {
     for (const title of [CLOSED, "Station Elm Street fermée", "Parada Elm Street cerrada"]) {
       expect(read(title, [ELM], { description }).leavesRoutesRunning).toBeUndefined();
     }
+  });
+
+  it("reads a long list of route pairs without stalling", () => {
+    const pairs = Array.from({ length: 16 }, (_, i) => `Routes ${2 * i + 1} & ${2 * i + 2}`);
+    const started = performance.now();
+    read(CLOSED, [ELM], { description: `${pairs.join(", ")} are affected` });
+    // Milliseconds normally, and several seconds if the pattern backtracks.
+    expect(performance.now() - started).toBeLessThan(2_000);
   });
 
   it("holds for a detour that skips most stops", () => {
