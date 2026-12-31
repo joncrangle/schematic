@@ -501,7 +501,9 @@ An ID that is also a common word, such as RTD's `AT` and `A`, matches any "at" o
 "a" in a notice's text. An agency lists such IDs in
 `routeIdNormalization.caseSensitiveRouteIds`. A listed ID then names a route
 only as a whole word in its own case ("AT service suspended", "Routes 15 and AT
-detoured"), never "Change at Orchard Station". The list applies to that agency's
+detoured"), never "Change at Orchard Station". A listed single letter also counts in
+lower case beside "line" ("the a line", "a/b lines", "línea a"), unless it is
+plainly an article ("a line of cars"). The list applies to that agency's
 public route IDs alone, and every other ID keeps the matching above.
 
 A severe equipment notice whose source denies stop scope and lists no stop also

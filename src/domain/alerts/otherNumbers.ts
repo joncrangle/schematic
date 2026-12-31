@@ -22,8 +22,8 @@ function compile(): RegExp {
       String.raw`${start}(?<!${start}(?:in|del)[ \t]{1,3})${MONTH}\.?[ \t]{1,3}(?:0?[1-9]|[12]\d|3[01])(?:st|nd|rd|th)?${end}(?:,?[ \t]{1,3}202[3-9]${end}|${subject})`,
       String.raw`${start}${alone[0]}(?:[01]?\d|2[0-3]):[0-5]\d(?:${amPm}|(?![\p{L}\p{N}:]|${gap}-?min|${amPm}))${alone[1]}`,
       String.raw`(?<=${start}(?:at|by|after|before|until|till|from)[ \t]{1,3})(?:0?[1-9]|1[0-2])${amPm}${alone[1]}`,
-      // "5.5%", but not the escape in a link's "8%20detour"
-      String.raw`(?<![\p{L}\p{N}.,])\d{1,3}(?:[.,]\d+)?[ \t]?%${end}`,
+      // "5.5%", but not the 8 in "Routes 8,10% fewer" nor the escape in a link's "8%20detour"
+      String.raw`(?<![\p{L}\p{N}.])\d{1,3}(?:\.\d+)?[ \t]?%${end}`,
       // A phone number, but not "Routes 101-102-1034"
       String.raw`${start}(?<!${label}${gap})(?:1[-. ])?(?:\(\d{3}\)[-. ]?|\d{3}[-.])\d{3}[-.]\d{4}(?!\d)`,
     ].join("|"),

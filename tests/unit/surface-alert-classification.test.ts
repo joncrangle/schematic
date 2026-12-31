@@ -130,11 +130,37 @@ describe("matchAlertsForRoute boundary matching and accessibility filtering", ()
     ["AB3 is replaced by AB2", ["3", "2"], ["2"], ["AB3"]],
     ["AB3 and 3 are detoured", ["3"], ["3"], ["AB3"]],
     ["RT3 and N3A are detoured", ["3", "3A", "N3"], ["3", "N3"], ["RT3", "N3A"]],
+    [
+      "Ligne1, Línea2, No3 et Tram4",
+      ["1", "2", "3", "4"],
+      ["1", "2", "3", "4"],
+      ["Ligne1", "Línea2", "No3", "Tram4"],
+    ],
+    ["Routes 8,10% fewer trips", ["8", "10"], ["8"]],
     ["Routes 9A, 9B detoured", ["9", "9B"], ["9", "9B"], ["9A"]],
-  ])("reads only the routes among the numbers of '%s'", (title, routeIds, named, filed = ["99"]) => {
-    const alerts = [makeAlert({ title, description: title, affectedRouteIds: filed })];
-    const matched = routeIds.filter((id) => matchAlertsForSubscribedRoute(id, alerts).length > 0);
-    expect(matched).toEqual(named);
+  ])(
+    "reads only the routes among the numbers of '%s'",
+    (title, routeIds, named, filed = ["99"]) => {
+      const alerts = [makeAlert({ title, description: title, affectedRouteIds: filed })];
+      const matched = routeIds.filter((id) => matchAlertsForSubscribedRoute(id, alerts).length > 0);
+      expect(matched).toEqual(named);
+    },
+  );
+
+  it.each([
+    ["A Line suspended", true],
+    ["Delays on the a line of track", true],
+    ["Retrasos en la línea a", true],
+    ["a/b/g lines are closed", true],
+    ["lines b, a and g are closed", true],
+    ["a line is closed", true],
+    ["Expect a line of cars", false],
+    ["a line will form", false],
+    ["N Line a.m. trips and a shuttle", false],
+  ])("tells a declared A route from the article in '%s': %s", (title, expected) => {
+    const alerts = [makeAlert({ title, description: "", affectedRouteIds: ["B"] })];
+    const matched = matchAlertsForSubscribedRoute("A", alerts, { caseSensitiveRouteIds: ["A"] });
+    expect(matched.length > 0).toBe(expected);
   });
 
   it("requires resolved route attribution for trip-scoped cancellation notices", () => {

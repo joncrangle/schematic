@@ -309,6 +309,20 @@ const caseSensitiveWordPattern = createPatternCache(
   (key) => new RegExp(`(?<!${WORD_CHAR})${key}(?!${WORD_CHAR})`, "u"),
 );
 
+// A declared single letter also counts in lower case beside "line" ("the a line", "a/b lines",
+// "línea a"), unless it is plainly an article, as in "a line of cars" or "a line will form".
+const letterLinePattern = createPatternCache((key) => {
+  const letter = `(?<!${WORD_CHAR})${key}(?!${WORD_CHAR}|\\.m)`;
+  const listed = String.raw`[ \t]*(?:,[ \t]*and\b|,|/|&|\band\b)[ \t]*`;
+  const line = String.raw`l(?:ine|[ií]nea)s?(?!${WORD_CHAR})`;
+  const article = String.raw`(?<!\bthe[ \t]+)${letter}[ \t]+line[ \t]+(?:of|(?:(?:will|may|might|could|can)[ \t]+)?form(?:s|ed|ing)?)\b`;
+  return new RegExp(
+    `(?!${article})${letter}(?:${listed}\\p{L}(?!${WORD_CHAR}))*[ \\t-]+lines?(?!${WORD_CHAR})` +
+      `|(?<!${WORD_CHAR})${line}[ \\t:-]+(?:\\p{L}${listed})*${letter}`,
+    "iu",
+  );
+});
+
 const ownRoutePattern = createPatternCache(
   (key) => new RegExp(`(?<![\\p{L}\\p{N}])${key}(?![\\p{L}\\p{N}])`, "giu"),
 );
@@ -403,7 +417,7 @@ function readAlertWords(alert: AgencyAlert) {
 
 /** An id such as "AB3", but not a label glued to a number, as in "RT3". */
 const LETTERED_ID =
-  /^(?!(?:routes?|rtes?|rts?|lines?|bus|buses|shuttles?|and)\d)\p{L}+\d+\p{L}*$/iu;
+  /^(?!(?:routes?|rtes?|rts?|lines?|lignes?|l[ií]neas?|rutas?|tram|no|bus|buses|shuttles?|and)\d)\p{L}+\d+\p{L}*$/iu;
 
 /** Blanks the lettered routes a notice is filed under, as the 3 in "AB3" is no Route 3. */
 function withoutOwnRouteNames(text: string, routeIds: readonly string[] | undefined): string {
@@ -504,7 +518,10 @@ function matchRouteAlerts(
 
     const isNamedIn = ({ text, lowered, bays }: ReadText): boolean => {
       if (routeIdNormalization?.caseSensitiveRouteIds?.includes(routeNum)) {
-        return caseSensitiveWordPattern(routeNum).test(text);
+        return (
+          caseSensitiveWordPattern(routeNum).test(text) ||
+          (/^\p{L}$/u.test(routeNum) && letterLinePattern(routeNum).test(text))
+        );
       }
       if (routeIdNormalization?.wholeWordRouteIds) {
         return namesRouteWord(text, routeNum, routeIdNormalization);
