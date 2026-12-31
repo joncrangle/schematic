@@ -5,7 +5,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { InterchangeHub } from "~/domain/map/Interchange";
 import { hashGtfsArchives, projectGtfsTopology } from "~/infrastructure/gtfs/staticTopology";
 import type { SqliteDatabaseLike } from "~/infrastructure/storage/RuntimeBindings";
-import type { SeedRow } from "~/infrastructure/storage/surfaceStore/seedSync";
+import {
+  digestSeedTables,
+  type SeedRow,
+  type SeedSyncMeta,
+} from "~/infrastructure/storage/surfaceStore/seedSync";
 import { RemoteCommandError } from "~/infrastructure/storage/surfaceStore/remoteCommandError";
 import { applyStationData } from "../../scripts/apply-station-data";
 import {
@@ -18,6 +22,7 @@ import {
   mergeInterchangeChanges,
   PLAN_FILE,
   readStationDataPlan,
+  seedTopology,
   STATION_DATA_CATALOG,
   STATION_DATA_MAX_WRITES,
   type StationDataStore,
@@ -367,6 +372,104 @@ describe("createStationDataRefresher", () => {
     expect((await morning("2026-12-21T12:00:00Z", { readTable: stored })).status).toBe("current");
     expect(catalogEntry()).toEqual(before);
     expect((await morning("2026-12-21T12:00:00Z")).status).toBe("apply");
+  });
+
+  describe("when D1 is changed by hand after the run read every agency's hashes", () => {
+    /** D1 holds the feed's rows under an older hash, until a manual seed empties its tables; or the reverse. */
+    const seededDuringRun = async (options: Options = {}, startsEmpty = false, isListed = true) => {
+      commit("applied", "20270131");
+      const topology = await projectGtfsTopology([Buffer.from(archive)], config);
+      const tables = Object.entries(topology).map(([table, rows]) => ({
+        table,
+        rows: (rows as SeedRow[]).map((row) => ({ ...row, agency_id: config.id })),
+      }));
+      const digests = await digestSeedTables(config.id, seedTopology(tables));
+      const tableHashes = Object.fromEntries(
+        Object.entries(digests).map(([table, { hash }]) => [table, hash]),
+      );
+      const states = [tableHashes, {}];
+      if (startsEmpty) states.reverse();
+      let meta: SeedSyncMeta = { feedHash: "applied", tableHashes: states[0]! };
+      const readMeta = vi.fn(async () => meta);
+      const log = { log: vi.fn(), warn: vi.fn() };
+      const refresher = refresherFor(
+        {
+          readMeta,
+          readFeedHashes: async () => new Map([[config.id, meta.feedHash]]),
+          readMetaForAgencies: async () => new Map(isListed ? [[config.id, meta]] : []),
+        },
+        { readTables: () => tables, log, ...options },
+      );
+      const archives = [Buffer.from(archive)];
+      const now = Date.parse("2026-12-21T12:00:00Z");
+      const decide = async (republished = false) =>
+        refresher.prepare({
+          provider,
+          config,
+          archives,
+          topology,
+          sourceHash: await sourceHash(),
+          now,
+          republished,
+        });
+      return {
+        decide,
+        readMeta,
+        log,
+        finish: () => refresher.finish!(now),
+        seed: () => void (meta = { feedHash: "manual", tableHashes: states[1]! }),
+        admitted: () => readStationDataPlan(join(root, "work")).map((e) => e.estimatedWrites),
+      };
+    };
+
+    it.each([
+      ["raises the admitted write while it fits the budget", 1_000, true],
+      ["keeps the admitted write when more would not fit", 3, false],
+    ])("%s", async (_case, maxWrites, fits) => {
+      const run = await seededDuringRun({ maxWrites });
+      const decision = await run.decide();
+      if (decision.status !== "apply") throw new Error(decision.status);
+      decision.record();
+      await run.finish();
+      // Only the two hash rows differ, and the one shared read showed that.
+      expect(run.admitted()).toEqual([2]);
+      expect(run.readMeta).not.toHaveBeenCalled();
+
+      run.seed();
+      await run.finish();
+
+      expect(run.admitted()[0]! > 2).toBe(fits);
+      expect(run.log.warn.mock.calls.flat().some((line) => line.includes("will refuse it"))).toBe(
+        !fits,
+      );
+    });
+
+    it("reads an agency's own hashes when the shared read lacks them", async () => {
+      const run = await seededDuringRun({}, false, false);
+      const decision = await run.decide();
+      if (decision.status !== "apply") throw new Error(decision.status);
+      decision.record();
+      await run.finish();
+
+      expect(run.admitted()).toEqual([2]);
+    });
+
+    it("does not skip a republished feed on the outdated hashes", async () => {
+      const run = await seededDuringRun();
+      expect((await run.decide(true)).status).toBe("current");
+
+      run.seed();
+      expect((await run.decide(true)).status).toBe("apply");
+    });
+
+    it("does not defer a write that the seed made small enough", async () => {
+      const run = await seededDuringRun({ maxWrites: 3 }, true);
+      expect((await run.decide()).status).toBe("deferred");
+      commit("applied", "20270131");
+
+      run.seed();
+      expect((await run.decide()).status).toBe("apply");
+    });
   });
 
   it("refuses to bootstrap an agency D1 has never stored", async () => {

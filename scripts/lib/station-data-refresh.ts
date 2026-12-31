@@ -35,6 +35,7 @@ import {
   reconcileSeedTopology,
   type SeedRow,
   type SeedStatement,
+  type SeedSyncMeta,
   type SeedSyncStore,
 } from "~/infrastructure/storage/surfaceStore/seedSync";
 import { checkAgencyProvider } from "../check-agency";
@@ -54,6 +55,7 @@ import {
   type SeedTableRows,
 } from "./gtfs-seeder-core";
 import { describeInterchangeLoss, keepLostHubs } from "./interchange-losses";
+import { measureStage } from "./refresh-timings";
 import {
   assertNotCollapsed,
   compileManifestIndexes,
@@ -125,6 +127,8 @@ export interface StationDataRefresher {
     /** A morning re-read: a feed not yet in effect, or that changes no rows, is left for the nightly run. */
     readonly republished?: boolean;
   }) => Promise<StationDataDecision>;
+  /** Raises the admitted size of queued writes D1 outgrew during the run, within the same budget. */
+  readonly finish?: (now: number) => Promise<void>;
 }
 
 /** One regenerated agency waiting for its files to reach main before D1 follows. */
@@ -416,6 +420,9 @@ const touchesStationTables = (statements: readonly SeedStatement[]) =>
 export type StationDataStore = SeedSyncStore & {
   readonly readFeedHashes?: () => Promise<ReadonlyMap<string, string>>;
   readonly readServiceDayAgencies?: () => Promise<ReadonlySet<string>>;
+  readonly readMetaForAgencies?: (
+    agencyIds?: readonly string[],
+  ) => Promise<ReadonlyMap<string, SeedSyncMeta>>;
   readonly readTableForAgencies?: (
     table: string,
     agencyIds: readonly string[],
@@ -429,12 +436,15 @@ export async function planSeedWrite(input: {
   readonly agencyId: string;
   readonly tables: readonly SeedTableRows[];
   readonly feedHash: string;
+  /** What D1 has applied, when already read. */
+  readonly meta?: SeedSyncMeta | null;
 }): Promise<readonly SeedStatement[]> {
   let planned: readonly SeedStatement[] = [];
   await reconcileSeedTopology({
     agencyId: input.agencyId,
     topology: seedTopology(input.tables),
     feedHash: input.feedHash,
+    meta: input.meta,
     store: { ...input.store, commit: async (statements) => void (planned = statements) },
     recordFeedHash: true,
   });
@@ -642,6 +652,8 @@ export function createStationDataRefresher(options: {
     sqlitePath: string,
     topology: GtfsTopology,
   ) => Promise<readonly SeedTableRows[]>;
+  /** Reads a queued agency's projection back. */
+  readonly readTables?: typeof readSeededTables;
   readonly log?: Pick<Console, "log" | "warn">;
 }): StationDataRefresher {
   const log = options.log ?? console;
@@ -654,6 +666,8 @@ export function createStationDataRefresher(options: {
   // Read once per run: D1 is written only after every agency is prepared.
   let appliedHashes: ReadonlyMap<string, string> | null | undefined;
   let serviceDayAgencies: Promise<ReadonlySet<string> | null> | undefined;
+  let sharedMetas: Promise<ReadonlyMap<string, SeedSyncMeta> | undefined> | undefined;
+  const queuedWrites: { entry: StationDataPlanEntry; meta: SeedSyncMeta | null }[] = [];
   let budget: Promise<number> | undefined;
   const peerTables = new Map<string, readonly SeedTableRows[] | null>();
 
@@ -675,6 +689,24 @@ export function createStationDataRefresher(options: {
         : null;
     return appliedHashes;
   };
+
+  /**
+   * Every agency's applied hashes, read once; undefined when each agency's must be read.
+   * A manual seed can outdate them mid-run, so a skip or refusal confirms them and finish() rechecks
+   * every queued write. The D1 step reads them afresh before it writes.
+   */
+  const loadMetas = (store: StationDataStore) =>
+    (sharedMetas ??= (async () => {
+      if (!store.readMetaForAgencies) return undefined;
+      try {
+        return await store.readMetaForAgencies().catch(() => store.readMetaForAgencies!());
+      } catch (error) {
+        log.warn(
+          `[station-data] Applied table hashes could not be read at once (${errorReason(error)}); reading each agency's`,
+        );
+        return undefined;
+      }
+    })());
 
   /** D1's feed hash: undefined when unrecorded, null when the agency was never stored. */
   const appliedHash = async (store: StationDataStore, agencyId: string) => {
@@ -874,6 +906,9 @@ export function createStationDataRefresher(options: {
       /** The manifest with its indexes on this feed, or undefined when it already is. */
       const compileManifest = async () => {
         if (!writesManifestIndexes(provider)) return undefined;
+        return measureStage("publishing", readManifestIndexes);
+      };
+      const readManifestIndexes = async () => {
         const source = readFileSync(manifestPath, "utf8");
         const compiled = await compileManifestIndexes({
           provider,
@@ -929,14 +964,21 @@ export function createStationDataRefresher(options: {
           sqlitePath,
           topology,
         );
+        const shared = await loadMetas(store);
+        // An agency missing from the shared read is new to D1, or the reply was short.
+        const meta = shared?.get(config.id) ?? (await store.readMeta(config.id));
+        return { tables, isShared: shared !== undefined, ...(await planFrom(tables, meta)) };
+      };
+      const planFrom = async (tables: readonly SeedTableRows[], meta: SeedSyncMeta | null) => {
         const statements = await planSeedWrite({
           store,
           agencyId: config.id,
           tables,
           feedHash: sourceHash,
+          meta,
         });
         return {
-          tables,
+          meta,
           statements,
           estimatedWrites: store.estimateWrites?.(statements) ?? statements.length,
         };
@@ -986,27 +1028,37 @@ export function createStationDataRefresher(options: {
       }
 
       const manifest = await compileManifest();
-      const { tables, statements, estimatedWrites } = await plan();
+      let planned = await plan();
       // Boards list other departures every hour, and publishers re-zip the same
       // timetable daily; only a changed network is worth a deploy.
-      if (
+      const leavesNetwork = () =>
         !addsServiceDays &&
         (buildsArchive(provider) || republished) &&
         committed?.feedHash === applied &&
         manifest === undefined &&
-        !statements.some((statement) => changesNetwork(statement))
+        !planned.statements.some((statement) => changesNetwork(statement));
+      const largestWrite = Math.max(STATION_DATA_MAX_WRITES, options.maxWrites ?? 0);
+      const reserved = reservedForPending(config.id, now);
+      const available = (await runLimit()) - admittedWrites - reserved;
+      if (
+        planned.isShared &&
+        (leavesNetwork() || planned.estimatedWrites > Math.min(largestWrite, available))
       ) {
+        // finish() rechecks only queued writes, so a skip or refusal confirms the shared hashes.
+        const meta = await store.readMeta(config.id);
+        if (!same(meta, planned.meta))
+          planned = { ...planned, ...(await planFrom(planned.tables, meta)) };
+      }
+      if (leavesNetwork()) {
         removeProjection(sqlitePath);
         if (waiting) record(config.id, settled);
         return { status: "current" };
       }
-      const largestWrite = Math.max(STATION_DATA_MAX_WRITES, options.maxWrites ?? 0);
+      const { tables, statements, estimatedWrites } = planned;
       if (estimatedWrites > largestWrite)
         throw new Error(
           `D1 write of ${estimatedWrites} rows and index entries exceeds the per-run ceiling of ${largestWrite}; run bun scripts/seed.ts --agency=${config.id} --db=remote once the feed has taken effect`,
         );
-      const reserved = reservedForPending(config.id, now);
-      const available = (await runLimit()) - admittedWrites - reserved;
       if (estimatedWrites > available) {
         removeProjection(sqlitePath);
         const reason = `D1 write of ${estimatedWrites} rows and index entries does not fit this run's remaining ${Math.max(0, available)}${reserved ? ` (${reserved} kept for pending feeds due today)` : ""}`;
@@ -1098,8 +1150,50 @@ export function createStationDataRefresher(options: {
             estimatedWrites,
           };
           appendFileSync(join(options.workDir, PLAN_FILE), `${JSON.stringify(entry)}\n`);
+          queuedWrites.push({ entry, meta: planned.meta });
         },
       };
+    },
+    finish: async (now) => {
+      const store = options.store();
+      // Without the shared read, each write was sized from hashes read for it.
+      if (!queuedWrites.length || !store.readMetaForAgencies || !(await sharedMetas)) return;
+      const raised = new Map<string, number>();
+      try {
+        const metas = await store.readMetaForAgencies(
+          queuedWrites.map(({ entry }) => entry.agencyId),
+        );
+        for (const { entry, meta: before } of queuedWrites) {
+          const { agencyId, feedHash, sqlitePath } = entry;
+          const meta = metas.get(agencyId) ?? (await store.readMeta(agencyId));
+          if (same(meta, before)) continue;
+          const tables = (options.readTables ?? readSeededTables)(sqlitePath, agencyId);
+          const statements = await planSeedWrite({ store, agencyId, tables, feedHash, meta });
+          const needed = store.estimateWrites?.(statements) ?? statements.length;
+          const extra = needed - entry.estimatedWrites;
+          if (extra <= 0) continue;
+          if (extra > (await runLimit()) - admittedWrites - reservedForPending(agencyId, now)) {
+            log.warn(
+              `[station-data:${agencyId}] D1 changed during this run and now needs ${needed} writes, which does not fit the budget; the D1 step will refuse it`,
+            );
+            continue;
+          }
+          admittedWrites += extra;
+          raised.set(agencyId, needed);
+        }
+      } catch (error) {
+        // The D1 step still compares its own fresh read with the admitted size.
+        log.warn(`[station-data] Queued D1 writes could not be rechecked: ${errorReason(error)}`);
+      }
+      if (!raised.size) return;
+      const entries = readStationDataPlan(options.workDir).map((entry) => ({
+        ...entry,
+        estimatedWrites: raised.get(entry.agencyId) ?? entry.estimatedWrites,
+      }));
+      writeFileSync(
+        join(options.workDir, PLAN_FILE),
+        entries.map((entry) => `${JSON.stringify(entry)}\n`).join(""),
+      );
     },
   };
 }

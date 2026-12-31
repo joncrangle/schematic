@@ -8,6 +8,7 @@ import {
   refreshExitCode,
   refreshScheduleAssets,
 } from "../../scripts/refresh-schedule-assets";
+import { createRefreshTimings, measureStage } from "../../scripts/lib/refresh-timings";
 import { RemoteCommandError } from "~/infrastructure/storage/surfaceStore/remoteCommandError";
 import type {
   StationDataDecision,
@@ -409,3 +410,34 @@ it.each([["more assets than one refresh may read", manyTrips(9000, 800, 1), "rea
   },
   30_000,
 );
+
+it("sums each agency's time by stage without its waits, and lists only the slowest", async () => {
+  let now = 0;
+  const spend = async (seconds: number) => void (now += seconds * 1_000);
+  const timings = createRefreshTimings(() => now);
+  for (let index = 1; index <= 12; index++)
+    await timings.agency(`agency-${index}`, async () => {
+      await measureStage("download", () => spend(index));
+      // Waiting for its turn belongs to no stage.
+      await spend(5);
+      await measureStage("projection", async () => {
+        await spend(1);
+        await measureStage("D1 reads", () => spend(2));
+        await measureStage("publishing", async () => {
+          await spend(3);
+          // Peers' tables are read side by side.
+          await Promise.all([1, 1].map((s) => measureStage("D1 reads", () => spend(s))));
+        });
+      });
+    });
+
+  const [totals, heading, ...slowest] = timings.summary();
+  expect(totals).toBe(
+    "Refresh time: 3m 54s for 12 agencies; download 1m 18s, projection 12s, D1 reads 48s, publishing 36s (downloads overlap)",
+  );
+  expect(heading).toBe("Slowest agencies (10):");
+  expect(slowest).toHaveLength(10);
+  expect(slowest[0]).toBe(
+    "  agency-12: 20s; download 12s, projection 1s, D1 reads 4s, publishing 3s",
+  );
+});
