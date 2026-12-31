@@ -309,6 +309,10 @@ const caseSensitiveWordPattern = createPatternCache(
   (key) => new RegExp(`(?<!${WORD_CHAR})${key}(?!${WORD_CHAR})`, "u"),
 );
 
+const ownRoutePattern = createPatternCache(
+  (key) => new RegExp(`(?<![\\p{L}\\p{N}])${key}(?![\\p{L}\\p{N}])`, "giu"),
+);
+
 /**
  * Text-pattern matcher linking alerts to a surface route for ROUTE CHIPS and
  * banners. Alerts carrying structured `routeIds` attribution (populated at
@@ -378,16 +382,37 @@ function readText(text: string): ReadText {
 function readAlertWords(alert: AgencyAlert) {
   // A line break keeps a title's last word from labelling the description's first number.
   const published = readText(`${alert.title}\n${alert.description || ""}`);
+  const routesOnly = once(() => {
+    const text = withoutOtherNumbers(published.text);
+    return text === published.text ? published : readText(text);
+  });
   return {
     published,
     aboutEquipment: ["elevator", "escalator", "accessibility alert"].some((word) =>
       published.lowered.includes(word),
     ),
-    routesOnly: once(() => {
-      const text = withoutOtherNumbers(published.text);
-      return text === published.text ? published : readText(text);
+    routesOnly,
+    /** What a route that starts with a digit is read from. */
+    numberedRoutesOnly: once(() => {
+      const { text } = routesOnly();
+      const rest = withoutOwnRouteNames(text, alert.affectedRouteIds);
+      return rest === text ? routesOnly() : readText(rest);
     }),
   };
+}
+
+/** An id such as "AB3", but not a label glued to a number, as in "RT3". */
+const LETTERED_ID =
+  /^(?!(?:routes?|rtes?|rts?|lines?|bus|buses|shuttles?|and)\d)\p{L}+\d+\p{L}*$/iu;
+
+/** Blanks the lettered routes a notice is filed under, as the 3 in "AB3" is no Route 3. */
+function withoutOwnRouteNames(text: string, routeIds: readonly string[] | undefined): string {
+  return (routeIds ?? [])
+    .filter((id) => LETTERED_ID.test(id))
+    .reduce(
+      (rest, id) => rest.replace(ownRoutePattern(id), (found) => "\u0000".repeat(found.length)),
+      text,
+    );
 }
 
 /** Every route is matched against the same notices, so each notice's text is read once. */
@@ -472,7 +497,7 @@ function matchRouteAlerts(
       }
     }
 
-    const { published, aboutEquipment, routesOnly } = alertWords(alert);
+    const { published, aboutEquipment, routesOnly, numberedRoutesOnly } = alertWords(alert);
 
     // Secondary text safety check for elevator/escalator outages
     if (aboutEquipment) continue;
@@ -487,7 +512,9 @@ function matchRouteAlerts(
       return Array.from(lowered.matchAll(routeToken)).some((match) => !bays().has(match.index));
     };
     // Most texts never mention the route, so only one that does is read for what its numbers are.
-    if (isNamedIn(published) && isNamedIn(routesOnly())) matching.push(alert);
+    if (!isNamedIn(published)) continue;
+    const words = /^\d/.test(routeNum) ? numberedRoutesOnly() : routesOnly();
+    if (isNamedIn(words)) matching.push(alert);
   }
 
   return matching;

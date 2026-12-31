@@ -492,8 +492,13 @@ An English contraction ending is no route, so "don't" never names `T` and
 "it's" never `S`. French elision before an ID still matches ("l'S"). Matching
 ignores case, so a plain "a" or "I" still matches routes `A` and `I`.
 
-An ID that is also a common word, such as RTD's `AT` for the preposition "at",
-matches any "at" in a notice's text. An agency lists such IDs in
+A number that is a date, time, percentage or phone number names no route. Nor does
+a number inside a lettered route the notice is filed under, so a notice filed
+under `AB3` reaches no Route 3 rider through that name. A number's own
+branch still counts, so one filed under `9A` reaches a Route 9 rider.
+
+An ID that is also a common word, such as RTD's `AT` and `A`, matches any "at" or
+"a" in a notice's text. An agency lists such IDs in
 `routeIdNormalization.caseSensitiveRouteIds`. A listed ID then names a route
 only as a whole word in its own case ("AT service suspended", "Routes 15 and AT
 detoured"), never "Change at Orchard Station". The list applies to that agency's

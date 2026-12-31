@@ -124,8 +124,15 @@ describe("matchAlertsForRoute boundary matching and accessibility filtering", ()
       ["10", "102", "5"],
       ["10", "102"],
     ],
-  ])("reads only the routes among the numbers of '%s'", (title, routeIds, named) => {
-    const alerts = [makeAlert({ title, description: title, affectedRouteIds: ["99"] })];
+    ["8.5% of riders on 8, and 40 % on 9, are detoured", ["8", "5", "40", "9"], ["8", "9"]],
+    ["Detour map: example.test/8%20detour", ["8"], ["8"]],
+    // Only a number inside a lettered route the notice is filed under is no route of its own.
+    ["AB3 is replaced by AB2", ["3", "2"], ["2"], ["AB3"]],
+    ["AB3 and 3 are detoured", ["3"], ["3"], ["AB3"]],
+    ["RT3 and N3A are detoured", ["3", "3A", "N3"], ["3", "N3"], ["RT3", "N3A"]],
+    ["Routes 9A, 9B detoured", ["9", "9B"], ["9", "9B"], ["9A"]],
+  ])("reads only the routes among the numbers of '%s'", (title, routeIds, named, filed = ["99"]) => {
+    const alerts = [makeAlert({ title, description: title, affectedRouteIds: filed })];
     const matched = routeIds.filter((id) => matchAlertsForSubscribedRoute(id, alerts).length > 0);
     expect(matched).toEqual(named);
   });
