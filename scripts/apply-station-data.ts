@@ -283,21 +283,25 @@ export async function applyStationData(options: ApplyStationDataOptions): Promis
   /** An import Wrangler reports as complete is confirmed by the hash it had to store. */
   const confirmHashes = async () => {
     const what = "[station-data] D1 check after the writes";
+    let unconfirmed: readonly StationDataPlanEntry[] = reported;
     try {
-      const metas = await retrying(what, ATTEMPTS, () =>
-        store.readMetaForAgencies(reported.map(({ agencyId }) => agencyId)),
-      );
-      for (const { agencyId, feedHash } of reported) {
-        if (metas.get(agencyId)?.feedHash === feedHash) continue;
+      // A short reply would name agencies that are fine, so a mismatch is read once more.
+      for (let reads = 0; reads < 2 && unconfirmed.length; reads++) {
+        const agencyIds = unconfirmed.map(({ agencyId }) => agencyId);
+        const metas = await retrying(what, ATTEMPTS, () => store.readMetaForAgencies(agencyIds));
+        unconfirmed = unconfirmed.filter(
+          ({ agencyId, feedHash }) => metas.get(agencyId)?.feedHash !== feedHash,
+        );
+      }
+      for (const { agencyId } of unconfirmed)
         log.error(
           `[station-data:${agencyId}] D1 does not hold the new feed hash after its write. The next run retries it.`,
         );
-        status = 1;
-      }
     } catch (error) {
-      log.error(`${what} failed; the writes are unconfirmed. ${errorReason(error)}`);
-      status = 1;
+      const names = unconfirmed.map(({ agencyId }) => agencyId).join(", ");
+      log.error(`${what} failed. ${errorReason(error)} Unconfirmed writes: ${names}`);
     }
+    if (unconfirmed.length) status = 1;
     return status;
   };
 

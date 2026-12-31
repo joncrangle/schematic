@@ -788,6 +788,41 @@ describe("applyStationData", () => {
     ]);
   });
 
+  it("reads the stored hashes once more before it names an agency", async () => {
+    plan(["one", "two"]);
+    let isShort = false;
+    const { status, log } = await run({
+      onCommand: (sql, isImport) => {
+        if (isImport) isShort = true;
+        else if (isShort && sql.includes("FROM seed_topology_meta")) {
+          isShort = false;
+          return reply(db.prepare(sql).all().slice(1));
+        }
+        return undefined;
+      },
+    });
+
+    expect(isShort).toBe(false);
+    expect(status).toBe(0);
+    expect(log.error).not.toHaveBeenCalled();
+  });
+
+  it("lists the agencies whose stored hashes could not be read back", async () => {
+    plan(["one", "two"]);
+    let isWritten = false;
+    const { status, log } = await run({
+      onCommand: (_sql, isImport) => {
+        if (isWritten) throw failure();
+        isWritten = isImport;
+      },
+    });
+
+    expect(status).toBe(1);
+    expect(log.error.mock.calls.flat()).toEqual([
+      expect.stringMatching(/Wrangler exit 1: busy Unconfirmed writes: one, two$/),
+    ]);
+  });
+
   it("stores no feed hash ahead of its rows, wherever an import is cut off", async () => {
     const agencyIds = ["one", "two", "three"];
     let statements = Infinity;
