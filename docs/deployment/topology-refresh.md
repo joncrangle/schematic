@@ -290,6 +290,14 @@ Worker, and must move to a new feed together with that agency's D1 rows. The
    so the next run, a morning one included, takes them first. They are listed
    as a warning, or as an error when one had a due feed or a calendar ending
    within three days.
+
+   The run reads the D1 schema and every agency's applied hashes once. A manual
+   seed can outdate those hashes mid-run, so an agency is skipped, deferred, refused
+   or recorded as pending only after its own are read again, and the queued writes are sized again at the end within
+   the same budget. The log closes with the time spent on downloads, projection,
+   D1 reads and publishing, in total and for the ten slowest agencies. Download
+   time includes waiting while another agency is processed, so it can exceed the
+   run's length and doesn't count towards the slowest.
 2. `scripts/publish-schedule-refresh.ts` stops if nothing changed. It refuses
    changes outside the generated asset directories, those agencies'
    `schematic.json`, `manifest.json` for agencies with manifest indexes, and regional `interchanges.jsonc` files, and a

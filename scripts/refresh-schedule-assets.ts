@@ -57,22 +57,21 @@ import {
   deriveAgencySeedConfig,
   FeedFetchError,
   fetchAllAgencyArchives,
-  TRANSIT_SEED_SCHEMA_STATEMENTS,
 } from "./lib/gtfs-seeder-core";
 import { verifyScheduleAgency } from "./lib/schedule-asset-check";
 import { publishCompiledSchedules, pruneObsoleteSchedules } from "./lib/schedule-publication";
 import { remoteFeedLogins, useFeedLogins } from "./lib/feed-logins";
-import { createRemoteSeedSyncStore, readD1RowsWrittenToday } from "./lib/remote-seed-store";
+import { createRefreshTimings, measureStage, type RefreshTimings } from "./lib/refresh-timings";
+import { readD1RowsWrittenToday } from "./lib/remote-seed-store";
 import {
   appliesStationDataOnRefresh,
-  createStationDataRefresher,
+  createRemoteStationDataRefresher,
   CALENDAR_ENDING_DAYS,
   STATION_DATA_FEED_FAILURE_DAYS,
   type StationDataDecision,
   type StationDataRefresher,
 } from "./lib/station-data-refresh";
 import { VendorLookupError } from "./lib/manifest-indexes";
-import { TRANSIT_BINDING_NAME } from "~/infrastructure/storage/RuntimeBindings";
 import { RemoteCommandError } from "~/infrastructure/storage/surfaceStore/remoteCommandError";
 
 const DOWNLOAD_CONCURRENCY = 4;
@@ -127,6 +126,8 @@ export interface RefreshScheduleAssetsOptions {
   readonly stationDataOnly?: boolean;
   /** Epoch ms after which no further agency starts, so publishing keeps its time. */
   readonly deadline?: number;
+  /** Collects where the run's time went. */
+  readonly timings?: RefreshTimings;
 }
 
 // A Wrangler failure's message holds raw command output; only its reason is redacted.
@@ -186,6 +187,7 @@ export async function refreshScheduleAssets(
   options: RefreshScheduleAssetsOptions,
 ): Promise<ScheduleAssetRefresh> {
   const now = options.now ?? Date.now();
+  const timings = options.timings ?? createRefreshTimings();
   const catalogFile = join(options.root, "src/generated/gtfs-schedules.json");
   const publicDir = join(options.root, "public");
   const providers = new Map(options.providers.map((p) => [p.manifest.id, p]));
@@ -218,16 +220,18 @@ export async function refreshScheduleAssets(
     )
     .map((p) => p.manifest.id);
 
-  await options.stationData?.start?.();
-  if (options.stationDataOnly)
-    await options.stationData?.findDue?.(
-      options.providers.filter(
-        (provider) =>
-          owned(provider) &&
-          (!options.agencyIds || options.agencyIds.includes(provider.manifest.id)),
-      ),
-      now,
-    );
+  await timings.shared(async () => {
+    await options.stationData?.start?.();
+    if (options.stationDataOnly)
+      await options.stationData?.findDue?.(
+        options.providers.filter(
+          (provider) =>
+            owned(provider) &&
+            (!options.agencyIds || options.agencyIds.includes(provider.manifest.id)),
+        ),
+        now,
+      );
+  });
   const selected = options.providers.filter((provider) => {
     const { id } = provider.manifest;
     if (options.agencyIds && !options.agencyIds.includes(id)) return false;
@@ -300,7 +304,7 @@ export async function refreshScheduleAssets(
   const refresh = async (provider: AgencyProvider, index: number) => {
     const previous = index ? turns[index - 1]!.promise : Promise.resolve();
     try {
-      await refreshAgency(provider, previous);
+      await timings.agency(provider.manifest.id, () => refreshAgency(provider, previous));
     } finally {
       await previous;
       turns[index]!.resolve();
@@ -332,7 +336,9 @@ export async function refreshScheduleAssets(
     }
     let buffers: readonly Buffer[];
     try {
-      const archives = await withTimeout((options.fetchArchives ?? fetchAllAgencyArchives)(config));
+      const archives = await measureStage("download", () =>
+        withTimeout((options.fetchArchives ?? fetchAllAgencyArchives)(config)),
+      );
       if (archives.failures.length) throw archives.failures[0];
       buffers = archives.buffers;
       if (!buffers.length || buffers.length !== config.feeds.length)
@@ -346,6 +352,7 @@ export async function refreshScheduleAssets(
       holdBackPublisher(provider, reason(error));
       return;
     }
+    // Projection is the default stage; D1 reads and publishing are measured inside it.
     const publish = async () => {
       if (late()) return pastDeadline();
       let parsed;
@@ -395,7 +402,9 @@ export async function refreshScheduleAssets(
       }
       // Recorded before a pending feed is set aside: the live feed may switch first.
       try {
-        await recordRouteIds(options.root, provider, buffers, config, now);
+        await measureStage("publishing", () =>
+          recordRouteIds(options.root, provider, buffers, config, now),
+        );
       } catch (error) {
         return holdBack(config.id, `route IDs: ${reason(error)}`);
       }
@@ -444,7 +453,7 @@ export async function refreshScheduleAssets(
         config.id,
         station?.status === "apply" ? station.files : [],
       );
-      try {
+      const publishAssets = async () => {
         const stationFilesChanged = station?.status === "apply" && (await station.apply());
         // Packs go first: the alert trip partitions take whatever reads they leave.
         const packs = parsed.schedules
@@ -472,13 +481,16 @@ export async function refreshScheduleAssets(
         if (parsed.last) lastDates.set(config.id, parsed.last);
         if (station?.status === "apply") station.record();
         if (stationFilesChanged) stationChanged.add(config.id);
+      };
+      try {
+        await measureStage("publishing", publishAssets);
       } catch (error) {
         restore();
         holdBack(config.id, reason(error));
       }
     };
     await previous;
-    await publish();
+    await measureStage("projection", publish);
   };
   let next = 0;
   await Promise.all(
@@ -487,6 +499,8 @@ export async function refreshScheduleAssets(
         await refresh(ordered[index]!, index);
     }),
   );
+
+  await timings.shared(async () => options.stationData?.finish?.(now));
 
   pruneObsoleteSchedules({ catalogFile, publicDir, eligible: readsSchedules });
   identities.prune();
@@ -659,9 +673,11 @@ async function main(args: readonly string[]): Promise<number> {
   const cache = mkdtempSync(join(tmpdir(), "schedule-refresh-"));
   process.env.DATA_DIR = cache;
   if (configPath) useFeedLogins(remoteFeedLogins(configPath));
+  const timings = createRefreshTimings();
   try {
     const result = await refreshScheduleAssets({
       root,
+      timings,
       providers: allProviders(),
       agencyIds,
       stationDataOnly,
@@ -670,8 +686,9 @@ async function main(args: readonly string[]): Promise<number> {
       ...(deadlineMinutes === undefined ? {} : { deadline: Date.now() + deadlineMinutes * 60_000 }),
       ...(configPath && workDir
         ? {
-            stationData: createStationDataRefresher({
+            stationData: createRemoteStationDataRefresher({
               root,
+              configPath,
               workDir,
               seedMissing,
               maxWrites,
@@ -681,17 +698,11 @@ async function main(args: readonly string[]): Promise<number> {
                   apiToken: process.env.CLOUDFLARE_API_TOKEN,
                   accountId: process.env.CLOUDFLARE_ACCOUNT_ID,
                 }),
-              store: () =>
-                createRemoteSeedSyncStore({
-                  bindingName: TRANSIT_BINDING_NAME,
-                  schema: TRANSIT_SEED_SCHEMA_STATEMENTS,
-                  configPath,
-                }),
             }),
           }
         : {}),
     });
-    console.log(formatRefreshSummary(result).join("\n"));
+    console.log([...formatRefreshSummary(result), ...timings.summary()].join("\n"));
     return refreshExitCode(result);
   } finally {
     rmSync(cache, { recursive: true, force: true });

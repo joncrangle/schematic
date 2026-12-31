@@ -5,7 +5,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { InterchangeHub } from "~/domain/map/Interchange";
 import { hashGtfsArchives, projectGtfsTopology } from "~/infrastructure/gtfs/staticTopology";
 import type { SqliteDatabaseLike } from "~/infrastructure/storage/RuntimeBindings";
-import type { SeedRow } from "~/infrastructure/storage/surfaceStore/seedSync";
+import {
+  digestSeedTables,
+  type SeedRow,
+  type SeedSyncMeta,
+} from "~/infrastructure/storage/surfaceStore/seedSync";
 import { RemoteCommandError } from "~/infrastructure/storage/surfaceStore/remoteCommandError";
 import { applyStationData } from "../../scripts/apply-station-data";
 import {
@@ -14,10 +18,12 @@ import {
 } from "../../scripts/lib/gtfs-seeder-core";
 import { createRemoteSeedSyncStore } from "../../scripts/lib/remote-seed-store";
 import {
+  createRemoteStationDataRefresher,
   createStationDataRefresher,
   mergeInterchangeChanges,
   PLAN_FILE,
   readStationDataPlan,
+  seedTopology,
   STATION_DATA_CATALOG,
   STATION_DATA_MAX_WRITES,
   type StationDataStore,
@@ -369,6 +375,213 @@ describe("createStationDataRefresher", () => {
     expect((await morning("2026-12-21T12:00:00Z")).status).toBe("apply");
   });
 
+  describe("when D1 is changed by hand after the run read every agency's hashes", () => {
+    /** D1 holds the feed's rows under an older hash, until a manual seed empties its tables; or the reverse. */
+    const seededDuringRun = async ({
+      startsEmpty = false,
+      isListed = true,
+      failedReads = 0,
+      ...options
+    }: Options & { startsEmpty?: boolean; isListed?: boolean; failedReads?: number } = {}) => {
+      commit("applied", "20270131");
+      const topology = await projectGtfsTopology([Buffer.from(archive)], config);
+      const tablesOf = (agencyId: string) =>
+        Object.entries(topology).map(([table, rows]) => ({
+          table,
+          rows: (rows as SeedRow[]).map((row) => ({ ...row, agency_id: agencyId })),
+        }));
+      const hashesOf = async (agencyId: string) =>
+        Object.fromEntries(
+          Object.entries(await digestSeedTables(agencyId, seedTopology(tablesOf(agencyId)))).map(
+            ([table, { hash }]) => [table, hash],
+          ),
+        );
+      const ids = [config.id, "second"];
+      const full = new Map(
+        await Promise.all(ids.map(async (id) => [id, await hashesOf(id)] as const)),
+      );
+      let isSeeded = false;
+      const metaOf = (id: string): SeedSyncMeta => ({
+        feedHash: isSeeded ? "manual" : "applied",
+        tableHashes: isSeeded === startsEmpty ? full.get(id)! : {},
+      });
+      const readMeta = vi.fn(async (id: string) => metaOf(id));
+      const log = { log: vi.fn(), warn: vi.fn() };
+      let failuresLeft = failedReads;
+      const refresher = refresherFor(
+        {
+          readMeta,
+          readFeedHashes: async () => new Map(ids.map((id) => [id, metaOf(id).feedHash])),
+          readMetaForAgencies: async () => {
+            if (failuresLeft-- > 0)
+              throw new RemoteCommandError({ message: "raw", reason: "busy" });
+            return new Map(isListed ? ids.map((id) => [id, metaOf(id)]) : []);
+          },
+        },
+        {
+          project: async ({ id }) => tablesOf(id),
+          readTables: (_path, id) => tablesOf(id!),
+          log,
+          ...options,
+        },
+      );
+      const archives = [Buffer.from(archive)];
+      const decide = async ({
+        id = config.id,
+        republished = false,
+        now = "2026-12-21T12:00:00Z",
+      } = {}) =>
+        refresher.prepare({
+          provider,
+          config: { ...config, id },
+          archives,
+          topology,
+          sourceHash: await sourceHash(),
+          now: Date.parse(now),
+          republished,
+        });
+      const queue = async (id?: string) => {
+        const decision = await decide({ id });
+        if (decision.status !== "apply") throw new Error(decision.status);
+        decision.record();
+      };
+      return {
+        decide,
+        queue,
+        readMeta,
+        log,
+        finish: () => refresher.finish!(Date.parse("2026-12-21T12:00:00Z")),
+        seed: () => void (isSeeded = true),
+        admitted: () => readStationDataPlan(join(root, "work")).map((e) => e.estimatedWrites),
+        refused: () =>
+          log.warn.mock.calls.flat().filter((line: string) => line.includes("will refuse it")),
+      };
+    };
+    /** Writes one agency needs after the seed emptied its tables: every row, and the two hash rows. */
+    const FULL_WRITE = 9;
+
+    it("raises admitted writes only while the run's budget lasts", async () => {
+      // Room for one of the two raised writes.
+      const run = await seededDuringRun({ maxWrites: FULL_WRITE + 2 });
+      await run.queue();
+      await run.queue("second");
+      await run.finish();
+      // Only the two hash rows differ, and the one shared read showed that.
+      expect(run.admitted()).toEqual([2, 2]);
+      expect(run.readMeta).not.toHaveBeenCalled();
+
+      run.seed();
+      await run.finish();
+
+      expect(run.admitted()).toEqual([FULL_WRITE, 2]);
+      expect(run.refused()).toEqual([expect.stringContaining("[station-data:second]")]);
+    });
+
+    it("keeps the pending feeds' reserve when it raises a write", async () => {
+      const run = await seededDuringRun({ maxWrites: 100 });
+      await run.queue();
+      const path = join(root, STATION_DATA_CATALOG);
+      const { agencies } = JSON.parse(readFileSync(path, "utf8"));
+      agencies.other = {
+        feedHash: "applied",
+        pending: { feedHash: "due", effective: "20261221", estimatedWrites: 98 },
+      };
+      writeFileSync(path, JSON.stringify({ agencies }));
+
+      run.seed();
+      await run.finish();
+
+      expect(run.admitted()).toEqual([2]);
+      expect(run.refused()).toHaveLength(1);
+    });
+
+    it.each([
+      ["retries a failed shared read", { failedReads: 1 }, 0],
+      ["reads each agency's hashes after two failures", { failedReads: 2 }, 1],
+      ["reads an agency's hashes when the shared read lacks them", { isListed: false }, 1],
+    ])("%s", async (_case, options, ownReads) => {
+      const run = await seededDuringRun(options);
+      await run.queue();
+
+      expect(run.admitted()).toEqual([2]);
+      expect(run.readMeta).toHaveBeenCalledTimes(ownReads);
+    });
+
+    it("sizes a pending feed from the agency's own hashes", async () => {
+      const run = await seededDuringRun();
+      // Reads the shared hashes.
+      await run.queue("second");
+      run.seed();
+
+      expect((await run.decide({ now: "2026-12-19T12:00:00Z" })).status).toBe("pending");
+      expect(catalogEntry().pending.estimatedWrites).toBe(FULL_WRITE);
+    });
+
+    it("does not skip a republished feed on the outdated hashes", async () => {
+      const run = await seededDuringRun();
+      expect((await run.decide({ republished: true })).status).toBe("current");
+
+      run.seed();
+      expect((await run.decide({ republished: true })).status).toBe("apply");
+    });
+
+    it("does not defer a write that the seed made small enough", async () => {
+      const run = await seededDuringRun({ maxWrites: 3, startsEmpty: true });
+      expect((await run.decide()).status).toBe("deferred");
+      commit("applied", "20270131");
+
+      run.seed();
+      expect((await run.decide()).status).toBe("apply");
+    });
+  });
+
+  it("reads remote D1's schema once for the run, and refuses one that is cut short", async () => {
+    const db = await openMemorySurfaceDb();
+    const refresherOn = (rows: (all: unknown[]) => unknown[]) => {
+      const schemaReads: string[] = [];
+      const refresher = createRemoteStationDataRefresher({
+        root,
+        workDir: join(root, "work"),
+        configPath: "unused",
+        seedMissing: true,
+        log: { log: vi.fn(), warn: vi.fn() },
+        project: async ({ id }, _archives, _path, topology) =>
+          Object.entries(topology).map(([table, tableRows]) => ({
+            table,
+            rows: (tableRows as SeedRow[]).map((row) => ({ ...row, agency_id: id })),
+          })),
+        commandRunner: async (args) => {
+          const sql = args.at(-1)!;
+          const isSchema = sql.includes("sqlite_master");
+          if (isSchema) schemaReads.push(sql);
+          const all = db.prepare(sql).all();
+          return JSON.stringify([{ success: true, results: isSchema ? rows(all) : all }]);
+        },
+      });
+      const decide = async (id: string) => {
+        const archives = [Buffer.from(archive)];
+        return refresher.prepare({
+          provider,
+          config: { ...config, id },
+          archives,
+          topology: await projectGtfsTopology(archives, config),
+          sourceHash: await sourceHash(),
+          now: Date.parse("2026-12-21T12:00:00Z"),
+        });
+      };
+      return { decide, schemaReads };
+    };
+
+    const complete = refresherOn((all) => all);
+    expect((await complete.decide("first")).status).toBe("apply");
+    expect((await complete.decide("second")).status).toBe("apply");
+    expect(complete.schemaReads).toHaveLength(1);
+
+    await expect(refresherOn((all) => all.slice(0, -1)).decide("first")).rejects.toThrow(
+      "Remote schema read is incomplete",
+    );
+  });
+
   it("refuses to bootstrap an agency D1 has never stored", async () => {
     await expect(
       prepare("2026-12-21T12:00:00Z", {
@@ -695,6 +908,41 @@ describe("applyStationData", () => {
     expect(status).toBe(1);
     expect(log.error.mock.calls.flat()).toEqual([
       expect.stringContaining("[station-data:feed-applied] D1 does not hold the new feed hash"),
+    ]);
+  });
+
+  it("reads the stored hashes once more before it names an agency", async () => {
+    plan(["one", "two"]);
+    let isShort = false;
+    const { status, log } = await run({
+      onCommand: (sql, isImport) => {
+        if (isImport) isShort = true;
+        else if (isShort && sql.includes("FROM seed_topology_meta")) {
+          isShort = false;
+          return reply(db.prepare(sql).all().slice(1));
+        }
+        return undefined;
+      },
+    });
+
+    expect(isShort).toBe(false);
+    expect(status).toBe(0);
+    expect(log.error).not.toHaveBeenCalled();
+  });
+
+  it("lists the agencies whose stored hashes could not be read back", async () => {
+    plan(["one", "two"]);
+    let isWritten = false;
+    const { status, log } = await run({
+      onCommand: (_sql, isImport) => {
+        if (isWritten) throw failure();
+        isWritten = isImport;
+      },
+    });
+
+    expect(status).toBe(1);
+    expect(log.error.mock.calls.flat()).toEqual([
+      expect.stringMatching(/Wrangler exit 1: busy Unconfirmed writes: one, two$/),
     ]);
   });
 
