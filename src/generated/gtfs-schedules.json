@@ -9268,15 +9268,15 @@
       }
     },
     "roseville-transit": {
-      "sourceHash": "a855fafc0df8ba61d5d5a6c382fa3f519e740d7ba6d4126ecaeb62ae13658f16",
+      "sourceHash": "2c5d0f99014cc15406520cff80f6801523472b1ef029e5c9bbd560d118954d0f",
       "serviceDates": {
         "from": "20250620",
         "to": "20271130"
       },
       "packs": [
         {
-          "hash": "bf2f6377d73127d3733ebd02c700810f2bda44a4b462af53d15381bfc0370deb",
-          "bytes": 27811
+          "hash": "d4916fcdb7c71610394092dff039f4b2c094901d19685a2e280c69328f63ee96",
+          "bytes": 27656
         }
       ],
       "routes": {
