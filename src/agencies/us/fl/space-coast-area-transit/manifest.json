@@ -242,8 +242,8 @@
       },
       {
         "date": "2027-01-01",
-        "text": "Friday, January 1st – No Service",
-        "url": "https://www.321transit.com/fixed-route-holiday-schedule"
+        "text": "All buses will end at 6pm on Thursday December 31st. // There will be no bus service on Friday January 1st. // Service will resume on Saturday January 2nd.",
+        "url": "https://www.321transit.com/"
       }
     ]
   },
@@ -269,7 +269,10 @@
       "noticeBlocks": {
         "block": "[id^=\"topnotifications\"]",
         "body": ".sr-only",
-        "wholePage": true
+        "wholePage": true,
+        "emptyTexts": [
+          "All buses will end at 6pm on Thursday December 31st. // There will be no bus service on Friday January 1st. // Service will resume on Saturday January 2nd. All buses will end at 6pm on Thursday December 31st. // There will be no bus service on Friday January 1st. // Service will resume on Saturday January 2nd. PAUSE"
+        ]
       }
     }
   ]
