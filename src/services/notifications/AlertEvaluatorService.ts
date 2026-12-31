@@ -2633,6 +2633,7 @@ export function createLiveAlertEvaluatorService(
                 // the old incident is still active. `deliveryTargetStillPresent`
                 // uses stable v2 identity when available and a conservative
                 // recipient-target match for legacy content keys.
+                const endedInOldLanguage: AlertDeliveryRecord[] = [];
                 for (const delivery of clearableDeliveries) {
                   if (
                     delivery.status !== "active_sent" ||
@@ -2664,7 +2665,10 @@ export function createLiveAlertEvaluatorService(
                     const canAllClear =
                       isSevereById(delivery) || !evaluationOptions.hasLanguageFeeds;
                     if (currentSevereIncidentKeys.has(delivery.incidentKey)) followLocale(delivery);
-                    else (canAllClear ? moveToLocale : closeSilently)(delivery);
+                    else {
+                      (canAllClear ? moveToLocale : closeSilently)(delivery);
+                      if (canAllClear && !isSevereById(delivery)) endedInOldLanguage.push(delivery);
+                    }
                   } else if (currentSevereIncidentKeys.has(delivery.incidentKey)) {
                     // The rider has this incident, so its push isn't repeated.
                     followLocale(delivery);
@@ -3866,6 +3870,37 @@ export function createLiveAlertEvaluatorService(
                     }
                   });
 
+                  // A row with no target may stand for any of the rider's favourites.
+                  const isUntargeted = (row: AlertDeliveryRecord) => !row.lineId && !row.routeId;
+                  const isDisruptionLeft = (row: AlertDeliveryRecord) => {
+                    const evidence = evidenceFor(row);
+                    return (
+                      evidence.isNetworkSuspended ||
+                      (isUntargeted(row) &&
+                        ((isRaisedRow(row) ? isNetworkDisrupted : isStatedNetworkDisrupted) ||
+                          evidence.severeAlerts.some(reachesRider))) ||
+                      isStillReached(row)
+                    );
+                  };
+                  const isStationOrRaiseLeft = (row: AlertDeliveryRecord) =>
+                    isStationClosed(row) ||
+                    isCardClosed(row) ||
+                    isStationRouteClosed(row) ||
+                    isAwaitingRaise(row);
+                  const isQualified = (row: AlertDeliveryRecord, anyLineAtStation: boolean) =>
+                    snapshot.alerts.some((alert) =>
+                      mayStillDisrupt(
+                        alert,
+                        row,
+                        sub,
+                        snapshot.agencyId,
+                        evaluationOptions.routeIdNormalization,
+                        evaluationOptions.routeNaming,
+                        anyLineAtStation,
+                        (candidate) => matchRider(candidate, sub),
+                      ),
+                    );
+
                   for (const prevDelivery of activeDeliveries) {
                     if (rank(prevDelivery) > 0 && ordinaryClears.length > 0) {
                       yield* sendOrdinaryClears;
@@ -3916,52 +3951,23 @@ export function createLiveAlertEvaluatorService(
                       keepLapsed(prevDelivery);
                       continue;
                     }
-                    // A row with no target may stand for any of the rider's favourites.
-                    const isUntargeted = !prevDelivery.lineId && !prevDelivery.routeId;
-                    const evidence = evidenceFor(prevDelivery);
-                    const isStillDisrupted =
-                      evidence.isNetworkSuspended ||
-                      (isUntargeted &&
-                        ((isRaisedRow(prevDelivery)
-                          ? isNetworkDisrupted
-                          : isStatedNetworkDisrupted) ||
-                          evidence.severeAlerts.some(reachesRider)));
                     if (!isFavourite) {
                       closeSilently(prevDelivery);
                       continue;
                     }
                     const target = deliveryTargetKey(prevDelivery);
                     // A closed day's own holds are checked above, so only its wording waits on delays.
-                    if (!isClosure && (isStillDisrupted || isStillReached(prevDelivery))) {
+                    if (!isClosure && isDisruptionLeft(prevDelivery)) {
                       (isCarried(prevDelivery) ? closeSilently : keepLapsed)(prevDelivery);
                       continue;
                     }
                     // Never closed here, even beside another row: only a delay is safe.
-                    if (
-                      !isClosure &&
-                      (isStationClosed(prevDelivery) ||
-                        isCardClosed(prevDelivery) ||
-                        isStationRouteClosed(prevDelivery) ||
-                        isAwaitingRaise(prevDelivery))
-                    ) {
+                    if (!isClosure && isStationOrRaiseLeft(prevDelivery)) {
                       keepLapsed(prevDelivery);
                       continue;
                     }
-                    const isQualified = (anyLineAtStation: boolean) =>
-                      snapshot.alerts.some((alert) =>
-                        mayStillDisrupt(
-                          alert,
-                          prevDelivery,
-                          sub,
-                          snapshot.agencyId,
-                          evaluationOptions.routeIdNormalization,
-                          evaluationOptions.routeNaming,
-                          anyLineAtStation,
-                          (candidate) => matchRider(candidate, sub),
-                        ),
-                      );
                     // The rows it replaced are gone, so a debt only ever reports a clear target.
-                    if (isTargetDebt(prevDelivery) && isQualified(false)) {
+                    if (isTargetDebt(prevDelivery) && isQualified(prevDelivery, false)) {
                       keepLapsed(prevDelivery);
                       continue;
                     }
@@ -4063,11 +4069,14 @@ export function createLiveAlertEvaluatorService(
                         ? (sentKeyOf({ ...prevDelivery, incidentKey: originKey }) ?? originKey)
                         : (sentKeyOf(prevDelivery) ?? prevDelivery.incidentKey);
                     // The day is over, but an incomplete read can't say service is normal.
-                    const isGuarded = (isClosure && isPartialRead) || isQualified(true);
+                    const isGuarded =
+                      (isClosure && isPartialRead) || isQualified(prevDelivery, true);
                     const [titleCopy, bodyCopy] = closureOver
                       ? [
                           over.closureOverTitle,
-                          isUntargeted ? over.closureOverGenericBody : over.closureOverBody,
+                          isUntargeted(prevDelivery)
+                            ? over.closureOverGenericBody
+                            : over.closureOverBody,
                         ]
                       : isGuarded
                         ? [qualifiedTitle, delaysRemainBody]
@@ -4130,6 +4139,24 @@ export function createLiveAlertEvaluatorService(
                     if (hasStopped()) break;
                   }
                   if (ordinaryClears.length > 0) yield* sendOrdinaryClears;
+                  // A target's all-clear also answers its ended rows in the rider's previous
+                  // language, or the next read would say it again.
+                  for (const row of endedInOldLanguage) {
+                    if (
+                      isHeld(row) ||
+                      isDisruptionLeft(row) ||
+                      isStationOrRaiseLeft(row) ||
+                      (isTargetDebt(row) && isQualified(row, false))
+                    )
+                      continue;
+                    const target = deliveryTargetKey(row);
+                    if ((isRaisedRow(row) ? clearedRaisedTargets : clearedTargets).has(target)) {
+                      closeSilently(row);
+                      closeWithAllClear(row);
+                    } else if (isTripRow(row)) awaitingQueuedClear.get(target)?.push(row);
+                    else if (isRaisedRow(row)) awaitingRaisedClear.get(target)?.push(row);
+                    else if (isTitleRow(row)) awaitingTitleClear.get(target)?.push(row);
+                  }
                   for (const clears of inSameWords(groupedRaisedClears))
                     raisedClears.push(
                       Effect.suspend(() => (canSendRaised() ? sendAllClears(clears) : Effect.void)),

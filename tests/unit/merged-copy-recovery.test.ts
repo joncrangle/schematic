@@ -219,6 +219,28 @@ describe("an all-clear beside a merged notice with a severe copy", () => {
     expect(released).toHaveLength(1);
   });
 
+  it("sends one all-clear for a route told of two notices before a change of language", async () => {
+    const closed = (id: string, title: string): Notice => ({
+      id,
+      title,
+      routeIds: ["3"],
+      effect: "NO_SERVICE",
+    });
+    const first = closed("first", "Route 3 suspended by flooding");
+    const second = closed("second", "Route 3 suspended by a strike");
+    const translated = closed("second", "Ligne 3 interrompue par une grève");
+
+    const [, , , ended, after] = await replay(
+      rider,
+      [[first], [first, second], [translated], [], []],
+      undefined,
+      ["en-CA", "en-CA", "fr-CA", "fr-CA", "fr-CA"],
+    );
+
+    expect(ended).toEqual([expect.stringContaining("Service rétabli")]);
+    expect(after).toEqual([]);
+  });
+
   it("keeps severe copies, closed days and closed stops off the snapshot wire", () => {
     const snapshot = snapshotOf(hiddenRoute, START);
     const { severeCopies, ...alert } = snapshot.alerts[0]!;
