@@ -2537,19 +2537,51 @@ export function createLiveAlertEvaluatorService(
                   evidenceFor(delivery).hiddenClosures.some(
                     (alert) => matchRider(alert, sub).matches,
                   );
+                // Closed stops the rider doesn't follow leave their line running. Such a notice can
+                // stay up for years, so waiting on it would lose a closure's all-clear.
+                const stationsOnly = { ...sub, favouriteLines: [], favouriteSurfaceRoutes: [] };
+                const followsStation = sub.favouriteStations.some(
+                  (favourite) => favourite.agencyId === snapshot.agencyId,
+                );
+                const isElsewhereOnLine = (alert: AgencyAlert) => {
+                  if (!alert.leavesRoutesRunning) return false;
+                  if (!followsStation) return true;
+                  // A stop it can't name may be one the rider follows.
+                  const stops = alertNamedStationReferences(alert);
+                  return (
+                    stops.length > 0 &&
+                    !stops.some((station) => station.unresolvedStopId) &&
+                    !alert.copyStationScopes &&
+                    !doesAlertMatchSubscription(alert, stationsOnly, snapshot.agencyId).matches
+                  );
+                };
+                // Every notice behind the row must be read, as an unread one may stop the route. A
+                // full list may have dropped some.
+                const isPushedElsewhereOnLine = (row: AlertDeliveryRecord) =>
+                  !hasFullIdList(row) &&
+                  rowAlertIds(row).every(
+                    (id) => isRowMark(id) || listedAlerts.get(id)?.every(isElsewhereOnLine),
+                  ) &&
+                  (severeByKey.get(row.incidentKey) ?? []).every(isElsewhereOnLine);
                 // A closed day's all-clear waits for the next closed day, anything else severe that
-                // reaches the rider, and, when sources are unread, any push still outstanding.
+                // stops the rider's service, and, when sources are unread, any push still
+                // outstanding for one.
                 const isClosureHeld = () =>
                   [...snapshot.alerts, ...allEvidence.unshownClosures].some(
                     (alert) =>
                       alert.severity === "severe" &&
                       alert.lifecycle === "active" &&
                       !alert.standing &&
-                      matchRider(alert, sub).matches,
+                      matchRider(alert, sub).matches &&
+                      !isElsewhereOnLine(alert),
                   ) ||
                   (isPartialRead &&
                     previousDeliveries.some(
-                      (row) => !isEndedClosure(row) && !isTitleRow(row) && !isTripRow(row),
+                      (row) =>
+                        !isEndedClosure(row) &&
+                        !isTitleRow(row) &&
+                        !isTripRow(row) &&
+                        !isPushedElsewhereOnLine(row),
                     ));
                 // Rows this pass has already written, which a later release must not overwrite.
                 const settledDeliveries = new Set<AlertDeliveryRecord>();
