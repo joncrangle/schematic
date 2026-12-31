@@ -137,6 +137,50 @@ it.each([
 });
 
 it.each([
+  [
+    "REMINDER: No bus service on Christmas Day. Service will be reduced on Christmas Eve.",
+    ["2026-12-25"],
+  ],
+  [
+    "Christmas Eve, - Regular Services. We are closed on Friday, 12/25/2026- Christmas Day.",
+    ["2026-12-25"],
+  ],
+  // A sentence that only adds a day extends the stop before it.
+  ["REMINDER: No bus service on December 24. And December 25.", ["2026-12-24", "2026-12-25"]],
+])("takes the days of the title %j from what states the stop", (title, expected) => {
+  const posted = Date.parse("2026-12-14T14:00:00Z");
+  const severeOn = (day: string) => {
+    const now = Date.parse(`${day}T17:00:00Z`);
+    return interpretSnapshot(
+      {
+        header: { version: "test", timestamp: now },
+        tripUpdates: [],
+        vehiclePositions: [],
+        alerts: [{ id: "a", title, startsAt: posted, updatedAt: posted }],
+      },
+      {
+        agencyId: "fictional",
+        now,
+        manifest: {
+          name: "Elm Transit",
+          timezone: timeZone,
+          alertInterpretation: {
+            rules: [
+              {
+                priority: 900,
+                match: { textPatterns: ["."] },
+                result: { kind: "delay", severity: "degraded" },
+              },
+            ],
+          },
+        },
+      },
+    ).alerts.some(({ lifecycle, severity }) => lifecycle === "active" && severity === "severe");
+  };
+  expect(["2026-12-24", "2026-12-25", "2026-12-26"].filter(severeOn)).toEqual(expected);
+});
+
+it.each([
   ["ETA ferry service will be suspended on December 25"],
   ["ETA paratransit will not operate on December 25"],
   ["ETA offices will be closed on December 25"],

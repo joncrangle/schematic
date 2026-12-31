@@ -103,6 +103,12 @@ function compile() {
     dayThenPlace:
       /\b(?:today|tonight),? (?:on|at|along|near) (?!(?:all|any|every|most|many)\b)(?:(?:[a-z\d'&-]+ ){1,4}(?:street|avenue|road|boulevard|drive|bridge|st|ave|rd|blvd|stop)\b|(?:street|avenida) [a-z\d])/u,
     anyDate: new RegExp(String.raw`\b${DATE}`, "gu"),
+    numericDate: new RegExp(String.raw`\b(${WEEKDAY})(,? )(\d{1,2})/(\d{1,2})/(\d{4})\b`, "gu"),
+    /** A sentence that only adds days to the one before it. */
+    moreDays: new RegExp(
+      String.raw`^(?:(?:and|or|also|plus|through|thru|until|till|to)\b|[&-]|(?:on )?${DATE}(?:,? \d{4})?[.!:]*$)`,
+      "u",
+    ),
     dateAlone: new RegExp(String.raw`^(?:on )?${DATE}(?:,? \d{4})?:?$`, "u"),
     /** A label or remark of these words alone names nothing the agency runs. */
     general: new Set(
@@ -251,6 +257,19 @@ function patternsOf(own: readonly string[], closures: readonly string[]) {
   };
 }
 
+/** Names the month in "Friday, 1/1/2027", where the weekday proves which number is the month. */
+const withNamedMonths = (text: string) =>
+  text.replace(
+    compiled!.numericDate,
+    (written, weekday: string, gap: string, month: string, day: string, year: string) => {
+      const date = new Date(Date.UTC(Number(year), Number(month) - 1, Number(day)));
+      const isProven =
+        date.getUTCMonth() === Number(month) - 1 && weekday.startsWith(WEEKDAYS[date.getUTCDay()]!);
+      const name = date.toLocaleString("en-US", { month: "short", timeZone: "UTC" }).toLowerCase();
+      return isProven ? `${weekday}${gap}${name} ${day}, ${year}` : written;
+    },
+  );
+
 /**
  * Whether the days a text names include today, or undefined when it names none that start it.
  * A bare weekday or "tomorrow" is read from the day the text was posted. Given `since`, wording
@@ -265,7 +284,7 @@ function coversToday(
   const starts: number[] = [];
   const ends: number[] = [];
   let isOpen = /\buntil further notice\b/u.test(text);
-  for (const { groups } of text.matchAll(compiled!.date)) {
+  for (const { groups } of withNamedMonths(text).matchAll(compiled!.date)) {
     const { lead = "", weekday: _, month, day, year, more = "", alone, holiday, eve } = groups!;
     const isEnd = /^(?:until|through|thru|to|till|by|resum|reopen|-)/u.test(lead);
     if (/^(?:start|begin|effective|from|since|as of)/u.test(lead)) isOpen = true;
@@ -523,6 +542,7 @@ function statesStop(
     dayThenPlace,
     anyDate,
     dateAlone,
+    moreDays,
     general,
     smaller,
     noMore,
@@ -621,6 +641,14 @@ function statesStop(
     const above = all[index - 1];
     // The days that service runs are none of the days it stops.
     const stating = (stated: string) => apartFromRunning(stated)?.stopped ?? stated;
+    // A title may hold several sentences, and the ones that state the stop give its days.
+    const sentences = sentencesOf(text);
+    if (sentences.length > 1 && !sentences.some((sentence) => moreDays.test(sentence))) {
+      const stated = sentences
+        .filter((sentence) => wholeStatement(sentence) || agencyPatterns().bare.test(sentence))
+        .map((sentence) => coversToday(stating(sentence), today, posted));
+      if (stated.length > 0 && !stated.includes(undefined)) return stated.includes(true);
+    }
     const [own, heading] = [stating(text), stating(title)];
     // A day named apart from the statement starts it, and the statement may give the end.
     const days =
