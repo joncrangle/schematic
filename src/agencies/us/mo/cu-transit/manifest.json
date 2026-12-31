@@ -92,6 +92,12 @@
     ],
     "statedClosures": [
       {
+        "date": "2027-01-01",
+        "text": "The weekday routes WILL NOT run on New Years Day.",
+        "url": "https://myride.cutransit.net/News",
+        "routeIds": ["02", "03", "05", "06", "07", "09", "12", "14", "36", "38"]
+      },
+      {
         "date": "2026-12-25",
         "text": "CU Transit will be closed on Christmas Day, December 25.",
         "url": "https://myride.cutransit.net/News"

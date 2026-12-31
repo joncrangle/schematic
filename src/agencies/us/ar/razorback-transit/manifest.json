@@ -134,6 +134,11 @@
   "alertInterpretation": {
     "statedClosures": [
       {
+        "date": "2027-01-01",
+        "text": "No bus or paratransit service on: Friday, January 1st, 2027",
+        "url": "https://uofarkansas.passiogo.com/"
+      },
+      {
         "date": "2026-12-25",
         "text": "No bus or paratransit service on Christmas Day, Friday, December 25.",
         "url": "https://parking.uark.edu/transit/"
