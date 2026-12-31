@@ -1097,8 +1097,8 @@
       "lon": -106.501871,
       "lines": ["rt_blue", "rt_red"],
       "platformIds": ["010_W"],
-      "departureStopIds": ["009_LP"],
-      "departureRouteIds": ["rt_blue", "rt_red"]
+      "departureRouteIds": ["rt_blue", "rt_red"],
+      "departureStopIds": ["009_LP"]
     },
     {
       "id": "004_WBC",

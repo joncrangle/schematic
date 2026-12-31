@@ -4211,15 +4211,15 @@
       }
     },
     "great-greenville": {
-      "sourceHash": "f2a40a985aa28fd24e9d8c5bd7f7a3b3d6129f173f91cc8351644f6d56bd9d06",
+      "sourceHash": "dff9203c69e573e06bac58fe16ff595da1defaa7235cd44ff34200fc90322259",
       "serviceDates": {
         "from": "20240101",
-        "to": "20271219"
+        "to": "20271231"
       },
       "packs": [
         {
-          "hash": "61b412360fb37005c6b32cd9b964de3f8e7c73ca302abb9e33464a298734bd5d",
-          "bytes": 9611
+          "hash": "46b34fc82f1f121664e6ae9c6a06b22f056f14c8c67e40504ab0d3a6b818631a",
+          "bytes": 9609
         }
       ],
       "routes": {
@@ -7361,15 +7361,15 @@
       }
     },
     "pasadena-transit": {
-      "sourceHash": "2767d974f710ff4759d8b0ae9f761281caa783c2c11d84e8bae3b3394b674350",
+      "sourceHash": "75b39894186356142498ce93961a4d780a535ab321949b0deaa8ea544a9bd856",
       "serviceDates": {
         "from": "20261226",
         "to": "20271231"
       },
       "packs": [
         {
-          "hash": "de73e594d00773a35b2029cef9c59c7159a2fa1ac1014e1eddeca37137f57f76",
-          "bytes": 159368
+          "hash": "7f83e1a6091faa280f73d32427cc889d0a16e4067e66070292ea8f393abfde3f",
+          "bytes": 156812
         }
       ],
       "routes": {
@@ -8816,15 +8816,15 @@
       }
     },
     "rides-mtd": {
-      "sourceHash": "bfff8b3dfd98081e91c8aec4caf7662d6c88078097fc344fa0de1b7c555f69cd",
+      "sourceHash": "f3107a85433e34791a1ace217d6d6697b76263458bdbd7571d9e054a0e94b129",
       "serviceDates": {
         "from": "20250101",
         "to": "20271231"
       },
       "packs": [
         {
-          "hash": "f4e85b5cddd85a4fbd76368ac91332634bb3a4ea989544ecd9913aa7dd743ddb",
-          "bytes": 4712
+          "hash": "a5f09c23b8ae1cd3368017fc9ee8aa22fa21edb67ecb2e88406e240412ff75e8",
+          "bytes": 4842
         }
       ],
       "routes": {
@@ -11600,15 +11600,15 @@
       }
     },
     "santa-clarita-transit": {
-      "sourceHash": "eac739ea77e82a7f214f390fa0c1c7545e56eed5c29b6698d955a0a7a7fe07a3",
+      "sourceHash": "23c83fcbdf66ed33dd17f71baad23008e376358c2a1d01f468123f6d3517af75",
       "serviceDates": {
-        "from": "20261225",
+        "from": "20261201",
         "to": "20271231"
       },
       "packs": [
         {
-          "hash": "fd2a51ff15b86f73a0627422feba0b94beeef8bb5d19d749c0d02961c663ae22",
-          "bytes": 138420
+          "hash": "fdf625ba9e40b19b2ca933918a2a33d866c650362593b7f120b05c3b923eacbe",
+          "bytes": 138004
         }
       ],
       "routes": {
@@ -12157,15 +12157,15 @@
       }
     },
     "soltrans": {
-      "sourceHash": "f4afc676b0769afe873106555fa64df92694c466d796d775e8e6dbedb235fee0",
+      "sourceHash": "7d4d383ee5e7637cf44193207043c62ecf41a2b6fee7d66ace7a9a984052d746",
       "serviceDates": {
-        "from": "20261228",
+        "from": "20261231",
         "to": "20271231"
       },
       "packs": [
         {
-          "hash": "5b78158111dbd1668c4eb0cde45a4a9bc7b75bbee8128310b948058e9428a35e",
-          "bytes": 30017
+          "hash": "d0c0806f4de8877e35b48ff4f5bc28fbd6297372c653a61bba4d6b541b962f29",
+          "bytes": 19235
         }
       ],
       "routes": {
@@ -12185,12 +12185,6 @@
           0
         ],
         "70": [
-          0
-        ],
-        "82": [
-          0
-        ],
-        "90": [
           0
         ],
         "1A": [
@@ -15327,15 +15321,15 @@
       }
     },
     "west-hollywood-cityline": {
-      "sourceHash": "0c8ce42949c7afaa404d758c58c78891fcb5ead178190c0e7df3832ba1c5a93c",
+      "sourceHash": "f6716580e95e4346f4923fedb6de83e5957b8f2271de4a2421e7a324c6d349c7",
       "serviceDates": {
         "from": "20261009",
         "to": "20271027"
       },
       "packs": [
         {
-          "hash": "92700cf522d832c0546fc71914c721808b4c970687ae48eada298271b0ad5db7",
-          "bytes": 22878
+          "hash": "07aa239b7b12a2b87e5f772a79eeb083cb6c0fc51d29cef3fd9780f36ace3f23",
+          "bytes": 23003
         }
       ],
       "routes": {

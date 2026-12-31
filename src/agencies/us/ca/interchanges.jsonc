@@ -2567,23 +2567,6 @@
     }
   },
   {
-    "id": "bart-soltrans-northconcordmartinez",
-    "endpoints": [
-      {
-        "agencyId": "bart",
-        "stationName": "North Concord / Martinez",
-        "stationId": "north-concord-martinez"
-      },
-      {
-        "agencyId": "soltrans",
-        "stationName": "North Concord Station",
-        "feedStopIds": [
-          "578"
-        ]
-      }
-    ]
-  },
-  {
     "id": "bart-soltrans-tri-delta-transit-concord",
     "endpoints": [
       {
@@ -15836,6 +15819,29 @@
         "stationName": "Oyster Point Terminal",
         "feedStopIds": [
           "334097"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sf-bay-ferry-sf-muni-downtownsanfrancisco",
+    "endpoints": [
+      {
+        "agencyId": "sf-bay-ferry",
+        "stationName": "Downtown San Francisco",
+        "stationId": "downtown-sf"
+      },
+      {
+        "agencyId": "sf-muni",
+        "stationName": "Don Chee Way/Steuart St",
+        "feedStopIds": [
+          "14520",
+          "14726",
+          "14727",
+          "16497",
+          "16498",
+          "16501",
+          "17227"
         ]
       }
     ]

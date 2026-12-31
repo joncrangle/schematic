@@ -5859,8 +5859,7 @@
             "SLC": {
               "stopId": "SLC",
               "name": "Salt Lake City",
-              "timeZone": "America/Denver",
-              "headsign": "Salt Lake City"
+              "timeZone": "America/Denver"
             },
             "SLM": {
               "stopId": "SLM",

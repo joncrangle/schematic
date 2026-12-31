@@ -572,7 +572,7 @@
       "lon": -122.237619,
       "lines": ["60", "70", "82"],
       "platformIds": ["146"],
-      "departureRouteIds": ["60", "70", "82"]
+      "departureRouteIds": ["60", "70"]
     },
     {
       "id": "569",
@@ -588,11 +588,11 @@
       "id": "-480",
       "schematicId": "el-cerrito-del-norte",
       "name": "El Cerrito del Norte",
-      "lat": 37.924746,
-      "lon": -122.316911,
+      "lat": 37.924675,
+      "lon": -122.316854,
       "lines": ["60"],
-      "platformIds": ["480", "581"],
-      "departureRouteIds": ["60", "90"]
+      "platformIds": ["480"],
+      "departureRouteIds": ["60"]
     },
     {
       "id": "495",
@@ -602,7 +602,7 @@
       "lon": -122.068298,
       "lines": ["40", "60"],
       "platformIds": ["495"],
-      "departureRouteIds": ["40", "60", "82", "90"]
+      "departureRouteIds": ["40", "60"]
     },
     {
       "id": "gateway-plaza",
@@ -651,8 +651,7 @@
       "lat": 37.796127,
       "lon": -122.395237,
       "lines": ["82"],
-      "platformIds": ["579"],
-      "departureRouteIds": ["82"]
+      "platformIds": []
     },
     {
       "id": "350",
@@ -672,7 +671,7 @@
       "lon": -122.041606,
       "lines": ["60"],
       "platformIds": ["496"],
-      "departureRouteIds": ["60", "90"]
+      "departureRouteIds": ["60"]
     },
     {
       "id": "571",
@@ -692,7 +691,7 @@
       "lon": -122.25919,
       "lines": ["1A", "3", "60", "70", "7A", "82"],
       "platformIds": ["477"],
-      "departureRouteIds": ["1A", "1B", "3", "4", "6", "60", "70", "7A", "7B", "82"]
+      "departureRouteIds": ["1A", "1B", "3", "4", "6", "60", "70", "7A", "7B"]
     }
   ]
 }
