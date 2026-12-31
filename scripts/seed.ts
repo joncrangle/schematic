@@ -968,12 +968,15 @@ export async function compileStaticStationIndex(
         });
       },
     );
-    // The topology projection has checked that rows a rewrite joins are one stop.
-    rows.push(
-      ...(identity?.stopIdRewrite
-        ? new Map(archiveRows.map((row) => [row.stopId, row])).values()
-        : archiveRows),
-    );
+    // A rewrite can join a station with its platform. The platform is the one departures name,
+    // whichever the feed lists last; the topology projection has checked platforms joined together.
+    const joined = new Map<string, GtfsStopRow>();
+    for (const row of identity?.stopIdRewrite ? archiveRows : []) {
+      if (row.locationType !== 0 && joined.get(row.stopId)?.locationType === 0) continue;
+      const isOwnParent = row.parentStation === row.stopId;
+      joined.set(row.stopId, isOwnParent ? { ...row, parentStation: null } : row);
+    }
+    rows.push(...(identity?.stopIdRewrite ? joined.values() : archiveRows));
     await processArchiveCsv(archive, "routes.txt", ["route_id"], (get) => {
       if (!selectsRoute(get)) return;
       const routeId =
