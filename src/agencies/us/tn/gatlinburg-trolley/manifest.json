@@ -112,6 +112,15 @@
     "lineIds": ["1", "2", "3", "4"],
     "rules": [
       {
+        "priority": 620,
+        "match": {
+          "textPatterns": [
+            "^(?:(?:new year['’]s eve service advisory(?: ?new)?|routes: 1, 2, 3 & 4|effective 12/31/2026 only:|trolley service will run for 90 minutes after the completion of the new year['’]s eve event\\.|yellow route service ends at 6:00 pm\\.|please plan accordingly\\.) ?)+(?:service calendar|connexionz-service-alerts)?$"
+          ]
+        },
+        "result": { "kind": "delay", "severity": "degraded" }
+      },
+      {
         "priority": 505,
         "match": {
           "sourceField": "category",
