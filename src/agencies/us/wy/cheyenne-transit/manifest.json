@@ -57,6 +57,8 @@
         "url": "https://api.sparelabs.com/v1/fixedRoute/public/e599d785-76b9-46df-bb67-e9e99a8d47a7/gtfs-rt/trip-updates.pb",
         "format": "protobuf",
         "tripDirectionSource": "static",
+        "untrackedTrips": "timetable",
+        "untrackedTripRouteIds": ["early-finish"],
         "pollIntervalSeconds": 30
       }
     ]
