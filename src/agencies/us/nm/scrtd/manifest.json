@@ -230,6 +230,15 @@
     },
     "rules": [
       {
+        "priority": 630,
+        "match": {
+          "textPatterns": [
+            "^new years eve day final inbound and outbound departures all routes\\b(?:(?!\\bno service\\b|\\bsuspend|\\bcancel).|\\bno service new(?: years day)?\\b)*$"
+          ]
+        },
+        "result": { "kind": "delay", "severity": "degraded" }
+      },
+      {
         "priority": 620,
         "match": {
           "sourceField": "category",
