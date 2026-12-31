@@ -224,6 +224,36 @@ export async function syncSeedTopology(input: {
   });
 }
 
+export interface SeedTableDigest {
+  readonly hash: string;
+  /** Size of the normalized rows, about what reading the stored table returns. */
+  readonly bytes: number;
+}
+export type SeedTableDigests = Readonly<Record<string, SeedTableDigest>>;
+
+/** Validates every row and hashes each table the topology holds. */
+export async function digestSeedTables(
+  agencyId: string,
+  topology: GtfsTopology,
+): Promise<SeedTableDigests> {
+  const digests: Record<string, SeedTableDigest> = {};
+  for (const table of Object.keys(SEED_TABLES)) {
+    if (!Object.hasOwn(topology, table)) continue;
+    const bytes = new TextEncoder().encode(
+      JSON.stringify([...normalizedRows(table, topology[table], agencyId).values()]),
+    );
+    digests[table] = { hash: await contentHash(bytes), bytes: bytes.byteLength };
+  }
+  return digests;
+}
+
+/** The tables whose stored rows must be read, because their recorded hash differs. */
+export const changedSeedTables = (
+  digests: SeedTableDigests,
+  meta: SeedSyncMeta | null,
+): readonly string[] =>
+  Object.keys(digests).filter((table) => meta?.tableHashes[table] !== digests[table].hash);
+
 /** Accept a complete, validated projection. An effective no-op does not even backfill metadata. */
 export async function reconcileSeedTopology(input: {
   readonly agencyId: string;
@@ -236,6 +266,8 @@ export async function reconcileSeedTopology(input: {
   readonly verifyDestination?: boolean;
   /** Records a new feed hash even when its rows match, so the feed reads as applied. */
   readonly recordFeedHash?: boolean;
+  /** This topology's digests, when the caller already has them. */
+  readonly digests?: SeedTableDigests;
 }): Promise<SeedSyncResult> {
   const { agencyId, store, topology } = input;
   for (const table of ["routes", "stops", "route_shapes", "route_stops", "stop_routes"]) {
@@ -263,22 +295,16 @@ export async function reconcileSeedTopology(input: {
   const meta = input.verifyDestination
     ? null
     : normalizeSeedSyncMeta(input.meta === undefined ? await store.readMeta(agencyId) : input.meta);
-  const tableHashes: Record<string, string> = {};
   const upserts: SeedStatement[] = [],
     deletes: SeedStatement[] = [];
   const movedStops: Array<{ id: string; before: [number, number]; after: [number, number] }> = [];
   let topologyChanged = false;
   // Compute all hashes and validate all incoming rows before any destination read or write.
-  const tables = Object.keys(SEED_TABLES).filter((table) => Object.hasOwn(topology, table));
-  for (const table of tables) {
-    tableHashes[table] = await contentHash(
-      new TextEncoder().encode(
-        JSON.stringify([...normalizedRows(table, topology[table], agencyId).values()]),
-      ),
-    );
-  }
-  for (const table of tables) {
-    if (!input.verifyDestination && meta?.tableHashes[table] === tableHashes[table]) continue;
+  const digests = input.digests ?? (await digestSeedTables(agencyId, topology));
+  const tableHashes = Object.fromEntries(
+    Object.entries(digests).map(([table, { hash }]) => [table, hash]),
+  );
+  for (const table of changedSeedTables(digests, meta)) {
     const old = await store.readTable(table, agencyId);
     const oldStops = table === "stops" ? new Map(old.map((row) => [row.id, row])) : undefined;
     const delta = compareSeedRows(table, old, topology[table], agencyId);
@@ -315,7 +341,8 @@ export async function reconcileSeedTopology(input: {
   const stamp =
     input.recordFeedHash &&
     !topologyChanged &&
-    (await store.readMeta(agencyId))?.feedHash !== input.feedHash;
+    // Already read above, unless the destination is being verified.
+    (input.verifyDestination ? await store.readMeta(agencyId) : meta)?.feedHash !== input.feedHash;
   if (!changes.length && !stamp) return { outcome: "unchanged", writes: 0 };
   if (topologyChanged || stamp)
     changes.push(

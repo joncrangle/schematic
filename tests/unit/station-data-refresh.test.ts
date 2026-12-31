@@ -4,10 +4,13 @@ import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { InterchangeHub } from "~/domain/map/Interchange";
 import { hashGtfsArchives, projectGtfsTopology } from "~/infrastructure/gtfs/staticTopology";
-import type { SeedRow, SeedSyncStore } from "~/infrastructure/storage/surfaceStore/seedSync";
+import type { SqliteDatabaseLike } from "~/infrastructure/storage/RuntimeBindings";
+import { SURFACE_SCHEMA_STATEMENTS } from "~/infrastructure/storage/surfaceStore/schema";
+import type { SeedRow } from "~/infrastructure/storage/surfaceStore/seedSync";
 import { RemoteCommandError } from "~/infrastructure/storage/surfaceStore/remoteCommandError";
 import { applyStationData } from "../../scripts/apply-station-data";
 import { deriveAgencySeedConfig } from "../../scripts/lib/gtfs-seeder-core";
+import { createRemoteSeedSyncStore } from "../../scripts/lib/remote-seed-store";
 import {
   createStationDataRefresher,
   mergeInterchangeChanges,
@@ -19,6 +22,7 @@ import {
 } from "../../scripts/lib/station-data-refresh";
 import { makeTestProvider } from "../helpers/agency-fixtures";
 import { gtfsZip } from "../helpers/gtfsArchive";
+import { openMemorySurfaceDb } from "../helpers/memoryD1";
 
 vi.mock("~/agencies/agencyCatalog", async () => {
   const { testAgencyCatalog } = await import("../helpers/agency-fixtures");
@@ -375,28 +379,31 @@ describe("createStationDataRefresher", () => {
 
 describe("applyStationData", () => {
   let workDir: string;
-  beforeEach(() => {
+  let db: SqliteDatabaseLike;
+  beforeEach(async () => {
     workDir = mkdtempSync(join(tmpdir(), "station-plan-"));
+    db = await openMemorySurfaceDb();
   });
   afterEach(() => rmSync(workDir, { recursive: true, force: true }));
 
-  const rows: Record<string, SeedRow[]> = {
-    routes: [{ agency_id: "feed-applied", id: "R", short_name: "1", route_type: 3 }],
-    stops: [
-      {
-        agency_id: "feed-applied",
-        id: "P",
-        name: "Platform",
-        lat: 43,
-        lon: -79,
-        routes_json: '["R"]',
-      },
-    ],
+  const tablesFor = (agencyId: string, stopCount = 1): Record<string, SeedRow[]> => ({
+    routes: [
+      { id: "R", short_name: "1", long_name: "", route_type: 3, color: "", text_color: "" },
+    ].map((row) => ({ agency_id: agencyId, ...row })),
+    stops: Array.from({ length: stopCount }, (_, index) => ({
+      agency_id: agencyId,
+      id: `P${index}`,
+      name: "Platform",
+      lat: 43,
+      lon: -79,
+      wheelchair: 0,
+      routes_json: '["R"]',
+    })),
     route_shapes: [],
     route_stops: [],
-    stop_routes: [{ agency_id: "feed-applied", route_id: "R", stop_id: "P" }],
-  };
-  const plan = (...agencyIds: string[]) =>
+    stop_routes: [{ agency_id: agencyId, route_id: "R", stop_id: "P0" }],
+  });
+  const plan = (agencyIds: readonly string[], admitted: Record<string, number> = {}) =>
     writeFileSync(
       join(workDir, PLAN_FILE),
       agencyIds
@@ -406,91 +413,182 @@ describe("applyStationData", () => {
             feedHash: "next",
             sqlitePath: "unused",
             files: [agencyId],
-            estimatedWrites: 12,
+            estimatedWrites: admitted[agencyId] ?? 12,
           }),
         )
         .join("\n"),
     );
-  const run = (
-    store: SeedSyncStore,
-    committed: (files: readonly string[]) => boolean,
-    live = true,
+  const failure = () =>
+    new RemoteCommandError({ message: "token=secret-value", reason: "Wrangler exit 1: busy" });
+  const run = async (
+    options: Partial<Parameters<typeof applyStationData>[0]> & {
+      /** Throws to fail a Wrangler command before it reaches the database. */
+      readonly onCommand?: (sql: string, isImport: boolean) => void;
+    } = {},
   ) => {
     const log = { log: vi.fn(), warn: vi.fn(), error: vi.fn() };
-    const caps: number[] = [];
-    return applyStationData({
+    const imports: string[] = [];
+    let commands = 0;
+    const store = createRemoteSeedSyncStore({
+      bindingName: "DB_TRANSIT",
+      schema: SURFACE_SCHEMA_STATEMENTS,
+      commandRunner: async (args) => {
+        commands++;
+        const isImport = args.includes("--file");
+        const sql = isImport ? readFileSync(args.at(-1)!, "utf8") : args.at(-1)!;
+        if (isImport) imports.push(sql);
+        options.onCommand?.(sql, isImport);
+        if (!isImport) return JSON.stringify([{ success: true, results: db.prepare(sql).all() }]);
+        db.exec(`BEGIN;${sql}COMMIT;`);
+        return "";
+      },
+    });
+    const status = await applyStationData({
       root: workDir,
       workDir,
-      store: (maxWrites) => (caps.push(maxWrites), store),
-      committed,
-      live: () => live,
-      readTables: () =>
-        Object.entries(rows).map(([table, tableRows]) => ({ table, rows: tableRows })),
+      store,
+      committed: () => true,
+      live: () => true,
+      readTables: (_path, agencyId) =>
+        Object.entries(tablesFor(agencyId!)).map(([table, rows]) => ({ table, rows })),
       log,
-    }).then((status) => ({ status, log, caps }));
+      ...options,
+    });
+    return { status, log, imports, commands };
   };
-  const store = (): SeedSyncStore => ({
-    hasTopology: async () => true,
-    readLastSync: async () => null,
-    recordSync: async () => {},
-    readMeta: async () => null,
-    readTable: async () => [],
-    commit: vi.fn(async () => {}),
-  });
+  const applied = () =>
+    db
+      .prepare("SELECT agency_id, feed_hash FROM seed_topology_meta ORDER BY agency_id")
+      .all()
+      .map((row) => Object.values(row as object).join(" "));
+  const stored = (agencyId: string) =>
+    db.prepare("SELECT id FROM stops WHERE agency_id = ?").all(agencyId).length;
 
   it("writes D1 only for agencies whose regenerated files are committed", async () => {
-    plan("feed-applied", "unpublished");
-    const target = store();
-    const { status, log, caps } = await run(target, ([file]) => file === "feed-applied");
+    plan(["feed-applied", "unpublished"]);
+    const { status, log } = await run({
+      committed: (files) => files.every((file) => file === "feed-applied"),
+    });
 
     expect(status).toBe(0);
-    // A write larger than the run admitted is refused.
-    expect(caps).toEqual([12]);
-    const [statements] = vi.mocked(target.commit).mock.calls[0]!;
-    expect(statements.map((statement) => statement.values[0])).toEqual(
-      expect.arrayContaining(["feed-applied"]),
-    );
-    expect(
-      statements.find((statement) => statement.sql.includes("seed_topology_meta"))?.values,
-    ).toEqual(["feed-applied", "next", expect.any(String)]);
-    expect(vi.mocked(target.commit)).toHaveBeenCalledOnce();
+    expect(applied()).toEqual(["feed-applied next"]);
+    expect(stored("unpublished")).toBe(0);
     expect(log.warn).toHaveBeenCalledWith(expect.stringContaining("[station-data:unpublished]"));
   });
 
   it("waits for production to run HEAD, as after a skipped deploy", async () => {
-    plan("feed-applied");
-    const target = store();
-    const { status, log } = await run(target, () => true, false);
+    plan(["feed-applied"]);
+    const { status, log, commands } = await run({ live: () => false });
 
     expect(status).toBe(1);
-    expect(target.commit).not.toHaveBeenCalled();
+    expect(commands).toBe(0);
     expect(log.error).toHaveBeenCalledWith(expect.stringContaining("Production does not run HEAD"));
   });
 
-  it("retries a failed Wrangler write", async () => {
-    plan("feed-applied");
-    const target = store();
-    vi.mocked(target.commit).mockRejectedValueOnce(
-      new RemoteCommandError({ message: "raw", reason: "Wrangler exit 1: busy" }),
-    );
-    const { status } = await run(target, () => true);
+  it("writes a night of small agencies in a few commands, a large one by itself", async () => {
+    const small = Array.from({ length: 253 }, (_, index) => `small-${index}`);
+    plan([...small, "large"], { large: 9_000 });
+    const readTables = (_path: string, agencyId?: string) =>
+      Object.entries(tablesFor(agencyId!, agencyId === "large" ? 2_000 : 1)).map(
+        ([table, rows]) => ({ table, rows }),
+      );
+    const first = await run({ readTables });
 
-    expect(status).toBe(0);
-    expect(target.commit).toHaveBeenCalledTimes(2);
+    expect(first.status).toBe(0);
+    expect(applied()).toHaveLength(254);
+    expect(stored("large")).toBe(2_000);
+    expect(first.imports.filter((sql) => sql.includes("'large'"))).toEqual([
+      expect.not.stringContaining("'small-"),
+    ]);
+
+    db.exec("UPDATE seed_topology_meta SET feed_hash = 'older'");
+    plan(small);
+    const second = await run();
+
+    // The schema and feed hashes are each read once; 50 agencies share an import.
+    expect(second.commands).toBe(2 + 6);
+    expect(second.log.log.mock.calls.flat()).toEqual(
+      small.map((id) => `[station-data:${id}] D1 updated: 2 row mutations`),
+    );
+    expect(applied().filter((row) => row.endsWith(" next"))).toHaveLength(253);
+
+    const third = await run();
+    expect(third.imports).toEqual([]);
+    expect(third.log.log).toHaveBeenCalledTimes(253);
   });
 
-  it("fails without printing raw Wrangler output", async () => {
-    plan("feed-applied");
-    const target = store();
-    vi.mocked(target.commit).mockRejectedValue(
-      new RemoteCommandError({ message: "token=secret-value", reason: "Wrangler exit 1: denied" }),
-    );
-    const { status, log } = await run(target, () => true);
+  it("writes agencies one at a time when their import fails part way", async () => {
+    plan(["first", "rejected", "last"]);
+    const { status, log, imports } = await run({
+      onCommand: (sql, isImport) => {
+        if (!isImport || !sql.includes("'rejected'")) return;
+        const lines = sql.split("\n");
+        const cut = lines.findIndex(
+          (line) => line.includes("INTO seed_topology_meta") && line.includes("'rejected'"),
+        );
+        db.exec(lines.slice(0, cut).join("\n"));
+        throw failure();
+      },
+    });
 
     expect(status).toBe(1);
-    expect(log.error).toHaveBeenCalledWith(expect.stringContaining("Wrangler exit 1: denied"));
-    expect(JSON.stringify([log.error.mock.calls, log.warn.mock.calls])).not.toContain(
-      "secret-value",
-    );
+    // The rejected agency's rows arrived without its hash, so the next run repeats it.
+    expect(applied()).toEqual(["first next", "last next"]);
+    expect(stored("rejected")).toBe(1);
+    // The shared import and its one retry, three attempts alone, and "last"; "first" had landed.
+    expect(imports).toHaveLength(6);
+    expect(log.log.mock.calls.flat()).toEqual([
+      "[station-data:first] D1 unchanged: 0 row mutations",
+      expect.stringMatching(/^\[station-data:last\] D1 updated: \d+ row mutations$/),
+    ]);
+    expect(log.error.mock.calls.flat()).toEqual([
+      expect.stringContaining("[station-data:rejected] D1 write failed. Wrangler exit 1: busy"),
+    ]);
+    expect(JSON.stringify(log.warn.mock.calls)).not.toContain("secret-value");
+    expect(JSON.stringify(log.error.mock.calls)).not.toContain("secret-value");
+
+    const retried = await run();
+    expect(retried.status).toBe(0);
+    expect(applied()).toEqual(["first next", "last next", "rejected next"]);
+  });
+
+  it("keeps bad data and writes above the admitted size from the other agencies", async () => {
+    plan(["unreadable", "empty", "oversized", "good"], { oversized: 3 });
+    const { status, log } = await run({
+      readTables: (_path, agencyId) => {
+        if (agencyId === "unreadable") throw new Error("file is not a database");
+        const tables = { ...tablesFor(agencyId!), ...(agencyId === "empty" ? { stops: [] } : {}) };
+        return Object.entries(tables).map(([table, rows]) => ({ table, rows }));
+      },
+    });
+
+    expect(status).toBe(1);
+    expect(applied()).toEqual(["good next"]);
+    expect(stored("oversized")).toBe(0);
+    expect(log.error.mock.calls.flat()).toEqual([
+      expect.stringContaining("[station-data:unreadable] D1 write failed. file is not a database"),
+      expect.stringContaining("[station-data:empty] D1 write failed. Empty source topology"),
+      expect.stringMatching(/\[station-data:oversized\].*exceeds import budget 3/),
+    ]);
+  });
+
+  it.each([
+    ["schema", "sqlite_master", 1, 0],
+    ["feed hash", "FROM seed_topology_meta WHERE agency_id IN", 3, 1],
+    ["table", "FROM stops WHERE agency_id IN", 3, 1],
+  ])("recovers from a failed shared %s read", async (_read, text, failures, fallbacks) => {
+    plan(["one", "two"]);
+    let left = failures;
+    const { status, log } = await run({
+      onCommand: (sql) => {
+        if (sql.includes(text) && left-- > 0) throw failure();
+      },
+    });
+
+    expect(status).toBe(0);
+    expect(applied()).toEqual(["one next", "two next"]);
+    expect(
+      log.warn.mock.calls.flat().filter((line: string) => line.includes("one at a time")),
+    ).toHaveLength(fallbacks);
   });
 });
