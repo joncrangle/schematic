@@ -241,7 +241,7 @@ const NETWORK_LOSS_FR: AlertNetworkLossPattern = {
 
 /** Route numbers in a list, such as "1, 5A and 7". */
 const ROUTE_NUMBER = String.raw`#?\p{L}{0,3}\d+\p{L}{0,3}(?![\p{L}\p{N}])`;
-const ROUTE_NUMBERS = String.raw`${ROUTE_NUMBER}(?:(?:,? (?:and|&|et|y) |, ?| ?[/&] ?)${ROUTE_NUMBER})*`;
+const ROUTE_NUMBERS = String.raw`${ROUTE_NUMBER}(?:(?:,? (?:and|et|y) |, ?(?:& ?)?| ?[/&] ?)${ROUTE_NUMBER})*`;
 const ROUTES_EN = String.raw`(?:routes?|rts?\.?|lines?) ${ROUTE_NUMBERS}`;
 const ROUTES_FR = String.raw`(?:circuits?|lignes?) ${ROUTE_NUMBERS}`;
 // Interpretation leaves some Spanish notices part English, as in "routes afectadas: 1 and 2".

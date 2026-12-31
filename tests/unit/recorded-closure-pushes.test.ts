@@ -563,13 +563,25 @@ describe("a severe stop notice that stays listed after a closed day", () => {
     }
   });
 
-  it("reads a long list of route pairs without stalling", () => {
-    const pairs = Array.from({ length: 16 }, (_, i) => `Routes ${2 * i + 1} & ${2 * i + 2}`);
+  it.each([
+    [
+      "pairs",
+      Array.from({ length: 16 }, (_, i) => `Routes ${2 * i + 1} & ${2 * i + 2}`).join(", "),
+    ],
+    ["routes joined by &", `Routes ${Array.from({ length: 24 }, (_, i) => i + 1).join(" & ")}`],
+  ])("reads a long list of %s without stalling", (_, routes) => {
     const started = performance.now();
-    read(CLOSED, [ELM], { description: `${pairs.join(", ")} are affected` });
+    read(CLOSED, [ELM], { description: `${routes} are affected` });
     // Milliseconds normally, and several seconds if the pattern backtracks.
     expect(performance.now() - started).toBeLessThan(2_000);
   });
+
+  it.each(["1 & 2", "1, 2 & 3", "1, 2, & 3", "1/2", "1 and 2"])(
+    "knows only a stop is closed on Routes %s",
+    (routes) => {
+      expect(read(`Stop Closure on Routes ${routes}`).leavesRoutesRunning).toBe(true);
+    },
+  );
 
   it("holds for a detour that skips most stops", () => {
     const description = "Buses will skip most stops until further notice.";
