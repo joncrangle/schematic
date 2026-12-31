@@ -11,7 +11,7 @@ import type {
   SchematicStationIndexEntry,
 } from "~/agencies/types";
 import { ServerAgencySnapshotSchema } from "~/domain/serverSnapshotSchema";
-import { PLACEHOLDER_ALERT_TITLE } from "~/domain/alerts/placeholderTitle";
+import { PLACEHOLDER_ALERT_TITLE, UNEXPLAINED_LOSS } from "~/domain/alerts/placeholderTitle";
 import { manifestClosures } from "~/domain/alerts/manifestClosures";
 import {
   isListedOutage,
@@ -359,12 +359,12 @@ export function fetchAgencyAlerts(
             title: cancelled
               ? alert.tripScoped
                 ? "Cancelled departures"
-                : "Service unavailable"
+                : UNEXPLAINED_LOSS.title
               : "Service advisory",
             description: cancelled
               ? alert.tripScoped
                 ? "The operator reports cancelled departures for the affected trips but has not published further details."
-                : "The operator reports a service interruption but has not published further details."
+                : UNEXPLAINED_LOSS.description
               : "The operator published this service advisory without further details.",
           };
         }),

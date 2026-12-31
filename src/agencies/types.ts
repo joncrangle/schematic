@@ -4180,7 +4180,7 @@ export type SevereAlertCopy = Pick<
   | "unresolvedTrips"
   | "hasUnknownLines"
   | "raisedFrom"
->;
+> & { readonly leavesRoutesRunning?: true };
 export type AgencyAlert = Schema.Schema.Type<typeof AgencyAlertSchema> & {
   /** Current severe copies as each reads alone, which hold all-clears; surfaces drop them. */
   readonly severeCopies?: readonly SevereAlertCopy[];
@@ -4188,6 +4188,8 @@ export type AgencyAlert = Schema.Schema.Type<typeof AgencyAlertSchema> & {
   readonly copyIds?: readonly string[];
   /** Set when it stops whole modes, so it reaches routes the map folds into a listed line; surfaces drop it. */
   readonly wholeModes?: true;
+  /** Set when it only closes stops, so it never holds an all-clear for riders elsewhere; surfaces drop it. */
+  readonly leavesRoutesRunning?: true;
   /** The last day its notice covers, when it says that day has no service; surfaces drop it. */
   readonly closedDay?: string;
   /**
