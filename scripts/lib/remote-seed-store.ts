@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -272,6 +273,9 @@ export interface RemoteSeedSyncStore extends SeedSyncStore {
   ) => Promise<ReadonlyMap<string, ReadonlySet<string>>>;
 }
 
+/** An answer that can't be trusted is retried like a failed command, and never quoted. */
+const badReply = (reason: string) => new RemoteCommandError({ message: reason, reason });
+
 /** Stops asked for per statement, which D1 limits to 100 KB. */
 const STOP_CHECK_BATCH = 4_000;
 
@@ -283,6 +287,8 @@ export function createRemoteSeedSyncStore(options: {
   readonly configPath?: string;
   /** Per-import ceiling, including declared indexes, rather than SQL statement count. */
   readonly maxEstimatedWrites?: number;
+  /** Refuses a schema read that is incomplete or lacks routes and stops; a first seed has neither. */
+  readonly requiresTopology?: boolean;
 }): RemoteSeedSyncStore {
   const run = options.commandRunner ?? runWrangler;
   const base = [
@@ -296,31 +302,43 @@ export function createRemoteSeedSyncStore(options: {
     ...(options.configPath ? ["--config", options.configPath] : []),
   ];
   const query = async (sql: string): Promise<SeedRow[]> => {
-    const output = JSON.parse(await run([...base, "--json", "--command", sql])) as Array<{
-      success: boolean;
-      results: SeedRow[];
-      error?: string;
-    }>;
-    if (!Array.isArray(output) || output.some((result) => !result.success))
-      throw new Error("Remote seed query failed");
-    return output.flatMap((result) => result.results);
+    const reply = await run([...base, "--json", "--command", sql]);
+    let output: unknown;
+    try {
+      output = JSON.parse(reply);
+    } catch {
+      throw badReply("Wrangler returned output that is not JSON");
+    }
+    // Every query is one statement, so an empty or longer reply is not an answer of no rows.
+    const results = Array.isArray(output) ? (output as unknown[]) : [];
+    const [result] = results as ({ success?: unknown; results?: unknown } | null)[];
+    if (results.length !== 1 || !result?.success || !Array.isArray(result.results))
+      throw badReply("Remote seed query failed");
+    return result.results as SeedRow[];
   };
   let tables: Promise<Set<string>> | undefined;
   let liveSchema: readonly SeedRow[] = [];
   const hasTable = async (name: string) => {
     tables ??= query(
-      "SELECT type, name, sql FROM sqlite_master WHERE type = 'table' OR type = 'index'",
-    ).then(
-      (rows) => {
+      "SELECT type, name, sql, COUNT(*) OVER () AS total FROM sqlite_master WHERE (type = 'table' OR type = 'index') AND substr(name, 1, 4) <> '_cf_'",
+    )
+      .then((rows) => {
+        const names = new Set(
+          rows.filter((row) => row.type !== "index").map((row) => String(row.name)),
+        );
+        if (
+          options.requiresTopology &&
+          (!names.has("routes") || !names.has("stops") || rows[0]?.total !== rows.length)
+        )
+          throw badReply("Remote schema read is incomplete");
         liveSchema = rows;
-        return new Set(rows.filter((row) => row.type !== "index").map((row) => String(row.name)));
-      },
-      (error: unknown) => {
+        return names;
+      })
+      .catch((error: unknown) => {
         // A retry must read again, not get this failure back.
         tables = undefined;
         throw error;
-      },
-    );
+      });
     return (await tables).has(name);
   };
   // A database not yet migrated is billed for the tables it has, not the declared ones.
@@ -395,9 +413,20 @@ export function createRemoteSeedSyncStore(options: {
     readTableForAgencies: async (table, ids) => {
       if (!Object.hasOwn(SEED_TABLES, table)) throw new Error(`Unknown seed table ${table}`);
       if (!ids.length || !(await hasTable(table))) return [];
-      return query(
-        `SELECT * FROM ${table} WHERE agency_id IN (${ids.map(escapeSqlValue).join(", ")})`,
+      // Every agency gets a row holding its count, even without data, so a short reply shows.
+      const rows = await query(
+        `WITH batch AS MATERIALIZED (SELECT wanted.value AS batch_agency, (SELECT COUNT(*) FROM ${table} WHERE agency_id = wanted.value) AS batch_rows FROM json_each(${escapeSqlValue(JSON.stringify(ids))}) wanted) SELECT * FROM batch LEFT JOIN ${table} ON agency_id = batch_agency`,
       );
+      const expected = new Map(rows.map((row) => [row.batch_agency, Number(row.batch_rows)]));
+      const stored = rows.flatMap(({ batch_agency: _agency, batch_rows: _count, ...row }) =>
+        row.agency_id === null ? [] : [row],
+      );
+      const received = new Map<unknown, number>();
+      for (const { agency_id } of stored)
+        received.set(agency_id, (received.get(agency_id) ?? 0) + 1);
+      if (ids.some((id) => expected.get(id) !== (received.get(id) ?? 0)))
+        throw badReply(`Remote read of ${table} is incomplete`);
+      return stored;
     },
     findMissingStops: async (stopIds) => {
       const wanted = [...stopIds].flatMap(([agencyId, ids]) =>
@@ -449,6 +478,8 @@ export function createRemoteSeedSyncStore(options: {
         writeFileSync(
           path,
           [
+            // Wrangler skips the upload of a file D1 has seen, and may report that import's result.
+            `-- import ${randomUUID()}`,
             ...options.schema.map((sql) => sql.replace(/;$/, "") + ";"),
             ...statements.map(renderSeedStatement),
           ].join("\n") + "\n",

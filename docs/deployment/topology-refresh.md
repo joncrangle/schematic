@@ -318,6 +318,9 @@ Worker, and must move to a new feed together with that agency's D1 rows. The
    and reads D1 afresh, so repeating a half-applied import is safe. An agency's
    write larger than the one its run admitted is refused. A failed write is retried by
    the next run, a morning one included, which finds D1 still on the older feed hash.
+   Afterwards it reads the hashes back, and fails for any agency whose new hash
+   is not stored. Don't seed remote D1 by hand while this step runs: it plans
+   its writes from hashes read at its start.
 
 6. `scripts/check-cloudflare-usage.ts` then prints one line each for Workers CPU
    time, Workers requests, D1 rows written and D1 rows read across the account:

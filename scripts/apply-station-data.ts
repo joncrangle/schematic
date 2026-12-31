@@ -109,8 +109,11 @@ export async function applyStationData(options: ApplyStationDataOptions): Promis
   let status = 0;
   const load = (entry: StationDataPlanEntry) =>
     seedTopology((options.readTables ?? readSeededTables)(entry.sqlitePath, entry.agencyId));
-  const report = (entry: StationDataPlanEntry, { outcome, writes }: SeedSyncResult) =>
+  const reported: StationDataPlanEntry[] = [];
+  const report = (entry: StationDataPlanEntry, { outcome, writes }: SeedSyncResult) => {
     log.log(`[station-data:${entry.agencyId}] D1 ${outcome}: ${writes} row mutations`);
+    reported.push(entry);
+  };
   const retrying = async <T>(what: string, attempts: number, action: () => Promise<T>) => {
     for (let attempt = 1; ; attempt++) {
       try {
@@ -133,7 +136,12 @@ export async function applyStationData(options: ApplyStationDataOptions): Promis
           topology,
           feedHash,
           // The admission estimate compared against the same table hashes.
-          store: { ...store, commit: (statements) => store.commit(statements, estimatedWrites) },
+          store: {
+            ...store,
+            // This read counts its rows, so a short reply can't pass for removed ones.
+            readTable: (table, id) => store.readTableForAgencies(table, [id]),
+            commit: (statements) => store.commit(statements, estimatedWrites),
+          },
           recordFeedHash: true,
         }),
       );
@@ -248,7 +256,13 @@ export async function applyStationData(options: ApplyStationDataOptions): Promis
       return;
     }
     for (const read of batch) {
-      const write = await planWrite(read, stored);
+      const { agencyId } = read.entry;
+      const lacksRows = ["routes", "stops"].some(
+        (table) =>
+          stored.has(table) && !stored.get(table)!.some((row) => row.agency_id === agencyId),
+      );
+      // A recorded hash without its rows is read again before anything is written.
+      const write = read.meta && lacksRows ? undefined : await planWrite(read, stored);
       // Written alone, bad data or an oversized write is refused and reported.
       if (!write) await writeAlone(read.entry);
       else if (write.statements.length) await queueWrite(write);
@@ -266,6 +280,27 @@ export async function applyStationData(options: ApplyStationDataOptions): Promis
     return false;
   });
 
+  /** An import Wrangler reports as complete is confirmed by the hash it had to store. */
+  const confirmHashes = async () => {
+    const what = "[station-data] D1 check after the writes";
+    try {
+      const metas = await retrying(what, ATTEMPTS, () =>
+        store.readMetaForAgencies(reported.map(({ agencyId }) => agencyId)),
+      );
+      for (const { agencyId, feedHash } of reported) {
+        if (metas.get(agencyId)?.feedHash === feedHash) continue;
+        log.error(
+          `[station-data:${agencyId}] D1 does not hold the new feed hash after its write. The next run retries it.`,
+        );
+        status = 1;
+      }
+    } catch (error) {
+      log.error(`${what} failed; the writes are unconfirmed. ${errorReason(error)}`);
+      status = 1;
+    }
+    return status;
+  };
+
   let metas: ReadonlyMap<string, SeedSyncMeta>;
   const what = "[station-data] D1 feed hash read";
   try {
@@ -274,7 +309,7 @@ export async function applyStationData(options: ApplyStationDataOptions): Promis
     );
   } catch (error) {
     await writeEachAlone(what, error, ready);
-    return status;
+    return confirmHashes();
   }
   let batch: PendingRead[] = [];
   for (const entry of ready) {
@@ -297,7 +332,7 @@ export async function applyStationData(options: ApplyStationDataOptions): Promis
   }
   await planBatch(batch);
   await flushGroup();
-  return status;
+  return confirmHashes();
 }
 
 if (import.meta.main) {
@@ -331,6 +366,7 @@ if (import.meta.main) {
         bindingName: TRANSIT_BINDING_NAME,
         schema: TRANSIT_SEED_SCHEMA_STATEMENTS,
         configPath: resolve(configPath),
+        requiresTopology: true,
       }),
     });
 }

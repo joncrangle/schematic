@@ -5,11 +5,13 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { InterchangeHub } from "~/domain/map/Interchange";
 import { hashGtfsArchives, projectGtfsTopology } from "~/infrastructure/gtfs/staticTopology";
 import type { SqliteDatabaseLike } from "~/infrastructure/storage/RuntimeBindings";
-import { SURFACE_SCHEMA_STATEMENTS } from "~/infrastructure/storage/surfaceStore/schema";
 import type { SeedRow } from "~/infrastructure/storage/surfaceStore/seedSync";
 import { RemoteCommandError } from "~/infrastructure/storage/surfaceStore/remoteCommandError";
 import { applyStationData } from "../../scripts/apply-station-data";
-import { deriveAgencySeedConfig } from "../../scripts/lib/gtfs-seeder-core";
+import {
+  deriveAgencySeedConfig,
+  TRANSIT_SEED_SCHEMA_STATEMENTS,
+} from "../../scripts/lib/gtfs-seeder-core";
 import { createRemoteSeedSyncStore } from "../../scripts/lib/remote-seed-store";
 import {
   createStationDataRefresher,
@@ -380,9 +382,14 @@ describe("createStationDataRefresher", () => {
 describe("applyStationData", () => {
   let workDir: string;
   let db: SqliteDatabaseLike;
+  const openTransitDb = async () => {
+    const opened = await openMemorySurfaceDb();
+    opened.exec(`${TRANSIT_SEED_SCHEMA_STATEMENTS.map((sql) => sql.replace(/;$/, "")).join(";")};`);
+    return opened;
+  };
   beforeEach(async () => {
     workDir = mkdtempSync(join(tmpdir(), "station-plan-"));
-    db = await openMemorySurfaceDb();
+    db = await openTransitDb();
   });
   afterEach(() => rmSync(workDir, { recursive: true, force: true }));
 
@@ -402,6 +409,7 @@ describe("applyStationData", () => {
     route_shapes: [],
     route_stops: [],
     stop_routes: [{ agency_id: agencyId, route_id: "R", stop_id: "P0" }],
+    feed_metadata: [{ agency_id: agencyId, key: "stops", value: String(stopCount) }],
   });
   const plan = (agencyIds: readonly string[], admitted: Record<string, number> = {}) =>
     writeFileSync(
@@ -422,8 +430,8 @@ describe("applyStationData", () => {
     new RemoteCommandError({ message: "token=secret-value", reason: "Wrangler exit 1: busy" });
   const run = async (
     options: Partial<Parameters<typeof applyStationData>[0]> & {
-      /** Throws to fail a Wrangler command before it reaches the database. */
-      readonly onCommand?: (sql: string, isImport: boolean) => void;
+      /** Throws to fail a Wrangler command before it reaches the database, or returns its reply. */
+      readonly onCommand?: (sql: string, isImport: boolean) => string | void;
     } = {},
   ) => {
     const log = { log: vi.fn(), warn: vi.fn(), error: vi.fn() };
@@ -431,13 +439,15 @@ describe("applyStationData", () => {
     let commands = 0;
     const store = createRemoteSeedSyncStore({
       bindingName: "DB_TRANSIT",
-      schema: SURFACE_SCHEMA_STATEMENTS,
+      schema: TRANSIT_SEED_SCHEMA_STATEMENTS,
+      requiresTopology: true,
       commandRunner: async (args) => {
         commands++;
         const isImport = args.includes("--file");
         const sql = isImport ? readFileSync(args.at(-1)!, "utf8") : args.at(-1)!;
         if (isImport) imports.push(sql);
-        options.onCommand?.(sql, isImport);
+        const reply = options.onCommand?.(sql, isImport);
+        if (reply !== undefined) return reply;
         if (!isImport) return JSON.stringify([{ success: true, results: db.prepare(sql).all() }]);
         db.exec(`BEGIN;${sql}COMMIT;`);
         return "";
@@ -505,8 +515,8 @@ describe("applyStationData", () => {
     plan(small);
     const second = await run();
 
-    // The schema and feed hashes are each read once; 50 agencies share an import.
-    expect(second.commands).toBe(2 + 6);
+    // The schema is read once and feed hashes before and after; 50 agencies share an import.
+    expect(second.commands).toBe(3 + 6);
     expect(second.log.log.mock.calls.flat()).toEqual(
       small.map((id) => `[station-data:${id}] D1 updated: 2 row mutations`),
     );
@@ -537,6 +547,8 @@ describe("applyStationData", () => {
     expect(stored("rejected")).toBe(1);
     // The shared import and its one retry, three attempts alone, and "last"; "first" had landed.
     expect(imports).toHaveLength(6);
+    // Wrangler reuses the result of a file it has sent before.
+    expect(new Set(imports).size).toBe(6);
     expect(log.log.mock.calls.flat()).toEqual([
       "[station-data:first] D1 unchanged: 0 row mutations",
       expect.stringMatching(/^\[station-data:last\] D1 updated: \d+ row mutations$/),
@@ -553,7 +565,8 @@ describe("applyStationData", () => {
   });
 
   it("keeps bad data and writes above the admitted size from the other agencies", async () => {
-    plan(["unreadable", "empty", "oversized", "good"], { oversized: 3 });
+    // The group's total would cover the oversized write.
+    plan(["unreadable", "empty", "oversized", "good"], { oversized: 3, good: 1_000 });
     const { status, log } = await run({
       readTables: (_path, agencyId) => {
         if (agencyId === "unreadable") throw new Error("file is not a database");
@@ -575,7 +588,7 @@ describe("applyStationData", () => {
   it.each([
     ["schema", "sqlite_master", 1, 0],
     ["feed hash", "FROM seed_topology_meta WHERE agency_id IN", 3, 1],
-    ["table", "FROM stops WHERE agency_id IN", 3, 1],
+    ["table", "LEFT JOIN stops", 3, 1],
   ])("recovers from a failed shared %s read", async (_read, text, failures, fallbacks) => {
     plan(["one", "two"]);
     let left = failures;
@@ -590,5 +603,118 @@ describe("applyStationData", () => {
     expect(
       log.warn.mock.calls.flat().filter((line: string) => line.includes("one at a time")),
     ).toHaveLength(fallbacks);
+  });
+
+  /** Stores agencies with a stop the next feed removes. */
+  const storeOlderFeed = async (...agencyIds: string[]) => {
+    plan(agencyIds, Object.fromEntries(agencyIds.map((id) => [id, 1_000])));
+    await run({
+      readTables: (_path, agencyId) =>
+        Object.entries(tablesFor(agencyId!, 2)).map(([table, rows]) => ({ table, rows })),
+    });
+    db.exec("UPDATE seed_topology_meta SET feed_hash = 'older'");
+  };
+  const reply = (rows: readonly unknown[]) => JSON.stringify([{ success: true, results: rows }]);
+
+  it.each([
+    ["an empty reply", "LEFT JOIN stops", () => "[]"],
+    ["a reply of no rows", "LEFT JOIN stops", () => reply([])],
+    [
+      "a reply with a second result",
+      "LEFT JOIN stops",
+      (sql: string) => {
+        const [result] = JSON.parse(reply(db.prepare(sql).all()));
+        return JSON.stringify([result, result]);
+      },
+    ],
+    [
+      "a reply that is cut short",
+      "LEFT JOIN stops",
+      (sql: string) => reply(db.prepare(sql).all().slice(1)),
+    ],
+    ["output that is not JSON", "LEFT JOIN stops", () => "secret-value"],
+    ["an empty schema", "sqlite_master", () => reply([])],
+    [
+      "a schema that is cut short",
+      "sqlite_master",
+      (sql: string) => reply(db.prepare(sql).all().slice(0, -1)),
+    ],
+  ])("never takes %s for stored rows", async (_case, text, answer) => {
+    await storeOlderFeed("one", "two");
+    let left = 1;
+    const once = await run({
+      onCommand: (sql) => (sql.includes(text) && left-- > 0 ? answer(sql) : undefined),
+    });
+
+    expect(once.status).toBe(0);
+    expect(stored("one") + stored("two")).toBe(2);
+    expect(db.prepare("SELECT DISTINCT value FROM feed_metadata").all()).toHaveLength(1);
+
+    db.exec("DELETE FROM seed_topology_meta");
+    await storeOlderFeed("one", "two");
+    const always = await run({
+      onCommand: (sql) => (sql.includes(text) ? answer(sql) : undefined),
+    });
+
+    expect(always.status).toBe(1);
+    expect(applied()).toEqual(["one older", "two older"]);
+    expect(JSON.stringify([always.log.error.mock.calls, always.log.warn.mock.calls])).not.toContain(
+      "secret-value",
+    );
+  });
+
+  it("writes an agency by itself when its recorded rows are gone", async () => {
+    await storeOlderFeed("wiped", "two", "three");
+    db.exec("DELETE FROM stops WHERE agency_id = 'wiped'");
+    const { status, imports } = await run();
+
+    expect(status).toBe(0);
+    expect(stored("wiped")).toBe(1);
+    expect(imports.map((sql) => sql.includes("'wiped'"))).toEqual([true, false]);
+  });
+
+  it("names an agency whose reported import stored nothing", async () => {
+    plan(["feed-applied"]);
+    const { status, log } = await run({
+      onCommand: (_sql, isImport) => (isImport ? "" : undefined),
+    });
+
+    expect(status).toBe(1);
+    expect(log.error.mock.calls.flat()).toEqual([
+      expect.stringContaining("[station-data:feed-applied] D1 does not hold the new feed hash"),
+    ]);
+  });
+
+  it("stores no feed hash ahead of its rows, wherever an import is cut off", async () => {
+    const agencyIds = ["one", "two", "three"];
+    let statements = Infinity;
+    let hashesSeen = 0;
+    for (let cut = 1; cut <= statements; cut++) {
+      db = await openTransitDb();
+      plan(agencyIds);
+      let isCutOff = false;
+      await run({
+        onCommand: (sql, isImport) => {
+          if (isCutOff) throw failure();
+          if (!isImport) return;
+          isCutOff = true;
+          const lines = sql.trimEnd().split("\n");
+          const first = lines.findIndex((line) => line.startsWith("INSERT"));
+          statements = lines.length - first;
+          db.exec(lines.slice(0, first + cut).join("\n"));
+          throw failure();
+        },
+      });
+      const hashed = applied().map((row) => row.split(" ")[0]!);
+      hashesSeen += hashed.length;
+      const complete = agencyIds.filter((id) =>
+        ["routes", "stops", "stop_routes", "feed_metadata"].every(
+          (table) => db.prepare(`SELECT 1 FROM ${table} WHERE agency_id = ?`).all(id).length === 1,
+        ),
+      );
+      expect(complete).toEqual(expect.arrayContaining(hashed));
+    }
+    expect(statements).toBe(18);
+    expect(hashesSeen).toBeGreaterThan(0);
   });
 });
