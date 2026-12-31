@@ -433,7 +433,7 @@
       "lastServiceDate": "20271231"
     },
     "coralville-transit": {
-      "feedHash": "c10b63c71848259779af750cf0b0bf18fcd6f98df87981b4f5e7395224683beb",
+      "feedHash": "e26392c8f37f6a67912a064f723a9ba0889528964f83933fced977250289820c",
       "lastServiceDate": "20270531"
     },
     "cornwall": {
@@ -480,7 +480,7 @@
       "lastServiceDate": "20270221"
     },
     "cyride": {
-      "feedHash": "d7d6fed6e60eed59f6a171027e3c66825be262b07de503e8dfabb48054934665",
+      "feedHash": "402c76ab08bf4e0b3916caef2b4baba175aaf8973b983e7e26df91c2bedff2b1",
       "lastServiceDate": "20270430"
     },
     "danville-mass-transit": {
@@ -774,8 +774,8 @@
       "lastServiceDate": "20270129"
     },
     "green-bay-metro": {
-      "feedHash": "7e4be3a67a7d21d4cbacef37f12cf9a084a81c21baee43c4cdf3c1d46264e21d",
-      "lastServiceDate": "20270628"
+      "feedHash": "3fb91f0acbce0e6725eeaa99b3203ce0fb88b27cf596fc21aed50488d5f40cc4",
+      "lastServiceDate": "20270629"
     },
     "green-mountain-express": {
       "feedHash": "2d1be517d326dbd1cd8518f0bf1ef6bb217adf5aee3acbc6c3721d05438af8d9",
@@ -887,7 +887,7 @@
       "failingSince": "2026-12-31"
     },
     "iowa-city-transit": {
-      "feedHash": "85608da461467cc1673eb432c60a6aeb5847dd44f557c46f57200d426f42083b",
+      "feedHash": "3a29066e8c76cf5e97a90046d94d8d6f15b2b6d95be115e914a959f2fb8e75b2",
       "lastServiceDate": "20991231"
     },
     "irvine-connect": {
@@ -1409,7 +1409,7 @@
       }
     },
     "ny-waterway": {
-      "feedHash": "32be00b337890f0ce00220c7db08126083b985b8669c2b7c279c259586d072be",
+      "feedHash": "fc7ef013ca82bbc3e5ba0597c348b426b6e4a236068eba4b465edd969562b9ab",
       "lastServiceDate": "20271231"
     },
     "nyc-ferry": {
@@ -1672,13 +1672,8 @@
       "lastServiceDate": "20270228"
     },
     "rochester-public-transit": {
-      "feedHash": "378825f1686decb1d697d5df8016f3cc18e5f6e291859f85d7de0d8a5a864041",
-      "lastServiceDate": "20270329",
-      "pending": {
-        "feedHash": "b805fcddb183976b12d98e0fc19b82ce854de1270a8b3f1b42bda2c9cfa39942",
-        "effective": "20261231",
-        "estimatedWrites": 5
-      }
+      "feedHash": "b805fcddb183976b12d98e0fc19b82ce854de1270a8b3f1b42bda2c9cfa39942",
+      "lastServiceDate": "20270330"
     },
     "rock-region-metro": {
       "feedHash": "f09eeeaa8ac2e21c4d2a72b9a46226f0dc624a11bbeed1dd9e43184539ddb3a0",
