@@ -259,7 +259,8 @@ export async function applyStationData(options: ApplyStationDataOptions): Promis
       const { agencyId } = read.entry;
       const lacksRows = ["routes", "stops"].some(
         (table) =>
-          stored.has(table) && !stored.get(table)!.some((row) => row.agency_id === agencyId),
+          read.tables.includes(table) &&
+          !stored.get(table)!.some((row) => row.agency_id === agencyId),
       );
       // A recorded hash without its rows is read again before anything is written.
       const write = read.meta && lacksRows ? undefined : await planWrite(read, stored);
