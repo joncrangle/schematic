@@ -74,8 +74,12 @@ export interface AlertLanguageCatalog {
 export interface AlertStopChangeWording {
   /** Closes, moves or skips stops, or sends the route around them. */
   readonly change: RegExp;
-  /** May be a loss beyond those stops. It errs wide, as doubt keeps an all-clear waiting. */
+  /** Is a loss beyond those stops, or may be one. */
   readonly widerLoss: RegExp;
+  /** Mentions a service, vehicle or line. */
+  readonly service: RegExp;
+  /** Mentions one while saying only where stops closed, that a route detours or where to board. */
+  readonly routine: RegExp;
 }
 
 export interface AlertBadgeWording {
@@ -235,6 +239,73 @@ const NETWORK_LOSS_FR: AlertNetworkLossPattern = {
   denial: DENIAL_FR,
 };
 
+/** Route numbers in a list, such as "1, 5A and 7". */
+const ROUTE_NUMBER = String.raw`#?\p{L}{0,3}\d+\p{L}{0,3}(?![\p{L}\p{N}])`;
+const ROUTE_NUMBERS = String.raw`${ROUTE_NUMBER}(?:(?:,? (?:and|&|et|y) |, ?| ?[/&] ?)${ROUTE_NUMBER})*`;
+const ROUTES_EN = String.raw`(?:routes?|rts?\.?|lines?) ${ROUTE_NUMBERS}`;
+const ROUTES_FR = String.raw`(?:circuits?|lignes?) ${ROUTE_NUMBERS}`;
+// Interpretation leaves some Spanish notices part English, as in "routes afectadas: 1 and 2".
+const ROUTES_ES = String.raw`(?:rutas?|routes?|lineas?|lines?) ${ROUTE_NUMBERS}`;
+/** After a route's label, a stop is named before anything is closed. */
+const LABELS_STOP = String.raw`(?=(?:(?!clos|ferme|cerrad|cierre|\bdown\b).)*\b(?:stops?|stations?|platforms?|arrets?|quais?|paradas?|estacion(?:es)?)\b)`;
+
+const ROUTINE_EN = new RegExp(
+  [
+    // Which stop, sign or gate it is.
+    String.raw`\bbus(?= (?:stops?|bays?|gates?|shelters?|sign)\b)`,
+    String.raw`\btransit(?= (?:cent(?:er|re)|station|plaza)\b)`,
+    String.raw`(?<=\bstops?\b[^.,:]{0,40} )(?:out of|removed from) service\b`,
+    // Which routes use it.
+    String.raw`^(?:affected (?:routes?|lines?)|(?:routes?|lines?)(?: affected)?) ?:|^affected routes (?=${ROUTE_NUMBERS}$)`,
+    String.raw`^${ROUTES_EN}(?= [\p{L} ]*\p{L}+bound - .* - stop is closed\b)`,
+    String.raw`^(?:rapidride )?\p{L} line$|^${ROUTE_NUMBERS} ${ROUTES_EN}$|^${ROUTE_NUMBER} \p{L}+ route(?: / [\p{L} ]+)?$`,
+    String.raw`^(?:${ROUTES_EN}|(?:\p{L}+ line )?\p{L} branch) ?:${LABELS_STOP}`,
+    String.raw`(?<=\bstops? clos(?:ed|ures?) |\bstops?\b.* (?:is|are|be) closed |\(\p{L}+bound\) )(?:on|for) ${ROUTES_EN}(?: and \p{L}+ other routes)?`,
+    String.raw`^on ${ROUTES_EN}(?=, stop .* will be closed\b)`,
+    String.raw`\b${ROUTES_EN}(?=(?: (?:and|&|/|[neswio]b|(?:in|out)bound)|/[neswio]b)* (?:bus )?stops? clos)`,
+    String.raw`\b${ROUTES_EN}(?= will have stop closures?\b)`,
+    String.raw`\b${ROUTES_EN}(?:['’]s)?(?= .*\bwill not be serving the following (?:bus )?stops?:?$)`,
+    String.raw`^${ROUTES_EN} service alert$|^streetcar(?= stops? closed\b)`,
+    // "Rt." alone, before the number its full stop cuts off.
+    String.raw`^rts?$`,
+    // Detours, and one planner's sentence for them.
+    String.raw`\b(?:${ROUTES_EN}|\p{L}+ (?:route|line)|connector)(?=(?:,? (?:and|&|/|is|are|will(?: be)?|in|on|${ROUTES_EN}|${ROUTE_NUMBER}|\p{L}+ route|council bluffs|downtown|-|[neswio]b|\p{L}+bound))* (?:detour|affected by a service disruption$))`,
+    String.raw`(?<=^effective .* will be )affected by a service disruption$`,
+    String.raw`^this direction is not affected by the service disruption$`,
+    String.raw`(?<=\bstops? will be closed during the )service disruption:?$`,
+    String.raw`\b(?:resume )?regular route\b|\ball impacted services will travel as follows:?$`,
+    String.raw`\bbuses will (?:take(?! over| the place)|detour)\b`,
+    // Where to board instead.
+    String.raw`\b(?:get|board|catch|exit)(?: on/off| on| off)?(?: the| your)?(?: ${ROUTES_EN})? bus(?:es)?(?= (?:at|from)\b)`,
+    String.raw`^for (?:\p{L}+bound )?(?:${ROUTES_EN}|rapidride \p{L} line)(?=(?: to [^:]*)?:$|.* get (?:on|off)\b)`,
+    String.raw`^for service(?=,?$|,? (?:walk|please|proceed|use|go)\b)|^for service on ${ROUTES_EN}(?=: walk\b)`,
+    String.raw`\bbuses(?: on ${ROUTES_EN})? will not (?:stop at|serve (?:this|these|the following) (?:bus )?stops?)\b`,
+    String.raw`\bservice (?:notice alert|notice|alert)\b`,
+    String.raw`\b(?:start|end) of service\b`,
+  ].join("|"),
+  "gu",
+);
+const ROUTINE_FR = new RegExp(
+  [
+    String.raw`(?<=\barrets? )(?:d['’]autobus|de bus)\b`,
+    String.raw`^(?:circuits?|lignes?)(?: (?:touche|affecte|concerne|vise)e?s?)? ?:`,
+    String.raw`^${ROUTES_FR} ?:${LABELS_STOP}`,
+    String.raw`(?<=\bfermetures? d['’]arrets? |\barrets? fermee?s? |\barrets?\b.* (?:est|sont|sera|seront) fermee?s? )(?:sur|pour) (?:les? |la )?${ROUTES_FR}`,
+    String.raw`\b${ROUTES_FR}(?=(?: (?:est|sont|sera|seront|en|-))* (?:devie|deviation|detour))`,
+  ].join("|"),
+  "gu",
+);
+const ROUTINE_ES = new RegExp(
+  [
+    String.raw`(?<=\bparadas? )de (?:autobus(?:es)?|bus)\b`,
+    String.raw`^(?:rutas?|routes?|lineas?|lines?)(?: afectadas?)? ?:`,
+    String.raw`^${ROUTES_ES} ?:${LABELS_STOP}`,
+    String.raw`(?<=\b(?:paradas?|stops?)\b.* (?:cerradas?|closed) )(?:en|para|on|for) (?:las? )?${ROUTES_ES}`,
+    String.raw`\b${ROUTES_ES}(?=(?: (?:esta|estan|estara|estaran|sera|seran|en|-))* desv)`,
+  ].join("|"),
+  "gu",
+);
+
 /** Protocol-level GTFS effect names and their normalized alert semantics. */
 export const STRUCTURED_ALERT_EFFECTS: Readonly<Record<string, AlertInterpretationRule["result"]>> =
   {
@@ -371,7 +442,10 @@ export const ALERT_LANGUAGE_CATALOGS: Readonly<Record<string, AlertLanguageCatal
       change:
         /\b(?:stops?|stations?|platforms?|bays?)\b[^.]{0,80}\b(?:clos(?:ed|ures?)|relocat\w*|moved|removed|skipped|bypassed|out of service|not be (?:served|serviced))\b|\b(?:closed|closures? of|relocated|moved|skip(?:s|ping)?|bypass(?:es|ing)?|not (?:be )?(?:serv(?:e|ing)|stop(?:ping)?))\b[^.]{0,40}\b(?:stops?|at)\b|\bdetour(?:s|ed|ing)?\b/u,
       widerLoss:
-        /\b(?:unavailable|discontinu\w*|interrupt\w*|eliminat\w*|ceas\w*|ended)\b|(?<!\bstops? (?:(?!\b(?:routes?|lines?)\b)[^.,]){0,80})\bout of service\b|\b(?:no|zero|without)(?: [\p{L}\p{N}#-]+){0,3} (?:buses|bus|trains?|trams?|streetcars?|ferries|trolleys?|routes?|lines?|trips?|services?)\b|\b(?:all|every|any|entire|whole)(?: [\p{L}\p{N}#-]+){0,3} (?:stops?|stations?|buses|trains?|trips?|routes?|lines?)\b|\b(?:routes?|lines?|services?|branch|buses|trains?|streetcars?|ferry)(?: (?!(?:bus )?(?:stops?|stations?|platforms?|bays?)\b)[^\s:,]+){0,4} (?:closed|closures?|down)\b|\b(?:not|never)(?: [\p{L}-]+){0,2} (?:run|running|operat\w+|in service|available)\b|n['’]t (?:be )?(?:run|running|operat\w+)\b/u,
+        /\b(?:unavailable|replac\w*|terminat\w*|withdr[ae]w\w*|strikes?|shut|nothing|turn\w* back|short[- ]?turn\w*|discontinu\w*|interrupt\w*|eliminat\w*|ceas\w*|ended)\b|(?<!\bstops? (?:(?!\b(?:routes?|lines?)\b)[^.,]){0,80})\bout of service\b|\b(?:no|none|zero|without)(?: [\p{L}\p{N}#-]+){0,3} (?:stops?|stations?|buses|bus|trains?|trams?|streetcars?|ferries|trolleys?|routes?|lines?|trips?|services?)\b|\b(?:all|every|any|most|entire|whole)(?: [\p{L}\p{N}#-]+){0,3} (?:stops?|stations?|buses|trains?|trips?|routes?|lines?)\b|\b(?:routes?|lines?|services?|branch|buses|trains?|streetcars?|ferry)(?: (?!(?:bus )?(?:stops?|stations?|platforms?|bays?)\b)[^\s:,]+){0,4} (?:closed|closures?|down)\b|\b(?:not|never)(?: [\p{L}-]+){0,2} (?:run|running|operat\w+|in service|available)\b|n['’]t (?:be )?(?:run|running|operat\w+)\b|\b(?:end(?:s|ing)? (?:at|near)|cut (?:short|back)|truncat\w*|curtail\w*)\b|^(?:(?:is|are|now|currently|temporarily|permanently) )*closed\b(?!.*\bstops?\b)/u,
+      service:
+        /\b(?:services?|routes?|rts?|lines?|branch(?:es)?|bus(?:es)?|coach(?:es)?|shuttles?|trains?|trams?|streetcars?|trolley(?:s|bus(?:es)?)?|ferry|ferries|boats?|subways?|metro|metrorail|monorail|rail|transit|vehicles?|trips?|departures?|departs?|runs?|running|operat(?:e|es|ed|ing|ions?)|operators?|drivers?|skytrain|lrt|brt|gondola|systems?|networks?|tracks?|tunnels?(?! (?:rd|road)\b))\b/u,
+      routine: ROUTINE_EN,
     },
     directionalScopePatterns: [
       {
@@ -505,7 +579,10 @@ export const ALERT_LANGUAGE_CATALOGS: Readonly<Record<string, AlertLanguageCatal
       change:
         /\b(?:arrets?|stations?|quais?)\b[^.]{0,80}\b(?:fermee?s?|deplacee?s?|supprimee?s?|non desservie?s?)\b|\b(?:fermeture|deplacement|relocalisation)\b[^.]{0,40}\barrets?\b|\b(?:detours?|deviee?s?|deviations?)\b/u,
       widerLoss:
-        /\b(?:interromp\w*|interruptions?|hors service|indisponibles?|cess\w*|abandonnee?s?)\b|\b(?:aucune?|sans|pas de|pas d['’])(?: ?[\p{L}\p{N}-]+){0,3} (?:autobus|bus|trains?|circuits?|lignes?|services?|trajets?)\b|\b(?:tous les|toutes les|aucun|chaque)(?: [\p{L}\p{N}-]+){0,3} (?:arrets?|stations?|autobus|bus|trains?|circuits?|lignes?|trajets?)\b|\b(?:circuits?|lignes?|parcours|services?|trains?|autobus)(?: (?!(?:arrets?|stations?|quais?)\b)[^\s:,]+){0,4} (?:fermee?s?|supprimee?s?|retiree?s?)\b|\bne (?:circul|roul|fonctionn|passe)\w* (?:pas|plus)\b/u,
+        /\b(?:remplac\w*|greves?|arretee?s?|termine\w*|rebrouss\w*|interromp\w*|interruptions?|hors service|indisponibles?|cess\w*|abandonnee?s?)\b|\b(?:aucune?|sans|pas de|pas d['’])(?: ?[\p{L}\p{N}-]+){0,3} (?:autobus|bus|trains?|circuits?|lignes?|services?|trajets?)\b|\b(?:tous les|toutes les|aucun|chaque|plupart des)(?: [\p{L}\p{N}-]+){0,3} (?:arrets?|stations?|autobus|bus|trains?|circuits?|lignes?|trajets?)\b|(?<!\barrets? d['’])\b(?:circuits?|lignes?|parcours|services?|trains?|autobus)(?: (?!(?:arrets?|stations?|quais?)\b)[^\s:,]+){0,4} (?:fermee?s?|supprimee?s?|retiree?s?)\b|\bne (?:circul|roul|fonctionn|passe)\w* (?:pas|plus)\b/u,
+      service:
+        /\b(?:services?|circuits?|lignes?|parcours|autobus|bus|trains?|rames?|metros?|rem|trams?|tramways?|navettes?|traversiers?|trajets?|voyages?|departs?|circul\w*|roul(?:e|ent|era|eront))\b/u,
+      routine: ROUTINE_FR,
     },
     directionalScopePatterns: [
       {
@@ -561,7 +638,10 @@ export const ALERT_LANGUAGE_CATALOGS: Readonly<Record<string, AlertLanguageCatal
       change:
         /\b(?:paradas?|estacion(?:es)?|andenes)\b[^.]{0,80}\b(?:cerrad[oa]s?|reubicad[oa]s?|no (?:sera|seran|estara|estaran) atendidas?)|\bdesv(?:ios?|iad[oa]s?)\b/u,
       widerLoss:
-        /\b(?:suspen\w*|cancel\w*|interr\w*|discontinu\w*|fuera de servicio|(?:no hay|sin) (?:servicio|autobuses|trenes|rutas?)|no (?:circul|oper|funcion|corr)\w*)\b|\b(?:todas?|todos?|ningun[ao]?|cada)\b[^.]{0,30}\b(?:paradas?|estacion(?:es)?|rutas?|lineas?|autobuses|trenes)\b|\b(?:rutas?|lineas?|servicio)(?: (?!(?:paradas?|estacion(?:es)?)\b)[^\s:,]+){0,4} cerrad[oa]s?\b/u,
+        /\b(?:reemplaz\w*|sustitu\w*|huelgas?|detenid\w*|retirad\w*|termina(?:n|ra|ran)?|suspen\w*|cancel\w*|interr\w*|discontinu\w*|fuera de servicio|(?:no hay|sin) (?:servicio|autobuses|trenes|rutas?|paradas?)|no (?:circul|oper|funcion|corr)\w*)\b|\b(?:todas?|todos?|ningun[ao]?|cada|mayoria)\b[^.]{0,30}\b(?:paradas?|estacion(?:es)?|rutas?|lineas?|autobuses|trenes)\b|\b(?:rutas?|lineas?|servicio)(?: (?!(?:paradas?|estacion(?:es)?)\b)[^\s:,]+){0,4} cerrad[oa]s?\b/u,
+      service:
+        /\b(?:servicios?|rutas?|lineas?|autobus(?:es)?|bus(?:es)?|camion(?:es)?|tren(?:es)?|metro|tranvias?|lanzaderas?|viajes?|recorridos?|circul\w*|operan|operar\w*|funcion\w*|corren?|correran?)\b/u,
+      routine: ROUTINE_ES,
     },
   },
 };

@@ -2555,11 +2555,14 @@ export function createLiveAlertEvaluatorService(
                     !doesAlertMatchSubscription(alert, stationsOnly, snapshot.agencyId).matches
                   );
                 };
-                // Every notice behind the row must be read, as an unread one may stop the route.
+                // Every notice behind the row must be read, as an unread one may stop the route. A
+                // full list may have dropped some.
                 const isPushedElsewhereOnLine = (row: AlertDeliveryRecord) =>
+                  !hasFullIdList(row) &&
                   rowAlertIds(row).every(
                     (id) => isRowMark(id) || listedAlerts.get(id)?.every(isElsewhereOnLine),
-                  ) && (severeByKey.get(row.incidentKey) ?? []).every(isElsewhereOnLine);
+                  ) &&
+                  (severeByKey.get(row.incidentKey) ?? []).every(isElsewhereOnLine);
                 // A closed day's all-clear waits for the next closed day, anything else severe that
                 // stops the rider's service, and, when sources are unread, any push still
                 // outstanding for one.

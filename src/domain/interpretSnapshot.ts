@@ -1348,12 +1348,16 @@ function statesNetworkLoss(alert: PreparedAlert): boolean {
     );
 }
 
+/** More closed stops than this may be most of a route, whose own stops aren't all indexed. */
+const CLOSED_STOP_LIMIT = 15;
+
 /**
- * Whether closed stops are all a severe notice may state, so the routes at them still run. Any
- * wording that could be a wider loss, or that says nothing of stops, leaves it unproven.
+ * Whether closed stops are all a severe notice may state, so the routes at them still run. Every
+ * mention of a service, vehicle or line must be one we know is routine, so new wording holds.
  */
 function closesOnlySomeStops(alert: PreparedAlert, stops: ReadonlySet<string>): boolean {
   const { networkLossPatterns, stopChangeWording } = ALERT_LANGUAGE_DATA;
+  if (stops.size > CLOSED_STOP_LIMIT) return false;
   const words = [...statedTexts(alert), alert.noticeText ?? ""]
     .filter((text) => text !== UNEXPLAINED_LOSS.title && text !== UNEXPLAINED_LOSS.description)
     .flatMap(sentencesOf)
@@ -1362,11 +1366,18 @@ function closesOnlySomeStops(alert: PreparedAlert, stops: ReadonlySet<string>): 
   if (words.length === 0) return stops.size === 1 || stops.size === 2;
   return (
     words.some((sentence) => stopChangeWording.some(({ change }) => change.test(sentence))) &&
-    !words.some(
-      (sentence) =>
-        networkLossPatterns.some(({ loss, exempt }) => loss.test(sentence.replace(exempt, " "))) ||
-        stopChangeWording.some(({ widerLoss }) => widerLoss.test(sentence)),
-    )
+    words.every((sentence) => {
+      const unknown = stopChangeWording.reduce(
+        (rest, { routine }) => rest.replace(routine, " "),
+        sentence,
+      );
+      return (
+        !networkLossPatterns.some(({ loss, exempt }) => loss.test(sentence.replace(exempt, " "))) &&
+        !stopChangeWording.some(
+          ({ widerLoss, service }) => widerLoss.test(sentence) || service.test(unknown),
+        )
+      );
+    })
   );
 }
 
