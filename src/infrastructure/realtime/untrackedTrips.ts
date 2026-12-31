@@ -1,6 +1,7 @@
 import * as Effect from "effect/Effect";
 import type { FeedAccept, FeedAuth } from "~/agencies/types";
-import type { ScheduledStopLookup } from "~/domain/surface/scheduledStopTimes";
+import { routeIdsMatch } from "~/domain/surface/routeIds";
+import type { ScheduledStopLookup, ScheduledTrip } from "~/domain/surface/scheduledStopTimes";
 import { TIMETABLE_HORIZON_MS } from "~/domain/surface/timetabledTimes";
 import type { ArrivalPrediction } from "~/domain/surface/types";
 import { logger } from "~/infrastructure/logging/logger";
@@ -82,6 +83,83 @@ export function cancelledTrainNumbers(
   );
 }
 
+type LiveCall = ArrivalPrediction & { readonly stopId: string };
+
+/** How far a bus can run from its trip's own times before the feed must have named another trip. */
+const NAMED_LATE_MS = 20 * 60_000;
+const NAMED_EARLY_MS = 10 * 60_000;
+/** How long before now a trip can have ended and still explain a late bus. */
+const ENDED_MS = 60 * 60_000;
+
+const median = (values: readonly number[]) =>
+  [...values].sort((a, b) => a - b)[Math.floor(values.length / 2)]!;
+
+/** How far the live calls run behind the trip's own times; undefined where none can be compared. */
+function lateness(live: readonly LiveCall[], trip: ScheduledTrip): number | undefined {
+  const gaps = live.flatMap((row) => {
+    const call = trip.calls.find(
+      ({ sequence, stopId }) => sequence === row.stopSequence && stopId === row.stopId,
+    );
+    const seconds = call?.departure ?? call?.arrival;
+    return seconds == null ? [] : [row.predictedTime - (trip.startsAt + seconds * 1000)];
+  });
+  return gaps.length > 0 ? median(gaps) : undefined;
+}
+
+/**
+ * Tests for timetabled calls that a bus under another trip's name could be running. On 2026-12-30
+ * Passio's feeds named a 6:30 trip for a bus on the 12:30, so the 12:30 looked untracked.
+ *
+ * A live trip far from its own times is running some trip of its line that sets out before its last
+ * live call, so none of those is listed. Nor is a call near any live one at its stop.
+ */
+function misnamedTripTest(
+  live: readonly LiveCall[],
+  trips: readonly ScheduledTrip[],
+): (call: { tripId: string; routeId: string; stopId: string; time: number }) => boolean {
+  const byTrip = new Map<string, LiveCall[]>();
+  const byStop = new Map<string, LiveCall[]>();
+  for (const row of live) {
+    const trip = byTrip.get(row.tripId);
+    if (trip) trip.push(row);
+    else byTrip.set(row.tripId, [row]);
+    const stop = byStop.get(row.stopId);
+    if (stop) stop.push(row);
+    else byStop.set(row.stopId, [row]);
+  }
+  const starts = new Map<ScheduledTrip, number>();
+  for (const trip of trips) {
+    const seconds = trip.calls[0]?.departure ?? trip.calls[0]?.arrival;
+    if (seconds != null) starts.set(trip, trip.startsAt + seconds * 1000);
+  }
+  const held = new Set<string>();
+  for (const [tripId, rows] of byTrip) {
+    const isOnItsTrip = trips.some((trip) => {
+      if (trip.tripId !== tripId) return false;
+      const late = lateness(rows, trip);
+      return late !== undefined && late >= -NAMED_EARLY_MS && late <= NAMED_LATE_MS;
+    });
+    if (isOnItsTrip) continue;
+    held.add(tripId);
+    const end = Math.max(...rows.map(({ predictedTime }) => predictedTime));
+    for (const trip of trips)
+      if (
+        routeIdsMatch(trip.routeId, rows[0]!.routeId) &&
+        (starts.get(trip) ?? -Infinity) <= end + NAMED_EARLY_MS
+      )
+        held.add(trip.tripId);
+  }
+  return (call) =>
+    held.has(call.tripId) ||
+    byStop
+      .get(call.stopId)
+      ?.some(
+        (row) =>
+          routeIdsMatch(row.routeId, call.routeId) &&
+          Math.abs(row.predictedTime - call.time) <= NAMED_LATE_MS,
+      ) === true;
+}
+
 /**
  * The timetabled calls of trips the feed doesn't name, for a feed that lists a trip only once it
  * is about to run. They are never live. A trip the feed lists or cancels is left to it.
@@ -95,6 +173,11 @@ export function untrackedTripCalls(input: {
   readonly withdrawn: ReadonlySet<string> | undefined;
   readonly tripNumberPattern: string | undefined;
   readonly callsAt: NonNullable<ScheduledStopLookup["callsAt"]>;
+  /** The feed's live calls and the lines' trips, where it can name the wrong trip. */
+  readonly misnamed?: {
+    readonly live: readonly LiveCall[];
+    readonly tripsBetween: NonNullable<ScheduledStopLookup["tripsBetween"]>;
+  };
   readonly routeIds: readonly string[];
   readonly stopIds: ReadonlySet<string>;
   readonly now: number;
@@ -109,15 +192,27 @@ export function untrackedTripCalls(input: {
     const number = numberPattern && numberPattern.exec(tripId)?.[1];
     return !!number && withdrawn?.has(trainKey(routeId, number)) === true;
   };
-  return callsAt(routeIds, stopIds).pipe(
-    Effect.map((calls) =>
+  const horizon = now + TIMETABLE_HORIZON_MS;
+  const couldBeLive = input.misnamed
+    ? input.misnamed.tripsBetween(routeIds, now - ENDED_MS, horizon + NAMED_EARLY_MS).pipe(
+        Effect.map((trips) =>
+          misnamedTripTest(
+            input.misnamed!.live.filter(({ predictedTime }) => predictedTime <= horizon),
+            trips,
+          ),
+        ),
+      )
+    : Effect.succeed(undefined);
+  return Effect.all([callsAt(routeIds, stopIds), couldBeLive]).pipe(
+    Effect.map(([calls, isMisnamed]) =>
       calls.flatMap(({ tripId, routeId, stopId, stopSequence, time, boardable }) =>
         boardable &&
         time > now - lateMs &&
-        time <= now + TIMETABLE_HORIZON_MS &&
+        time <= horizon &&
         (!named.has(tripId) || stopSequence > (listedThrough?.get(tripId) ?? Infinity)) &&
         !isWithdrawn(tripId, routeId) &&
-        !withdrawn?.has(`${tripId}\u0000${stopId}`)
+        !withdrawn?.has(`${tripId}\u0000${stopId}`) &&
+        !isMisnamed?.({ tripId, routeId, stopId, time })
           ? [
               {
                 tripId,

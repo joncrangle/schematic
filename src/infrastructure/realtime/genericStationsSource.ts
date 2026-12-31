@@ -2540,6 +2540,9 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
       }
       // Without a current list of trips, a cancelled one could pass for scheduled, so none is added.
       const callsAt = opts.getScheduledStopTimes?.callsAt;
+      const tripsBetween = opts.getScheduledStopTimes?.tripsBetween;
+      const namesOtherTrips =
+        timetableFeed?.kind === "trip_updates" && timetableFeed.misnamesTrips === true;
       const isUntrackedRoute = (id: string) =>
         timetableFeed !== undefined && (untrackedRouteIds?.has(id) ?? true);
       if (tripArrivals.cancellationsUnread) {
@@ -2549,6 +2552,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
       } else if (
         (timetableFeed || timetableRouteIds.size > 0) &&
         callsAt &&
+        (!namesOtherTrips || tripsBetween) &&
         tripArrivals.namedTripIds
       ) {
         const timetabled = yield* untrackedTripCalls({
@@ -2557,6 +2561,14 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
           withdrawn: tripArrivals.withdrawn,
           tripNumberPattern: trainNotices?.tripNumberPattern,
           callsAt,
+          misnamed: namesOtherTrips
+            ? {
+                live: [...tripArrivals.byStop].flatMap(([stopId, calls]) =>
+                  calls.map((call) => ({ ...call, stopId })),
+                ),
+                tripsBetween: tripsBetween!,
+              }
+            : undefined,
           routeIds: [
             ...new Set(stations.flatMap((entry) => entry.departureRouteIds ?? entry.lines)),
           ].filter((id) => timetableRouteIds.has(id) || isUntrackedRoute(id)),

@@ -208,6 +208,15 @@ bus's next trip is named with its first calls alone. Station boards then also li
 trip's calls past the last stop sequence its update lists. To check, compare the sequences of one
 update with the trip's `stop_times.txt`. Calls missing from the middle of an update stay the feed's.
 
+Add **`misnamesTrips: true`** where the feed can give a bus an earlier or later trip of its line, as
+Passio's feeds do. The trip it is really on then looks untracked, and would be listed beside its live
+times. A live trip more than 20 minutes late or 10 minutes early by its own timetable counts as
+misnamed, and every trip of its line that sets out before its last live call is left out. So is any
+timetabled call within 20 minutes of a live one for the same line and stop. Live times always stay,
+even when they are wrong. A bus a whole trip late counts as misnamed too, so its line lists fewer
+timetabled departures until it catches up. Don't use it to list a line whose live times are false:
+name that line in `timetableRouteIds`. It can't be combined with `tripJoin` or `loneCallJoin`.
+
 It works beside `tripJoin` and `loneCallJoin`. A trip then counts as named under the ID the feed gives
 it or the one the join finds. A `tripJoin` feed gains timetable rows only while most of its joined trips
 carry the timetable's own IDs, because a cancelled trip can only be recognised by its ID.

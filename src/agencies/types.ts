@@ -2489,6 +2489,12 @@ export const RealtimeFeedConfigSchema = Schema.Union([
      */
     untrackedCallsAfterLast: Schema.optional(Schema.Literal(true)),
     /**
+     * With `untrackedTrips: "timetable"`, for a feed that can name an earlier or later trip of the
+     * line than its bus is running. A timetabled trip that bus could be on is left out, so it isn't
+     * listed twice. Live times always stay.
+     */
+    misnamesTrips: Schema.optional(Schema.Literal(true)),
+    /**
      * With `untrackedTrips: "timetable"`, the only routes whose unnamed trips are listed, for a
      * timetable that also runs school-only routes on days without school.
      */
@@ -2594,6 +2600,14 @@ export const RealtimeFeedConfigSchema = Schema.Union([
         };
       if (feed.untrackedTripRouteIds && feed.untrackedTrips !== "timetable")
         return { path: ["untrackedTripRouteIds"], issue: 'requires untrackedTrips "timetable"' };
+      if (
+        feed.misnamesTrips &&
+        (feed.untrackedTrips !== "timetable" || feed.tripJoin || feed.loneCallJoin)
+      )
+        return {
+          path: ["misnamesTrips"],
+          issue: 'requires untrackedTrips "timetable", without a trip join',
+        };
       if (feed.untrackedTrips === "hide" && feed.scheduleOnlyPredictions !== "drop")
         return { path: ["untrackedTrips"], issue: 'requires scheduleOnlyPredictions "drop"' };
       if (
