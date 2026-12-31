@@ -130,8 +130,24 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2027-01-01",
+        "text": "New Year’s Day Friday, January 1 No Service",
+        "url": "https://www.bctransit.com/ashcroft-cache-creek-clinton/schedules-and-maps/holiday/"
+      }
+    ],
     "lineIds": ["1-ASH"],
     "rules": [
+      {
+        "priority": 110,
+        "match": {
+          "textPatterns": [
+            "^(?:modified service )+(?:please be advised that due to the upcoming holidays we have three stats\\. christmas day the 25th, boxing day which will be observed dec 28th and new year['’]?s day on january 1\\. there will be no service on these three days\\. regular transit service will run dec 29, 30, 31 and full regular services will resume on january 4th\\. bc transit thanks you for your patience and apologizes for any inconvenience this may cause\\. for information on schedules and to sign up for alerts, please visit www\\.bctransit\\.com[ .]*)+(?:[a-z_-]+)?$"
+          ]
+        },
+        "result": { "kind": "information", "severity": "normal" }
+      },
       {
         "priority": 100,
         "match": {

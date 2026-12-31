@@ -284,6 +284,15 @@
     },
     "rules": [
       {
+        "priority": 210,
+        "match": {
+          "textPatterns": [
+            "^(?:global - all routes - \\d+ alert )?(?:connect transit new year['’]?s day closure )+(?:[\\d/]+ [\\d:]+[ap]m through [\\d/]+ [\\d:]+[ap]m )?(?:please note that all connect transit services will be suspended on friday, january 1, 2027, in observance of new year['’]?s day\\. regular reduced service \\(isu off-session schedule\\) will resume on saturday, january 2, 2027\\. ?)+(?:details )?(?:[a-z_-]+)?$"
+          ]
+        },
+        "result": { "kind": "information", "severity": "normal" }
+      },
+      {
         "priority": 195,
         "raisesOnly": true,
         "match": {

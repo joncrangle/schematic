@@ -141,6 +141,15 @@
     "lineIds": ["ECR", "120", "122", "130", "292", "296", "281"],
     "rules": [
       {
+        "priority": 515,
+        "match": {
+          "textPatterns": [
+            "^(?:service alerts )+heavy rain: flooding may impact service in some areas\\. expect delays and detours\\. ?(?:notice )?(?:[a-z_-]+)?$"
+          ]
+        },
+        "result": { "kind": "delay", "severity": "degraded" }
+      },
+      {
         "priority": 510,
         "match": {
           "plainImpact": "harmless"

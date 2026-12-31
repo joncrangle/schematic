@@ -128,6 +128,15 @@
     },
     "rules": [
       {
+        "priority": 810,
+        "match": {
+          "textPatterns": [
+            "^(?:sound transit services will operate on a modified schedule thursday, dec\\. 31, and friday, jan\\. 1 due to new year['’]?s holiday\\. )+(?:december 31 - new year['’]?s eve sounder trains will run on a reduced weekday schedule\\. january 1 - new year['’]?s day sounder trains will have no service\\. ?)+$"
+          ]
+        },
+        "result": { "kind": "delay", "severity": "degraded" }
+      },
+      {
         "priority": 800,
         "match": {
           "textPatterns": [

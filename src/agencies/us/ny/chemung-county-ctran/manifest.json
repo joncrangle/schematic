@@ -136,6 +136,15 @@
     "datedSentencesTimezone": "America/New_York",
     "rules": [
       {
+        "priority": 610,
+        "match": {
+          "textPatterns": [
+            "^(?:new years schedule )+(?:nye and new years schedule thursday 12/31/2026 early bus route service closure: last pickup for mall express at the transportation center is 6:00 pm\\. last pick up at door 4 arnot mall is 6:30 pm\\. the only southside loop is at 7:00 pm\\. when the bus returns to the transportation center at 7:25 pm it will be out of service\\. friday 1/1/2027 no service in celebration of new years ?)+$"
+          ]
+        },
+        "result": { "kind": "delay", "severity": "degraded" }
+      },
+      {
         "priority": 600,
         "raisesOnly": true,
         "match": {
