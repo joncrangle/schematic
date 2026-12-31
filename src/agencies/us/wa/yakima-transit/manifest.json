@@ -189,6 +189,15 @@
     ],
     "rules": [
       {
+        "priority": 625,
+        "match": {
+          "textPatterns": [
+            "^(?:no service on friday, january 1st )+(?:in observance of the new year['’]?s day holiday, dial-a-ride, city bus, and commuter services will not operate on friday, january 1\\. all services will resume their regular schedules on saturday, january 2\\. (?:source ?)?)+(?:[a-z_-]+)?$"
+          ]
+        },
+        "result": { "kind": "information", "severity": "normal" }
+      },
+      {
         "priority": 620,
         "match": {
           "textPatterns": [

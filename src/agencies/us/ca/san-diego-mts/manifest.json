@@ -193,11 +193,26 @@
         "text": "Rapid Express Route 280/290 will not run – Friday, 01/01. Rural Route 888 will not run Friday, 01/01 and will instead run on Thursday, 12/31. Rural Route 891 will not run Friday, 01/01 and will instead run on Monday, 01/04. Rural Routes 894 will not run Friday, 01/01.",
         "url": "https://www.sdmts.com/getting-around/holiday-services",
         "routeIds": ["280", "290", "888", "891", "894"]
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Due to anticipated inclement weather on Friday, January 1, 2027, Vintage Trolley/Silver Line Holiday service has been cancelled.",
+        "url": "https://www.sdmts.com/getting-around/alerts-detours",
+        "routeIds": ["550"]
       }
     ],
     "lineIds": ["510", "520", "530", "535"],
     "stopIdPattern": "\\bStop Clos(?:ure|ed)\\b[^\\n#]*#(\\d{5})\\b",
     "rules": [
+      {
+        "priority": 630,
+        "match": {
+          "textPatterns": [
+            "^(?:vintage trolley/ ?silver line new year['’]?s day service - cancelled )+(?:due to anticipated inclement weather on friday, january 1, 2027, vintage trolley/silver line holiday service has been cancelled\\. we apologize for any inconvenience and appreciate your understanding\\. ?)+$"
+          ]
+        },
+        "result": { "kind": "information", "severity": "normal" }
+      },
       {
         "priority": 620,
         "match": {

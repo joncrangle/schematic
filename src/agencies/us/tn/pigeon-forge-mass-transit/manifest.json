@@ -135,6 +135,15 @@
     "lineIds": ["2", "5", "6", "7", "8", "9", "16"],
     "rules": [
       {
+        "priority": 660,
+        "match": {
+          "textPatterns": [
+            "^(?:new years eve )+(?:routes: [\\d, &]+ new years eve ?(?:new )?effective 12/30/2026 - 12/31/2026: )?(?:pfmt trolley service will close on regular schedule on nye at 12 a\\.m\\. the last run to the gb welcome center will be 11:30 p\\.m\\. service back to patriot park after the nye event will be provided by the gmt system\\. please plan accordingly\\. happy new year! ?)+(?:service calendar|connexionz-service-alerts)?$"
+          ]
+        },
+        "result": { "kind": "information", "severity": "normal" }
+      },
+      {
         "priority": 650,
         "match": {
           "sourceField": "category",

@@ -156,6 +156,15 @@
     ],
     "rules": [
       {
+        "priority": 310,
+        "match": {
+          "textPatterns": [
+            "^(?:new year['’]?s day closure 1/1/2027 )+(?:citibus will be running regular weekday service on thursday, december 31st,2026 \\(new year['’]?s eve\\)\\. in observance of the new year['’]?s day holiday\\. no citibus routes will be operating on friday, january 1st,2027\\. routes will resume regular saturday schedule on saturday, january 2nd, 2027 ?)+$"
+          ]
+        },
+        "result": { "kind": "information", "severity": "normal" }
+      },
+      {
         "priority": 300,
         "match": {
           "textPatterns": ["\\bour industrial route will not run on december 24th\\b"]

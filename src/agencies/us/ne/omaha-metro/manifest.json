@@ -146,6 +146,15 @@
     },
     "rules": [
       {
+        "priority": 30,
+        "match": {
+          "textPatterns": [
+            "^(?!.*\\b(?:cancel\\w*|suspen\\w*|will not|won['’]t|weather|snow|until further notice)\\b)(?:12/31-1/1: metro services end early on new year['’]?s eve, no service on new year['’]?s day )+metro transit['’]?s services will end by 10 p\\.m\\. on new year['’]?s eve with no service running on new year['’]?s day, this includes all bus, orbt, moby, and micro flex service\\."
+          ]
+        },
+        "result": { "kind": "delay", "severity": "degraded" }
+      },
+      {
         "priority": 20,
         "match": {
           "titleIncludes": ["end early on christmas eve"]
