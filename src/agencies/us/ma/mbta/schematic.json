@@ -7729,8 +7729,8 @@
       "id": "place-sumav",
       "schematicId": "summit-avenue",
       "name": "Summit Avenue",
-      "lat": 42.34111,
-      "lon": -71.12561,
+      "lat": 42.340974,
+      "lon": -71.125911,
       "lines": ["Green-C"],
       "platformIds": ["70223", "70224"],
       "departureRouteIds": ["Green-C"]
