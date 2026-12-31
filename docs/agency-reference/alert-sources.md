@@ -1629,7 +1629,8 @@ These run after decoding, for direct and daemon sources alike:
   also common words in the operator's language, such as `AT`, whose text
   fallback otherwise matches the preposition in every notice. A listed ID matches
   only as a whole word in its own case, so "AT service suspended" names the route
-  and "Change at Orchard Station" does not. Declare it only after a live capture
+  and "Change at Orchard Station" does not. A listed single letter also matches in
+  lower case beside "line" ("the a line"). Declare it only after a live capture
   shows the false matches; other IDs and agencies are unchanged.
 - **`routeIdNormalization.aliases`** maps raw route tokens to canonical IDs for
   alert route scope and stop targets. `routeLineMap` handles line attribution
