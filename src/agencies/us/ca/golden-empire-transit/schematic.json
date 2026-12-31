@@ -726,7 +726,7 @@
       "lon": -119.104327,
       "lines": ["21", "22", "61", "82"],
       "platformIds": ["1205"],
-      "departureRouteIds": ["21", "22", "61", "82"]
+      "departureRouteIds": ["21", "22", "61", "82", "N82"]
     },
     {
       "id": "downtown-transit-center",
@@ -736,7 +736,7 @@
       "lon": -119.019329,
       "lines": ["22", "42", "43", "82"],
       "platformIds": ["1113", "1114", "1115", "1116"],
-      "departureRouteIds": ["22", "42", "43", "45", "81", "82", "84"]
+      "departureRouteIds": ["22", "42", "43", "45", "47", "81", "82", "84"]
     },
     {
       "id": "gosford-village",
@@ -906,7 +906,7 @@
       "lon": -119.083652,
       "lines": ["82"],
       "platformIds": ["285"],
-      "departureRouteIds": ["82", "84"]
+      "departureRouteIds": ["43", "82", "84"]
     },
     {
       "id": "986",
@@ -916,7 +916,7 @@
       "lon": -119.097055,
       "lines": ["61", "82"],
       "platformIds": ["986"],
-      "departureRouteIds": ["61", "82", "84"]
+      "departureRouteIds": ["43", "61", "82", "84", "N82"]
     },
     {
       "id": "989",

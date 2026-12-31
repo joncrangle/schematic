@@ -11373,7 +11373,7 @@
     ]
   },
   {
-    "id": "flixbus-us-merced-the-bus-stanislaus-regional-transit-turlock-transit-turlocktranspo",
+    "id": "flixbus-us-merced-the-bus-stanislaus-regional-transit-turlock-transit-turlocktransitcenter",
     "endpoints": [
       {
         "agencyId": "flixbus-us",
@@ -11385,7 +11385,11 @@
       {
         "agencyId": "merced-the-bus",
         "stationName": "Turlock Transpo",
-        "stationId": "turlock-transpo"
+        "stationId": "turlock-transpo",
+        "feedStopIds": [
+          "13030020",
+          "475030"
+        ]
       },
       {
         "agencyId": "stanislaus-regional-transit",
@@ -11424,7 +11428,11 @@
         "right": {
           "agencyId": "merced-the-bus",
           "stationName": "Turlock Transpo",
-          "stationId": "turlock-transpo"
+          "stationId": "turlock-transpo",
+          "feedStopIds": [
+            "13030020",
+            "475030"
+          ]
         }
       }
     ],

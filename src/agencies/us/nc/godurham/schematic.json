@@ -591,8 +591,8 @@
       "id": "6203",
       "schematicId": "horton-guess",
       "name": "Horton Rd & Guess Rd",
-      "lat": 36.05737651,
-      "lon": -78.93119873,
+      "lat": 36.05737,
+      "lon": -78.93069,
       "lines": ["1"],
       "platformIds": ["6203"],
       "departureRouteIds": ["1", "6"]

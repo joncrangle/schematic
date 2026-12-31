@@ -822,6 +822,15 @@
       "WH 15": "150",
       "WH 30": "30"
     },
+    "citylink-edmond": {
+      "Route 1": "1",
+      "Route 100X Expresslink": "100X",
+      "Route 2": "2",
+      "Route 3": "3",
+      "Route 4": "4",
+      "Route 5": "5",
+      "Route 6": "6"
+    },
     "citylink-lewiston-auburn": {
       "2": "7536",
       "10": "8497"
@@ -3322,6 +3331,32 @@
       "n40": "n40",
       "n6": "n6",
       "n70": "n70"
+    },
+    "njt-bus": {
+      "10": "10",
+      "25": "25",
+      "62": "62",
+      "87": "87",
+      "126": "126",
+      "128": "128",
+      "190": "190",
+      "go28": "go28"
+    },
+    "njt-rail": {
+      "ATLC": "1",
+      "BNTN": "3",
+      "BNTNM": "3",
+      "MNBN": "5",
+      "MNBNP": "6",
+      "MNE": "7",
+      "MNEG": "8",
+      "MRL": "9",
+      "NEC": "10",
+      "NJCL": "11",
+      "NJCLL": "11",
+      "PASC": "14",
+      "PRIN": "15",
+      "RARV": "16"
     },
     "nmdot-park-and-ride": {
       "Anaya Complex Shuttle": "TL-14",
