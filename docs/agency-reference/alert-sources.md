@@ -2077,8 +2077,9 @@ These run after decoding, for direct and daemon sources alike:
   run that day and the rest do, list their static route ids in `routeIds`: the
   closure then reaches those routes alone. Keep each date for two weeks after it
   passes, as removing it sooner can lose the all-clear of a rider whose commute
-  window opens later. `agency:check` rejects malformed or repeated dates and
-  warns two weeks after the last.
+  window opens later. Keep a date with `routeIds` longer while a severe notice still
+  stops those routes, because the all-clear waits for it. `agency:check` rejects
+  malformed or repeated dates and warns two weeks after the last.
 
 - **`preserveFeedPeriods: true`** beside `titleDateTimezone` when the machine
   feed's periods are verified impact windows, so date-only web captions can't

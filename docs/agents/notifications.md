@@ -913,6 +913,11 @@ hears at the end of the day. If a later day of the run is withdrawn once the fir
 pushed, the all-clear still waits for that later day to end. It can be late, never false.
 Rows are recognised for 45 days.
 
+The all-clear waits while a severe notice still stops the rider's service, whichever source
+lists it, and goes out once that notice ends or leaves its page. A notice about stops the
+rider doesn't follow never holds it, as the line still runs and the notice can stay up for
+years.
+
 Other severe notices push and end as any disruption does, but their all-clear follows the
 same table when they state a closed day: a notice of an agency whose sources are all
 complete, or one for some routes. `noticeClosedDay` marks those that name a closed day,

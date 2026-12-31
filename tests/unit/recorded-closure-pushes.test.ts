@@ -406,6 +406,41 @@ it("waits while any other severe alert reaches the rider, even one that can't pu
   ]);
 });
 
+describe("a closed stop that stays listed after a closed day", () => {
+  const stop: AgencyAlert = {
+    id: "stop",
+    kind: "suspension",
+    severity: "severe",
+    lifecycle: "active",
+    scope: "station",
+    affectedLineIds: ["1"],
+    affectedStations: [{ stationName: "Elm Street" }],
+    title: "Elm Street stop closed until further notice",
+    startsAt: at("2026-06-01T04:00:00Z"),
+    updatedAt: at("2026-06-01T04:00:00Z"),
+  };
+  const unable = { ...stop, partialSourceOnly: true } as const;
+  const followsStop = {
+    favouriteStations: [{ agencyId: "fictional", stationName: "Elm Street" }],
+  };
+
+  it.each([
+    ["never holds the all-clear on its line", unable, {}, 1],
+    ["never holds it once pushed", stop, {}, 1],
+    ["holds it for a rider who follows the stop", unable, followsStop, 0],
+    ["holds it when the whole line is out", { ...unable, scope: "line" }, {}, 0],
+  ] as const)("%s", async (_, extra, follows, clears) => {
+    const { sent } = await replay(
+      [
+        { now: "2027-01-01T17:00:00Z", extra },
+        { now: "2027-01-02T06:00:00Z", extra },
+      ],
+      { follows: follows as Partial<PushSubscriptionRecord> },
+    );
+    expect(sent[1]).toEqual([0, clears]);
+  });
+});
+
 const notice = (title: string, text: string) =>
   `<div class="notice"><h2>${title}</h2><p>${text}</p></div>`;
 
