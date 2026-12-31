@@ -720,7 +720,7 @@
       "lastServiceDate": "20270827"
     },
     "gobg": {
-      "feedHash": "c66920fc108d4ecc030d18f1976e86b90d44d617bbbe807c931a59744b815580",
+      "feedHash": "d54fd8ab60f6b61e8039e4693e9bc04b389641fc1925c2bb9ee460065396e285",
       "lastServiceDate": "20501223"
     },
     "gocary": {
@@ -752,7 +752,7 @@
       "lastServiceDate": "20270109"
     },
     "goline": {
-      "feedHash": "752ac96668c8862b711cff87d2daa1dc2cf8b3f3fc5c5205bbe5113ed24af6fc",
+      "feedHash": "8e493e0cf7a1390ecf45d926c7a0d7e774d01cad65ed6b4b93d88292ac4c9b99",
       "lastServiceDate": "20501230"
     },
     "gopasco": {
@@ -853,7 +853,7 @@
       "lastServiceDate": "20271231"
     },
     "harris-county-transit": {
-      "feedHash": "f298f8da1251ab1ea4f842f7c77b9fabc9bc5ad0d9f51c025753c3a40f336e5a",
+      "feedHash": "a0645a0103b191a45ee6400205db895f30d7f092a25735886bd38c6a4ccfab1c",
       "lastServiceDate": "20271231"
     },
     "harrisonburg-transit": {
@@ -949,7 +949,7 @@
       "lastServiceDate": "20271231"
     },
     "jax-mass-transit": {
-      "feedHash": "fa7e28f6b9c3627003e0084f55e8577041c5fccab4e3e1dd6140f45c66ddb5f0",
+      "feedHash": "bcc50a432b0cbd1ebb39962efeb7ed36ac3bb51d55e2b28745e4f289a1b67f72",
       "lastServiceDate": "20271231"
     },
     "jta": {
@@ -2316,7 +2316,7 @@
       "lastServiceDate": "20271231"
     },
     "vango": {
-      "feedHash": "037230763770b8d7c3bd87e83d30aec2d87562eafcf43492266621c17f940c61",
+      "feedHash": "1fdbcf4b6ec8de4bed93df6fd2d5e3782ea575f1d0a70e0080f8830ad01c3978",
       "lastServiceDate": "20300301"
     },
     "vctc-intercity": {
@@ -2396,7 +2396,7 @@
       "lastServiceDate": "20270331"
     },
     "west-orange-jitney": {
-      "feedHash": "ddcf3a25632e7679eebe550afbca11168d310a1584272b3f4b6eaf452a1bf81e",
+      "feedHash": "9df268e2946cf806b8a5eb27ee740437e7e5c099ca9baa0ef90d0e0b020ed051",
       "lastServiceDate": "20271231"
     },
     "westcat": {
