@@ -136,15 +136,42 @@ it.each([
   expect(ratings).toEqual(["degraded", "degraded", "severe", "degraded"]);
 });
 
+/** Whether a title rated degraded by its agency's own rule still reads as a suspension that day. */
+function isTitleSevere(title: string, day: string, postedOn: string) {
+  const posted = Date.parse(`${postedOn}T14:00:00Z`);
+  const now = Date.parse(`${day}T17:00:00Z`);
+  return interpretSnapshot(
+    {
+      header: { version: "test", timestamp: now },
+      tripUpdates: [],
+      vehiclePositions: [],
+      alerts: [{ id: "a", title, startsAt: posted, updatedAt: posted }],
+    },
+    {
+      agencyId: "fictional",
+      now,
+      manifest: {
+        name: "Elm Transit",
+        timezone: timeZone,
+        alertInterpretation: {
+          rules: [
+            {
+              priority: 900,
+              match: { textPatterns: ["."] },
+              result: { kind: "delay", severity: "degraded" },
+            },
+          ],
+        },
+      },
+    },
+  ).alerts.some(({ lifecycle, severity }) => lifecycle === "active" && severity === "severe");
+}
+
 it.each([
   // Sentences that only say service runs give the stop no days.
   ["REMINDER: No bus service on Christmas Day. Service will be reduced on Christmas Eve.", ["25"]],
   [
     "All buses will end at 6pm on Thursday December 24th. // There will be no bus service on Friday December 25th. // Service…",
-    ["25"],
-  ],
-  [
-    "Christmas Eve, - Regular Services. We are closed on Friday, 12/25/2026- Christmas Day. Bus, Flex services resume on 12/26/2026.",
     ["25"],
   ],
   ["All service suspended today. Holiday schedule December 25.", ["23"]],
@@ -164,36 +191,27 @@ it.each([
   // Without a day of its own, the stop starts on the last day that service runs.
   ["Buses will end at 6pm December 24. No bus service until further notice.", ["24", "25", "26", "27"]],
 ])("takes the days of the title %j from the sentences that may stop service", (title, expected) => {
-  const posted = Date.parse("2026-12-23T14:00:00Z");
-  const isSevereOn = (day: string) => {
-    const now = Date.parse(`2026-12-${day}T17:00:00Z`);
-    return interpretSnapshot(
-      {
-        header: { version: "test", timestamp: now },
-        tripUpdates: [],
-        vehiclePositions: [],
-        alerts: [{ id: "a", title, startsAt: posted, updatedAt: posted }],
-      },
-      {
-        agencyId: "fictional",
-        now,
-        manifest: {
-          name: "Elm Transit",
-          timezone: timeZone,
-          alertInterpretation: {
-            rules: [
-              {
-                priority: 900,
-                match: { textPatterns: ["."] },
-                result: { kind: "delay", severity: "degraded" },
-              },
-            ],
-          },
-        },
-      },
-    ).alerts.some(({ lifecycle, severity }) => lifecycle === "active" && severity === "severe");
-  };
-  expect(["23", "24", "25", "26", "27"].filter(isSevereOn)).toEqual(expected);
+  expect(
+    ["23", "24", "25", "26", "27"].filter((day) =>
+      isTitleSevere(title, `2026-12-${day}`, "2026-12-23"),
+    ),
+  ).toEqual(expected);
+});
+
+it("closes Canada Day where a numeric date also fits its weekday in January", () => {
+  const title = "We are closed Thursday, 1/7/2027.";
+  expect(isTitleSevere(title, "2027-07-01", "2027-06-28")).toBe(true);
+});
+
+it("reads a long list of days that service runs quickly", () => {
+  const days = Array.from({ length: 28 }, (_, day) => `Friday, January ${day + 1}`).join(", ");
+  const start = performance.now();
+  isTitleSevere(
+    `No bus service on December 25. Holiday schedule ${days} at noon.`,
+    "2026-12-25",
+    "2026-12-23",
+  );
+  expect(performance.now() - start).toBeLessThan(2000);
 });
 
 it.each([

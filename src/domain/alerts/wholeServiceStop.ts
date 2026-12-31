@@ -23,7 +23,9 @@ const CLOSURE = "closureagency";
 
 /** Built on first use, as module evaluation must stay cheap. */
 function compile() {
-  const DATE = String.raw`(?:(?:${WEEKDAY},? )?${MONTH}\.? \d{1,2}(?:st|nd|rd|th)?\b|${WEEKDAY}\b|(?:christmas|new year'?s) (?:eve|day)\b)`;
+  const dateOr = (weekday: string) =>
+    String.raw`(?:(?:${WEEKDAY},? )?${MONTH}\.? \d{1,2}(?:st|nd|rd|th)?\b|${weekday}|(?:christmas|new year'?s) (?:eve|day)\b)`;
+  const DATE = dateOr(String.raw`${WEEKDAY}\b`);
   const aux = String.raw`(?:(?:is|are|has been|have been|has|have|will be|will|remains?|be|being)(?: (?:now|all|also|currently|temporarily|immediately|indefinitely))* )?`;
   const stopped = String.raw`(?:suspended|cancell?ed|halted|paused|ceased|(?:stopped|ceased)(?: (?:running|operating|operations?))?|shut ?down|out of service)`;
   const notRunning = String.raw`(?:(?:is|are|will)(?: (?:now|currently))? not|not|isn't|aren't|won't)(?: (?:be|currently))? (?:operat(?:e|ing)|run(?:ning)?|provid(?:e|ing) (?:(?:any|bus|transit) )*service|in (?:service|operation))`;
@@ -40,7 +42,9 @@ function compile() {
   const end = String.raw`(?= ?(?:$|[.;!])|,? (?:due|because|as|while|since|so|in (?:response|anticipation|observance)|for (?:safety|the safety)|except|excluding|including|and (?:the|our|all|we))\b)`;
   // A closure name may be an ordinary word, so "Harbor RTA" or "some RTA service" is smaller.
   const clause = String.raw`(?<=^|[^a-z\d ] ?|\b(?:the|our|all|entire|no|and|or|today|tonight|so|because|as|that) )`;
-  const dates = String.raw`(?:(?:on )?${DATE}(?:,? \d{4})?[ ,:&-]*(?:and )?)+`;
+  // A weekday before a date is only part of it, or a long list would match in ever more ways.
+  const day = dateOr(String.raw`${WEEKDAY}\b(?!,? ${MONTH}\.? \d)`);
+  const dates = String.raw`(?:(?:on )?${day}(?:,? \d{4})?[ ,:&-]*(?:and )?)+`;
   const usual = String.raw`(?:(?:an?|the|our|its|bus) )*(?:(?:saturday|sunday|weekend|weekday|holiday|regular|regularly scheduled|normal|modified|reduced|limited) )+(?:bus )?(?:services?|schedules?|hours|routes)`;
   const runsThen = String.raw`(?:(?:all|the|our|regular|bus|transit|city|public|fixed[- ]route) )*(?:services?|buses|routes|transit|we)(?: services?| buses)? (?:(?:will be|is|are) (?:reduced|modified|limited)|(?:will (?:be )?|is |are )(?:run(?:ning)?|operat(?:e|ing)|follow(?:ing)?|on)(?: (?:on |with |under )?${usual}| (?:normally|as (?:normal|usual|scheduled)))?|(?:will )?ends? (?:early|at \d{1,2}(?::\d{2})? ?[ap]\.?m\.?))`;
   return {
@@ -54,7 +58,6 @@ function compile() {
     /** A stop that holds from when it was posted, unless service runs first. */
     fromNow: /\b(?:today|tonight|now|currently|immediately)\b/u,
     openEnded: /\buntil further notice\b/u,
-    numericDate: new RegExp(String.raw`\b(${WEEKDAY})(,? )(\d{1,2})/(\d{1,2})/(\d{4})\b`, "gu"),
     /** Another name for the whole service, where a statement could begin with it. */
     closureName: (names: string) => `${clause}(?:${names})\\b`,
     /** A place after the statement, which bounds it even past a date. */
@@ -263,27 +266,12 @@ function patternsOf(own: readonly string[], closures: readonly string[]) {
   };
 }
 
-/** Names the month in "Friday, 1/1/2027", where the weekday proves which number is the month. */
-const withNamedMonths = (text: string) =>
-  text.replace(
-    compiled!.numericDate,
-    (written, weekday: string, gap: string, month: string, day: string, year: string) => {
-      const date = new Date(Date.UTC(Number(year), Number(month) - 1, Number(day)));
-      const isProven =
-        date.getUTCMonth() === Number(month) - 1 && weekday.startsWith(WEEKDAYS[date.getUTCDay()]!);
-      const name = date.toLocaleString("en-US", { month: "short", timeZone: "UTC" }).toLowerCase();
-      return isProven ? `${weekday}${gap}${name} ${day}, ${year}` : written;
-    },
-  );
-
 /** Parts a text's sentences that only say service runs from the rest, undefined without both. */
 function partsOf(text: string, names: readonly string[]) {
   const sentences = sentencesOf(text);
   if (sentences.length < 2) return undefined;
   const isRunning = (sentence: string) =>
-    compiled!.runsOn.test(
-      withNamedMonths(names.reduce((rest, name) => rest.replaceAll(name, "buses"), sentence)),
-    );
+    compiled!.runsOn.test(names.reduce((rest, name) => rest.replaceAll(name, "buses"), sentence));
   const running = sentences.filter(isRunning);
   if (running.length === 0 || running.length === sentences.length) return undefined;
   const rest = sentences.filter((sentence) => !running.includes(sentence));
@@ -304,7 +292,7 @@ function coversToday(
   const starts: number[] = [];
   const ends: number[] = [];
   let isOpen = /\buntil further notice\b/u.test(text);
-  for (const { groups } of withNamedMonths(text).matchAll(compiled!.date)) {
+  for (const { groups } of text.matchAll(compiled!.date)) {
     const { lead = "", weekday: _, month, day, year, more = "", alone, holiday, eve } = groups!;
     const isEnd = /^(?:until|through|thru|to|till|by|resum|reopen|-)/u.test(lead);
     if (/^(?:start|begin|effective|from|since|as of)/u.test(lead)) isOpen = true;
