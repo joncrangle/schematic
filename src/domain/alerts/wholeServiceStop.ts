@@ -23,7 +23,9 @@ const CLOSURE = "closureagency";
 
 /** Built on first use, as module evaluation must stay cheap. */
 function compile() {
-  const DATE = String.raw`(?:(?:${WEEKDAY},? )?${MONTH}\.? \d{1,2}(?:st|nd|rd|th)?\b|${WEEKDAY}\b|(?:christmas|new year'?s) (?:eve|day)\b)`;
+  const dateOr = (weekday: string) =>
+    String.raw`(?:(?:${WEEKDAY},? )?${MONTH}\.? \d{1,2}(?:st|nd|rd|th)?\b|${weekday}|(?:christmas|new year'?s) (?:eve|day)\b)`;
+  const DATE = dateOr(String.raw`${WEEKDAY}\b`);
   const aux = String.raw`(?:(?:is|are|has been|have been|has|have|will be|will|remains?|be|being)(?: (?:now|all|also|currently|temporarily|immediately|indefinitely))* )?`;
   const stopped = String.raw`(?:suspended|cancell?ed|halted|paused|ceased|(?:stopped|ceased)(?: (?:running|operating|operations?))?|shut ?down|out of service)`;
   const notRunning = String.raw`(?:(?:is|are|will)(?: (?:now|currently))? not|not|isn't|aren't|won't)(?: (?:be|currently))? (?:operat(?:e|ing)|run(?:ning)?|provid(?:e|ing) (?:(?:any|bus|transit) )*service|in (?:service|operation))`;
@@ -40,9 +42,22 @@ function compile() {
   const end = String.raw`(?= ?(?:$|[.;!])|,? (?:due|because|as|while|since|so|in (?:response|anticipation|observance)|for (?:safety|the safety)|except|excluding|including|and (?:the|our|all|we))\b)`;
   // A closure name may be an ordinary word, so "Harbor RTA" or "some RTA service" is smaller.
   const clause = String.raw`(?<=^|[^a-z\d ] ?|\b(?:the|our|all|entire|no|and|or|today|tonight|so|because|as|that) )`;
+  // A weekday before a date is only part of it, or a long list would match in ever more ways.
+  const day = dateOr(String.raw`${WEEKDAY}\b(?!,? ${MONTH}\.? \d)`);
+  const dates = String.raw`(?:(?:on )?${day}(?:,? \d{4})?[ ,:&-]*(?:and )?)+`;
+  const usual = String.raw`(?:(?:an?|the|our|its|bus) )*(?:(?:saturday|sunday|weekend|weekday|holiday|regular|regularly scheduled|normal|modified|reduced|limited) )+(?:bus )?(?:services?|schedules?|hours|routes)`;
+  const runsThen = String.raw`(?:(?:all|the|our|regular|bus|transit|city|public|fixed[- ]route) )*(?:services?|buses|routes|transit|we)(?: services?| buses)? (?:(?:will be|is|are) (?:reduced|modified|limited)|(?:will (?:be )?|is |are )(?:run(?:ning)?|operat(?:e|ing)|follow(?:ing)?|on)(?: (?:on |with |under )?${usual}| (?:normally|as (?:normal|usual|scheduled)))?|(?:will )?ends? (?:early|at \d{1,2}(?::\d{2})? ?[ap]\.?m\.?))`;
   return {
     DATE,
     clause,
+    /** A whole sentence that says only that service runs, or ends early, on days it names. */
+    runsOn: new RegExp(
+      String.raw`^[^a-z\d]*(?:${dates}(?:${runsThen}|${usual})|(?:${runsThen}|${usual})[ ,:-]*${dates})[^a-z\d]*$`,
+      "u",
+    ),
+    /** A stop that holds from when it was posted, unless service runs first. */
+    fromNow: /\b(?:today|tonight|now|currently|immediately)\b/u,
+    openEnded: /\buntil further notice\b/u,
     /** Another name for the whole service, where a statement could begin with it. */
     closureName: (names: string) => `${clause}(?:${names})\\b`,
     /** A place after the statement, which bounds it even past a date. */
@@ -249,6 +264,18 @@ function patternsOf(own: readonly string[], closures: readonly string[]) {
     closure: () =>
       closures.length > 1 ? patternsFor(compiled!.closureName(joined(closures))) : undefined,
   };
+}
+
+/** Parts a text's sentences that only say service runs from the rest, undefined without both. */
+function partsOf(text: string, names: readonly string[]) {
+  const sentences = sentencesOf(text);
+  if (sentences.length < 2) return undefined;
+  const isRunning = (sentence: string) =>
+    compiled!.runsOn.test(names.reduce((rest, name) => rest.replaceAll(name, "buses"), sentence));
+  const running = sentences.filter(isRunning);
+  if (running.length === 0 || running.length === sentences.length) return undefined;
+  const rest = sentences.filter((sentence) => !running.includes(sentence));
+  return { running, rest, isRestFirst: rest[0] === sentences[0] };
 }
 
 /**
@@ -529,6 +556,8 @@ function statesStop(
     runs,
     stopWord,
     servedWord,
+    fromNow,
+    openEnded,
   } = compiled!;
   /** What a closure name's statement says, unless a place bounds it. */
   const closureStatement = (text: string, pattern: RegExp | undefined) => {
@@ -554,14 +583,14 @@ function statesStop(
   // Service that runs today contradicts a stop of everything.
   const isContradicted = () =>
     now !== undefined &&
-    [title, ...lines].some(
-      (line, index) =>
-        running.test(line) &&
-        !isAboutOther(index) &&
-        !denied.test(line) &&
-        !/\bparatransit\b/u.test(line) &&
-        coversToday(line, today, posted) !== false,
-    );
+    [title, ...lines].some((line, index) => {
+      if (!running.test(line) || isAboutOther(index) || denied.test(line)) return false;
+      if (/\bparatransit\b/u.test(line)) return false;
+      const parts = partsOf(line, names);
+      return (parts ? [parts.rest.join(" "), ...parts.running] : [line]).some(
+        (part) => running.test(part) && coversToday(part, today, posted) !== false,
+      );
+    });
   const statesNoBuses = (text: string) => {
     const found = text.includes("buses will") ? noBuses.exec(text) : undefined;
     if (!found || place.test(text.slice(0, found.index))) return false;
@@ -621,6 +650,20 @@ function statesStop(
     const above = all[index - 1];
     // The days that service runs are none of the days it stops.
     const stating = (stated: string) => apartFromRunning(stated)?.stopped ?? stated;
+    // Nor are they in a title that holds several sentences.
+    const parts = partsOf(text, names);
+    if (parts) {
+      const rest = stating(parts.rest.join(" "));
+      const named = coversToday(rest, today, posted);
+      if (named !== undefined) return named;
+      const isNow = (sentence: string) =>
+        MAY_STOP.test(sentence) &&
+        (fromNow.test(sentence) || (parts.isRestFirst && openEnded.test(sentence)));
+      if (parts.rest.some(isNow)) {
+        const holds = coversToday(rest, today, posted, posted) === true;
+        if (holds || parts.isRestFirst) return holds;
+      }
+    }
     const [own, heading] = [stating(text), stating(title)];
     // A day named apart from the statement starts it, and the statement may give the end.
     const days =
