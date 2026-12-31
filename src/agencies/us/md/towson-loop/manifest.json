@@ -91,9 +91,25 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2027-01-01",
+        "text": "Towson Loop Service will not operate January 1, 2027.",
+        "url": "https://towson.passiogo.com/"
+      }
+    ],
     "lineIds": ["2542", "2543"],
     "datedSentencesTimezone": "America/New_York",
     "rules": [
+      {
+        "priority": 620,
+        "match": {
+          "textPatterns": [
+            "^(?:new year['’]?s eve service hours )+(?:thursday december 31, 2026 the towson loop service hours will operate 6am - 7pm\\. towson loop service will not operate january 1, 2027\\. normal service hours will resume saturday january 2, 2027\\. have a safe holiday ?)+$"
+          ]
+        },
+        "result": { "kind": "delay", "severity": "degraded" }
+      },
       {
         "priority": 610,
         "match": {

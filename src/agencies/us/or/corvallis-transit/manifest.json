@@ -126,10 +126,26 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2027-01-01",
+        "text": "CTS will not operare on January 1, 2027, in observance of New Year's Day.",
+        "url": "https://www.corvallistransit.com/rtt/public/ServiceCalendar.aspx"
+      }
+    ],
     "datedSentencesTimezone": "America/Los_Angeles",
     "lineIds": ["1", "2", "3", "4", "5", "6", "7", "8"],
     "routeLineMap": { "PK1": "1" },
     "rules": [
+      {
+        "priority": 520,
+        "match": {
+          "textPatterns": [
+            "^(?:cts all day route closure - 1/1/27 )+(?:routes: \\(all\\) cts all day route closure - 1/1/27 ?(?:new )?effective until 1/1/2027: )?(?:cts will not oper(?:are|ate) on january 1, 2027, in observance of new year['’]?s day\\. ?)+(?:service calendar)?$"
+          ]
+        },
+        "result": { "kind": "information", "severity": "normal" }
+      },
       {
         "priority": 510,
         "match": {

@@ -139,6 +139,13 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2027-01-01",
+        "text": "No transit service will be provided, including Route 99X, Canby Loop and Dial-A-Ride.",
+        "url": "https://www.canbyoregon.gov/area-transit/page/service-alerts-0"
+      }
+    ],
     "lineIds": ["99X", "LOOP"],
     "routeLineMap": {
       "9434": "99X",
@@ -149,6 +156,15 @@
     },
     "datedSentencesTimezone": "America/Los_Angeles",
     "rules": [
+      {
+        "priority": 670,
+        "match": {
+          "textPatterns": [
+            "^(?:cat services closed 01/01/2027 |new year['’]?s holiday service schedule & fare-free travel )+(?:canby area transit \\(cat\\) will observe the following service schedule for the new year['’]?s holiday: new year['’]?s eve(?: -)? thursday, december 31, 2026:? regularly scheduled transit service on all routes\\. fare-free service all day on route 99x, canby loop and dial-a-ride\\. new year['’]?s day(?: -)? friday, january 1, 2027:? canby area transit offices will be closed\\. no transit service will be provided, including route 99x, canby loop and dial-a-ride\\. regularly scheduled transit service will resume on saturday, january 2, 2027\\. please plan your holiday travel accordingly and take advantage of our fare-free service on new year['’]?s eve\\. canby area transit wishes everyone a safe, happy and healthy new year!? ?)+(?:details )?(?:[a-z_-]+)?$"
+          ]
+        },
+        "result": { "kind": "information", "severity": "normal" }
+      },
       {
         "priority": 660,
         "match": {

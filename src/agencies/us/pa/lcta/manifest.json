@@ -179,6 +179,15 @@
     "lineIds": ["3", "6", "7", "10", "11", "12", "14", "17"],
     "rules": [
       {
+        "priority": 210,
+        "match": {
+          "textPatterns": [
+            "^(?:lcta holiday schedule )+(?:new year['’]?s holiday service thursday, december 31, 2026: lcta will operate on its regular schedule\\. friday, january 1, 2027: lcta will be closed in observance of new year['’]?s day\\. saturday, january 2, 2027: regular service will resume\\. www\\.lctabus\\.com ?)+$"
+          ]
+        },
+        "result": { "kind": "information", "severity": "normal" }
+      },
+      {
         "priority": 200,
         "raisesOnly": true,
         "match": {

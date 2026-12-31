@@ -136,6 +136,24 @@
       {
         "priority": 515,
         "match": {
+          "textPatterns": [
+            "^(?!.*\\b(?:cancel\\w*|suspen\\w*|clos\\w*|bypass\\w*|evacuat\\w*|delay\\w*|single|no|not)\\b)(?:longer trains on bart['’]?s busiest line, schedule adjustments coming to bart january 11 )+starting january 11, 2027, bart will expand its use of longer trains, with every yellow line train operating with 10 cars, seven days a week\\."
+          ]
+        },
+        "result": { "kind": "information", "severity": "normal" }
+      },
+      {
+        "priority": 515,
+        "match": {
+          "textPatterns": [
+            "^(?!.*\\b(?:cancel\\w*|suspen\\w*|clos\\w*|bypass\\w*|evacuat\\w*|delay\\w*|single|not|no (?:bart|trains?|service))\\b)(?:embarcadero station elevator out of service january 18 to march 26, 2027 )+the street to concourse level elevator at embarcadero station will be out of service from monday, january 18, 2027, to friday, march 26, 2027 "
+          ]
+        },
+        "result": { "kind": "accessibility", "severity": "normal" }
+      },
+      {
+        "priority": 515,
+        "match": {
           "sourceField": "advisoryBoard",
           "sourceValue": true,
           "textPatterns": [
