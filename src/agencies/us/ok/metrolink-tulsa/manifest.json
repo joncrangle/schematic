@@ -153,6 +153,15 @@
     ],
     "rules": [
       {
+        "priority": 630,
+        "match": {
+          "textPatterns": [
+            "^holiday service alert - 1/1 new year['’]?s day - no service ; stations closed expires [\\d/]+ cause holiday effect no service description metrolink will not provide service on 1/1, and both denver avenue and midtown stations will be closed\\. (?:details )?(?:[a-z_-]+)?$"
+          ]
+        },
+        "result": { "kind": "information", "severity": "normal" }
+      },
+      {
         "priority": 620,
         "match": {
           "sourceField": "category",

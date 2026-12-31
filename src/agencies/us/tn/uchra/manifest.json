@@ -117,6 +117,25 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-31",
+        "text": "Warren Blue Route will not be running on Thursday 12/31.",
+        "url": "https://uchra.passiogo.com/",
+        "routeIds": ["3858"]
+      },
+      {
+        "date": "2027-01-01",
+        "text": "In observance of the New Year holiday, all Go Routes will be closed on Friday, January 1, 2027.",
+        "url": "https://uchra.passiogo.com/"
+      },
+      {
+        "date": "2027-01-02",
+        "text": "CROSSVILLE GO ROUTE WILL NOT RUN ON SATURDAY JANUARY 2ND. ONLY THE BLUE ROUTE WILL RUN.",
+        "url": "https://uchra.passiogo.com/",
+        "routeIds": ["3853"]
+      }
+    ],
     "closureNames": ["Go"],
     "lineIds": [
       "Cookeville Blue",
@@ -139,6 +158,33 @@
       "3858": "McMinnville Blue"
     },
     "rules": [
+      {
+        "priority": 620,
+        "match": {
+          "textPatterns": [
+            "^(?:crossville gold route )+(?:crossville go route will not run on saturday january 2nd\\. only the blue route will run\\. blue route will go down wayne ave\\. call the after-hours number if needed if not you know to be out outside ?)+$"
+          ]
+        },
+        "result": { "kind": "information", "severity": "normal" }
+      },
+      {
+        "priority": 620,
+        "match": {
+          "textPatterns": [
+            "^(?:crossville go routes )+(?:crossville go routes will not run on january 1st due to new years\\. everyone have a happy new year ?)+$"
+          ]
+        },
+        "result": { "kind": "information", "severity": "normal" }
+      },
+      {
+        "priority": 620,
+        "match": {
+          "textPatterns": [
+            "^(?:warren go route )+(?:warren blue route will not be running on thursday 12/31\\. red route will run the saturday route all day, she will take lunch 1pm-2pm\\. ?)+$"
+          ]
+        },
+        "result": { "kind": "delay", "severity": "degraded" }
+      },
       {
         "priority": 600,
         "raisesOnly": true,

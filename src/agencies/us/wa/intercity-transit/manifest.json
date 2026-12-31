@@ -161,6 +161,15 @@
     "lineIds": ["9", "13", "15", "32", "50", "52", "90", "600"],
     "rules": [
       {
+        "priority": 210,
+        "match": {
+          "textPatterns": [
+            "^(?:no service on friday, jan\\. 1, 2027 )*(?:intercity transit will be closed on friday, jan\\. 1, in observance of new year['’]?s day\\. local bus and commuter service will not operate\\. regular service will resume on saturday, jan\\. 2\\.(?: https://\\S+)? ?)+$"
+          ]
+        },
+        "result": { "kind": "information", "severity": "normal" }
+      },
+      {
         "priority": 200,
         "raisesOnly": true,
         "match": {
