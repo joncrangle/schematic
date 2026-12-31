@@ -3110,7 +3110,7 @@ export const AlertInterpretationConfigSchema = Schema.Struct({
    */
   openingRouteNames: Schema.optional(Schema.Union([Schema.Literal(true), Schema.Literal("only")])),
   rules: Schema.optional(Schema.Array(AlertInterpretationRuleSchema)),
-  /** Only a `plainImpact` rule rates this agency's notices lower. */
+  /** Only a `plainImpact` or `belowMinimum` rule rates this agency's notices lower. */
   minimumSeverity: Schema.optional(Schema.Literal("severe")),
   /**
    * Exact texts of permanent rider reminders. A notice saying only one of them, with no
