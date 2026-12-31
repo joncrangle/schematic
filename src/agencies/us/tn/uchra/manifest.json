@@ -162,6 +162,15 @@
         "priority": 620,
         "match": {
           "textPatterns": [
+            "^(?:putnam algood )*(?:will not run (?:the )?\\d{1,2}:\\d\\d hour\\.? ?)+$"
+          ]
+        },
+        "result": { "kind": "delay", "severity": "degraded" }
+      },
+      {
+        "priority": 620,
+        "match": {
+          "textPatterns": [
             "^(?:crossville gold route )+(?:crossville go route will not run on saturday january 2nd\\. only the blue route will run\\. blue route will go down wayne ave\\. call the after-hours number if needed if not you know to be out outside ?)+$"
           ]
         },

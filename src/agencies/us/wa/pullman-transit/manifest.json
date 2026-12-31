@@ -108,6 +108,13 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2027-01-01",
+        "text": "Pullman Transit will be CLOSED(no fixed-route or Dial-A-Ride service) on and Friday, Jan. 1, 2027(New Year's Day).",
+        "url": "https://pullmanbusbeacon.com/gtfs-rt/alerts"
+      }
+    ],
     "datedSentencesTimezone": "America/Los_Angeles",
     "lineIds": ["Blue", "Silver", "Loop", "Paradise", "CSE", "Wheat", "Lentil"],
     "routeLineMap": {
@@ -120,6 +127,15 @@
       "3549": "Lentil"
     },
     "rules": [
+      {
+        "priority": 620,
+        "match": {
+          "textPatterns": [
+            "^(?:holiday service closure: new year['’]s day )*(?:pullman transit will be closed ?\\(no fixed-route or dial-a-ride service\\) on and friday, jan\\. 1, 2027 ?\\(new year['’]s day\\)\\. regular winter break core service resumes saturday, jan\\.? 2\\. ?)+(?:[a-z_-]+)?$"
+          ]
+        },
+        "result": { "kind": "information", "severity": "normal" }
+      },
       {
         "priority": 610,
         "match": {

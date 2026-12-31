@@ -247,6 +247,15 @@
     },
     "rules": [
       {
+        "priority": 620,
+        "match": {
+          "textPatterns": [
+            "^(?:new year )*(?:new year['’]s holiday update: transit service will operate on normal schedule thursday, december 31st\\. no transit service will operate on friday, january 1st\\. normal service will resume on saturday, january 2nd\\. ?)+(?:[a-z_-]+)?$"
+          ]
+        },
+        "result": { "kind": "information", "severity": "normal" }
+      },
+      {
         "priority": 300,
         "match": {
           "textPatterns": [
