@@ -175,6 +175,48 @@
     "minimumSeverity": "severe",
     "rules": [
       {
+        "priority": 130,
+        "belowMinimum": true,
+        "match": {
+          "textPatterns": [
+            "^(?:route 0l service change: beginning sun jan 3\\. )+(?:change route 0l will return to peak-period-only service, discontinuing the midday service added to reduce impacts from the downtown rail reconstruction project\\. reason return service to levels that better align with current operating needs as the downtown rail reconstruction project progresses\\. survey results out of \\d+ respondents, [\\d.]+% reported positive impact from the change, [\\d.]+% indicated that it had no impact, and [\\d.]+% perceived the change negatively\\. ?)+$",
+            "^(?:route 49 service change: beginning sun jan 3\\. )+(?:change route art will be discontinued, and its service area will be incorporated into an adjusted route 49\\. on weekdays and saturdays, route 49 will operate every 30 minutes from 5 a\\.m\\. to 9 p\\.m\\. and every 60 minutes from 9 p\\.m\\. to midnight\\. on sundays, service will operate every 30 minutes from 6 a\\.m\\. to 8 p\\.m\\. and every 60 minutes from 8 to 11 p\\.m\\. reason combine service currently provided by routes 49 and art into a single direct route, with daytime and evening service that better aligns with customer travel needs\\. survey results out of \\d+ respondents, [\\d.]+% reported positive impact from the change, [\\d.]+% indicated that it had no impact, and [\\d.]+% perceived the change negatively\\. ?)+$"
+          ]
+        },
+        "result": { "kind": "delay", "severity": "degraded" }
+      },
+      {
+        "priority": 125,
+        "belowMinimum": true,
+        "match": {
+          "textPatterns": [
+            "^(?:(?:route )?[a-z0-9]+(?: line)? service change: beginning [a-z]{3} [a-z]{3} \\d{1,2}\\. )+(?!.*\\b(?:suspen\\w*|cancel\\w*|discontinu\\w*|eliminat\\w*|clos(?:e|es|ed|ing|ures?)|remov\\w*|replac\\w*|end(?:s|ed|ing)?(?! with\\b)|stop(?:s|ped|ping)?|ceas\\w*|halt\\w*|shut\\w*|outages?|out of service|unavailable|unserved|bypass\\w*|skip\\w*|(?<!\\binstead of )terminat\\w*|without|never|cannot|temporar\\w*|until further|disrupt\\w*|interrupt\\w*|emergenc\\w*|weather|snow\\w*|strike\\w*|only|cuts?|cutting|dropp\\w*|lost|los(?:e|es|ing)|last (?:day|trip|bus|train)|not(?! included in the proposed\\b)|no(?! (?:impact|survey data)\\b)|\\w+n['’]t)\\b)change (?:(?!\\breason\\b).)*\\b(?:relocat\\w*|reduc\\w*|return to|fewer|less)\\b.* reason .* survey results "
+          ]
+        },
+        "result": { "kind": "delay", "severity": "degraded" }
+      },
+      {
+        "priority": 120,
+        "belowMinimum": true,
+        "match": {
+          "textPatterns": [
+            "^(?:(?:route )?[a-z0-9]+(?: line)? service change: beginning [a-z]{3} [a-z]{3} \\d{1,2}\\. )+(?!.*\\b(?:suspen\\w*|cancel\\w*|discontinu\\w*|eliminat\\w*|clos(?:e|es|ed|ing|ures?)|remov\\w*|replac\\w*|end(?:s|ed|ing)?(?! with\\b)|stop(?:s|ped|ping)?|ceas\\w*|halt\\w*|shut\\w*|outages?|out of service|unavailable|unserved|bypass\\w*|skip\\w*|(?<!\\binstead of )terminat\\w*|without|never|cannot|temporar\\w*|until further|disrupt\\w*|interrupt\\w*|emergenc\\w*|weather|snow\\w*|strike\\w*|only|cuts?|cutting|dropp\\w*|lost|los(?:e|es|ing)|last (?:day|trip|bus|train)|not(?! included in the proposed\\b)|no(?! (?:impact|survey data)\\b)|\\w+n['’]t)\\b)change .* reason .* survey results "
+          ]
+        },
+        "result": { "kind": "information", "severity": "normal" }
+      },
+      {
+        "priority": 120,
+        "belowMinimum": true,
+        "match": {
+          "textPatterns": [
+            "^(?:all rtd bus and rail routes, as well as access-a-ride, access-on-demand and flexride services, will be provided at no cost to customers from \\d{1,2} [ap]\\.m\\. [a-z]+, [a-z]+\\. \\d{1,2}, through \\d{1,2} [ap]\\.m\\. [a-z]+, [a-z]+\\. \\d{1,2}\\. ?)+$",
+            "^(?:real-time information for [a-z] line is incomplete\\. )+(?:visit the schedules page for trip times\\. ?)+$"
+          ]
+        },
+        "result": { "kind": "information", "severity": "normal" }
+      },
+      {
         "priority": 100,
         "match": {
           "plainImpact": "harmless"

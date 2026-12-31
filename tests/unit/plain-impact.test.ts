@@ -184,3 +184,34 @@ describe("a notice that plainly states a delay or a changed schedule", () => {
     );
   });
 });
+
+describe("a schedule change at an agency with a severe floor", () => {
+  const title = "Route 5 service change.";
+  const text = "Buses come every 15 minutes, not every 30.";
+  const rate = (body: string, belowMinimum?: true) =>
+    interpret("UNKNOWN_EFFECT", title, body, {
+      config: {
+        ...floor,
+        rules: [
+          ...plainRules,
+          {
+            priority: 520,
+            belowMinimum,
+            match: {
+              textPatterns: ["^(?:route 5 service change\\. )+(?:buses come [^.]* 30\\. ?)+$"],
+            },
+            result: { kind: "information", severity: "normal" },
+          },
+        ],
+      },
+    });
+
+  it("reads as its rule says only where that rule may go below the floor", async () => {
+    expect(await rate(text, true)).toEqual(["normal"]);
+    expect(await rate(text)).toEqual(["severe"]);
+  });
+
+  it("stays severe with any other wording beside it", async () => {
+    expect(await rate(`${text} Drivers walk off the job.`, true)).toEqual(["severe"]);
+  });
+});

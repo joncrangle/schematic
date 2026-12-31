@@ -2953,6 +2953,8 @@ export const AlertInterpretationRuleSchema = Schema.Struct({
    * deduplicated by description too, and its pushes give way to every other push.
    */
   raisesOnly: Schema.optional(Schema.Literal(true)),
+  /** Rates what it matches as it says, even below the agency's `minimumSeverity`. */
+  belowMinimum: Schema.optional(Schema.Literal(true)),
   match: Schema.Struct({
     effects: Schema.optional(Schema.Array(AlertEffectValueSchema)),
     /** Never matches an alert with one of these effects; not a predicate on its own. */

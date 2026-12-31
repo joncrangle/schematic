@@ -441,12 +441,14 @@ function classifyWhole(
 ): AlertClassification {
   const evidence = classifyEvidence(alert, options, baselineRules, rules);
   if (evidence.kind !== "accessibility" && isOnlyAboutEquipment(alert)) return ACCESSIBILITY;
-  const plainImpact = winningRule(alert, rules, options)?.match.plainImpact;
+  const winner = winningRule(alert, rules, options);
+  const plainImpact = winner?.match.plainImpact;
+  const isBelowMinimum = plainImpact !== undefined || winner?.belowMinimum === true;
   // Its place is bounded, but riders there have no service.
   const isLost =
     plainImpact === "partial" &&
     partialImpactOf(alert, options.manifest, options.schematic)?.isLost === true;
-  return isLost || (interpretationConfig(options).minimumSeverity === "severe" && !plainImpact)
+  return isLost || (interpretationConfig(options).minimumSeverity === "severe" && !isBelowMinimum)
     ? { ...evidence, kind: "suspension", severity: "severe" }
     : evidence;
 }
