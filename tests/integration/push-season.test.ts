@@ -567,6 +567,8 @@ async function season(seed: number, reads: number, openDriver: OpenDriver) {
       const pushed = rows.roots.get(key)?.size ?? 0;
       const spare = rows.spare.get(key) ?? 0;
       if (pushed === 0) {
+        // Also fails on an accepted repeat: a rider who changes language between two notices on one
+        // route can get its all-clear twice. Closing the older row early could lose an all-clear.
         if (spare === 0) fail("all-clear for nothing told");
         rows.spare.set(key, spare - 1);
         continue;

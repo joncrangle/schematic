@@ -979,8 +979,7 @@ of its stations. Any other row in the previous language closes silently once its
 incident leaves the
 rider's feed, even if it had closed other rows for the same target, so no
 all-clear may follow. That includes a station hold that ends on the first
-complete read in the new language. When one target has ended rows in both
-languages, the all-clear sent in the new one also closes the previous language's. A previous-language row kept because a severe
+complete read in the new language. A previous-language row kept because a severe
 notice still reaches its target is recorded as held once its own incident ends,
 so it cannot suppress that incident when it returns.
 
