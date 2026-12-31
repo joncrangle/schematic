@@ -156,6 +156,8 @@
         "url": "https://passio3.com/scrtd/passioTransit/gtfs/realtime/tripUpdates",
         "format": "protobuf",
         "tripDirectionSource": "static",
+        "untrackedTrips": "timetable",
+        "untrackedTripRouteIds": ["early-finish"],
         "pollIntervalSeconds": 30
       }
     ]
