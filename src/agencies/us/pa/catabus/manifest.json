@@ -98,6 +98,28 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2027-01-01",
+        "text": "CATA does not operate on the following holidays: New Year’s Day",
+        "url": "https://catabus.com/services-schedules/catabus/service-calendar/"
+      },
+      {
+        "date": "2027-05-31",
+        "text": "CATA does not operate on the following holidays: Memorial Day",
+        "url": "https://catabus.com/services-schedules/catabus/service-calendar/"
+      },
+      {
+        "date": "2027-11-25",
+        "text": "CATA does not operate on the following holidays: Thanksgiving Day",
+        "url": "https://catabus.com/services-schedules/catabus/service-calendar/"
+      },
+      {
+        "date": "2027-12-25",
+        "text": "CATA does not operate on the following holidays: Christmas Day",
+        "url": "https://catabus.com/services-schedules/catabus/service-calendar/"
+      }
+    ],
     "datedSentencesTimezone": "America/New_York",
     "closureNames": ["CATA"],
     "lineIds": ["55", "57", "70", "72", "71", "22", "43", "31"],
