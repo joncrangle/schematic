@@ -173,6 +173,15 @@
     "lineIds": ["9404", "7918", "7922", "7923", "7919", "7913", "7915", "7916"],
     "rules": [
       {
+        "priority": 210,
+        "match": {
+          "textPatterns": [
+            "^reminder: island transit closed new year['\u2019]s day 2027\\b(?:(?!\\bno\\b|\\bnot\\b|\\bsuspend|\\bcancel).|\\bno island transit bus services on new year['\u2019]s day, friday, january 1, 2027\\b)*$"
+          ]
+        },
+        "result": { "kind": "information", "severity": "normal" }
+      },
+      {
         "priority": 200,
         "raisesOnly": true,
         "match": {

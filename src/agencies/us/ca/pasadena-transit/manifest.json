@@ -139,6 +139,15 @@
     "routeLineMap": { "51s": "51" },
     "rules": [
       {
+        "priority": 520,
+        "match": {
+          "textPatterns": [
+            "^rose parade impacts routes: \\(all\\) rose parade impacts ?(?:new)? effective 1/2/2027 only: service modifications due to rose parade\\.(?: ?service calendar)?$"
+          ]
+        },
+        "result": { "kind": "delay", "severity": "degraded" }
+      },
+      {
         "priority": 510,
         "match": {
           "sourceField": "category",
