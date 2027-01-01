@@ -238,9 +238,12 @@ Worker, and must move to a new feed together with that agency's D1 rows. The
    cannot be read or parsed, the agency keeps its committed data and is
    reported on the same terms as an unreadable feed.
 
-   An agency is held back as an error when a new feed or roster would remove
-   more than a third of a manifest index or of the stations that have
-   platforms. Ordinary seasonal changes are smaller.
+   An agency is held back when a new feed or roster would remove more than a
+   third of a manifest index or of the stations that have platforms. Ordinary
+   seasonal changes are smaller. Publishers sometimes export part of a network
+   for a night, so the first two nights only warn. From the third night it is
+   an error: reseed the agency if service really shrank, or map its stations
+   again if the operator renamed its stops. A good night starts the count again.
 
    Both FlixBus feeds are built from about 900 station-board requests. They are
    read every four days, because each read covers the next seven; the nights

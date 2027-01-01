@@ -171,6 +171,9 @@ export async function compileManifestIndexes(input: {
 /** Seasonal timetables have dropped up to a fifth of an index; a broken one drops far more. */
 const MAX_LOST_SHARE = 1 / 3;
 
+/** A feed that lost most of a list: a partial export, or service that really shrank. */
+export class CollapsedListError extends Error {}
+
 /**
  * Throws when a regenerated list lost more than a third of its committed
  * entries, which would hide service. Entries may all be renamed, so only their
@@ -178,7 +181,7 @@ const MAX_LOST_SHARE = 1 / 3;
  */
 export function assertNotCollapsed({ name, before, after }: IndexSize): void {
   if (before - after > before * MAX_LOST_SHARE)
-    throw new Error(
+    throw new CollapsedListError(
       `${name} fell from ${before} to ${after} entries, more than a third; if service really shrank, reseed this agency and commit the result`,
     );
 }
