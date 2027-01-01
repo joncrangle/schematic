@@ -126,6 +126,28 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2027-01-01",
+        "text": "We observe the following holidays: New Year’s Day. Demand Response: Closed. Fixed Route: Closed",
+        "url": "https://www.baywaytransit.org/faqs/"
+      },
+      {
+        "date": "2027-05-31",
+        "text": "We observe the following holidays: Memorial Day. Demand Response: Closed. Fixed Route: Closed",
+        "url": "https://www.baywaytransit.org/faqs/"
+      },
+      {
+        "date": "2027-09-06",
+        "text": "We observe the following holidays: Labor Day. Demand Response: Closed. Fixed Route: Closed",
+        "url": "https://www.baywaytransit.org/faqs/"
+      },
+      {
+        "date": "2027-11-25",
+        "text": "We observe the following holidays: Thanksgiving Day. Demand Response: Closed. Fixed Route: Closed",
+        "url": "https://www.baywaytransit.org/faqs/"
+      }
+    ],
     "datedSentencesTimezone": "America/Chicago",
     "lineIds": ["3", "4", "5", "6", "7"],
     "routeLineMap": {
