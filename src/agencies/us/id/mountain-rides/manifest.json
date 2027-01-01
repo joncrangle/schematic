@@ -83,6 +83,14 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2027-01-01",
+        "text": "The Hailey Route doesn’t run on New Year’s Day",
+        "url": "https://mountainrides.org/",
+        "routeIds": ["TL-11"]
+      }
+    ],
     "datedSentencesTimezone": "America/Boise",
     "lineIds": ["TL-3", "TL-6", "TL-7", "TL-10", "TL-11", "TL-12", "TL-16", "TL-17", "TL-20"],
     "routeNames": {
