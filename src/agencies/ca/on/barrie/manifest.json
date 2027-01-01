@@ -68,6 +68,13 @@
   ],
   "popularSurfaceRoutes": ["8A", "8B", "12A", "12B", "400", "100", "101", "2A", "2B", "10", "11"],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2027-01-01",
+        "text": "There will be no transit service on Christmas Day (December 25) or New Year’s Day (January 1).",
+        "url": "https://www.myridebarrie.ca/News/GetAllNews"
+      }
+    ],
     "datedSentencesTimezone": "America/New_York",
     "lineIds": ["8", "12", "2", "400", "10", "11", "100", "101"],
     "routeLineMap": {

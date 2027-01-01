@@ -123,6 +123,15 @@
     "lineIds": ["300", "400", "600", "1700", "1800", "1900", "3100", "6000"],
     "rules": [
       {
+        "priority": 210,
+        "match": {
+          "textPatterns": [
+            "^(?:(?:service alert: ?)?route \\d+ is on detour via [^.]+\\. no service to ?(?:[a-z ]+ during the detour\\.)? ?)+(?:[a-z_-]+)?$"
+          ]
+        },
+        "result": { "kind": "delay", "severity": "degraded", "serviceChange": "detour" }
+      },
+      {
         "priority": 200,
         "raisesOnly": true,
         "match": {

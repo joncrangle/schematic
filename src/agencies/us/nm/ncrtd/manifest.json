@@ -399,6 +399,31 @@
         "text": "810 Mora is suspended for Thursday, December 31, 2026.",
         "url": "https://bluebustracker.availtec.com/InfoPoint/",
         "routeIds": ["810"]
+      },
+      {
+        "date": "2027-01-01",
+        "text": "The Blue Bus will operate limited holiday service on Friday, January 1 in observance of New Year's Day. Some routes will not be in service. … Regular Service: 255 Mountain Trail 341 TSV Green",
+        "url": "https://www.ncrtd.org/holidays",
+        "routeIds": [
+          "100",
+          "110",
+          "150",
+          "160",
+          "190",
+          "200",
+          "220",
+          "230",
+          "275",
+          "280",
+          "290",
+          "300",
+          "305",
+          "310",
+          "320",
+          "330",
+          "340",
+          "360"
+        ]
       }
     ],
     "datedSentencesTimezone": "America/Denver",
