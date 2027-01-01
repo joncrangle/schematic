@@ -635,7 +635,6 @@
         "6488",
         "6489",
         "6490",
-        "6491",
         "6619",
         "6931"
       ]
@@ -678,7 +677,7 @@
       "lon": -80.713861,
       "lines": ["820"],
       "platformIds": ["11710987"],
-      "departureRouteIds": ["6931"]
+      "departureRouteIds": []
     },
     {
       "id": "walmart-hilton-head",
@@ -688,7 +687,7 @@
       "lon": -80.728294,
       "lines": ["811"],
       "platformIds": ["10864722", "11534493", "11534494"],
-      "departureRouteIds": ["6490", "6491"]
+      "departureRouteIds": ["6490"]
     },
     {
       "id": "marshalls-edgewater",
@@ -698,7 +697,7 @@
       "lon": -80.815779,
       "lines": ["511", "802", "807"],
       "platformIds": ["10523790", "9512008", "9519254", "9519255", "9519256", "9832019", "9832020"],
-      "departureRouteIds": ["6392", "6489", "6491", "6619"]
+      "departureRouteIds": ["6392", "6489", "6619"]
     },
     {
       "id": "northridge-plaza",
@@ -708,7 +707,7 @@
       "lon": -80.70367,
       "lines": ["810", "811", "820"],
       "platformIds": ["10832421", "10864721", "11534495", "11534496", "11710988"],
-      "departureRouteIds": ["6490", "6491", "6931"]
+      "departureRouteIds": ["6490", "6931"]
     },
     {
       "id": "okatie",
@@ -747,7 +746,7 @@
         "9832022",
         "9832024"
       ],
-      "departureRouteIds": ["6489", "6490", "6491", "6619"]
+      "departureRouteIds": ["6489", "6619"]
     },
     {
       "id": "publix-new-river",
@@ -777,7 +776,7 @@
       "lon": -80.717786,
       "lines": ["811"],
       "platformIds": ["11534497", "11534498"],
-      "departureRouteIds": ["6491"]
+      "departureRouteIds": []
     },
     {
       "id": "9811195",
@@ -797,7 +796,7 @@
       "lon": -80.83429,
       "lines": ["511", "802", "811"],
       "platformIds": ["9519250", "9519436", "9832017"],
-      "departureRouteIds": ["6392", "6491", "6619"]
+      "departureRouteIds": ["6392", "6619"]
     }
   ]
 }

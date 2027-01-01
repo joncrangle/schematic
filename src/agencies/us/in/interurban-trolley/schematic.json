@@ -655,7 +655,7 @@
       "lon": -85.8948889,
       "lines": ["35"],
       "platformIds": ["197294"],
-      "departureRouteIds": ["7926"]
+      "departureRouteIds": []
     },
     {
       "id": "207309",
@@ -675,7 +675,7 @@
       "lon": -85.993165,
       "lines": ["30"],
       "platformIds": ["171846", "171847"],
-      "departureRouteIds": ["7925"]
+      "departureRouteIds": []
     },
     {
       "id": "151555",
@@ -685,7 +685,7 @@
       "lon": -85.92153,
       "lines": ["35"],
       "platformIds": ["151555"],
-      "departureRouteIds": ["7926"]
+      "departureRouteIds": []
     },
     {
       "id": "216255",
@@ -695,7 +695,7 @@
       "lon": -85.97204,
       "lines": ["30", "32", "33", "35", "50"],
       "platformIds": ["216255"],
-      "departureRouteIds": ["5390", "5393", "5964", "7925", "7926"]
+      "departureRouteIds": ["5390", "5393", "5964"]
     },
     {
       "id": "goshen-library",
@@ -735,7 +735,7 @@
       "lon": -86.220574,
       "lines": ["30"],
       "platformIds": ["197302", "197339"],
-      "departureRouteIds": ["7925"]
+      "departureRouteIds": []
     },
     {
       "id": "151559",
@@ -745,7 +745,7 @@
       "lon": -85.895394,
       "lines": ["35"],
       "platformIds": ["151559"],
-      "departureRouteIds": ["7926"]
+      "departureRouteIds": []
     },
     {
       "id": "jefferson-eddy",
@@ -755,7 +755,7 @@
       "lon": -86.235351,
       "lines": ["30"],
       "platformIds": ["197340", "197346"],
-      "departureRouteIds": ["7925"]
+      "departureRouteIds": []
     },
     {
       "id": "151520",
@@ -765,7 +765,7 @@
       "lon": -85.965825,
       "lines": ["32", "35"],
       "platformIds": ["151520"],
-      "departureRouteIds": ["5390", "7926"]
+      "departureRouteIds": ["5390"]
     },
     {
       "id": "151506",
@@ -845,7 +845,7 @@
       "lon": -85.91997,
       "lines": ["35"],
       "platformIds": ["151566"],
-      "departureRouteIds": ["7926"]
+      "departureRouteIds": []
     },
     {
       "id": "151661",
@@ -855,7 +855,7 @@
       "lon": -86.179881,
       "lines": ["30"],
       "platformIds": ["151661"],
-      "departureRouteIds": ["7925"]
+      "departureRouteIds": []
     },
     {
       "id": "151516",
@@ -885,7 +885,7 @@
       "lon": -86.251147,
       "lines": ["30"],
       "platformIds": ["197327"],
-      "departureRouteIds": ["7925"]
+      "departureRouteIds": []
     },
     {
       "id": "151421",
@@ -905,7 +905,7 @@
       "lon": -86.058784,
       "lines": ["30"],
       "platformIds": ["171956", "171957"],
-      "departureRouteIds": ["7925"]
+      "departureRouteIds": []
     }
   ],
   "stationAliases": {

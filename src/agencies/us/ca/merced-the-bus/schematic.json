@@ -630,7 +630,7 @@
       "lon": -120.723315,
       "lines": ["T"],
       "platformIds": ["474789", "475045"],
-      "departureRouteIds": ["18", "972"]
+      "departureRouteIds": ["18"]
     },
     {
       "id": "merced-college",
@@ -703,7 +703,7 @@
       "lon": -120.858768,
       "lines": ["T"],
       "platformIds": ["475030"],
-      "departureRouteIds": ["972"]
+      "departureRouteIds": []
     },
     {
       "id": "6918110",
