@@ -157,7 +157,7 @@
         "format": "protobuf",
         "tripDirectionSource": "static",
         "untrackedTrips": "timetable",
-        "untrackedTripRouteIds": ["early-finish"],
+        "untrackedTripRouteIds": ["8638", "8640", "8641", "8642", "8643", "8644", "8645", "8746"],
         "pollIntervalSeconds": 30
       }
     ]
