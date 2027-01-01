@@ -100,7 +100,8 @@ unreadable count admits at most 10,000. A feed that does not fit is recorded as
 waiting and goes first in the next run; a second deferral, a deferral on a later
 day, or a committed calendar about to end, fails the job. Manifest indexes are rebuilt with
 the seeder's module and committed with the station data; an index or station list
-that would lose more than a third of its entries is held back for a person.
+that would lose more than a third of its entries is held back, and fails the job
+for a person to look at from the third night.
 
 Deployments that run the weekly refresh without the asset job keep the manual
 path. Moved-stop warnings print the old and new coordinates and these commands:
