@@ -626,7 +626,7 @@
       "lon": -72.4495216,
       "lines": ["5240"],
       "platformIds": ["848609"],
-      "departureRouteIds": ["5240"]
+      "departureRouteIds": []
     },
     {
       "id": "848345",
@@ -664,8 +664,8 @@
       "id": "4262414",
       "schematicId": "east-hampton",
       "name": "East Hampton",
-      "lat": 41.57271112836162,
-      "lon": -72.50098958624875,
+      "lat": 41.572711128,
+      "lon": -72.500989586,
       "lines": ["19491"],
       "platformIds": ["4262414"],
       "departureRouteIds": ["19491"]
@@ -684,11 +684,11 @@
       "id": "higganum",
       "schematicId": "higganum",
       "name": "Higganum",
-      "lat": 41.4960561672777,
-      "lon": -72.5585830808845,
+      "lat": 41.4960669637804,
+      "lon": -72.5584633942713,
       "lines": ["11126", "5240"],
-      "platformIds": ["2483578", "2483885", "848562", "848563", "848634"],
-      "departureRouteIds": ["11126", "5240"]
+      "platformIds": ["2483885"],
+      "departureRouteIds": ["11126"]
     },
     {
       "id": "killingworth",
@@ -707,8 +707,8 @@
       "lat": 41.3917830781287,
       "lon": -72.43883357866397,
       "lines": ["5238"],
-      "platformIds": ["4253817"],
-      "departureRouteIds": ["5238"]
+      "platformIds": ["4253817", "4262423"],
+      "departureRouteIds": ["5238", "5240"]
     },
     {
       "id": "4263213",
@@ -727,8 +727,7 @@
       "lat": 41.3557128,
       "lon": -72.0934518,
       "lines": ["5239"],
-      "platformIds": ["848104"],
-      "departureRouteIds": ["5239"]
+      "platformIds": []
     },
     {
       "id": "newfield-towers",
@@ -758,7 +757,7 @@
       "lon": -72.37811089959581,
       "lines": ["5238", "5239", "5240"],
       "platformIds": ["848159"],
-      "departureRouteIds": ["5238", "5239", "5240", "76432", "77162", "77164"]
+      "departureRouteIds": ["5238", "5239", "76432"]
     },
     {
       "id": "4262390",

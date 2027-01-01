@@ -775,10 +775,10 @@
       "id": "ih35-east",
       "schematicId": "ih35-east",
       "name": "IH-35 Service Rd",
-      "lat": 31.5872677443,
-      "lon": -97.1090260477,
+      "lat": 31.585354,
+      "lon": -97.110327,
       "lines": ["TL-8"],
-      "platformIds": ["TL-365", "TL-37"],
+      "platformIds": ["TL-37"],
       "departureRouteIds": ["TL-8", "TL-9"]
     },
     {
@@ -855,11 +855,11 @@
       "id": "orchard-lane",
       "schematicId": "orchard-lane",
       "name": "Orchard Ln",
-      "lat": 31.5661921161,
-      "lon": -97.1136255767,
+      "lat": 31.566314,
+      "lon": -97.113411,
       "lines": ["TL-8"],
-      "platformIds": ["TL-22", "TL-367"],
-      "departureRouteIds": ["TL-8"]
+      "platformIds": ["TL-22", "TL-65"],
+      "departureRouteIds": ["TL-58", "TL-8"]
     },
     {
       "id": "s18-la-salle",
