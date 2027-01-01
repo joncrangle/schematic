@@ -103,6 +103,15 @@
     "lineIds": ["10", "11", "7", "6", "8", "74397"],
     "rules": [
       {
+        "priority": 610,
+        "match": {
+          "textPatterns": [
+            "^(?:(?:new year['\u2019]s eve modified schedule:?|last departure for fixed routes will be at 7 ?pm from transit center \\(no service at 8 ?pm\\)) ?)+(?:[a-z_-]+)?$"
+          ]
+        },
+        "result": { "kind": "delay", "severity": "degraded" }
+      },
+      {
         "priority": 600,
         "match": {
           "sourceField": "closedDaysRead",
