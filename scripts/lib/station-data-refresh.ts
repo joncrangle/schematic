@@ -122,6 +122,8 @@ export interface StationDataRefresher {
   readonly lastServiceDate?: (agencyId: string) => string | undefined;
   /** Records an unreadable publisher feed and returns whole days since the first such run. */
   readonly feedFailed?: (agencyId: string, now: number) => number;
+  /** Records a feed that lost most of a station list, and returns whole days since the first such run. */
+  feedCollapsed?(agencyId: string, now: number): number;
   /** Clears the failure record once the publisher's feed reads again. */
   readonly feedRead?: (agencyId: string) => void;
   readonly prepare: (input: {
@@ -172,6 +174,8 @@ export interface StationDataCatalogEntry {
   readonly waiting?: { readonly feedHash: string; readonly since: string; readonly runs: number };
   /** First run (YYYY-MM-DD) the publisher's feed could not be read, since it last could. */
   readonly failingSince?: string;
+  /** First run (YYYY-MM-DD) that held back a feed which lost most of a station list. */
+  readonly collapsedSince?: string;
   /** Day (YYYY-MM-DD) an archive read on a cadence was last applied. */
   readonly readOn?: string;
 }
@@ -233,6 +237,12 @@ export const STATION_DATA_FALLBACK_WRITES = 10_000;
 
 /** An unreadable feed stops being tolerated after three weekly refreshes' worth of days. */
 export const STATION_DATA_FEED_FAILURE_DAYS = 21;
+
+/**
+ * A feed that lost most of a station list fails the job from the third night.
+ * Publishers often export part of a network for a night and then correct it.
+ */
+export const STATION_DATA_COLLAPSE_DAYS = 2;
 
 /** A waiting feed is raised at once when the committed calendar ends this soon. */
 export const CALENDAR_ENDING_DAYS = 3;
@@ -914,6 +924,12 @@ export function createStationDataRefresher(options: {
       record(agencyId, { ...entry, failingSince: since });
       return Math.floor((Date.parse(isoDay(now)) - Date.parse(since)) / DAY_MS);
     },
+    feedCollapsed: (agencyId, now) => {
+      const entry = catalog()[agencyId] ?? {};
+      const since = entry.collapsedSince ?? isoDay(now);
+      record(agencyId, { ...entry, collapsedSince: since });
+      return Math.floor((Date.parse(isoDay(now)) - Date.parse(since)) / DAY_MS);
+    },
     feedRead: (agencyId) => {
       const entry = catalog()[agencyId];
       if (!entry?.failingSince) return;
@@ -924,7 +940,7 @@ export function createStationDataRefresher(options: {
       const store = options.store();
       const applied = await appliedHash(store, config.id);
       const committed = catalog()[config.id];
-      const { pending, waiting, ...settled } = committed ?? {};
+      const { pending, waiting, collapsedSince, ...settled } = committed ?? {};
       const agencyDir = resolve(options.root, "src/agencies", config.scopePath);
       const schematicPath = join(agencyDir, "schematic.json");
       const manifestPath = join(agencyDir, "manifest.json");
@@ -966,9 +982,12 @@ export function createStationDataRefresher(options: {
         isSettled && firstRuns < maxFirstRuns && (await lacksServiceDays(store, config.id));
       if (isSettled && !addsServiceDays) {
         // The publisher went back to the applied feed.
-        if (pending || waiting) record(config.id, settled);
+        if (pending || waiting)
+          record(config.id, { ...settled, ...(collapsedSince ? { collapsedSince } : {}) });
         // A vendor roster can change while the static feed does not.
         const manifest = await compileManifest();
+        // Cleared only now: the roster may be what collapsed.
+        if (collapsedSince) record(config.id, settled);
         if (manifest === undefined) return { status: "current" };
         return {
           status: "apply",
@@ -1080,7 +1099,7 @@ export function createStationDataRefresher(options: {
         planned = await confirm(planned);
       if (leavesNetwork()) {
         removeProjection(sqlitePath);
-        if (waiting) record(config.id, settled);
+        if (waiting || collapsedSince) record(config.id, settled);
         return { status: "current" };
       }
       const { tables, statements, estimatedWrites } = planned;

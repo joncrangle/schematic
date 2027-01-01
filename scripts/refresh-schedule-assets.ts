@@ -67,11 +67,12 @@ import {
   appliesStationDataOnRefresh,
   createRemoteStationDataRefresher,
   CALENDAR_ENDING_DAYS,
+  STATION_DATA_COLLAPSE_DAYS,
   STATION_DATA_FEED_FAILURE_DAYS,
   type StationDataDecision,
   type StationDataRefresher,
 } from "./lib/station-data-refresh";
-import { VendorLookupError } from "./lib/manifest-indexes";
+import { CollapsedListError, VendorLookupError } from "./lib/manifest-indexes";
 import { RemoteCommandError } from "~/infrastructure/storage/surfaceStore/remoteCommandError";
 
 const DOWNLOAD_CONCURRENCY = 4;
@@ -266,6 +267,14 @@ export async function refreshScheduleAssets(
     if (days < STATION_DATA_FEED_FAILURE_DAYS) return holdBack(id, why, true);
     holdBack(id, `${why}; unreadable for ${days} days`);
   };
+  // Call after any restore, which would undo the record.
+  const holdBackCollapse = (provider: AgencyProvider, why: string) => {
+    const { id } = provider.manifest;
+    if (due.get(id) === "republished") return holdBack(id, why, true);
+    const days = options.stationData?.feedCollapsed?.(id, now) ?? STATION_DATA_COLLAPSE_DAYS;
+    if (days < STATION_DATA_COLLAPSE_DAYS) return holdBack(id, why, true);
+    holdBack(id, `${why}; held back for ${days} days`);
+  };
   // The checks deploy:check runs, so one agency's failure cannot stop the others.
   const verifyAgency = (id: string) => {
     const identity = identities.readCatalog().agencies[id];
@@ -431,7 +440,8 @@ export async function refreshScheduleAssets(
             holdBackPublisher(provider, why);
           else {
             feedRead();
-            holdBack(config.id, why);
+            if (error instanceof CollapsedListError) holdBackCollapse(provider, why);
+            else holdBack(config.id, why);
           }
           return;
         }
@@ -486,7 +496,8 @@ export async function refreshScheduleAssets(
         await measureStage("publishing", publishAssets);
       } catch (error) {
         restore();
-        holdBack(config.id, reason(error));
+        if (error instanceof CollapsedListError) holdBackCollapse(provider, reason(error));
+        else holdBack(config.id, reason(error));
       }
     };
     await previous;
