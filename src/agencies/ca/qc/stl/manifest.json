@@ -208,6 +208,14 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2027-01-01",
+        "text": "Sur les lignes suivantes, aucun service ne sera offert : 12 | 313 | 322 | 335",
+        "url": "https://stlaval.ca/feries",
+        "routeIds": ["12", "313", "322", "335"]
+      }
+    ],
     "routeLineMap": {
       "12E": "12",
       "12O": "12",

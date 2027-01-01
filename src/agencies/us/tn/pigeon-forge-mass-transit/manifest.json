@@ -135,6 +135,17 @@
     "lineIds": ["2", "5", "6", "7", "8", "9", "16"],
     "rules": [
       {
+        "priority": 655,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "Service calendar",
+          "textPatterns": [
+            "^(?![\\s\\S]*\\b(?:suspen\\w*|cancel\\w*|clos(?:e|ed|ing|ure)\\b|detour\\w*|no (?:trolley |bus )?service|not (?:be )?(?:run|operat)\\w*|until further notice))[\\s\\S]*\\bwill begin it'?s winter schedule season\\. service times from\\b"
+          ]
+        },
+        "result": { "kind": "information", "severity": "normal" }
+      },
+      {
         "priority": 660,
         "match": {
           "textPatterns": [
