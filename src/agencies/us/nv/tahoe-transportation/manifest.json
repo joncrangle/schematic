@@ -128,6 +128,14 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2027-01-01",
+        "text": "Due to inclement weather and unsafe road conditions routes 22 and 19 will be cancelled for 1/1/27.",
+        "url": "https://tahoetransportation.org/",
+        "routeIds": ["19X", "22"]
+      }
+    ],
     "lineIds": ["50", "55", "22", "19X"],
     "routeLineMap": {
       "51": "50",

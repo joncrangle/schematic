@@ -141,6 +141,18 @@
         "date": "2026-12-25",
         "text": "Closed December 25, 2026.",
         "url": "https://www.ci.sandy.or.us/transit"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Estacada and village shuttle will not be running on new years day.",
+        "url": "https://passio3.com/sandyor/passioTransit/gtfs/realtime/serviceAlerts",
+        "routeIds": ["8169", "9556"]
+      },
+      {
+        "date": "2027-01-01",
+        "text": "New Year’s Day … SAM Estacada, SAM Clackamas, the Shopper Shuttle and SAM rides do not run on any of the above holidays.",
+        "url": "https://www.ci.sandy.or.us/transit/page/holidays",
+        "routeIds": ["5973", "8747"]
       }
     ],
     "datedSentencesTimezone": "America/Los_Angeles",
