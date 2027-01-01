@@ -687,7 +687,7 @@
       "lon": -106.033825,
       "lines": ["GREEN"],
       "platformIds": ["8097774"],
-      "departureRouteIds": ["5900"]
+      "departureRouteIds": []
     },
     {
       "id": "ice-arena",

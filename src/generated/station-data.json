@@ -178,7 +178,7 @@
       "lastServiceDate": "20270326"
     },
     "breck-free-ride": {
-      "feedHash": "8272150e20e4c4b9c5a6a8435ac6c71d7d4ed11222b97e2703c66badffedca89",
+      "feedHash": "5aadc56ebc5e317175f122c1c3a9a003d4514228677d7a6de323ea4fa9620415",
       "lastServiceDate": "20270404"
     },
     "breeze-transit": {
@@ -999,7 +999,7 @@
       "lastServiceDate": "20270424"
     },
     "kenosha-area-transit": {
-      "feedHash": "f5fd20f54c782b1e037191c1d3421a5438e0cb9d53072a44c1cda46dacae2d04",
+      "feedHash": "cd6cc6d8e5fff47ff205b089d1daf3e22ef2d3506c91f1632a87ba6faf17ef17",
       "lastServiceDate": "20991231"
     },
     "kern-transit": {
@@ -1218,7 +1218,7 @@
       "lastServiceDate": "20270701"
     },
     "matbus": {
-      "feedHash": "f2a6bf856829360f15bdc01e1b8e8342a81badf8a87dbcd0a6c4ed56d1b67ca3",
+      "feedHash": "33348b94c10f5d41d2b098563b8a1952a72a6a78aa82902712749e8b0d54747f",
       "lastServiceDate": "20991231"
     },
     "maui-bus": {
@@ -1286,7 +1286,7 @@
       "lastServiceDate": "20270410"
     },
     "meva": {
-      "feedHash": "c3270149f7945e2ab85c7cc45710c248d9f9236404ebc0e268350d5f78b6638f",
+      "feedHash": "7e54c5f5dc0dbe8a5d8bf787b74074c0cb7528bc3bb15c20c9fe63c4894c367b",
       "lastServiceDate": "20991231"
     },
     "miami-beach-trolley": {
@@ -1486,7 +1486,12 @@
     },
     "nyc-ferry": {
       "feedHash": "4b26a15903584feb30ba8a131e189d9957983c28e049a8531084718ce7f53c1c",
-      "lastServiceDate": "20271231"
+      "lastServiceDate": "20271231",
+      "pending": {
+        "feedHash": "c11c7f85b3a585bb60efd884e90227df2fed28066b3dfaa45bd0de6aa97ccaf6",
+        "effective": "20270101",
+        "estimatedWrites": 119
+      }
     },
     "oakville": {
       "feedHash": "c2c85b74239280d8c699074f6a0ca104808ef0873b521b5226546971c35d3f15",
@@ -1750,7 +1755,12 @@
     },
     "rochester-public-transit": {
       "feedHash": "b805fcddb183976b12d98e0fc19b82ce854de1270a8b3f1b42bda2c9cfa39942",
-      "lastServiceDate": "20270330"
+      "lastServiceDate": "20270330",
+      "pending": {
+        "feedHash": "646f065418c8cb1cec5e0452deb6cd5cce9b9cf2839fda2dedd8a64fd2ba0ea2",
+        "effective": "20270101",
+        "estimatedWrites": 5
+      }
     },
     "rock-region-metro": {
       "feedHash": "ea2d69606b5a8084c18ea7d8b0325c4e74d07eadd032bb28e751be956ad6b7c9",
@@ -2101,8 +2111,8 @@
       "lastServiceDate": "20270321"
     },
     "sto": {
-      "feedHash": "90a6de670f1053b49e84e57909443228b8b570a402c84203faba6291c0a86b4d",
-      "lastServiceDate": "20270224"
+      "feedHash": "135426b843aa0b6cebd77f60682ad6c1088927fd80c769875d885f548c3f2bc0",
+      "lastServiceDate": "20270225"
     },
     "stratford": {
       "feedHash": "bbe7ee0343f235207addd8f513bf47b72cb7e9d1f218610055472265a4acc8ec",
@@ -2113,7 +2123,7 @@
       "lastServiceDate": "20270206"
     },
     "suffolk-county-transit": {
-      "feedHash": "c9acb2aaeb3cd24e8c2112c44fd114190f775fe0eff861693fcbaf1f8d4dc33e",
+      "feedHash": "5339790b8997ef433ef9c9ab79f6d33992cecb9ed9fa98e160b116523ccede80",
       "lastServiceDate": "20991231"
     },
     "suffolk-transit": {
@@ -2382,7 +2392,7 @@
       "lastServiceDate": "20270613"
     },
     "wausau-metro-ride": {
-      "feedHash": "c75c76a8c5b8e0141291be4a54f6ef098dd7b427ff51acdc89ac766ef7756f3b",
+      "feedHash": "0747dad5476d6bbbb8d64ab20ecd1a51560287a18520b80e1a0a23a6c7a66439",
       "lastServiceDate": "20991231"
     },
     "wave-transit": {
@@ -2458,7 +2468,7 @@
       "lastServiceDate": "20270410"
     },
     "winston-salem-transit": {
-      "feedHash": "b983fb047cf8095d7e9d4c95551b4f8fafea7fa472b200d5e3609131f5d6c89d",
+      "feedHash": "fcfdb00edbcbc5c494d5557d3503164eeea33b19df1c3e3d9e029bf042330d6d",
       "lastServiceDate": "20991231"
     },
     "wmata-bus": {

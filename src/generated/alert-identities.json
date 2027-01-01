@@ -509,12 +509,12 @@
       "tripBuckets": 1
     },
     "breck-free-ride": {
-      "sourceHash": "8272150e20e4c4b9c5a6a8435ac6c71d7d4ed11222b97e2703c66badffedca89",
-      "generation": "e5b170c56c0e97b4a7c89c2b7d002bcf63dbda2acedddfb9ff3280fe37640d8e",
+      "sourceHash": "5aadc56ebc5e317175f122c1c3a9a003d4514228677d7a6de323ea4fa9620415",
+      "generation": "c305ce5fe67c406f0137c0270c9bab72f919e3449903e15488578a2e47b49cee",
       "trips": {
         "0": {
-          "hash": "49a3fc6fff32f580ce74e20c6bb7573c7a7bff1d77ec552fcac77dbe20887da2",
-          "bytes": 9730
+          "hash": "bd119f500f6d35cf1ac424ba58ccf7f52758114cbbbe7ea776ff783816ec14ea",
+          "bytes": 4944
         }
       },
       "tripBuckets": 1
@@ -4090,12 +4090,12 @@
       "tripBuckets": 16
     },
     "matbus": {
-      "sourceHash": "2e600ac506a5914f6318c41f2bea4b7d589f1cf989d6af9d381bbc139deffad1",
-      "generation": "8c018d166fa7d9a2948d98f207dc08f439a6ba697b0f56d4f59363e94c1849b9",
+      "sourceHash": "33348b94c10f5d41d2b098563b8a1952a72a6a78aa82902712749e8b0d54747f",
+      "generation": "ec1e6e1fd632287175e4b5f54df581ba5ee95fb26ec9427fcada6b894298068b",
       "trips": {
         "0": {
-          "hash": "03935c6ca605542ecbb190ef0093fddf5ecde634580add007f5bb6e82608f7b5",
-          "bytes": 12198
+          "hash": "af58630fd1f5e2504a5d603c70b2c94972261749c394bf5510d46e64f608bb85",
+          "bytes": 28151
         }
       },
       "tripBuckets": 1
@@ -7237,27 +7237,19 @@
       "tripBuckets": 16
     },
     "sto": {
-      "sourceHash": "90a6de670f1053b49e84e57909443228b8b570a402c84203faba6291c0a86b4d",
-      "generation": "2bb07c27a2faeb1b8c1461fbc68e96a9a19d63d740c34b74727f0eabc8ea9354",
+      "sourceHash": "135426b843aa0b6cebd77f60682ad6c1088927fd80c769875d885f548c3f2bc0",
+      "generation": "9d8c768b8a0da33d144d6180e52ddf203050f238c85f9698e6e56009954b8d79",
       "trips": {
         "0": {
-          "hash": "32b91a4420d7142aaf0423a6dfb062ed2455cd83c506733d3d0fa8c5fc0d93c0",
-          "bytes": 33442
+          "hash": "d68c745d0a536a2c73b2c0a82ce677a509767505304a05b9796f1ad0b6211716",
+          "bytes": 52475
         },
         "1": {
-          "hash": "b71a928656e0c7012efd56fc76ad606a4d9b02be3a90cfcd997fb6346a7b27b5",
-          "bytes": 33598
-        },
-        "2": {
-          "hash": "508efb124dd0f0f3a8f91a9f20dfaac7195bd2d847cbccc8ef21027f4354985f",
-          "bytes": 33575
-        },
-        "3": {
-          "hash": "7f64d50c6f300e8fd2c2cf85d05cbeb8e51c3c9354bff3bc117fa33d0a0548ca",
-          "bytes": 33650
+          "hash": "be771765b8cb966d714b5355aca6394005fe26ef0c863a7b6accd476bc73597a",
+          "bytes": 52705
         }
       },
-      "tripBuckets": 4
+      "tripBuckets": 2
     },
     "strathcona-county-transit": {
       "sourceHash": "c8fc4e4dc03ffab8fa5528ab2363a8acf83030a9c2df1df8a428d04cb8383b80",
@@ -7275,12 +7267,12 @@
       "tripBuckets": 1
     },
     "suffolk-county-transit": {
-      "sourceHash": "c9acb2aaeb3cd24e8c2112c44fd114190f775fe0eff861693fcbaf1f8d4dc33e",
-      "generation": "7ddbb4b0253bbf4f6eb1af5e8f0f266be809586da422db24603eb6acd44f02ff",
+      "sourceHash": "5339790b8997ef433ef9c9ab79f6d33992cecb9ed9fa98e160b116523ccede80",
+      "generation": "682a28f764432f0979d7e979f51626173837b114c2f19c3dfc8a6576b16f2b38",
       "trips": {
         "0": {
-          "hash": "984e49073a4ab128986f1ded563bef492d219cb082d4a90608181f7d1c521418",
-          "bytes": 36204
+          "hash": "813dd27a037636b6d3be918b36b4d4714948892f827737200e6b1de4d7efa492",
+          "bytes": 24663
         }
       },
       "tripBuckets": 1
@@ -8412,16 +8404,16 @@
       "tripBuckets": 1
     },
     "winston-salem-transit": {
-      "sourceHash": "88aab1a7cbac277152e7adf93c78d4896ef1d74872015af88644e3b173fe36f5",
-      "generation": "cc1711f4e413160eb9c0c209377d85021e482204072de85f0882429ec22f2dff",
+      "sourceHash": "fcfdb00edbcbc5c494d5557d3503164eeea33b19df1c3e3d9e029bf042330d6d",
+      "generation": "db181bf57e3d4612d28340f82d2f31c5de76c761d5ebe5ffb6f391d20863b45e",
       "trips": {
         "0": {
-          "hash": "e46ef45194b86e2adcf8bfcd589ca40d7331bef2f607a0678478be2bdbd46b26",
-          "bytes": 53830
+          "hash": "dc23756249a68142bfcb59fac64e3905ee1fd512b98242ecf6cfcd6368009600",
+          "bytes": 52657
         },
         "1": {
-          "hash": "cbe9b22e0a1d1e8ebdf02bc9471a0b6738504ff3c50814eaa39b335bd12a970f",
-          "bytes": 52880
+          "hash": "7185ce81321b90e1ca2890b105248dd72633baa378623437a00bae523b2eb3d5",
+          "bytes": 51759
         }
       },
       "tripBuckets": 2
