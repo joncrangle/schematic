@@ -2837,19 +2837,15 @@
       }
     },
     "greenlink": {
-      "sourceHash": "1de123e2d1f1d3086340e551df9bf5c1980c2f70ad4157d7201774e615f77aac",
-      "generation": "4f9195fccd4fcc4dc640b3755872ca3e58e22d87011a5820708074e553439591",
+      "sourceHash": "a7e2a02268ef4675a8c939039aa2b86d3e966519d9973bbd5d36d99c147db4f7",
+      "generation": "e383d2fa385cd4c86118dfc24267e9a32baa57f3efe27f61c1b88febc31fc6d1",
       "trips": {
         "0": {
-          "hash": "b632fbe4942223fa9f811225d1cd5810397579336592f9a3adc0780458f41f05",
-          "bytes": 34366
-        },
-        "1": {
-          "hash": "faa4fa92dc50247685af77717f9e995483ae941f4c61229f86550afff562ec6e",
-          "bytes": 32796
+          "hash": "1763f7bc08b1613b4868df1ea885cd0c20426d8b85e325a914ae944f2e9c6951",
+          "bytes": 46525
         }
       },
-      "tripBuckets": 2
+      "tripBuckets": 1
     },
     "greensboro-transit": {
       "sourceHash": "5fd3ba3b44cec26c516bb65d5d3c312101d8ea6d8ecc35e289b2ac397468e8cc",
@@ -3537,12 +3533,12 @@
       "tripBuckets": 8
     },
     "kitimat-stikine": {
-      "sourceHash": "e8a147cf490b1a7240c70b1fb541bfa2ee02f19e54eef0614d9ab27b159a4e40",
-      "generation": "05e817fe71ba55f81ef48bc9e387e2e47ecb492ae567661c663877df07c3fb35",
+      "sourceHash": "ef09bc1a64ebdeba0cbc7adcee16a56be1c062f18700edc0edfd8f49d884d96f",
+      "generation": "0a731a0aedbd58ca4a8978bc8f6007635cc5d368f2dd704f6f9e276db5bfa180",
       "trips": {
         "0": {
-          "hash": "3d76aedcdbc4df5290c38829fcf1066992d281e021f251c457d4c0af8bb39f11",
-          "bytes": 31663
+          "hash": "0e3850263e0fa128aa5ef0eb6db5bee435e626a52351aa69f7d71e28e0250325",
+          "bytes": 31355
         }
       },
       "tripBuckets": 1
@@ -5111,12 +5107,12 @@
       "tripBuckets": 1
     },
     "nyc-ferry": {
-      "sourceHash": "4b26a15903584feb30ba8a131e189d9957983c28e049a8531084718ce7f53c1c",
-      "generation": "808acdee21b8b28ad12faa0a4e3e21f2d1c38626916bdd2f43a3e570d15e3379",
+      "sourceHash": "c11c7f85b3a585bb60efd884e90227df2fed28066b3dfaa45bd0de6aa97ccaf6",
+      "generation": "4487bf91c14b0da906eef806372365bb2f00c72a1908c2cd04bb89876edf6a84",
       "trips": {
         "0": {
-          "hash": "350c9bad77f9afdeee76b0cc3736ac2a9ef311d556586f45b6866c1814088dc8",
-          "bytes": 7665
+          "hash": "5f3b943bc0425c2e054afbadafd8089b695c81a22b82fbec89960a0cb1f3b8ed",
+          "bytes": 4592
         }
       },
       "tripBuckets": 1
@@ -5336,12 +5332,12 @@
       "tripBuckets": 2
     },
     "palmetto-breeze": {
-      "sourceHash": "6bb7681f597c9c696546460756fbb84cc1e3343f86398a538c69ea3186323a0a",
-      "generation": "4d472d1ef54a98649de53b57ecef9a55c8d1f00abbf9433341f713f4bc422d70",
+      "sourceHash": "76bbf4ad15795a6a7745695a21f860c6b8539ce6029ac7ad6696e40d7a343494",
+      "generation": "dc3b4fb80ec2ee8a3bd0bd95eb68cd134c3aee023abf5d1e950179e0c4c156b6",
       "trips": {
         "0": {
-          "hash": "f53fcd73ce9fdd57dccb197a713bf886f0afe7363a86eba370a1786fc362935a",
-          "bytes": 2475
+          "hash": "8d2f16a22fc4930bb80a53cd0456178780b9b9a3f7fb07dbfc308d88a159b860",
+          "bytes": 1341
         }
       },
       "tripBuckets": 1
@@ -5615,16 +5611,16 @@
       "tripBuckets": 1
     },
     "prince-george": {
-      "sourceHash": "43252ce73c79714bd82e696d70e0d6032840f951f88d148342f3f4cd9fbefe7a",
-      "generation": "7730526538c99412c8d125636a6ba9d155b3bbc67ccadbce706e93b99296b903",
+      "sourceHash": "e9bc81db34842fe2e00871c1d9cae27c06b1550975c17a514b24cc99d16dae95",
+      "generation": "49ec440047a7616d45bead17a91253eb102f1e0939827a823ebdc97d60313d7e",
       "trips": {
         "0": {
           "hash": "1fb18c2da9daca8885c751591dd52ed431a8e16446c2d50ba73102b9bb35b20d",
           "bytes": 35704
         },
         "1": {
-          "hash": "da00b5af8677adb91a39aa40886c1d5c3a0a2466f6dcc02fd1efa4f782009af6",
-          "bytes": 38097
+          "hash": "ce1af50372f810f2e1aae3db11985a53366afa33e989ab52efe421e9b16eb399",
+          "bytes": 38041
         }
       },
       "tripBuckets": 2

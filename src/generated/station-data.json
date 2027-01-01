@@ -815,8 +815,8 @@
       "lastServiceDate": "20270307"
     },
     "greenlink": {
-      "feedHash": "d6a95f7986e8493586048c2f5f5b93999f64d50753c7db3c0a88b017e5b870bb",
-      "lastServiceDate": "20271226"
+      "feedHash": "a7e2a02268ef4675a8c939039aa2b86d3e966519d9973bbd5d36d99c147db4f7",
+      "lastServiceDate": "20271227"
     },
     "greensboro-transit": {
       "feedHash": "b99a3f99dc74c5b5fa0cf439e4944392357b3861b1707512212da4e7f68a6dfe",
@@ -1031,7 +1031,7 @@
       "lastServiceDate": "20270502"
     },
     "kitimat-stikine": {
-      "feedHash": "f8fbb384ffea6ee6df0d544e05ce35e99b977b80566ab6e64acb3c07ce46d08f",
+      "feedHash": "ef09bc1a64ebdeba0cbc7adcee16a56be1c062f18700edc0edfd8f49d884d96f",
       "lastServiceDate": "20270626"
     },
     "kitsap-transit": {
@@ -1485,13 +1485,8 @@
       "lastServiceDate": "20271231"
     },
     "nyc-ferry": {
-      "feedHash": "4b26a15903584feb30ba8a131e189d9957983c28e049a8531084718ce7f53c1c",
-      "lastServiceDate": "20271231",
-      "pending": {
-        "feedHash": "c11c7f85b3a585bb60efd884e90227df2fed28066b3dfaa45bd0de6aa97ccaf6",
-        "effective": "20270101",
-        "estimatedWrites": 119
-      }
+      "feedHash": "c11c7f85b3a585bb60efd884e90227df2fed28066b3dfaa45bd0de6aa97ccaf6",
+      "lastServiceDate": "20281231"
     },
     "oakville": {
       "feedHash": "c2c85b74239280d8c699074f6a0ca104808ef0873b521b5226546971c35d3f15",
@@ -1557,7 +1552,7 @@
       "lastServiceDate": "20270109"
     },
     "palmetto-breeze": {
-      "feedHash": "47c424ad1f6bf0ab15074652c0e4edf0ad1a733a241c92aed259e0e7f48ae36f",
+      "feedHash": "76bbf4ad15795a6a7745695a21f860c6b8539ce6029ac7ad6696e40d7a343494",
       "lastServiceDate": "20991231"
     },
     "park-city-transit": {
@@ -1641,7 +1636,7 @@
       "lastServiceDate": "20270521"
     },
     "presidio-go": {
-      "feedHash": "f4581c5696e62b6a0f15d6db0c95254584b4d53ea2f7dbc3bf98c3d7b8e10725",
+      "feedHash": "6e82a19ac0d7d4bea42692c4292649683cfefa1eed65284bdb34127542d03251",
       "lastServiceDate": "20991231"
     },
     "prince-albert": {
@@ -1649,7 +1644,7 @@
       "lastServiceDate": "20281229"
     },
     "prince-george": {
-      "feedHash": "f3219628ccb5bf79c8b7f6b1b783abaa6afa0effbfcda657ade1ff9876204693",
+      "feedHash": "e9bc81db34842fe2e00871c1d9cae27c06b1550975c17a514b24cc99d16dae95",
       "lastServiceDate": "20270424"
     },
     "prince-rupert": {
@@ -2307,7 +2302,7 @@
       "lastServiceDate": "20270418"
     },
     "valley-express": {
-      "feedHash": "8a4e29ed3d03eeb72549117b9b0a35a623b11ee28d5a79515290b961d6589eda",
+      "feedHash": "cbb5e9ebf2e8ece83c7e0fc1e31577f84a4528652a7dc7d51a64bfc72aee42c6",
       "lastServiceDate": "20991231"
     },
     "valley-metro": {

@@ -6696,15 +6696,15 @@
       }
     },
     "nyc-ferry": {
-      "sourceHash": "4b26a15903584feb30ba8a131e189d9957983c28e049a8531084718ce7f53c1c",
+      "sourceHash": "c11c7f85b3a585bb60efd884e90227df2fed28066b3dfaa45bd0de6aa97ccaf6",
       "serviceDates": {
-        "from": "20261226",
-        "to": "20271231"
+        "from": "20270101",
+        "to": "20281231"
       },
       "packs": [
         {
-          "hash": "d27952d1da7d07415ba78f9938b5c9b56245eb9a259083e72b0131fe06308c64",
-          "bytes": 30513
+          "hash": "a032bf627358148a3661363bc7418d8dc4d8031b06ee68f55338d625b0710ba9",
+          "bytes": 20815
         }
       ],
       "routes": {
