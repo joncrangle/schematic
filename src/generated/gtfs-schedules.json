@@ -89,14 +89,14 @@
       }
     },
     "apple-country": {
-      "sourceHash": "ef662f0459ead76fda6c96f6ad0ae2e1849995a66fe7662f61f27ad4db660dd0",
+      "sourceHash": "58eef891a51c5edeff14d5da838c6daa93666270b2dc0543f20890c90a5107fe",
       "serviceDates": {
         "from": "20251120",
-        "to": "20271231"
+        "to": "20281231"
       },
       "packs": [
         {
-          "hash": "2c122ebf5f87d5a5764299a5036546c87f6de5fe8df01412b05bacd8256eff06",
+          "hash": "71b9bfcf4a974757b7710ac5a3abfefc00ab5070a66c654849ccb7abfdfb1d6d",
           "bytes": 3107
         }
       ],
@@ -717,14 +717,14 @@
       }
     },
     "broome-county-transit": {
-      "sourceHash": "85a2450cf58366732865da2d75b4ed884ffe3db87d7b283ace3c932dc9686147",
+      "sourceHash": "e58050be460a44216625cf1218f4b28b37524f36a999b962ae152a479d461bc6",
       "serviceDates": {
         "from": "20261018",
-        "to": "20271231"
+        "to": "20281231"
       },
       "packs": [
         {
-          "hash": "a569a259fc00858517ba0321827a1163e9233c43274b3aa1b35accc4f439b7e1",
+          "hash": "1fa78643126d4bf6834d1836d137862f0d875b498b35d2d1e36da83731507b03",
           "bytes": 115490
         }
       ],
@@ -3882,14 +3882,14 @@
       }
     },
     "gatlinburg-trolley": {
-      "sourceHash": "7b42a930bcf6afd53e5e8acf4029fb1226844acbca973dc37445eb751779d240",
+      "sourceHash": "136e4121cf80830b29327f2d855a6d4247e0d2d3c7c245d5b1c1443d0059de56",
       "serviceDates": {
         "from": "20261120",
-        "to": "20271231"
+        "to": "20281231"
       },
       "packs": [
         {
-          "hash": "5298a582ca60a3fae27bea08580b9479a70b65c6e25d806043fbb7d06ac4cd54",
+          "hash": "0829d55f464248aca200788dbaa7022cac39ff3d329efe6a1034ff3ab936c82f",
           "bytes": 8344
         }
       ],
@@ -6248,14 +6248,14 @@
       }
     },
     "mta-flint": {
-      "sourceHash": "19dd998c6ebc69f0fff8feaed7582336faaf39c41509d9652c8d428125839f01",
+      "sourceHash": "8abbd56952da0780f5c9e258c3dab5fe13bb568a533c2112dc8add7d4c1eac35",
       "serviceDates": {
         "from": "20261216",
-        "to": "20271231"
+        "to": "20281231"
       },
       "packs": [
         {
-          "hash": "7aebe6f224cdef0d7e890697b090bbd8cafedf9e43ef2f2f477c804dfd2d03b6",
+          "hash": "36d8d72d6012b0fab3ec6d77a307ed5d98fa464e7ea0f1fdd2fb49bba7be9a29",
           "bytes": 83850
         }
       ],
@@ -6323,14 +6323,14 @@
       }
     },
     "muskegon-area-transit": {
-      "sourceHash": "95120e3e5d817350c0984a5ad91407fe17e090ffa62f2af019bcf2a83fe0e9f6",
+      "sourceHash": "1beb0a66f0ed2b5b5aab66e3ff13eea140d0fecc97fb34e79962a1e2ed54d358",
       "serviceDates": {
         "from": "20260908",
-        "to": "20271231"
+        "to": "20281231"
       },
       "packs": [
         {
-          "hash": "be51fcab0d7a238b6617c80f4e655466bd26718888373f18edd526838a0c2baf",
+          "hash": "d4422b725f91be59aa73071172317b2992722929df0f4083c8aee95e9a4cb58d",
           "bytes": 11145
         }
       ],
@@ -6639,15 +6639,15 @@
       }
     },
     "ny-waterway": {
-      "sourceHash": "fc7ef013ca82bbc3e5ba0597c348b426b6e4a236068eba4b465edd969562b9ab",
+      "sourceHash": "152d408e605697e6d22f43eee9d0c79d6015a1450ad73dcedadcb703cfe1a88c",
       "serviceDates": {
-        "from": "20261231",
-        "to": "20271231"
+        "from": "20270101",
+        "to": "20281231"
       },
       "packs": [
         {
-          "hash": "c66e0c670a65d62db055f44d87a6196673463ca09cfc609da825cfd2cd9f98f6",
-          "bytes": 47237
+          "hash": "3329ad15df90b7dc64c9a915725aee379c9493657e7fbd150373fc5eeaad9ec8",
+          "bytes": 33212
         }
       ],
       "routes": {
@@ -6673,9 +6673,6 @@
           0
         ],
         "23": [
-          0
-        ],
-        "32": [
           0
         ],
         "45": [
@@ -7635,14 +7632,14 @@
       }
     },
     "pigeon-forge-mass-transit": {
-      "sourceHash": "57ea7830fffc8003eabc631dddb24e0f56158b44f4cb1ceb31c4287ffbf4c0cb",
+      "sourceHash": "069935144ca3e7c60bcd6f957247243b23dbad207fd4a17332ee0acda9650c33",
       "serviceDates": {
         "from": "20250820",
-        "to": "20271231"
+        "to": "20281231"
       },
       "packs": [
         {
-          "hash": "edaddaf0b744aecebd373f94709b60c05b234d091b5f87fbbfd012a37d22d554",
+          "hash": "238a9f462cd10dc5573109674d4d853b63c7e8908b684f7cc6393a7f64f1d2e2",
           "bytes": 14590
         }
       ],
@@ -9187,14 +9184,14 @@
       }
     },
     "rochester-public-transit": {
-      "sourceHash": "b805fcddb183976b12d98e0fc19b82ce854de1270a8b3f1b42bda2c9cfa39942",
+      "sourceHash": "646f065418c8cb1cec5e0452deb6cd5cce9b9cf2839fda2dedd8a64fd2ba0ea2",
       "serviceDates": {
-        "from": "20261231",
-        "to": "20270330"
+        "from": "20270101",
+        "to": "20270331"
       },
       "packs": [
         {
-          "hash": "d9c9263a5da9479b2a6d21d6b6f5e0d3817aa6a638bc55a2e49a910470b043f0",
+          "hash": "448c2e8edb3b0af475e500ffe7a3e132179605ea54b278597efaedddccad3598",
           "bytes": 76921
         }
       ],
@@ -15135,14 +15132,14 @@
       }
     },
     "wave-transit": {
-      "sourceHash": "dae9f59ab672231924f03777e4afc3b13e0973106f9ea4cdd157e9651e9494f6",
+      "sourceHash": "0030e94839bf127f4cfff7fead86d8e5d48b18083111005c7f1815c5e070ae67",
       "serviceDates": {
         "from": "20261226",
-        "to": "20271231"
+        "to": "20281231"
       },
       "packs": [
         {
-          "hash": "ead13d85c9af5d73c96dc42de27129e2d250ae9dbfe4c6ee746f662521d395fa",
+          "hash": "d4a0e741e3a06f5cf449ca38748b021afe3e70db643ea2c5eaf8c05cd26f8e0e",
           "bytes": 33297
         }
       ],

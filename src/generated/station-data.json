@@ -45,8 +45,8 @@
       "lastServiceDate": "20400229"
     },
     "apple-country": {
-      "feedHash": "ef662f0459ead76fda6c96f6ad0ae2e1849995a66fe7662f61f27ad4db660dd0",
-      "lastServiceDate": "20271231"
+      "feedHash": "58eef891a51c5edeff14d5da838c6daa93666270b2dc0543f20890c90a5107fe",
+      "lastServiceDate": "20281231"
     },
     "arcadia-transit": {
       "feedHash": "0303e7ce00194344ac1ce63f90cc114156c1f59d42df7936b1a2f90d0be263bb",
@@ -190,8 +190,8 @@
       "lastServiceDate": "20271231"
     },
     "broome-county-transit": {
-      "feedHash": "85a2450cf58366732865da2d75b4ed884ffe3db87d7b283ace3c932dc9686147",
-      "lastServiceDate": "20271231"
+      "feedHash": "e58050be460a44216625cf1218f4b28b37524f36a999b962ae152a479d461bc6",
+      "lastServiceDate": "20281231"
     },
     "broward-county-transit": {
       "feedHash": "bfe95a7bf48fe9163e6f2721175355d05bfafa78ddb10eca27f3ea2d308b1668",
@@ -457,7 +457,7 @@
       "lastServiceDate": "20271231"
     },
     "coralville-transit": {
-      "feedHash": "e26392c8f37f6a67912a064f723a9ba0889528964f83933fced977250289820c",
+      "feedHash": "326acf81bc2b96b513df4a6a4e8d0c78b63e9ec23439b4767937560bb41b88c9",
       "lastServiceDate": "20270531"
     },
     "cornwall": {
@@ -691,8 +691,8 @@
       "lastServiceDate": "20270131"
     },
     "gatlinburg-trolley": {
-      "feedHash": "7b42a930bcf6afd53e5e8acf4029fb1226844acbca973dc37445eb751779d240",
-      "lastServiceDate": "20271231"
+      "feedHash": "136e4121cf80830b29327f2d855a6d4247e0d2d3c7c245d5b1c1443d0059de56",
+      "lastServiceDate": "20281231"
     },
     "gatra": {
       "feedHash": "205afd314fc2bb62037deac9193d27b5f8347c5c7531ee1ab09762e5401e7bd7",
@@ -803,8 +803,8 @@
       "lastServiceDate": "20270130"
     },
     "green-bay-metro": {
-      "feedHash": "3fb91f0acbce0e6725eeaa99b3203ce0fb88b27cf596fc21aed50488d5f40cc4",
-      "lastServiceDate": "20270629"
+      "feedHash": "00a7cfc7358e07aac777166f50cd05f972a8cbd97abcd2c15ffd5de90b25e068",
+      "lastServiceDate": "20270630"
     },
     "green-mountain-express": {
       "feedHash": "2d1be517d326dbd1cd8518f0bf1ef6bb217adf5aee3acbc6c3721d05438af8d9",
@@ -1371,8 +1371,8 @@
       }
     },
     "mta-flint": {
-      "feedHash": "19dd998c6ebc69f0fff8feaed7582336faaf39c41509d9652c8d428125839f01",
-      "lastServiceDate": "20271231"
+      "feedHash": "8abbd56952da0780f5c9e258c3dab5fe13bb568a533c2112dc8add7d4c1eac35",
+      "lastServiceDate": "20281231"
     },
     "mta-maryland": {
       "feedHash": "02bbe88f2f1197614b221ad963cfe605e4ff1d999606aec362dedddd5d39de11",
@@ -1399,8 +1399,8 @@
       "lastServiceDate": "20280130"
     },
     "muskegon-area-transit": {
-      "feedHash": "95120e3e5d817350c0984a5ad91407fe17e090ffa62f2af019bcf2a83fe0e9f6",
-      "lastServiceDate": "20271231"
+      "feedHash": "1beb0a66f0ed2b5b5aab66e3ff13eea140d0fecc97fb34e79962a1e2ed54d358",
+      "lastServiceDate": "20281231"
     },
     "mvta": {
       "feedHash": "31aee52fc1b1d48ccae75391d80fe4a8c047d5d724b8c5ad81a151ff279b1271",
@@ -1481,8 +1481,8 @@
       }
     },
     "ny-waterway": {
-      "feedHash": "fc7ef013ca82bbc3e5ba0597c348b426b6e4a236068eba4b465edd969562b9ab",
-      "lastServiceDate": "20271231"
+      "feedHash": "152d408e605697e6d22f43eee9d0c79d6015a1450ad73dcedadcb703cfe1a88c",
+      "lastServiceDate": "20281231"
     },
     "nyc-ferry": {
       "feedHash": "c11c7f85b3a585bb60efd884e90227df2fed28066b3dfaa45bd0de6aa97ccaf6",
@@ -1604,8 +1604,8 @@
       "lastServiceDate": "20270327"
     },
     "pigeon-forge-mass-transit": {
-      "feedHash": "57ea7830fffc8003eabc631dddb24e0f56158b44f4cb1ceb31c4287ffbf4c0cb",
-      "lastServiceDate": "20271231"
+      "feedHash": "069935144ca3e7c60bcd6f957247243b23dbad207fd4a17332ee0acda9650c33",
+      "lastServiceDate": "20281231"
     },
     "pittsburgh-regional-transit": {
       "feedHash": "02128fbae840177efdde4aa9fdc18e5de5bcde2f8d871f1874b411f90ba5e1de",
@@ -1749,13 +1749,8 @@
       "lastServiceDate": "20270228"
     },
     "rochester-public-transit": {
-      "feedHash": "b805fcddb183976b12d98e0fc19b82ce854de1270a8b3f1b42bda2c9cfa39942",
-      "lastServiceDate": "20270330",
-      "pending": {
-        "feedHash": "646f065418c8cb1cec5e0452deb6cd5cce9b9cf2839fda2dedd8a64fd2ba0ea2",
-        "effective": "20270101",
-        "estimatedWrites": 5
-      }
+      "feedHash": "646f065418c8cb1cec5e0452deb6cd5cce9b9cf2839fda2dedd8a64fd2ba0ea2",
+      "lastServiceDate": "20270331"
     },
     "rock-region-metro": {
       "feedHash": "ea2d69606b5a8084c18ea7d8b0325c4e74d07eadd032bb28e751be956ad6b7c9",
@@ -2383,7 +2378,7 @@
       "lastServiceDate": "20271231"
     },
     "waukesha-metro": {
-      "feedHash": "897f9d21c769c0517d81ccf0818ca6b9e468b3828580a32126d7137741eee881",
+      "feedHash": "67f6b96d662ae36397ba04bcfb421020fb322ebb492513ac63851b36af8f429d",
       "lastServiceDate": "20270613"
     },
     "wausau-metro-ride": {
@@ -2391,8 +2386,8 @@
       "lastServiceDate": "20991231"
     },
     "wave-transit": {
-      "feedHash": "dae9f59ab672231924f03777e4afc3b13e0973106f9ea4cdd157e9651e9494f6",
-      "lastServiceDate": "20271231"
+      "feedHash": "0030e94839bf127f4cfff7fead86d8e5d48b18083111005c7f1815c5e070ae67",
+      "lastServiceDate": "20281231"
     },
     "wego": {
       "feedHash": "416639df0379dff563673835383e1cf3032d5d8dc11192a866ab486492c39ae6",

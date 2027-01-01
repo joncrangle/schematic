@@ -1514,12 +1514,12 @@
       "tripBuckets": 1
     },
     "coralville-transit": {
-      "sourceHash": "e26392c8f37f6a67912a064f723a9ba0889528964f83933fced977250289820c",
-      "generation": "09b9e6c6a901e3d82467255dc52c439d870f361345772de8b0fc6575e94c1518",
+      "sourceHash": "326acf81bc2b96b513df4a6a4e8d0c78b63e9ec23439b4767937560bb41b88c9",
+      "generation": "7059b56e24bb5e89e8fdf6fde30dd992dff107e8c7df4f0f62e1c01335021639",
       "trips": {
         "0": {
-          "hash": "f531e9772e0fe06cc965876eae9220fcf4f18b47a2b6296c5fd3297a2039852e",
-          "bytes": 2490
+          "hash": "65e9bead33710ae46d490c39b63580762208de097db834cd9c5d5f5a2c9a1901",
+          "bytes": 1343
         }
       },
       "tripBuckets": 1
@@ -2814,19 +2814,27 @@
       "tripBuckets": 2
     },
     "green-bay-metro": {
-      "sourceHash": "3fb91f0acbce0e6725eeaa99b3203ce0fb88b27cf596fc21aed50488d5f40cc4",
-      "generation": "6f479e110724c64e0ffa4b4ffe26e134d47265b4191e5e7ac20e2b48d583921a",
+      "sourceHash": "00a7cfc7358e07aac777166f50cd05f972a8cbd97abcd2c15ffd5de90b25e068",
+      "generation": "24a5f73629e83cffbe449c698b25924541a984fe0e3085f9a621331aa668c7d6",
       "trips": {
         "0": {
-          "hash": "bcfa17b74ef949d80b76ec87660713c10fb21a2aa226636934a524422f4bd9fd",
-          "bytes": 55599
+          "hash": "d32177b5c6cc03239b27e59026225b1a401b786629a61724dba8927f107bcb2d",
+          "bytes": 48807
         },
         "1": {
-          "hash": "0739748b5f08333243cef8f3ec32a75a59db1ee2ea06f001d3254ec1195b5b6f",
-          "bytes": 55719
+          "hash": "00754e0c38bc59b83fe1b49ec92d1954173b1737cf75e4b1953246386fcb8c10",
+          "bytes": 48989
+        },
+        "2": {
+          "hash": "7ae21967084941cc5166fef1bfd04b37664cbde23108f77607d169e375808133",
+          "bytes": 49062
+        },
+        "3": {
+          "hash": "d1ecf120ba7f602cd37277ab80670ceeefcebdddcf191e4ac53c1fb079944752",
+          "bytes": 48455
         }
       },
-      "tripBuckets": 2
+      "tripBuckets": 4
     },
     "green-mountain-transit": {
       "sourceHash": "6ada82509674d5064bb1ec7c0301fd8e3229e73c1839c1e198bc41c8f7e8ebde",
@@ -5092,16 +5100,16 @@
       "tripBuckets": 1
     },
     "ny-waterway": {
-      "sourceHash": "fc7ef013ca82bbc3e5ba0597c348b426b6e4a236068eba4b465edd969562b9ab",
-      "generation": "7e79d3d26fc53103e9308d6b5fb080a2996799c4437e10ac24fc91625ebbe9c7",
+      "sourceHash": "152d408e605697e6d22f43eee9d0c79d6015a1450ad73dcedadcb703cfe1a88c",
+      "generation": "25958841f5d433317c1c7dee6bc8f1bc19465aad9ffc9e20fc16d65b2d3c77eb",
       "scope": {
-        "hash": "db4f7f98ef93663e48a8368f82d3f07212e8c05edc7af36739162bd812b319b4",
-        "bytes": 493
+        "hash": "45392c1ffd7410c26731bfc2dc1f35a9f51f9c225076f624793da070f9bbbd0a",
+        "bytes": 463
       },
       "trips": {
         "0": {
-          "hash": "7d98a1779308a2391d0b9f41fa8d72eaa0953821cd496e2129fb4ed90179a7cd",
-          "bytes": 13183
+          "hash": "3437cee071054841a15ae842435c8a53abb5deccc435e4f568a3f052f0999b81",
+          "bytes": 9178
         }
       },
       "tripBuckets": 1
@@ -8192,12 +8200,12 @@
       "tripBuckets": 1
     },
     "waukesha-metro": {
-      "sourceHash": "ebdcd28aaaae04e8a18ba906c3dcc302b44acde2da458a4c0eb6cf113228a34e",
-      "generation": "37ca6211e8263d903eeb6253e3b8561314e1a691f7902aab602f71ea1b157eb6",
+      "sourceHash": "67f6b96d662ae36397ba04bcfb421020fb322ebb492513ac63851b36af8f429d",
+      "generation": "293e95803480bd4fd36147de70bd20981c46aa317474617f5aac9428b4d8682b",
       "trips": {
         "0": {
-          "hash": "a60d530abcc931b5a6d44f87766ab3623e41dffcd4f1e3262541e3f0c86d5967",
-          "bytes": 31910
+          "hash": "04c690b94bd17252d144407ceba091afa163dad35ff0a141467245be912d512b",
+          "bytes": 24872
         }
       },
       "tripBuckets": 1
