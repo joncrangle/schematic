@@ -75,6 +75,23 @@
     ]
   },
   {
+    "id": "boulder-hop-rtd-denver-college9th",
+    "endpoints": [
+      {
+        "agencyId": "boulder-hop",
+        "stationName": "College & 9th",
+        "stationId": "college-9th"
+      },
+      {
+        "agencyId": "rtd-denver",
+        "stationName": "9th St & College Ave",
+        "feedStopIds": [
+          "11928"
+        ]
+      }
+    ]
+  },
+  {
     "id": "boulder-hop-rtd-denver-downtownboulder",
     "endpoints": [
       {

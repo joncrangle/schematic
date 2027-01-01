@@ -542,7 +542,7 @@
       "lon": -95.124847773,
       "lines": ["1112"],
       "platformIds": ["140428"],
-      "departureRouteIds": ["9147"]
+      "departureRouteIds": []
     },
     {
       "id": "140383",
@@ -552,7 +552,7 @@
       "lon": -95.176902274,
       "lines": ["13"],
       "platformIds": ["140383"],
-      "departureRouteIds": ["5479", "9147"]
+      "departureRouteIds": []
     },
     {
       "id": "140493",
@@ -562,7 +562,7 @@
       "lon": -94.979647424,
       "lines": ["01", "13"],
       "platformIds": ["140493", "148151"],
-      "departureRouteIds": ["5461", "5479", "5795"]
+      "departureRouteIds": ["5461"]
     },
     {
       "id": "garth-park",
@@ -602,7 +602,7 @@
       "lon": -95.1934134,
       "lines": ["1112", "14"],
       "platformIds": ["140400"],
-      "departureRouteIds": ["5295", "9147"]
+      "departureRouteIds": []
     },
     {
       "id": "140319",
@@ -642,7 +642,7 @@
       "lon": -95.2644731,
       "lines": ["14"],
       "platformIds": ["140512"],
-      "departureRouteIds": ["5295"]
+      "departureRouteIds": []
     },
     {
       "id": "140358",
@@ -672,7 +672,7 @@
       "lon": -95.031445371,
       "lines": ["13"],
       "platformIds": ["140496", "140507"],
-      "departureRouteIds": ["5479"]
+      "departureRouteIds": []
     },
     {
       "id": "140556",
@@ -682,7 +682,7 @@
       "lon": -95.2042149,
       "lines": ["14"],
       "platformIds": ["140556"],
-      "departureRouteIds": ["5295"]
+      "departureRouteIds": []
     },
     {
       "id": "140304",
@@ -702,7 +702,7 @@
       "lon": -95.1512277,
       "lines": ["1112"],
       "platformIds": ["140469"],
-      "departureRouteIds": ["9147"]
+      "departureRouteIds": []
     }
   ]
 }
