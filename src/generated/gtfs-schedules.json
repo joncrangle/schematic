@@ -6018,23 +6018,23 @@
       }
     },
     "metro-stl": {
-      "sourceHash": "31e591c114df26cffd2e1d666ebccd6dc7cd5fc57da7ddc9f9113baf765b8662",
+      "sourceHash": "a88a7c32fad02afceeef49971b1653f4bfbde1e7369e599a13000e1c10db0aef",
       "serviceDates": {
-        "from": "20261217",
+        "from": "20261231",
         "to": "20270314"
       },
       "packs": [
         {
-          "hash": "230ce5014102ede939e1c1ba0f463e9da976ed6447d40ac07c4c4e3946f0004b",
-          "bytes": 253134
+          "hash": "001a279a46836de9ede3dd7868dbb15a1c655c2c0fdb66e7cd0c0694aba4df2c",
+          "bytes": 253108
         },
         {
-          "hash": "7a46cd175bdda2a088d85309ebd16b79021602ed2094e9fdb51fa34af3e24f0c",
-          "bytes": 258856
+          "hash": "1f25de0c7df0908ae900d1097322792a9578b72a47b34118c5f8db3ad423a946",
+          "bytes": 258830
         },
         {
-          "hash": "34edad34d522320a0bbcdde2ab7ca8ff7fd151eb761fe7f512e0e07efff810ed",
-          "bytes": 106540
+          "hash": "19db150d33740d747525c68b6d885918b0c1028a9168cf23977c1104009319c5",
+          "bytes": 112897
         }
       ],
       "routes": {
@@ -7361,15 +7361,15 @@
       }
     },
     "pasadena-transit": {
-      "sourceHash": "75b39894186356142498ce93961a4d780a535ab321949b0deaa8ea544a9bd856",
+      "sourceHash": "65bcf6311b622314f87a1e38bc133f234b21737f5e598e0536766e37288ef7a6",
       "serviceDates": {
         "from": "20261226",
         "to": "20271231"
       },
       "packs": [
         {
-          "hash": "7f83e1a6091faa280f73d32427cc889d0a16e4067e66070292ea8f393abfde3f",
-          "bytes": 156812
+          "hash": "9e31e881a921a0f43fa102634f163cf51ef0f3e6818e194a25f9d12c11a7c5a3",
+          "bytes": 159347
         }
       ],
       "routes": {
@@ -14478,7 +14478,7 @@
       }
     },
     "translink": {
-      "sourceHash": "58cb33b20dce2ee18380b05e5ec9a5a3f4f182d313b4c067df70493bd1aeb9eb",
+      "sourceHash": "b00e474bf778dea15c86e5b33263ae66b02edc8936b3193cc8b44534b03cc83d",
       "serviceDates": {
         "from": "20260907",
         "to": "20270418"
@@ -14489,7 +14489,7 @@
           "bytes": 172102
         },
         {
-          "hash": "8ddce8e12b34aaa039df69e5273a69a99d49572c462b937e7f26fb356cbabb07",
+          "hash": "e17b9786af20b59fe52add83bc68981117c3e3a8e2d9ee6e40438653189482e3",
           "bytes": 189864
         }
       ],
@@ -14838,15 +14838,15 @@
       }
     },
     "valley-regional-transit": {
-      "sourceHash": "eaa5ca161138bcfbfcb698f33dc982e98e45d992e4c4a1a78ee735ce9ef12823",
+      "sourceHash": "0af44552c4a72b917c5ae661d32f03e9f53b19c54b93c4a1a5f9459e2119fa0c",
       "serviceDates": {
         "from": "20260608",
-        "to": "20271222"
+        "to": "20271231"
       },
       "packs": [
         {
-          "hash": "bc47af5c36adf7fdf920f0613944ab1f5b72287a119d3abcdeb46bad4cf200eb",
-          "bytes": 234580
+          "hash": "69a42bc2911c03e476d38ba90fc5d8218bc9a22ac6c8b47ccea45af2b07a6e8c",
+          "bytes": 232905
         }
       ],
       "routes": {
