@@ -201,7 +201,7 @@ describe("agencies whose manifest holds generated indexes", () => {
     );
 
     expect(agency(indexed.id)?.heldBack).toContain("manifest index stopMap fell from 6 to 3");
-    expect(refreshExitCode(result)).toBe(HELD_BACK_EXIT);
+    expect(refreshExitCode(result)).toBe(0);
     expect(readFileSync(file(indexed.id, "manifest"), "utf8")).toBe(before);
     expect(writeD1()).toEqual([]);
   });
@@ -214,9 +214,44 @@ describe("agencies whose manifest holds generated indexes", () => {
     });
 
     expect(agency(plain.id)?.heldBack).toContain("stations with platforms fell from 6 to 2");
-    expect(refreshExitCode(result)).toBe(HELD_BACK_EXIT);
+    expect(refreshExitCode(result)).toBe(0);
     expect(readFileSync(file(plain.id, "schematic"), "utf8")).toBe(before);
     expect(writeD1()).toEqual([]);
+  });
+
+  const night = async (day: number, work: () => ReturnType<typeof run>) => {
+    now = NOW + day * DAY;
+    return refreshExitCode((await work()).result);
+  };
+  const collapses = [
+    {
+      name: "a feed that lost most stations",
+      broken: () => run({ [plain.id]: feed(["A", "B", "X", "Y", "Z"]) }),
+      whole: () => run({ [plain.id]: feed() }),
+    },
+    {
+      name: "a vendor roster that lost most stops",
+      broken: () => run({ [indexed.id]: feed() }, () => roster(STOPS.slice(0, 3))),
+      whole: () => run({ [indexed.id]: feed() }),
+    },
+  ];
+
+  it.each(collapses)("fails the job on the third night of $name", async ({ broken, whole }) => {
+    (await whole()).writeD1();
+
+    expect(await night(1, broken)).toBe(0);
+    expect(await night(2, broken)).toBe(0);
+    expect(await night(3, broken)).toBe(HELD_BACK_EXIT);
+  });
+
+  it.each(collapses)("counts again after one good night of $name", async ({ broken, whole }) => {
+    (await whole()).writeD1();
+    await night(1, broken);
+    await night(2, whole);
+
+    expect(await night(3, broken)).toBe(0);
+    expect(await night(4, broken)).toBe(0);
+    expect(await night(5, broken)).toBe(HELD_BACK_EXIT);
   });
 
   it("publishes a seasonal cut of an index", async () => {
