@@ -58,7 +58,6 @@
         "format": "protobuf",
         "tripDirectionSource": "static",
         "untrackedTrips": "timetable",
-        "untrackedTripRouteIds": ["early-finish"],
         "pollIntervalSeconds": 30
       }
     ]
