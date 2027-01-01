@@ -11361,11 +11361,9 @@
       },
       {
         "agencyId": "merced-the-bus",
-        "stationName": "Turlock Transpo",
-        "stationId": "turlock-transpo",
+        "stationName": "Turlock Transit Center",
         "feedStopIds": [
-          "13030020",
-          "475030"
+          "13030020"
         ]
       },
       {
@@ -11393,30 +11391,12 @@
           "stationName": "Turlock Transit Center",
           "stationId": "turlock"
         }
-      },
-      {
-        "left": {
-          "agencyId": "flixbus-us",
-          "stationName": "Turlock (Sinclair)",
-          "feedStopIds": [
-            "c21dd70b-e38b-43dd-9d07-018118da3d5c"
-          ]
-        },
-        "right": {
-          "agencyId": "merced-the-bus",
-          "stationName": "Turlock Transpo",
-          "stationId": "turlock-transpo",
-          "feedStopIds": [
-            "13030020",
-            "475030"
-          ]
-        }
       }
     ],
     "badgeOffsets": {
       "turlock-transit": {
-        "dx": -71,
-        "dy": 56,
+        "dx": 63,
+        "dy": 44,
         "layout": "vertical"
       },
       "merced-the-bus": {

@@ -3406,12 +3406,12 @@
       "tripBuckets": 1
     },
     "kern-transit": {
-      "sourceHash": "1fb50d5dcb8216ecd6608c451ac10ea2eca43ef27244f306238ec7c245e4d89f",
-      "generation": "07890cf86f61836b2281d77139e23f73b89e8c625c17a5c0704bb36e3bfb4131",
+      "sourceHash": "f3e20a37df9cb104be6b533e7a3ec4867fe65b31ddae8e7f17af666dc3e264a5",
+      "generation": "fe1087dfac56b108c1fe127992342f2b4f6ffc5a67835778459a098e96b6bb5d",
       "trips": {
         "0": {
-          "hash": "cbf96431d8b1d73dd8160b7f3df84f4175c4f9a88e17d5c238ff98ea586a73c8",
-          "bytes": 2859
+          "hash": "2ecd5a164ca6489815d7c019e3489d838def6435f85306973cd4e46009974e13",
+          "bytes": 1718
         }
       },
       "tripBuckets": 1
@@ -4238,12 +4238,12 @@
       "tripBuckets": 1
     },
     "merced-the-bus": {
-      "sourceHash": "98ee94e9a279965ad5fe5f923468e19ee8d077d6419128b14cbc94f8ba17bda2",
-      "generation": "8b26b26a2ea0f5161142b3257becab577c2a21517893accadcdd937fd0590a6f",
+      "sourceHash": "c1a236c7d57aafcdcb9a7e0c90a2251ecd357fccca66cf7fab85d264361b780a",
+      "generation": "fee0c45126bed152b1eb82bb8e1caa6e95c80ff404bf0c403419e7754d90ff87",
       "trips": {
         "0": {
-          "hash": "8d320b5775b046d8c1e2da18c1aad90e38bd8ee20348c5c7d63969d4a4130664",
-          "bytes": 12077
+          "hash": "b5ca026a9a5f33b4a65caf7afeae8699647bb1895fd229e6951c3a4bbe20c1bf",
+          "bytes": 5630
         }
       },
       "tripBuckets": 1
@@ -4595,12 +4595,12 @@
       "tripBuckets": 1
     },
     "mountain-transit": {
-      "sourceHash": "1870db152514de1378230cedb21acc4242c8543c6a1e826fa040d9afb82d7ba9",
-      "generation": "ca51b8ce630c76661bce3bc938057fd352329868874d812a3404d9ab3697546b",
+      "sourceHash": "824039c59232f27d48ded66fa4677ac6b49add9f230a6c763e10f1643de0e54e",
+      "generation": "116bb0a7b6eb7f0ac9497c3d5abb5d67dedab80e5eef7b4e2b3f7bf354b4ec27",
       "trips": {
         "0": {
-          "hash": "d20ec4ff3f1609403e34322c65090d824da3a399cb3ae6cb3666202054644385",
-          "bytes": 13456
+          "hash": "73c257767f97879090b8dc2361cc4a37a8c9989b6e04fcb386cd5a034f9fe53f",
+          "bytes": 11218
         }
       },
       "tripBuckets": 1
@@ -6450,12 +6450,12 @@
       "tripBuckets": 1
     },
     "santa-rosa-citybus": {
-      "sourceHash": "873b595a3e9cc948ee8c03747fee09da8051c9510707d66afce88dddb18b511f",
-      "generation": "6d3778c8faddc77488ecce45ac25bd54530da2ae92b4675cb328064b657ce79a",
+      "sourceHash": "75dbd4f1a41b2f8404e946fd7c0cc53040634efdecd49a1ed8f0bc9a8a370a01",
+      "generation": "1f5322ec74e3f7fd97b59cca6af587658319ccc60dff7711c0b3834621a2facc",
       "trips": {
         "0": {
-          "hash": "5fe2b09f96d0ab2f9fb9525ac41f2707d16d223ae35a5b1709cc8e1d10a34cde",
-          "bytes": 16183
+          "hash": "3097e2721edaf675c2088d9605fa1f46dfa729b8c1db5ea52e892abc1cad6ea7",
+          "bytes": 7455
         }
       },
       "tripBuckets": 1

@@ -12954,32 +12954,6 @@
     }
   },
   {
-    "id": "merced-the-bus-stanislaus-regional-transit-turlock-transit-montevistacrossings",
-    "endpoints": [
-      {
-        "agencyId": "merced-the-bus",
-        "stationName": "Monte Vista Ave @ Country Side - Turlock (eastbound)",
-        "feedStopIds": [
-          "474920"
-        ]
-      },
-      {
-        "agencyId": "stanislaus-regional-transit",
-        "stationName": "W Monte Vista Ave & Countryside Dr",
-        "feedStopIds": [
-          "933",
-          "979",
-          "988"
-        ]
-      },
-      {
-        "agencyId": "turlock-transit",
-        "stationName": "Monte Vista Crossings",
-        "stationId": "monte-vista-crossings"
-      }
-    ]
-  },
-  {
     "id": "metrolink-montebello-bus-lines-montebellocommerce",
     "endpoints": [
       {
@@ -16227,13 +16201,32 @@
     ]
   },
   {
-    "id": "stanislaus-regional-transit-turlock-transit-montevistacrossings",
+    "id": "stanislaus-regional-transit-turlock-transit-montevistacrossings-9a3353739d61",
     "endpoints": [
       {
         "agencyId": "stanislaus-regional-transit",
         "stationName": "Countyside Dr & Monte Vista Ave",
         "feedStopIds": [
           "1090"
+        ]
+      },
+      {
+        "agencyId": "turlock-transit",
+        "stationName": "Monte Vista Crossings",
+        "stationId": "monte-vista-crossings"
+      }
+    ]
+  },
+  {
+    "id": "stanislaus-regional-transit-turlock-transit-montevistacrossings-b632c820c766",
+    "endpoints": [
+      {
+        "agencyId": "stanislaus-regional-transit",
+        "stationName": "W Monte Vista Ave & Countryside Dr",
+        "feedStopIds": [
+          "933",
+          "979",
+          "988"
         ]
       },
       {
