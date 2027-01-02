@@ -29,6 +29,24 @@ const buildClientManifestBeforeWorker: Plugin = {
   },
 };
 
+/** The app reads only the dates; the feed hashes beside them are for the refresh job. */
+const bundledServiceDates: Plugin = {
+  name: "schematic:bundled-service-dates",
+  enforce: "pre",
+  transform: {
+    filter: { id: /[\\/]src[\\/]generated[\\/]station-data\.json$/ },
+    handler(code) {
+      const { agencies } = JSON.parse(code) as {
+        agencies: Record<string, { lastServiceDate?: string }>;
+      };
+      const dated = Object.entries(agencies).flatMap(([id, { lastServiceDate }]) =>
+        lastServiceDate ? [[id, { lastServiceDate }]] : [],
+      );
+      return { code: JSON.stringify({ agencies: Object.fromEntries(dated) }), map: null };
+    },
+  },
+};
+
 export default defineConfig(({ command, mode }) => {
   const env = loadEnv(mode, process.cwd(), "");
   // All chunks from this app build share one ordered catalog generation. Old
@@ -148,6 +166,7 @@ export default defineConfig(({ command, mode }) => {
       buildClientManifestBeforeWorker,
       jsoncPlugin(),
       agencySchematicsPlugin(),
+      bundledServiceDates,
       ...(isHttps ? [basicSsl()] : []),
       tailwindcss(),
       solid({

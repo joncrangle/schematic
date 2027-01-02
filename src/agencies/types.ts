@@ -4328,6 +4328,8 @@ export interface StationsSourceContext {
   readonly getTripsByBlockStart?: import("~/domain/surface/boarding").BlockTripLookup;
   readonly getBlockRuns?: import("~/domain/surface/boarding").BlockRunLookup;
   readonly getScheduledStopTimes?: import("~/domain/surface/scheduledStopTimes").ScheduledStopLookup;
+  /** Whether the stored timetable is over, so a board its live source leaves empty is unknown. */
+  readonly timetableHasEnded?: () => boolean;
   readonly getSourceAgencyScope?: import("~/domain/surface/boarding").SourceAgencyScopeLookup;
   readonly getRoutesForTrips?: TripRouteLookup;
   readonly getTripTerminals?: TripTerminalLookup;

@@ -480,6 +480,7 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
                       getTripsByBlockStart: ctx.getTripsByBlockStart,
                       getBlockRuns: ctx.getBlockRuns,
                       getScheduledStopTimes: ctx.getScheduledStopTimes,
+                      timetableHasEnded: ctx.timetableHasEnded,
                       getSourceAgencyScope: ctx.getSourceAgencyScope,
                       getTripTerminals: ctx.getTripTerminals,
                       getRouteTerminals: ctx.getRouteTerminals,

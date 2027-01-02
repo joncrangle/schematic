@@ -72,6 +72,7 @@ import { calculateWalkingMinutes } from "~/domain/proximity";
 import { StationsError, type StationsSource } from "~/domain/surface/stationsSource";
 import {
   hasDepartures,
+  isListedArrivalGroup,
   type ArrivalPrediction,
   type NearbyStationArrival,
   type NearbyStationArrivalGroup,
@@ -181,6 +182,8 @@ export interface GenericStationsSourceOptions extends RouteNameSource {
    * onto bus departures. Absent for single-service agencies: no filtering.
    */
   readonly predictionFilter?: (routeId: string) => boolean;
+  /** Whether the stored timetable is over, so a board its live source leaves empty is unknown. */
+  readonly timetableHasEnded?: () => boolean;
   /** Finds timetable calls on a stated closed day, which no card lists. */
   readonly isClosedDayCall?: (prediction: ArrivalPrediction) => boolean;
 }
@@ -833,9 +836,10 @@ function decodeStationDeparturesJson(
   return arrivals;
 }
 
-/** Builds the Core station panel from a schematic-declared geographic index. */
-export function createGenericStationsSource(options: GenericStationsSourceOptions): StationsSource {
-  const opts = withPublishedRouteIds(options);
+/** The source of an agency whose whole network is read as one document. */
+function createNetworkStationsSource(
+  opts: GenericStationsSourceOptions,
+): StationsSource | undefined {
   const networkFeed = resolveNetworkDocumentFeed(opts.feeds);
   if (
     networkFeed?.kind === "ferry_sailing_boards" ||
@@ -864,6 +868,34 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
     }
     return createTrainMapStationsSource({ ...opts, feed: networkFeed });
   }
+  return undefined;
+}
+
+function markUnknownBoards(
+  source: StationsSource,
+  timetableHasEnded: () => boolean,
+): StationsSource {
+  const mark = Effect.map((cards: readonly NearbyStationArrival[]) => {
+    const isBlank = (card: NearbyStationArrival) => !card.arrivals.some(isListedArrivalGroup);
+    return cards.some(isBlank) && timetableHasEnded()
+      ? cards.map((card) => (isBlank(card) ? { ...card, arrivalsStale: true } : card))
+      : cards;
+  });
+  return {
+    fetchNearby: (query) => mark(source.fetchNearby(query)),
+    fetchSaved: (query) => mark(source.fetchSaved(query)),
+    fetchByIds: (query) => mark(source.fetchByIds(query)),
+  };
+}
+
+/** Builds the Core station panel from a schematic-declared geographic index. */
+export function createGenericStationsSource(options: GenericStationsSourceOptions): StationsSource {
+  const opts = withPublishedRouteIds(options);
+  const networkSource = createNetworkStationsSource(opts);
+  if (networkSource)
+    return opts.timetableHasEnded
+      ? markUnknownBoards(networkSource, opts.timetableHasEnded)
+      : networkSource;
   const samsara = opts.feeds.find((feed) => feed.kind === "samsara_boards");
   const cityway = opts.feeds.find((feed) => feed.kind === "cityway");
   const peakTransit = opts.feeds.find((feed) => feed.kind === "peak_transit");
@@ -2647,6 +2679,17 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
           if (keepPrediction(call.routeId) && !opts.isClosedDayCall?.(call))
             byStop.set(call.stopId, [...(byStop.get(call.stopId) ?? []), call]);
         }
+      }
+      // The live source lists nothing and no timetable says whether that is right. A trip feed that
+      // lists buses elsewhere is working, so its empty board stands.
+      const listsNothing = (calls: StationArrivals) =>
+        [...calls.values()].every((rows) => rows.length === 0);
+      if (listsNothing(tripArrivals.byStop)) {
+        const unknown = stations.filter(
+          (station, index) => listsNothing(stationResults[index]!.byStop) && isBlank(station),
+        );
+        if (unknown.length > 0 && opts.timetableHasEnded?.())
+          for (const station of unknown) staleStationIds.add(station.id);
       }
       const terminalsByRoute = new Map<string, ReadonlyMap<string, TripTerminal>>();
       const directionsByRoute = new Map<string, ReadonlyMap<string, number>>();
