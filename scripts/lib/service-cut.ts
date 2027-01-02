@@ -29,7 +29,7 @@ const AGREEING_WEEKDAYS = 3;
 const MIN_DAYS = 7;
 /** Older days say little about the service now. */
 const MAX_AGREED_AGE_DAYS = 21;
-/** How much of the stored calendar shows which weekdays a route ran. */
+/** How far back a lost route must have run, before today or the end of its stored calendar. */
 const SERVICE_DAYS = 28;
 const MIN_LIVE_TRIPS = 5;
 const MIN_MATCHED_SHARE = 0.9;
@@ -42,8 +42,8 @@ const MAX_AGE_MS = 15 * 60_000;
 export interface ServiceCut {
   /** What the feed serves, since publishers re-zip the same timetable daily. */
   readonly digest: string;
-  /** The day it was first seen, or live trips last contradicted it. */
-  readonly since: string;
+  /** The first day live trips agreed, which isn't counted; absent once one contradicts it. */
+  readonly since?: string;
   readonly agreed: readonly string[];
 }
 
@@ -55,6 +55,7 @@ type NoEvidence =
   | "feeds-not-comparable"
   | "feed-unread"
   | "lost-route-without-service"
+  | "station-without-lost-route"
   | "few-trips"
   | "few-routes"
   | "mode-unseen";
@@ -230,27 +231,46 @@ const daysBefore = (day: string, count: number) =>
   new Date(asDate(day).getTime() - count * DAY_MS).toISOString().slice(0, 10).replaceAll("-", "");
 const weekday = (day: string) => asDate(day).getUTCDay();
 
+/** The last date any stored service covers; empty for a feed without calendars. */
+const lastStoredDay = ({ route_service_days: [row] }: Timetable) => {
+  const { calendars } = JSON.parse(row ? String(row.days) : '{"calendars":[]}') as {
+    readonly calendars: readonly [string, string, string, readonly string[], unknown][];
+  };
+  return (
+    calendars
+      .flatMap(([, end, , added]) => [end, ...added])
+      .sort()
+      .at(-1) ?? ""
+  );
+};
+
 /**
- * The weekdays each route the smaller feed lost ran on, in the last days its stored calendar
- * covers, which has often ended by now. A school or seasonal route may have none.
+ * Each route the smaller feed lost, and whether it was due on a day. Dates the stored calendar
+ * covers are read from it. Once all of it has ended, the weekdays it ran stand in, unless its
+ * last week lacked one of them: then its service ended first, or was on a break.
  */
-export function lostRouteWeekdays(
+export function lostRoutesDue(
   stored: Timetable,
   published: Timetable,
-  today: string,
-): ReadonlyMap<string, ReadonlySet<number>> {
+): ReadonlyMap<string, (day: string) => boolean> {
   const kept = tripsByRoute(published);
   const days = serviceDays(stored);
-  const past = Array.from({ length: 366 }, (_, count) => daysBefore(today, count));
-  const last = past.findIndex((day) => [...days.values()].some((runsOn) => runsOn(day) === true));
-  const covered = last < 0 ? [] : past.slice(last).slice(0, SERVICE_DAYS);
+  const ended = lastStoredDay(stored);
+  const last = ended
+    ? Array.from({ length: SERVICE_DAYS }, (_, count) => daysBefore(ended, count))
+    : [];
   return new Map(
     [...tripsByRoute(stored).keys()]
       .filter((id) => !kept.has(id))
-      .map((id) => [
-        id,
-        new Set(covered.filter((day) => days.get(id)?.(day) === true).map(weekday)),
-      ]),
+      .map((id) => {
+        const runs = (day: string) => days.get(id)?.(day) === true;
+        const weekdays = new Set(last.filter(runs).map(weekday));
+        const ranToTheEnd = last.slice(0, 7).filter(runs).length === weekdays.size;
+        return [
+          id,
+          (day) => (day <= ended ? runs(day) : ranToTheEnd && weekdays.has(weekday(day))),
+        ];
+      }),
   );
 }
 
@@ -259,8 +279,7 @@ export function compareLiveTrips(
   live: readonly LiveTrip[],
   stored: Timetable,
   published: Timetable,
-  /** Platforms of the stations the smaller feed no longer serves. */
-  droppedStopIds: ReadonlySet<string>,
+  dropped: readonly DroppedStation[],
   today: string,
 ): CutEvidence {
   const disagrees = (reason: Contradiction) => ({ verdict: "disagrees", reason }) as const;
@@ -271,7 +290,8 @@ export function compareLiveTrips(
   );
   const storedTrips = tripsByRoute(stored);
   const storedIds = new Set([...storedTrips.values()].flatMap((trips) => [...trips]));
-  const lost = lostRouteWeekdays(stored, published, today);
+  const lost = lostRoutesDue(stored, published);
+  const droppedStopIds = new Set(dropped.flatMap(({ stopIds }) => stopIds));
   if (!storedIds.size) return none("stored-timetable-differs");
 
   if (live.some(({ tripId }) => tripId && storedIds.has(tripId) && !routeOf.has(tripId)))
@@ -298,8 +318,12 @@ export function compareLiveTrips(
   )
     return disagrees("unknown-trips");
 
-  if ([...lost.values()].some((weekdays) => !weekdays.size))
+  const recent = Array.from({ length: SERVICE_DAYS }, (_, count) => daysBefore(today, count));
+  if (![...lost.values()].every((isDue) => recent.some(isDue)))
     return none("lost-route-without-service");
+  // Only a whole lost route can be checked for a day it was due.
+  if (!dropped.every(({ routeIds }) => routeIds.some((id) => lost.has(id))))
+    return none("station-without-lost-route");
   const tracked = new Set(running.flatMap((trip) => (trip.isTracked ? [trip.tripId!] : [])));
   if (tracked.size < MIN_LIVE_TRIPS) return none("few-trips");
   const liveRoutes = new Set([...tracked].map((id) => routeOf.get(id)!));
@@ -320,16 +344,24 @@ const servedStations = (schematic: Schematic) =>
 const stationId = (station: ReturnType<typeof servedStations>[number]) =>
   station.schematicId ?? station.id;
 
-/** Platforms on the map now that no station of the smaller network has. */
-export function droppedStops(before: Schematic, after: Schematic): ReadonlySet<string> {
+export interface DroppedStation {
+  /** Platforms no station of the smaller network has. */
+  readonly stopIds: readonly string[];
+  readonly routeIds: readonly string[];
+}
+
+/** Stations on the map now that the smaller network no longer serves. */
+export function droppedStations(before: Schematic, after: Schematic): readonly DroppedStation[] {
   const kept = new Set(servedStations(after).map(stationId));
   const platforms = new Set(servedStations(after).flatMap((station) => station.platformIds));
-  return new Set(
-    servedStations(before)
-      .filter((station) => !kept.has(stationId(station)))
-      .flatMap((station) => [...station.platformIds, ...(station.departureStopIds ?? [])])
-      .filter((id) => !platforms.has(id)),
-  );
+  return servedStations(before)
+    .filter((station) => !kept.has(stationId(station)))
+    .map((station) => ({
+      stopIds: [...station.platformIds, ...(station.departureStopIds ?? [])].filter(
+        (id) => !platforms.has(id),
+      ),
+      routeIds: station.departureRouteIds ?? [],
+    }));
 }
 
 /** Names what a feed serves. Trips count by route, since some publishers renumber them daily. */
@@ -350,21 +382,22 @@ export function followCut(
   today: string,
   now: number,
 ): ServiceCut {
-  if (previous?.digest !== digest || verdict === "disagrees")
-    return { digest, since: today, agreed: [] };
-  // The day a count began never counts, so a later run can't outvote that day's contradiction.
-  if (verdict !== "agrees" || new Date(now).getUTCHours() < AGREE_HOUR || today <= previous.since)
-    return previous;
+  const cut = previous?.digest === digest ? previous : { digest, agreed: [] };
+  if (verdict === "disagrees") return cut.since ? { digest, agreed: [] } : cut;
+  if (verdict !== "agrees" || new Date(now).getUTCHours() < AGREE_HOUR) return cut;
+  // The day a count starts never counts, since an earlier run may have contradicted it.
+  if (!cut.since) return { ...cut, since: today };
+  if (today <= cut.since) return cut;
   const oldest = daysBefore(today, MAX_AGREED_AGE_DAYS);
-  const earlier = previous.agreed.filter((day) => day !== today && day > oldest);
-  return { ...previous, agreed: [...earlier, today] };
+  const earlier = cut.agreed.filter((day) => day !== today && day > oldest);
+  return { ...cut, agreed: [...earlier, today] };
 }
 
 /** Live trips agreed on enough days, now among them, and each lost route was due on one. */
 export function isLastingCut(
   { since, agreed }: ServiceCut,
   { verdict }: CutEvidence,
-  lost: ReturnType<typeof lostRouteWeekdays>,
+  lost: ReturnType<typeof lostRoutesDue>,
   today: string,
   now: number,
 ): boolean {
@@ -374,7 +407,8 @@ export function isLastingCut(
     new Date(now).getUTCHours() >= ACCEPT_HOUR &&
     agreed.length >= AGREEING_DAYS &&
     weekdays.filter((day) => day !== 0 && day !== 6).length >= AGREEING_WEEKDAYS &&
+    since !== undefined &&
     since <= daysBefore(today, MIN_DAYS) &&
-    [...lost.values()].every((days) => weekdays.some((day) => days.has(day)))
+    [...lost.values()].every((isDue) => agreed.some(isDue))
   );
 }

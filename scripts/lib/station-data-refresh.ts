@@ -71,10 +71,10 @@ import {
 } from "./manifest-indexes";
 import {
   compareLiveTrips,
-  droppedStops,
+  droppedStations,
   followCut,
   isLastingCut,
-  lostRouteWeekdays,
+  lostRoutesDue,
   readLiveTrips,
   servedDigest,
   type CutEvidence,
@@ -1031,17 +1031,17 @@ export function createStationDataRefresher(options: {
             routes: routes!,
             route_service_days: days!,
           };
-          const dropped = droppedStops(before, after);
+          const dropped = droppedStations(before, after);
           return { stored, evidence: compareLiveTrips(live, stored, published, dropped, today) };
         };
         const { evidence, stored } = await compare();
         const next = followCut(cut, servedDigest(after, published), evidence, today, now);
         log.log(
-          `[station-data:${config.id}] Smaller network since ${isoDate(next.since)}; live trips now: ${evidence.verdict} (${evidence.reason}); days agreed: ${next.agreed.length}`,
+          `[station-data:${config.id}] Smaller network; live trips now: ${evidence.verdict} (${evidence.reason}); days agreed: ${next.agreed.length}`,
         );
         const isLasting =
           stored !== undefined &&
-          isLastingCut(next, evidence, lostRouteWeekdays(stored, published, today), today, now);
+          isLastingCut(next, evidence, lostRoutesDue(stored, published), today, now);
         return { cut: next, isLasting };
       };
       const isSettled = applied === sourceHash && committed?.feedHash === sourceHash;

@@ -291,7 +291,8 @@ export async function refreshScheduleAssets(
   const holdBackError = (id: string, why: string, error: unknown) =>
     holdBack(id, why, isRunFault(error) ? "ours" : "rejected");
   /** Read again only to look, so a failure is the nightly run's to record. */
-  const isReread = (id: string) => due.get(id) === "republished" || due.get(id) === "shrunk";
+  const isReread = (id: string) =>
+    due.get(id) === "republished" || (due.get(id) === "shrunk" && !!options.stationDataOnly);
   // Tolerated only for a while: a feed with no calendar would otherwise warn forever.
   const holdBackPublisher = (provider: AgencyProvider, why: string) => {
     const { id } = provider.manifest;

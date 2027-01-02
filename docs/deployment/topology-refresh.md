@@ -255,10 +255,11 @@ Worker, and must move to a new feed together with that agency's D1 rows. The
    smaller feed, and logs the result with a fixed reason word. When in doubt the feed stays
    held back and the agency stays listed.
 
-   - Any run can disagree, which starts the count again. Live trips disagree when one, even
-     cancelled or deleted, is a trip or route only the stored timetable has; when a trip or
-     vehicle calls at a station the cut would drop; when an unknown trip doesn't name a route
-     the smaller feed has; or when over a tenth of trips are unknown.
+   - Any run can disagree, which starts the count again. A disagreement is lost if that run's
+     push fails. Live trips disagree when one, even cancelled or deleted, is a trip or route
+     only the stored timetable has; when a trip or vehicle calls at a station the cut would
+     drop; when an unknown trip doesn't name a route the smaller feed has; or when over a
+     tenth of trips are unknown.
    - Only the 18:00 and 22:00 UTC runs count a day as agreeing, once a day. At least five
      tracked trips must run, on at least half the routes the smaller feed schedules that day,
      and one must be of each lost route's mode.
@@ -266,20 +267,24 @@ Worker, and must move to a new feed together with that agency's D1 rows. The
      a time over 15 minutes off either way; when its trips or stops are matched other than by
      ID; or when it also relies on a live source other than GTFS-Realtime that could show
      more vehicles.
-   - Every lost route must have been due on an agreeing day. That goes by the weekdays it ran
-     in the last 28 days the stored calendar covers. A lost route with no service then, such
-     as a school or seasonal one, leaves the cut to a person.
+   - Every lost route must have been due on an agreeing day. Dates the stored calendar covers
+     are read from it. Once all of it has ended, the weekdays the route ran in its last 28
+     days stand in, so holidays after that can't be known. A route that missed one of those
+     weekdays in the last week, or had no service in 28 days, leaves the cut to a person.
+   - Every station the cut would drop must have been served by a lost route. A cut that drops
+     stations from a route it keeps leaves that to a person.
    - The 22:00 UTC run applies the feed after five agreeing days in the last 21, three of them
-     weekdays in the agency's time zone, at least seven days after the count began. The count
-     also starts again when the feed serves other stations or routes, or another number of
-     trips on a route, or when a whole feed returns. A feed that waits for its first day or
-     for D1 writes leaves the count as it is.
+     weekdays in the agency's time zone, at least seven days after the count began. The day
+     it began isn't counted. The count also starts again when the feed serves other stations
+     or routes, or another number of trips on a route, or when a whole feed returns. A feed
+     that waits for its first day or for D1 writes leaves the count as it is.
 
    D1 holds no trip times, so a lost route that runs only when no run looks, such as one early
    peak trip, can be missed. The runs look at 04:00, 07:00 to 11:00, 18:00 and 22:00 UTC.
 
    `src/generated/station-data.json` holds the count in `cut`. A feed that serves none of our
-   stations, or a manifest index that shrank, is never accepted this way. An accepted
+   stations, or a manifest index that shrank, is never accepted this way. ECAT's file serves
+   none of our stations, so it is never compared and always stays with a person. An accepted
    agency gets `cutAccepted` there and stays in the issue, because its map may still
    draw service that ended. Stations that return later come back by themselves, and so do
    interchanges within the agency's own region. An interchange with an agency in another

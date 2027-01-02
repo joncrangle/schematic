@@ -355,6 +355,8 @@ describe("a smaller timetable that may be a real cut", () => {
     /** Monday first. */
     readonly days?: string;
     readonly ended?: string;
+    /** Dates off, as on a school break. */
+    readonly off?: readonly string[];
     readonly mode?: number;
     readonly trips?: number;
   }
@@ -399,6 +401,9 @@ describe("a smaller timetable that may be a real cut", () => {
             ([id, { days = "1111111", ended = until }]) =>
               `${id},${[...days].join(",")},${from},${ended}\n`,
           )
+          .join("")}`,
+        "calendar_dates.txt": `service_id,date,exception_type\n${all
+          .flatMap(([id, { off = [] }]) => off.map((date) => `${id},${date},2\n`))
           .join("")}`,
       }),
     );
@@ -513,13 +518,20 @@ describe("a smaller timetable that may be a real cut", () => {
   /** The day's last run, the only one that accepts. */
   const lastRun = (date: string, options: Parameters<typeof day>[1] = {}) =>
     day(date, { ...options, hour: 22 });
-  /** Tuesday holds the whole network; Wednesday's nightly run first meets the smaller one. */
+  /**
+   * Monday holds the whole network. Tuesday's nightly run first meets the smaller one, and its
+   * 18:00 run starts the count.
+   */
   const shrink = async (whole: Network, cut: Network, until?: string) => {
     rmSync(join(root, STATION_DATA_CATALOG), { force: true });
-    at("2026-12-22", 4);
+    at("2026-12-21", 4);
     (await run({ [plain.id]: network(whole, { until }) })).writeD1();
-    at("2026-12-23", 4);
+    at("2026-12-22", 4);
     await run({ [plain.id]: network(cut) });
+    await day("2026-12-22", {
+      routes: cut,
+      live: () => tripUpdates(Object.keys(cut).flatMap((route) => trips(route, 5))),
+    });
   };
   beforeEach(() => shrink(WHOLE, CUT));
 
@@ -569,7 +581,8 @@ describe("a smaller timetable that may be a real cut", () => {
 
     // Starts on a Friday, so the first five days hold two weekends.
     await day("2027-01-01", { live: () => tripUpdates([{ tripId: "S1" }]) });
-    for (const date of ["02", "02", "03", "09", "10", "11", "12"]) await lastRun(`2027-01-${date}`);
+    for (const date of ["01", "02", "02", "03", "09", "10", "11", "12"])
+      await lastRun(`2027-01-${date}`);
     expect(entry().cut.agreed).toHaveLength(6);
     expect(served()).toBe(6);
 
@@ -697,12 +710,13 @@ describe("a smaller timetable that may be a real cut", () => {
         ? { live: () => vehicles(calls), feeds: [vehicleFeed] }
         : { live: () => tripUpdates(calls) },
     );
-    expect(entry().cut).toMatchObject({ since: "20261224", agreed: [] });
+    expect(entry().cut).toEqual({ digest: expect.any(String), agreed: [] });
 
-    // A later run can't outvote that day.
+    // Later runs can't outvote that day.
+    await day("2026-12-24");
     await lastRun("2026-12-24");
     expect(entry().cut.agreed).toEqual([]);
-    expect(entry().collapsedSince).toBe("2026-12-23");
+    expect(entry().collapsedSince).toBe("2026-12-22");
   });
 
   it("starts again on a live trip lost from a route it kept", async () => {
@@ -731,7 +745,7 @@ describe("a smaller timetable that may be a real cut", () => {
 
     await day("2026-12-23");
     await lastRun("2026-12-23", { live: lost });
-    expect(entry().cut).toMatchObject({ since: "20261223", agreed: [] });
+    expect(entry().cut).toEqual({ digest: expect.any(String), agreed: [] });
 
     await day("2026-12-24");
     await day("2026-12-25", { live: lost, hour: 11 });
@@ -754,6 +768,29 @@ describe("a smaller timetable that may be a real cut", () => {
       expect(served()).toBe(2);
     });
 
+    it("does not take a lost route on its break as due", async () => {
+      const off = Array.from({ length: 16 }, (_, index) =>
+        new Date(Date.UTC(2026, 11, 19 + index)).toISOString().slice(0, 10).replaceAll("-", ""),
+      );
+      await shrink({ R: BUS, S: { ...LOST, off } }, CUT);
+      for (const date of ["23", "24", "26", "28", "29", "30"]) await lastRun(`2026-12-${date}`);
+      expect(entry().cut.agreed).toHaveLength(6);
+      expect(served()).toBe(6);
+
+      await lastRun("2027-01-04");
+      expect(served()).toBe(2);
+    });
+
+    it.each([
+      ["the others run on", undefined],
+      ["the others ended days later", until],
+    ])("does not guess for a lost route whose own service ended while %s", async (_, end) => {
+      await shrink({ R: BUS, S: { ...LOST, ended: "20261218" } }, CUT, end);
+      for (const date of ["23", "24", "25", "28", "29", "30"]) await lastRun(`2026-12-${date}`);
+
+      expect(served()).toBe(6);
+    });
+
     it("leaves a lost route that last ran months ago to a person", async () => {
       await shrink({ R: BUS, S: { ...LOST, ended: "20260901" } }, CUT, until);
       const { logs } = await lastRun("2026-12-24");
@@ -761,6 +798,33 @@ describe("a smaller timetable that may be a real cut", () => {
       expect(logs.join("\n")).toContain("none (lost-route-without-service)");
       expect(entry().cut.agreed).toEqual([]);
     });
+  });
+
+  it("leaves a station lost from a route that stays to a person", async () => {
+    await shrink({ R: { stops: ["A", "B", "C"] }, S: { stops: ["D", "E", "F"] } }, CUT);
+    const { logs } = await day("2026-12-23");
+
+    expect(logs.join("\n")).toContain("none (station-without-lost-route)");
+    expect(entry().cut.agreed).toEqual([]);
+  });
+
+  it("commits nothing for an agency live trips contradict daily", async () => {
+    const live = () => tripUpdates(trips("S", 1));
+    await day("2026-12-23", { live });
+    const before = readFileSync(join(root, STATION_DATA_CATALOG), "utf8");
+    const { agency } = await day("2026-12-24", { live });
+
+    expect(agency(plain.id)?.changed).toEqual([]);
+    expect(readFileSync(join(root, STATION_DATA_CATALOG), "utf8")).toBe(before);
+  });
+
+  it("lists a held-back agency whose feed then stays unreadable", async () => {
+    const unreadable = async (date: string) => {
+      at(date, 4);
+      return listed(await run({ [plain.id]: Buffer.from("<html>") }));
+    };
+    expect(await unreadable("2026-12-23")).toEqual([]);
+    expect(await unreadable("2027-01-20")).toEqual(["unreadable"]);
   });
 
   it("needs live trips on half the routes due that day", async () => {
