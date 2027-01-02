@@ -1,0 +1,2315 @@
+{
+  "viewBoxWidth": 1720,
+  "viewBoxHeight": 1520,
+  "lines": [
+    {
+      "id": "01",
+      "name": "1 Drexel, Downtown and Eastown",
+      "color": "#C2185B",
+      "points": [
+        {
+          "x": 140,
+          "y": 700
+        },
+        {
+          "x": 1500,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "name": "2 Lexington and East Fifth",
+      "color": "#1E8E3E",
+      "points": [
+        {
+          "x": 300,
+          "y": 200
+        },
+        {
+          "x": 300,
+          "y": 500
+        },
+        {
+          "x": 380,
+          "y": 580
+        },
+        {
+          "x": 780,
+          "y": 580
+        },
+        {
+          "x": 900,
+          "y": 700
+        },
+        {
+          "x": 960,
+          "y": 760
+        },
+        {
+          "x": 1440,
+          "y": 760
+        },
+        {
+          "x": 1500,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "name": "4 Hoover and Xenia",
+      "color": "#0277BD",
+      "points": [
+        {
+          "x": 260,
+          "y": 700
+        },
+        {
+          "x": 320,
+          "y": 640
+        },
+        {
+          "x": 840,
+          "y": 640
+        },
+        {
+          "x": 900,
+          "y": 700
+        },
+        {
+          "x": 960,
+          "y": 640
+        },
+        {
+          "x": 1440,
+          "y": 640
+        },
+        {
+          "x": 1500,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "name": "6 Wright State and Far Hills",
+      "color": "#7B1FA2",
+      "points": [
+        {
+          "x": 1560,
+          "y": 420
+        },
+        {
+          "x": 1340,
+          "y": 420
+        },
+        {
+          "x": 1240,
+          "y": 520
+        },
+        {
+          "x": 1080,
+          "y": 520
+        },
+        {
+          "x": 900,
+          "y": 700
+        },
+        {
+          "x": 900,
+          "y": 1420
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "name": "7 North Main and Watervliet",
+      "color": "#D32F2F",
+      "points": [
+        {
+          "x": 900,
+          "y": 100
+        },
+        {
+          "x": 900,
+          "y": 700
+        },
+        {
+          "x": 1020,
+          "y": 820
+        },
+        {
+          "x": 1380,
+          "y": 820
+        },
+        {
+          "x": 1500,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "name": "8 Salem and Lakeview",
+      "color": "#00838F",
+      "points": [
+        {
+          "x": 300,
+          "y": 200
+        },
+        {
+          "x": 660,
+          "y": 200
+        },
+        {
+          "x": 860,
+          "y": 400
+        },
+        {
+          "x": 860,
+          "y": 660
+        },
+        {
+          "x": 900,
+          "y": 700
+        },
+        {
+          "x": 840,
+          "y": 760
+        },
+        {
+          "x": 320,
+          "y": 760
+        },
+        {
+          "x": 260,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "name": "12 Five Oaks and Woodman",
+      "color": "#5D4037",
+      "points": [
+        {
+          "x": 120,
+          "y": 320
+        },
+        {
+          "x": 480,
+          "y": 320
+        },
+        {
+          "x": 600,
+          "y": 440
+        },
+        {
+          "x": 780,
+          "y": 440
+        },
+        {
+          "x": 820,
+          "y": 480
+        },
+        {
+          "x": 820,
+          "y": 620
+        },
+        {
+          "x": 900,
+          "y": 700
+        },
+        {
+          "x": 900,
+          "y": 800
+        },
+        {
+          "x": 1000,
+          "y": 900
+        },
+        {
+          "x": 1180,
+          "y": 900
+        },
+        {
+          "x": 1340,
+          "y": 1060
+        },
+        {
+          "x": 1340,
+          "y": 1200
+        }
+      ]
+    },
+    {
+      "id": "17",
+      "name": "17 Vandalia and South Hub",
+      "color": "#EF6C00",
+      "points": [
+        {
+          "x": 1020,
+          "y": 100
+        },
+        {
+          "x": 1020,
+          "y": 580
+        },
+        {
+          "x": 900,
+          "y": 700
+        },
+        {
+          "x": 840,
+          "y": 760
+        },
+        {
+          "x": 840,
+          "y": 960
+        },
+        {
+          "x": 960,
+          "y": 1080
+        },
+        {
+          "x": 1100,
+          "y": 1080
+        },
+        {
+          "x": 1160,
+          "y": 1140
+        },
+        {
+          "x": 1160,
+          "y": 1200
+        },
+        {
+          "x": 1100,
+          "y": 1260
+        },
+        {
+          "x": 640,
+          "y": 1260
+        },
+        {
+          "x": 600,
+          "y": 1300
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "wright-stop-plaza",
+      "name": "Wright Stop Plaza",
+      "x": 900,
+      "y": 700,
+      "lines": ["01", "02", "04", "06", "07", "08", "12", "17"],
+      "terminal": true,
+      "label": {
+        "x": 926,
+        "y": 716,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "drexel",
+      "name": "3rd & Iona, Drexel",
+      "x": 140,
+      "y": 700,
+      "lines": ["01"],
+      "terminal": true,
+      "label": {
+        "x": 140,
+        "y": 676,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "westown",
+      "name": "Westown Hub",
+      "x": 260,
+      "y": 700,
+      "lines": ["01", "04", "08"],
+      "terminal": true,
+      "label": {
+        "x": 242,
+        "y": 716,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "3rd-inland",
+      "name": "3rd & Inland",
+      "x": 440,
+      "y": 700,
+      "lines": ["01"],
+      "label": {
+        "x": 440,
+        "y": 676,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "3rd-euclid",
+      "name": "3rd & Euclid",
+      "x": 620,
+      "y": 700,
+      "lines": ["01"],
+      "label": {
+        "x": 620,
+        "y": 676,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "3rd-keowee",
+      "name": "3rd & Keowee",
+      "x": 1080,
+      "y": 700,
+      "lines": ["01"],
+      "label": {
+        "x": 1080,
+        "y": 676,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "3rd-van-lear",
+      "name": "3rd & Van Lear",
+      "x": 1210,
+      "y": 700,
+      "lines": ["01"],
+      "label": {
+        "x": 1210,
+        "y": 676,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "3rd-sperling",
+      "name": "3rd & Sperling",
+      "x": 1340,
+      "y": 700,
+      "lines": ["01"],
+      "label": {
+        "x": 1340,
+        "y": 676,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "eastown",
+      "name": "Eastown Hub",
+      "x": 1500,
+      "y": 700,
+      "lines": ["01", "02", "04", "07"],
+      "terminal": true,
+      "label": {
+        "x": 1522,
+        "y": 700,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hoover-guenther",
+      "name": "Hoover & Guenther",
+      "x": 400,
+      "y": 640,
+      "lines": ["04"],
+      "label": {
+        "x": 400,
+        "y": 616,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "hoover-walton",
+      "name": "Hoover & Walton",
+      "x": 540,
+      "y": 640,
+      "lines": ["04"],
+      "label": {
+        "x": 540,
+        "y": 616,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "kammer-kilmer",
+      "name": "Kammer & Kilmer",
+      "x": 690,
+      "y": 640,
+      "lines": ["04"],
+      "label": {
+        "x": 690,
+        "y": 616,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "keowee-wayne",
+      "name": "Keowee & Wayne",
+      "x": 1060,
+      "y": 640,
+      "lines": ["04"],
+      "label": {
+        "x": 1060,
+        "y": 616,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "xenia-pritz",
+      "name": "Xenia & Pritz",
+      "x": 1200,
+      "y": 640,
+      "lines": ["04"],
+      "label": {
+        "x": 1200,
+        "y": 616,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "linden-rosemont",
+      "name": "Linden & Rosemont",
+      "x": 1350,
+      "y": 640,
+      "lines": ["04"],
+      "label": {
+        "x": 1350,
+        "y": 616,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "northwest",
+      "name": "Northwest Hub",
+      "x": 300,
+      "y": 200,
+      "lines": ["02", "08"],
+      "terminal": true,
+      "label": {
+        "x": 300,
+        "y": 176,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "klepinger-valerie",
+      "name": "Klepinger & Valerie",
+      "x": 300,
+      "y": 430,
+      "lines": ["02"],
+      "label": {
+        "x": 322,
+        "y": 430,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "philadelphia-hillcrest",
+      "name": "Philadelphia & Hillcrest",
+      "x": 420,
+      "y": 580,
+      "lines": ["02"],
+      "label": {
+        "x": 402,
+        "y": 596,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "philadelphia-academy",
+      "name": "Philadelphia & Academy",
+      "x": 560,
+      "y": 580,
+      "lines": ["02"],
+      "label": {
+        "x": 560,
+        "y": 556,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lexington-euclid",
+      "name": "Lexington & Euclid",
+      "x": 700,
+      "y": 580,
+      "lines": ["02"],
+      "label": {
+        "x": 700,
+        "y": 556,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "5th-june",
+      "name": "5th & June",
+      "x": 1100,
+      "y": 760,
+      "lines": ["02"],
+      "label": {
+        "x": 1100,
+        "y": 736,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "huffman-hollier",
+      "name": "Huffman & Hollier",
+      "x": 1230,
+      "y": 760,
+      "lines": ["02"],
+      "label": {
+        "x": 1230,
+        "y": 736,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "shedborne-burkhardt",
+      "name": "Shedborne & Burkhardt",
+      "x": 1370,
+      "y": 760,
+      "lines": ["02"],
+      "label": {
+        "x": 1370,
+        "y": 736,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "main-meijer",
+      "name": "Meijer, State Route 48",
+      "x": 900,
+      "y": 100,
+      "lines": ["07"],
+      "terminal": true,
+      "label": {
+        "x": 900,
+        "y": 76,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "48-hacker",
+      "name": "State Route 48 & Hacker",
+      "x": 900,
+      "y": 180,
+      "lines": ["07"],
+      "label": {
+        "x": 878,
+        "y": 180,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "48-6215",
+      "name": "6215 State Route 48",
+      "x": 900,
+      "y": 260,
+      "lines": ["07"],
+      "label": {
+        "x": 878,
+        "y": 260,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "main-cavendish",
+      "name": "Main & Cavendish",
+      "x": 900,
+      "y": 340,
+      "lines": ["07"],
+      "label": {
+        "x": 918,
+        "y": 324,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "main-maplelawn",
+      "name": "Main & Maplelawn",
+      "x": 900,
+      "y": 420,
+      "lines": ["07"],
+      "label": {
+        "x": 918,
+        "y": 404,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "main-delaware",
+      "name": "Main & Delaware",
+      "x": 900,
+      "y": 500,
+      "lines": ["07"],
+      "label": {
+        "x": 922,
+        "y": 500,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "main-emmet",
+      "name": "Main & Emmet",
+      "x": 900,
+      "y": 590,
+      "lines": ["07"],
+      "label": {
+        "x": 918,
+        "y": 574,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "wyoming-missouri",
+      "name": "Wyoming & Missouri",
+      "x": 1070,
+      "y": 820,
+      "lines": ["07"],
+      "label": {
+        "x": 1070,
+        "y": 796,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "watervliet-wayne",
+      "name": "Watervliet & Wayne",
+      "x": 1220,
+      "y": 820,
+      "lines": ["07"],
+      "label": {
+        "x": 1220,
+        "y": 796,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "woodman-woodbine",
+      "name": "Woodman & Woodbine",
+      "x": 1360,
+      "y": 820,
+      "lines": ["07"],
+      "label": {
+        "x": 1360,
+        "y": 844,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "salem-wolf",
+      "name": "Salem & Wolf",
+      "x": 430,
+      "y": 200,
+      "lines": ["08"],
+      "label": {
+        "x": 430,
+        "y": 176,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "salem-fairport",
+      "name": "Salem & Fairport",
+      "x": 550,
+      "y": 200,
+      "lines": ["08"],
+      "label": {
+        "x": 550,
+        "y": 176,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "salem-philadelphia",
+      "name": "Salem & Philadelphia",
+      "x": 660,
+      "y": 200,
+      "lines": ["08"],
+      "label": {
+        "x": 682,
+        "y": 200,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "salem-wabash",
+      "name": "Salem & Wabash",
+      "x": 750,
+      "y": 290,
+      "lines": ["08"],
+      "label": {
+        "x": 772,
+        "y": 290,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "salem-oxford",
+      "name": "Salem & Oxford",
+      "x": 830,
+      "y": 370,
+      "lines": ["08"],
+      "label": {
+        "x": 808,
+        "y": 370,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "germantown-hawthorn",
+      "name": "Germantown & Hawthorn",
+      "x": 750,
+      "y": 760,
+      "lines": ["08"],
+      "label": {
+        "x": 750,
+        "y": 736,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lakeview-clement",
+      "name": "Lakeview & Clement",
+      "x": 620,
+      "y": 760,
+      "lines": ["08"],
+      "label": {
+        "x": 620,
+        "y": 736,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lakeview-burwood",
+      "name": "Lakeview & Burwood",
+      "x": 490,
+      "y": 760,
+      "lines": ["08"],
+      "label": {
+        "x": 490,
+        "y": 736,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "gettysburg-maywood",
+      "name": "Gettysburg & Maywood",
+      "x": 360,
+      "y": 760,
+      "lines": ["08"],
+      "label": {
+        "x": 360,
+        "y": 784,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "trotwood",
+      "name": "Main & Stuckhardt, Trotwood",
+      "x": 120,
+      "y": 320,
+      "lines": ["12"],
+      "terminal": true,
+      "label": {
+        "x": 120,
+        "y": 296,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "free-pike-glen-helen",
+      "name": "Free Pike & Glen Helen",
+      "x": 400,
+      "y": 320,
+      "lines": ["12"],
+      "label": {
+        "x": 400,
+        "y": 296,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "fairview-emerson",
+      "name": "Fairview & Emerson",
+      "x": 560,
+      "y": 400,
+      "lines": ["12"],
+      "label": {
+        "x": 582,
+        "y": 400,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "richmond-ferndale",
+      "name": "Richmond & Ferndale",
+      "x": 690,
+      "y": 440,
+      "lines": ["12"],
+      "label": {
+        "x": 690,
+        "y": 464,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "wayne-clover",
+      "name": "Wayne & Clover",
+      "x": 950,
+      "y": 850,
+      "lines": ["12"],
+      "label": {
+        "x": 972,
+        "y": 850,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "wilmington-constantia",
+      "name": "Wilmington & Constantia",
+      "x": 1080,
+      "y": 900,
+      "lines": ["12"],
+      "label": {
+        "x": 1080,
+        "y": 876,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "patterson-martel",
+      "name": "Patterson & Martel",
+      "x": 1220,
+      "y": 940,
+      "lines": ["12"],
+      "label": {
+        "x": 1242,
+        "y": 940,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "woodman-aragon",
+      "name": "Woodman & Aragon",
+      "x": 1340,
+      "y": 1070,
+      "lines": ["12"],
+      "label": {
+        "x": 1362,
+        "y": 1070,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "stroop-meijer",
+      "name": "Meijer, Stroop Rd",
+      "x": 1340,
+      "y": 1200,
+      "lines": ["12"],
+      "terminal": true,
+      "label": {
+        "x": 1340,
+        "y": 1224,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "wright-state",
+      "name": "Wright State Student Union",
+      "x": 1560,
+      "y": 420,
+      "lines": ["06"],
+      "terminal": true,
+      "label": {
+        "x": 1560,
+        "y": 396,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "glenn-germany",
+      "name": "Colonel Glenn & Germany",
+      "x": 1430,
+      "y": 420,
+      "lines": ["06"],
+      "label": {
+        "x": 1430,
+        "y": 444,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "radio-garland",
+      "name": "Radio & Garland",
+      "x": 1240,
+      "y": 520,
+      "lines": ["06"],
+      "label": {
+        "x": 1240,
+        "y": 544,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "1st-burlington",
+      "name": "1st & Burlington",
+      "x": 1120,
+      "y": 520,
+      "lines": ["06"],
+      "label": {
+        "x": 1120,
+        "y": 496,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "brown-caldwell",
+      "name": "Brown & Caldwell",
+      "x": 900,
+      "y": 920,
+      "lines": ["06"],
+      "label": {
+        "x": 922,
+        "y": 920,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "far-hills-ashridge",
+      "name": "Far Hills & Ashridge",
+      "x": 900,
+      "y": 985,
+      "lines": ["06"],
+      "label": {
+        "x": 922,
+        "y": 985,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "far-hills-pelham",
+      "name": "Far Hills & Pelham",
+      "x": 900,
+      "y": 1120,
+      "lines": ["06"],
+      "label": {
+        "x": 922,
+        "y": 1120,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "far-hills-westgate",
+      "name": "Far Hills & Westgate",
+      "x": 900,
+      "y": 1200,
+      "lines": ["06"],
+      "label": {
+        "x": 922,
+        "y": 1200,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "48-centerville",
+      "name": "133 State Route 48",
+      "x": 900,
+      "y": 1330,
+      "lines": ["06"],
+      "label": {
+        "x": 922,
+        "y": 1330,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mandel-centerbrook",
+      "name": "Mandel & Centerbrook",
+      "x": 900,
+      "y": 1420,
+      "lines": ["06"],
+      "terminal": true,
+      "label": {
+        "x": 900,
+        "y": 1444,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "helke-pool",
+      "name": "Helke & Pool, Vandalia",
+      "x": 1020,
+      "y": 100,
+      "lines": ["17"],
+      "terminal": true,
+      "label": {
+        "x": 1042,
+        "y": 100,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "national-dixie",
+      "name": "National & Dixie",
+      "x": 1020,
+      "y": 180,
+      "lines": ["17"],
+      "label": {
+        "x": 1042,
+        "y": 180,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "miller-sams",
+      "name": "Sam's Club, Miller Ln",
+      "x": 1020,
+      "y": 270,
+      "lines": ["17"],
+      "label": {
+        "x": 1042,
+        "y": 270,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "dixie-kroger",
+      "name": "Kroger, Dixie Dr",
+      "x": 1020,
+      "y": 360,
+      "lines": ["17"],
+      "label": {
+        "x": 1042,
+        "y": 360,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "keowee-stanley",
+      "name": "Keowee & Stanley",
+      "x": 1020,
+      "y": 450,
+      "lines": ["17"],
+      "label": {
+        "x": 1042,
+        "y": 450,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "main-caldwell",
+      "name": "Main & Caldwell",
+      "x": 840,
+      "y": 870,
+      "lines": ["17"],
+      "label": {
+        "x": 818,
+        "y": 870,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "shroyer-lexow",
+      "name": "Shroyer & Lexow",
+      "x": 1000,
+      "y": 1080,
+      "lines": ["17"],
+      "label": {
+        "x": 1000,
+        "y": 1056,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "shroyer-carrlands",
+      "name": "Shroyer & Carrlands",
+      "x": 1130,
+      "y": 1110,
+      "lines": ["17"],
+      "label": {
+        "x": 1152,
+        "y": 1110,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "wilmington-whipp",
+      "name": "Wilmington & Whipp",
+      "x": 1160,
+      "y": 1200,
+      "lines": ["17"],
+      "label": {
+        "x": 1182,
+        "y": 1200,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "alex-bell",
+      "name": "Alex Bell & Corporate",
+      "x": 1040,
+      "y": 1260,
+      "lines": ["17"],
+      "label": {
+        "x": 1040,
+        "y": 1236,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "washington-village",
+      "name": "Washington Village & 725",
+      "x": 740,
+      "y": 1260,
+      "lines": ["17"],
+      "label": {
+        "x": 740,
+        "y": 1236,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "south",
+      "name": "South Hub",
+      "x": 600,
+      "y": 1300,
+      "lines": ["17"],
+      "terminal": true,
+      "label": {
+        "x": 600,
+        "y": 1324,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "01": [
+      "drexel",
+      "westown",
+      "3rd-inland",
+      "3rd-euclid",
+      "wright-stop-plaza",
+      "3rd-keowee",
+      "3rd-van-lear",
+      "3rd-sperling",
+      "eastown"
+    ],
+    "02": [
+      "northwest",
+      "klepinger-valerie",
+      "philadelphia-hillcrest",
+      "philadelphia-academy",
+      "lexington-euclid",
+      "wright-stop-plaza",
+      "5th-june",
+      "huffman-hollier",
+      "shedborne-burkhardt",
+      "eastown"
+    ],
+    "04": [
+      "westown",
+      "hoover-guenther",
+      "hoover-walton",
+      "kammer-kilmer",
+      "wright-stop-plaza",
+      "keowee-wayne",
+      "xenia-pritz",
+      "linden-rosemont",
+      "eastown"
+    ],
+    "06": [
+      "wright-state",
+      "glenn-germany",
+      "radio-garland",
+      "1st-burlington",
+      "wright-stop-plaza",
+      "brown-caldwell",
+      "far-hills-ashridge",
+      "far-hills-pelham",
+      "far-hills-westgate",
+      "48-centerville",
+      "mandel-centerbrook"
+    ],
+    "07": [
+      "main-meijer",
+      "48-hacker",
+      "48-6215",
+      "main-cavendish",
+      "main-maplelawn",
+      "main-delaware",
+      "main-emmet",
+      "wright-stop-plaza",
+      "wyoming-missouri",
+      "watervliet-wayne",
+      "woodman-woodbine",
+      "eastown"
+    ],
+    "08": [
+      "northwest",
+      "salem-wolf",
+      "salem-fairport",
+      "salem-philadelphia",
+      "salem-wabash",
+      "salem-oxford",
+      "wright-stop-plaza",
+      "germantown-hawthorn",
+      "lakeview-clement",
+      "lakeview-burwood",
+      "gettysburg-maywood",
+      "westown"
+    ],
+    "12": [
+      "trotwood",
+      "free-pike-glen-helen",
+      "fairview-emerson",
+      "richmond-ferndale",
+      "wright-stop-plaza",
+      "wayne-clover",
+      "wilmington-constantia",
+      "patterson-martel",
+      "woodman-aragon",
+      "stroop-meijer"
+    ],
+    "17": [
+      "helke-pool",
+      "national-dixie",
+      "miller-sams",
+      "dixie-kroger",
+      "keowee-stanley",
+      "wright-stop-plaza",
+      "main-caldwell",
+      "shroyer-lexow",
+      "shroyer-carrlands",
+      "wilmington-whipp",
+      "alex-bell",
+      "washington-village",
+      "south"
+    ]
+  },
+  "badges": [
+    {
+      "line": "01",
+      "num": "1",
+      "x": 230,
+      "y": 668,
+      "color": "#C2185B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "02",
+      "num": "2",
+      "x": 320,
+      "y": 565,
+      "color": "#1E8E3E",
+      "textColor": "#000000"
+    },
+    {
+      "line": "04",
+      "num": "4",
+      "x": 1491,
+      "y": 646,
+      "color": "#0277BD",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "06",
+      "num": "6",
+      "x": 868,
+      "y": 1060,
+      "color": "#7B1FA2",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "07",
+      "num": "7",
+      "x": 1200,
+      "y": 852,
+      "color": "#D32F2F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "08",
+      "num": "8",
+      "x": 480,
+      "y": 232,
+      "color": "#00838F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "12",
+      "num": "12",
+      "x": 1090,
+      "y": 932,
+      "color": "#5D4037",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "17",
+      "num": "17",
+      "x": 1128,
+      "y": 1170,
+      "color": "#EF6C00",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1720,
+      "minY": 0,
+      "maxY": 1520
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -84.30244,
+    "refLonEast": -84.06571,
+    "refXWest": 219,
+    "refXEast": 1671,
+    "refLatNorth": 39.89038,
+    "refLatSouth": 39.60335,
+    "refYNorth": -87,
+    "refYSouth": 1532
+  },
+  "stationAliases": {
+    "id:3065": "wright-stop-plaza",
+    "id:3066": "wright-stop-plaza",
+    "id:3067": "wright-stop-plaza",
+    "id:3068": "wright-stop-plaza",
+    "id:30": "drexel",
+    "id:2530": "westown",
+    "id:19": "westown",
+    "id:42": "westown",
+    "id:3172": "3rd-inland",
+    "id:49": "3rd-inland",
+    "id:8": "3rd-euclid",
+    "id:54": "3rd-euclid",
+    "id:222": "3rd-keowee",
+    "id:232": "3rd-keowee",
+    "id:216": "3rd-van-lear",
+    "id:237": "3rd-van-lear",
+    "id:2945": "3rd-sperling",
+    "id:242": "3rd-sperling",
+    "id:2425": "eastown",
+    "id:196": "hoover-guenther",
+    "id:179": "hoover-guenther",
+    "id:180": "hoover-guenther",
+    "id:195": "hoover-guenther",
+    "id:283": "hoover-walton",
+    "id:278": "kammer-kilmer",
+    "id:296": "kammer-kilmer",
+    "id:3117": "kammer-kilmer",
+    "id:343": "keowee-wayne",
+    "id:934": "keowee-wayne",
+    "id:967": "keowee-wayne",
+    "id:336": "xenia-pritz",
+    "id:310": "xenia-pritz",
+    "id:329": "linden-rosemont",
+    "id:317": "linden-rosemont",
+    "id:330": "linden-rosemont",
+    "id:3145": "linden-rosemont",
+    "id:3214": "northwest",
+    "id:1511": "northwest",
+    "id:1463": "klepinger-valerie",
+    "id:2671": "klepinger-valerie",
+    "id:2640": "philadelphia-hillcrest",
+    "id:1445": "philadelphia-academy",
+    "id:1477": "philadelphia-academy",
+    "id:1435": "lexington-euclid",
+    "id:1487": "lexington-euclid",
+    "id:1158": "5th-june",
+    "id:3075": "5th-june",
+    "id:1149": "huffman-hollier",
+    "id:1105": "huffman-hollier",
+    "id:3076": "huffman-hollier",
+    "id:2732": "shedborne-burkhardt",
+    "id:1112": "shedborne-burkhardt",
+    "id:1870": "main-meijer",
+    "id:1926": "48-hacker",
+    "id:1862": "48-hacker",
+    "id:1934": "48-6215",
+    "id:1854": "48-6215",
+    "id:1935": "48-6215",
+    "id:3041": "48-6215",
+    "id:150": "main-cavendish",
+    "id:138": "main-cavendish",
+    "id:151": "main-cavendish",
+    "id:3090": "main-maplelawn",
+    "id:132": "main-maplelawn",
+    "id:2988": "main-maplelawn",
+    "id:164": "main-delaware",
+    "id:125": "main-delaware",
+    "id:126": "main-delaware",
+    "id:165": "main-delaware",
+    "id:2989": "main-delaware",
+    "id:177": "main-emmet",
+    "id:170": "main-emmet",
+    "id:65": "wyoming-missouri",
+    "id:112": "wyoming-missouri",
+    "id:73": "watervliet-wayne",
+    "id:74": "watervliet-wayne",
+    "id:101": "watervliet-wayne",
+    "id:102": "watervliet-wayne",
+    "id:2297": "woodman-woodbine",
+    "id:2745": "woodman-woodbine",
+    "id:3118": "salem-wolf",
+    "id:736": "salem-wolf",
+    "id:737": "salem-wolf",
+    "id:746": "salem-fairport",
+    "id:730": "salem-fairport",
+    "id:753": "salem-philadelphia",
+    "id:723": "salem-philadelphia",
+    "id:724": "salem-philadelphia",
+    "id:752": "salem-philadelphia",
+    "id:754": "salem-philadelphia",
+    "id:761": "salem-wabash",
+    "id:716": "salem-wabash",
+    "id:717": "salem-wabash",
+    "id:762": "salem-wabash",
+    "id:768": "salem-oxford",
+    "id:712": "salem-oxford",
+    "id:713": "salem-oxford",
+    "id:767": "salem-oxford",
+    "id:3196": "germantown-hawthorn",
+    "id:3199": "germantown-hawthorn",
+    "id:785": "lakeview-clement",
+    "id:815": "lakeview-clement",
+    "id:828": "lakeview-burwood",
+    "id:836": "lakeview-burwood",
+    "id:2607": "gettysburg-maywood",
+    "id:901": "gettysburg-maywood",
+    "id:2764": "trotwood",
+    "id:2758": "trotwood",
+    "id:861": "free-pike-glen-helen",
+    "id:844": "free-pike-glen-helen",
+    "id:2054": "fairview-emerson",
+    "id:2032": "fairview-emerson",
+    "id:2033": "fairview-emerson",
+    "id:2034": "fairview-emerson",
+    "id:2055": "fairview-emerson",
+    "id:2063": "richmond-ferndale",
+    "id:3195": "richmond-ferndale",
+    "id:936": "wayne-clover",
+    "id:937": "wayne-clover",
+    "id:966": "wayne-clover",
+    "id:947": "wilmington-constantia",
+    "id:3085": "wilmington-constantia",
+    "id:1207": "patterson-martel",
+    "id:994": "patterson-martel",
+    "id:995": "patterson-martel",
+    "id:1208": "patterson-martel",
+    "id:2614": "woodman-aragon",
+    "id:2302": "woodman-aragon",
+    "id:3286": "stroop-meijer",
+    "id:259": "wright-state",
+    "id:258": "glenn-germany",
+    "id:2346": "glenn-germany",
+    "id:2973": "glenn-germany",
+    "id:3071": "glenn-germany",
+    "id:2390": "radio-garland",
+    "id:2566": "radio-garland",
+    "id:676": "1st-burlington",
+    "id:634": "1st-burlington",
+    "id:635": "1st-burlington",
+    "id:3748": "brown-caldwell",
+    "id:3749": "brown-caldwell",
+    "id:354": "far-hills-ashridge",
+    "id:353": "far-hills-ashridge",
+    "id:383": "far-hills-ashridge",
+    "id:384": "far-hills-ashridge",
+    "id:365": "far-hills-pelham",
+    "id:373": "far-hills-pelham",
+    "id:604": "far-hills-westgate",
+    "id:1248": "far-hills-westgate",
+    "id:621": "48-centerville",
+    "id:694": "48-centerville",
+    "id:2350": "mandel-centerbrook",
+    "id:2159": "helke-pool",
+    "id:2888": "helke-pool",
+    "id:2181": "national-dixie",
+    "id:2170": "national-dixie",
+    "id:2171": "national-dixie",
+    "id:3025": "national-dixie",
+    "id:3124": "national-dixie",
+    "id:2897": "miller-sams",
+    "id:2796": "miller-sams",
+    "id:2957": "dixie-kroger",
+    "id:2586": "dixie-kroger",
+    "id:1298": "keowee-stanley",
+    "id:1260": "keowee-stanley",
+    "id:1261": "keowee-stanley",
+    "id:579": "main-caldwell",
+    "id:599": "main-caldwell",
+    "id:424": "shroyer-lexow",
+    "id:447": "shroyer-lexow",
+    "id:2268": "shroyer-carrlands",
+    "id:2261": "shroyer-carrlands",
+    "id:4225": "wilmington-whipp",
+    "id:1017": "wilmington-whipp",
+    "id:2958": "alex-bell",
+    "id:2961": "alex-bell",
+    "id:1604": "washington-village",
+    "id:1425": "washington-village",
+    "id:1426": "washington-village",
+    "id:2431": "south"
+  },
+  "stationIndex": [
+    {
+      "id": "48-centerville",
+      "schematicId": "48-centerville",
+      "name": "133 State Route 48",
+      "lat": 39.631694,
+      "lon": -84.158776,
+      "lines": ["06"],
+      "platformIds": ["621", "694"],
+      "departureRouteIds": ["06"]
+    },
+    {
+      "id": "1st-burlington",
+      "schematicId": "1st-burlington",
+      "name": "1st & Burlington",
+      "lat": 39.767106,
+      "lon": -84.162913,
+      "lines": ["06"],
+      "platformIds": ["634", "635", "676"],
+      "departureRouteIds": ["06"]
+    },
+    {
+      "id": "3rd-euclid",
+      "schematicId": "3rd-euclid",
+      "name": "3rd & Euclid",
+      "lat": 39.754742,
+      "lon": -84.219921,
+      "lines": ["01"],
+      "platformIds": ["54", "8"],
+      "departureRouteIds": ["01", "04"]
+    },
+    {
+      "id": "3rd-inland",
+      "schematicId": "3rd-inland",
+      "name": "3rd & Inland",
+      "lat": 39.751946,
+      "lon": -84.238176,
+      "lines": ["01"],
+      "platformIds": ["3172", "49"],
+      "departureRouteIds": ["01"]
+    },
+    {
+      "id": "30",
+      "schematicId": "drexel",
+      "name": "3rd & Iona, Drexel",
+      "lat": 39.746323,
+      "lon": -84.294303,
+      "lines": ["01"],
+      "platformIds": ["30"],
+      "departureRouteIds": ["01"]
+    },
+    {
+      "id": "3rd-keowee",
+      "schematicId": "3rd-keowee",
+      "name": "3rd & Keowee",
+      "lat": 39.761876,
+      "lon": -84.177885,
+      "lines": ["01"],
+      "platformIds": ["222", "232"],
+      "departureRouteIds": ["01"]
+    },
+    {
+      "id": "3rd-sperling",
+      "schematicId": "3rd-sperling",
+      "name": "3rd & Sperling",
+      "lat": 39.766814,
+      "lon": -84.146726,
+      "lines": ["01"],
+      "platformIds": ["242", "2945"],
+      "departureRouteIds": ["01"]
+    },
+    {
+      "id": "3rd-van-lear",
+      "schematicId": "3rd-van-lear",
+      "name": "3rd & Van Lear",
+      "lat": 39.764403,
+      "lon": -84.162262,
+      "lines": ["01"],
+      "platformIds": ["216", "237"],
+      "departureRouteIds": ["01"]
+    },
+    {
+      "id": "5th-june",
+      "schematicId": "5th-june",
+      "name": "5th & June",
+      "lat": 39.759318,
+      "lon": -84.169264,
+      "lines": ["02"],
+      "platformIds": ["1158", "3075"],
+      "departureRouteIds": ["02"]
+    },
+    {
+      "id": "48-6215",
+      "schematicId": "48-6215",
+      "name": "6215 State Route 48",
+      "lat": 39.821605,
+      "lon": -84.238074,
+      "lines": ["07"],
+      "platformIds": ["1854", "1934", "1935", "3041"],
+      "departureRouteIds": ["07"]
+    },
+    {
+      "id": "alex-bell",
+      "schematicId": "alex-bell",
+      "name": "Alex Bell & Corporate",
+      "lat": 39.643943,
+      "lon": -84.159761,
+      "lines": ["17"],
+      "platformIds": ["2958", "2961"],
+      "departureRouteIds": ["17"]
+    },
+    {
+      "id": "brown-caldwell",
+      "schematicId": "brown-caldwell",
+      "name": "Brown & Caldwell",
+      "lat": 39.738026,
+      "lon": -84.181652,
+      "lines": ["06"],
+      "platformIds": ["3748", "3749"],
+      "departureRouteIds": ["06", "55", "FLYER"]
+    },
+    {
+      "id": "glenn-germany",
+      "schematicId": "glenn-germany",
+      "name": "Colonel Glenn & Germany",
+      "lat": 39.775332,
+      "lon": -84.075811,
+      "lines": ["06"],
+      "platformIds": ["2346", "258", "2973", "3071"],
+      "departureRouteIds": ["06", "X6"]
+    },
+    {
+      "id": "2425",
+      "schematicId": "eastown",
+      "name": "Eastown Hub",
+      "lat": 39.745124,
+      "lon": -84.125549,
+      "lines": ["01", "02", "04", "07"],
+      "platformIds": ["2425"],
+      "departureRouteIds": ["01", "02", "03", "04", "07"]
+    },
+    {
+      "id": "fairview-emerson",
+      "schematicId": "fairview-emerson",
+      "name": "Fairview & Emerson",
+      "lat": 39.786255,
+      "lon": -84.221881,
+      "lines": ["12"],
+      "platformIds": ["2032", "2033", "2034", "2054", "2055"],
+      "departureRouteIds": ["12", "X12"]
+    },
+    {
+      "id": "far-hills-ashridge",
+      "schematicId": "far-hills-ashridge",
+      "name": "Far Hills & Ashridge",
+      "lat": 39.718892,
+      "lon": -84.172478,
+      "lines": ["06"],
+      "platformIds": ["353", "354", "383", "384"],
+      "departureRouteIds": ["06"]
+    },
+    {
+      "id": "far-hills-pelham",
+      "schematicId": "far-hills-pelham",
+      "name": "Far Hills & Pelham",
+      "lat": 39.696814,
+      "lon": -84.169402,
+      "lines": ["06"],
+      "platformIds": ["365", "373"],
+      "departureRouteIds": ["06"]
+    },
+    {
+      "id": "far-hills-westgate",
+      "schematicId": "far-hills-westgate",
+      "name": "Far Hills & Westgate",
+      "lat": 39.679603,
+      "lon": -84.166121,
+      "lines": ["06"],
+      "platformIds": ["1248", "604"],
+      "departureRouteIds": ["06"]
+    },
+    {
+      "id": "free-pike-glen-helen",
+      "schematicId": "free-pike-glen-helen",
+      "name": "Free Pike & Glen Helen",
+      "lat": 39.797869,
+      "lon": -84.269434,
+      "lines": ["12"],
+      "platformIds": ["844", "861"],
+      "departureRouteIds": ["09", "12", "71", "X12"]
+    },
+    {
+      "id": "germantown-hawthorn",
+      "schematicId": "germantown-hawthorn",
+      "name": "Germantown & Hawthorn",
+      "lat": 39.749694,
+      "lon": -84.210749,
+      "lines": ["08"],
+      "platformIds": ["3196", "3199"],
+      "departureRouteIds": ["08"]
+    },
+    {
+      "id": "gettysburg-maywood",
+      "schematicId": "gettysburg-maywood",
+      "name": "Gettysburg & Maywood",
+      "lat": 39.747702,
+      "lon": -84.252933,
+      "lines": ["08"],
+      "platformIds": ["2607", "901"],
+      "departureRouteIds": ["08", "09", "71"]
+    },
+    {
+      "id": "helke-pool",
+      "schematicId": "helke-pool",
+      "name": "Helke & Pool, Vandalia",
+      "lat": 39.88591,
+      "lon": -84.209142,
+      "lines": ["17"],
+      "platformIds": ["2159", "2888"],
+      "departureRouteIds": ["17"]
+    },
+    {
+      "id": "hoover-guenther",
+      "schematicId": "hoover-guenther",
+      "name": "Hoover & Guenther",
+      "lat": 39.761471,
+      "lon": -84.266336,
+      "lines": ["04"],
+      "platformIds": ["179", "180", "195", "196"],
+      "departureRouteIds": ["04"]
+    },
+    {
+      "id": "283",
+      "schematicId": "hoover-walton",
+      "name": "Hoover & Walton",
+      "lat": 39.76157,
+      "lon": -84.243637,
+      "lines": ["04"],
+      "platformIds": ["283"],
+      "departureRouteIds": ["04"]
+    },
+    {
+      "id": "huffman-hollier",
+      "schematicId": "huffman-hollier",
+      "name": "Huffman & Hollier",
+      "lat": 39.75822,
+      "lon": -84.15036,
+      "lines": ["02"],
+      "platformIds": ["1105", "1149", "3076"],
+      "departureRouteIds": ["02"]
+    },
+    {
+      "id": "kammer-kilmer",
+      "schematicId": "kammer-kilmer",
+      "name": "Kammer & Kilmer",
+      "lat": 39.759822,
+      "lon": -84.232581,
+      "lines": ["04"],
+      "platformIds": ["278", "296", "3117"],
+      "departureRouteIds": ["04"]
+    },
+    {
+      "id": "keowee-stanley",
+      "schematicId": "keowee-stanley",
+      "name": "Keowee & Stanley",
+      "lat": 39.784844,
+      "lon": -84.188882,
+      "lines": ["17"],
+      "platformIds": ["1260", "1261", "1298"],
+      "departureRouteIds": ["17"]
+    },
+    {
+      "id": "keowee-wayne",
+      "schematicId": "keowee-wayne",
+      "name": "Keowee & Wayne",
+      "lat": 39.751895,
+      "lon": -84.17654,
+      "lines": ["04"],
+      "platformIds": ["343", "934", "967"],
+      "departureRouteIds": ["03", "04", "12"]
+    },
+    {
+      "id": "klepinger-valerie",
+      "schematicId": "klepinger-valerie",
+      "name": "Klepinger & Valerie",
+      "lat": 39.807092,
+      "lon": -84.24467,
+      "lines": ["02"],
+      "platformIds": ["1463", "2671"],
+      "departureRouteIds": ["02"]
+    },
+    {
+      "id": "dixie-kroger",
+      "schematicId": "dixie-kroger",
+      "name": "Kroger, Dixie Dr",
+      "lat": 39.818438,
+      "lon": -84.198153,
+      "lines": ["17"],
+      "platformIds": ["2586", "2957"],
+      "departureRouteIds": ["17"]
+    },
+    {
+      "id": "lakeview-burwood",
+      "schematicId": "lakeview-burwood",
+      "name": "Lakeview & Burwood",
+      "lat": 39.740324,
+      "lon": -84.242386,
+      "lines": ["08"],
+      "platformIds": ["828", "836"],
+      "departureRouteIds": ["08"]
+    },
+    {
+      "id": "lakeview-clement",
+      "schematicId": "lakeview-clement",
+      "name": "Lakeview & Clement",
+      "lat": 39.74457,
+      "lon": -84.22738,
+      "lines": ["08"],
+      "platformIds": ["785", "815"],
+      "departureRouteIds": ["08"]
+    },
+    {
+      "id": "lexington-euclid",
+      "schematicId": "lexington-euclid",
+      "name": "Lexington & Euclid",
+      "lat": 39.767978,
+      "lon": -84.220706,
+      "lines": ["02"],
+      "platformIds": ["1435", "1487"],
+      "departureRouteIds": ["02"]
+    },
+    {
+      "id": "linden-rosemont",
+      "schematicId": "linden-rosemont",
+      "name": "Linden & Rosemont",
+      "lat": 39.748141,
+      "lon": -84.141714,
+      "lines": ["04"],
+      "platformIds": ["3145", "317", "329", "330"],
+      "departureRouteIds": ["04"]
+    },
+    {
+      "id": "main-caldwell",
+      "schematicId": "main-caldwell",
+      "name": "Main & Caldwell",
+      "lat": 39.73715,
+      "lon": -84.185823,
+      "lines": ["17"],
+      "platformIds": ["579", "599"],
+      "departureRouteIds": ["17"]
+    },
+    {
+      "id": "main-cavendish",
+      "schematicId": "main-cavendish",
+      "name": "Main & Cavendish",
+      "lat": 39.808459,
+      "lon": -84.224169,
+      "lines": ["07"],
+      "platformIds": ["138", "150", "151"],
+      "departureRouteIds": ["07"]
+    },
+    {
+      "id": "main-delaware",
+      "schematicId": "main-delaware",
+      "name": "Main & Delaware",
+      "lat": 39.778629,
+      "lon": -84.204619,
+      "lines": ["07"],
+      "platformIds": ["125", "126", "164", "165", "2989"],
+      "departureRouteIds": ["07"]
+    },
+    {
+      "id": "main-emmet",
+      "schematicId": "main-emmet",
+      "name": "Main & Emmet",
+      "lat": 39.76646,
+      "lon": -84.193641,
+      "lines": ["07"],
+      "platformIds": ["170", "177"],
+      "departureRouteIds": ["07", "43", "44", "X6"]
+    },
+    {
+      "id": "main-maplelawn",
+      "schematicId": "main-maplelawn",
+      "name": "Main & Maplelawn",
+      "lat": 39.794205,
+      "lon": -84.215727,
+      "lines": ["07"],
+      "platformIds": ["132", "2988", "3090"],
+      "departureRouteIds": ["07"]
+    },
+    {
+      "id": "trotwood",
+      "schematicId": "trotwood",
+      "name": "Main & Stuckhardt, Trotwood",
+      "lat": 39.797606,
+      "lon": -84.302836,
+      "lines": ["12"],
+      "platformIds": ["2758", "2764"],
+      "departureRouteIds": ["12", "X12"]
+    },
+    {
+      "id": "2350",
+      "schematicId": "mandel-centerbrook",
+      "name": "Mandel & Centerbrook",
+      "lat": 39.603348,
+      "lon": -84.15708,
+      "lines": ["06"],
+      "platformIds": ["2350"],
+      "departureRouteIds": ["06"]
+    },
+    {
+      "id": "1870",
+      "schematicId": "main-meijer",
+      "name": "Meijer, State Route 48",
+      "lat": 39.857013,
+      "lon": -84.274834,
+      "lines": ["07"],
+      "platformIds": ["1870"],
+      "departureRouteIds": ["07", "16"]
+    },
+    {
+      "id": "3286",
+      "schematicId": "stroop-meijer",
+      "name": "Meijer, Stroop Rd",
+      "lat": 39.686059,
+      "lon": -84.13352,
+      "lines": ["12"],
+      "platformIds": ["3286"],
+      "departureRouteIds": ["12"]
+    },
+    {
+      "id": "national-dixie",
+      "schematicId": "national-dixie",
+      "name": "National & Dixie",
+      "lat": 39.889757,
+      "lon": -84.198689,
+      "lines": ["17"],
+      "platformIds": ["2170", "2171", "2181", "3025", "3124"],
+      "departureRouteIds": ["17", "44"]
+    },
+    {
+      "id": "northwest",
+      "schematicId": "northwest",
+      "name": "Northwest Hub",
+      "lat": 39.819262,
+      "lon": -84.273639,
+      "lines": ["02", "08"],
+      "platformIds": ["1511", "3214"],
+      "departureRouteIds": ["02", "08", "09", "16", "71", "X12"]
+    },
+    {
+      "id": "patterson-martel",
+      "schematicId": "patterson-martel",
+      "name": "Patterson & Martel",
+      "lat": 39.723755,
+      "lon": -84.144012,
+      "lines": ["12"],
+      "platformIds": ["1207", "1208", "994", "995"],
+      "departureRouteIds": ["12"]
+    },
+    {
+      "id": "philadelphia-academy",
+      "schematicId": "philadelphia-academy",
+      "name": "Philadelphia & Academy",
+      "lat": 39.774569,
+      "lon": -84.234405,
+      "lines": ["02"],
+      "platformIds": ["1445", "1477"],
+      "departureRouteIds": ["02"]
+    },
+    {
+      "id": "philadelphia-hillcrest",
+      "schematicId": "philadelphia-hillcrest",
+      "name": "Philadelphia & Hillcrest",
+      "lat": 39.790267,
+      "lon": -84.235222,
+      "lines": ["02"],
+      "platformIds": ["1471", "2640"],
+      "departureRouteIds": ["02", "12", "X12"]
+    },
+    {
+      "id": "radio-garland",
+      "schematicId": "radio-garland",
+      "name": "Radio & Garland",
+      "lat": 39.773639,
+      "lon": -84.141352,
+      "lines": ["06"],
+      "platformIds": ["2390", "2566"],
+      "departureRouteIds": ["06"]
+    },
+    {
+      "id": "richmond-ferndale",
+      "schematicId": "richmond-ferndale",
+      "name": "Richmond & Ferndale",
+      "lat": 39.774949,
+      "lon": -84.210427,
+      "lines": ["12"],
+      "platformIds": ["2063", "3195"],
+      "departureRouteIds": ["12", "X12"]
+    },
+    {
+      "id": "salem-fairport",
+      "schematicId": "salem-fairport",
+      "name": "Salem & Fairport",
+      "lat": 39.794261,
+      "lon": -84.246646,
+      "lines": ["08"],
+      "platformIds": ["730", "746"],
+      "departureRouteIds": ["08"]
+    },
+    {
+      "id": "salem-oxford",
+      "schematicId": "salem-oxford",
+      "name": "Salem & Oxford",
+      "lat": 39.768708,
+      "lon": -84.210911,
+      "lines": ["08"],
+      "platformIds": ["712", "713", "767", "768"],
+      "departureRouteIds": ["08"]
+    },
+    {
+      "id": "salem-philadelphia",
+      "schematicId": "salem-philadelphia",
+      "name": "Salem & Philadelphia",
+      "lat": 39.786328,
+      "lon": -84.232451,
+      "lines": ["08"],
+      "platformIds": ["723", "724", "752", "753", "754"],
+      "departureRouteIds": ["08"]
+    },
+    {
+      "id": "salem-wabash",
+      "schematicId": "salem-wabash",
+      "name": "Salem & Wabash",
+      "lat": 39.776368,
+      "lon": -84.217953,
+      "lines": ["08"],
+      "platformIds": ["716", "717", "761", "762"],
+      "departureRouteIds": ["08"]
+    },
+    {
+      "id": "salem-wolf",
+      "schematicId": "salem-wolf",
+      "name": "Salem & Wolf",
+      "lat": 39.805643,
+      "lon": -84.25746,
+      "lines": ["08"],
+      "platformIds": ["3118", "736", "737"],
+      "departureRouteIds": ["08"]
+    },
+    {
+      "id": "miller-sams",
+      "schematicId": "miller-sams",
+      "name": "Sam's Club, Miller Ln",
+      "lat": 39.848725,
+      "lon": -84.191904,
+      "lines": ["17"],
+      "platformIds": ["2796", "2897"],
+      "departureRouteIds": ["17", "22"]
+    },
+    {
+      "id": "shedborne-burkhardt",
+      "schematicId": "shedborne-burkhardt",
+      "name": "Shedborne & Burkhardt",
+      "lat": 39.759441,
+      "lon": -84.131472,
+      "lines": ["02"],
+      "platformIds": ["1112", "2732"],
+      "departureRouteIds": ["02"]
+    },
+    {
+      "id": "shroyer-carrlands",
+      "schematicId": "shroyer-carrlands",
+      "name": "Shroyer & Carrlands",
+      "lat": 39.690192,
+      "lon": -84.163228,
+      "lines": ["17"],
+      "platformIds": ["2261", "2268"],
+      "departureRouteIds": ["17"]
+    },
+    {
+      "id": "shroyer-lexow",
+      "schematicId": "shroyer-lexow",
+      "name": "Shroyer & Lexow",
+      "lat": 39.722624,
+      "lon": -84.161,
+      "lines": ["17"],
+      "platformIds": ["424", "447"],
+      "departureRouteIds": ["17"]
+    },
+    {
+      "id": "2431",
+      "schematicId": "south",
+      "name": "South Hub",
+      "lat": 39.627434,
+      "lon": -84.222312,
+      "lines": ["17"],
+      "platformIds": ["2431"],
+      "departureRouteIds": ["17", "19", "71"]
+    },
+    {
+      "id": "48-hacker",
+      "schematicId": "48-hacker",
+      "name": "State Route 48 & Hacker",
+      "lat": 39.840713,
+      "lon": -84.260026,
+      "lines": ["07"],
+      "platformIds": ["1862", "1926"],
+      "departureRouteIds": ["07"]
+    },
+    {
+      "id": "washington-village",
+      "schematicId": "washington-village",
+      "name": "Washington Village & 725",
+      "lat": 39.630913,
+      "lon": -84.198035,
+      "lines": ["17"],
+      "platformIds": ["1425", "1426", "1604"],
+      "departureRouteIds": ["17"]
+    },
+    {
+      "id": "watervliet-wayne",
+      "schematicId": "watervliet-wayne",
+      "name": "Watervliet & Wayne",
+      "lat": 39.73753,
+      "lon": -84.149785,
+      "lines": ["07"],
+      "platformIds": ["101", "102", "73", "74"],
+      "departureRouteIds": ["07"]
+    },
+    {
+      "id": "wayne-clover",
+      "schematicId": "wayne-clover",
+      "name": "Wayne & Clover",
+      "lat": 39.750495,
+      "lon": -84.175396,
+      "lines": ["12"],
+      "platformIds": ["936", "937", "966"],
+      "departureRouteIds": ["03", "12"]
+    },
+    {
+      "id": "westown",
+      "schematicId": "westown",
+      "name": "Westown Hub",
+      "lat": 39.748592,
+      "lon": -84.258426,
+      "lines": ["01", "04", "08"],
+      "platformIds": ["19", "2530", "42"],
+      "departureRouteIds": ["01", "04", "08", "09", "22", "71"]
+    },
+    {
+      "id": "wilmington-constantia",
+      "schematicId": "wilmington-constantia",
+      "name": "Wilmington & Constantia",
+      "lat": 39.735076,
+      "lon": -84.161278,
+      "lines": ["12"],
+      "platformIds": ["3085", "947"],
+      "departureRouteIds": ["12", "16"]
+    },
+    {
+      "id": "wilmington-whipp",
+      "schematicId": "wilmington-whipp",
+      "name": "Wilmington & Whipp",
+      "lat": 39.660925,
+      "lon": -84.109026,
+      "lines": ["17"],
+      "platformIds": ["1017", "4225"],
+      "departureRouteIds": ["17"]
+    },
+    {
+      "id": "woodman-aragon",
+      "schematicId": "woodman-aragon",
+      "name": "Woodman & Aragon",
+      "lat": 39.710075,
+      "lon": -84.123947,
+      "lines": ["12"],
+      "platformIds": ["2302", "2614"],
+      "departureRouteIds": ["12"]
+    },
+    {
+      "id": "woodman-woodbine",
+      "schematicId": "woodman-woodbine",
+      "name": "Woodman & Woodbine",
+      "lat": 39.735515,
+      "lon": -84.121568,
+      "lines": ["07"],
+      "platformIds": ["2297", "2745"],
+      "departureRouteIds": ["07"]
+    },
+    {
+      "id": "259",
+      "schematicId": "wright-state",
+      "name": "Wright State Student Union",
+      "lat": 39.779257,
+      "lon": -84.065714,
+      "lines": ["06"],
+      "platformIds": ["259"],
+      "departureRouteIds": ["06", "X6"]
+    },
+    {
+      "id": "wright-stop-plaza",
+      "schematicId": "wright-stop-plaza",
+      "name": "Wright Stop Plaza",
+      "lat": 39.758843,
+      "lon": -84.19067,
+      "lines": ["01", "02", "04", "06", "07", "08", "12", "17"],
+      "platformIds": ["3065", "3066", "3067", "3068"],
+      "departureRouteIds": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "06",
+        "07",
+        "08",
+        "09",
+        "12",
+        "16",
+        "17",
+        "18",
+        "19",
+        "22",
+        "43",
+        "44",
+        "X12",
+        "X6"
+      ]
+    },
+    {
+      "id": "wyoming-missouri",
+      "schematicId": "wyoming-missouri",
+      "name": "Wyoming & Missouri",
+      "lat": 39.74716,
+      "lon": -84.164877,
+      "lines": ["07"],
+      "platformIds": ["112", "65"],
+      "departureRouteIds": ["07"]
+    },
+    {
+      "id": "xenia-pritz",
+      "schematicId": "xenia-pritz",
+      "name": "Xenia & Pritz",
+      "lat": 39.752921,
+      "lon": -84.157147,
+      "lines": ["04"],
+      "platformIds": ["310", "336"],
+      "departureRouteIds": ["04"]
+    }
+  ]
+}
