@@ -6627,15 +6627,15 @@
       }
     },
     "ny-waterway": {
-      "sourceHash": "152d408e605697e6d22f43eee9d0c79d6015a1450ad73dcedadcb703cfe1a88c",
+      "sourceHash": "36503355ab7e385dfea6fbf1d11d8e4b5ace3abfc619397eaf542896c3bf08e8",
       "serviceDates": {
-        "from": "20270101",
+        "from": "20270102",
         "to": "20281231"
       },
       "packs": [
         {
-          "hash": "3329ad15df90b7dc64c9a915725aee379c9493657e7fbd150373fc5eeaad9ec8",
-          "bytes": 33212
+          "hash": "08961e0694b951e1859ddeccbb489956ee6c8e50324c3a0aaaa005c7e1555d01",
+          "bytes": 29931
         }
       ],
       "routes": {
@@ -9172,14 +9172,14 @@
       }
     },
     "rochester-public-transit": {
-      "sourceHash": "646f065418c8cb1cec5e0452deb6cd5cce9b9cf2839fda2dedd8a64fd2ba0ea2",
+      "sourceHash": "c801826abb45d9261c9151ea32f067bebd726f11008808966bc85f25e1c0ef4d",
       "serviceDates": {
-        "from": "20270101",
-        "to": "20270331"
+        "from": "20270102",
+        "to": "20270401"
       },
       "packs": [
         {
-          "hash": "448c2e8edb3b0af475e500ffe7a3e132179605ea54b278597efaedddccad3598",
+          "hash": "f8d17281337e4c4072772d0a04dee810fcc76c2d160bcc5320b8965c7c487c6e",
           "bytes": 76921
         }
       ],

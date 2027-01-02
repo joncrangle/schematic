@@ -577,13 +577,8 @@
       "lastServiceDate": "20271231"
     },
     "eau-claire-transit": {
-      "feedHash": "d3193ef3b3693780156891e97f8171f0560a46fea80304cc94ed3344cc7dd76f",
-      "lastServiceDate": "20270130",
-      "pending": {
-        "feedHash": "4db99bbb1fb2d8d9a92172c2a6b28cef8e51026ff6aed47230c6ffcc8db089ad",
-        "effective": "20270102",
-        "estimatedWrites": 5
-      }
+      "feedHash": "c37eff3baad7fb23f793c229a32c30f73e33d4f2af5b30cb6d507a2bde4248e3",
+      "lastServiceDate": "20270202"
     },
     "ecat": {
       "feedHash": "63f5c10cdb54b8b553e0382f156e28ef34d37cd615e4f4c5815bea962cd00fbc",
@@ -930,7 +925,7 @@
       "lastServiceDate": "20281231"
     },
     "iowa-city-transit": {
-      "feedHash": "6bd2b3c28e60db37440f385d4587839f1709235242dbb4ec7acdcbf3222ce66d",
+      "feedHash": "e85553fa1e2e6aeacf8553e07f056bca2116c5b04901604ebacd885596dd5f1a",
       "lastServiceDate": "20991231"
     },
     "irvine-connect": {
@@ -1053,13 +1048,8 @@
       "lastServiceDate": "20270115"
     },
     "lacrosse-mtu": {
-      "feedHash": "2cef5d989d454e65b9b638b606ff8816e7e8a729d53513f1d76bc4ee56388994",
-      "lastServiceDate": "20991231",
-      "pending": {
-        "feedHash": "bfd22059a0787509c8e0555c577410e9dd104b785a775b8f99ba299b742ef8d8",
-        "effective": "20270102",
-        "estimatedWrites": 131
-      }
+      "feedHash": "9a24bac85a9720377b91a24a2037cc017faea7c7dad61f827dd614a8e7307232",
+      "lastServiceDate": "20991231"
     },
     "ladot": {
       "feedHash": "57b96b760717ee45140ddbe3c007014f28a5d2f0f99e6a8b398c1191d17f58da",
@@ -1488,7 +1478,7 @@
       }
     },
     "ny-waterway": {
-      "feedHash": "152d408e605697e6d22f43eee9d0c79d6015a1450ad73dcedadcb703cfe1a88c",
+      "feedHash": "36503355ab7e385dfea6fbf1d11d8e4b5ace3abfc619397eaf542896c3bf08e8",
       "lastServiceDate": "20281231"
     },
     "nyc-ferry": {
@@ -1756,16 +1746,11 @@
       "lastServiceDate": "20270228"
     },
     "rochester-public-transit": {
-      "feedHash": "646f065418c8cb1cec5e0452deb6cd5cce9b9cf2839fda2dedd8a64fd2ba0ea2",
-      "lastServiceDate": "20270331",
-      "pending": {
-        "feedHash": "c801826abb45d9261c9151ea32f067bebd726f11008808966bc85f25e1c0ef4d",
-        "effective": "20270102",
-        "estimatedWrites": 5
-      }
+      "feedHash": "c801826abb45d9261c9151ea32f067bebd726f11008808966bc85f25e1c0ef4d",
+      "lastServiceDate": "20270401"
     },
     "rock-region-metro": {
-      "feedHash": "414f84e6e8faa76d3b4017b54824a75ac1f2f45f52b75600a3e83d935728f34c",
+      "feedHash": "37a48449712ec42ffb0459281f967adfc1a3bec356ab726eba25fd44cb65afa9",
       "lastServiceDate": "20270328"
     },
     "roseville-transit": {
@@ -2391,7 +2376,7 @@
       "lastServiceDate": "20281231"
     },
     "waukesha-metro": {
-      "feedHash": "67f6b96d662ae36397ba04bcfb421020fb322ebb492513ac63851b36af8f429d",
+      "feedHash": "a1e497b709ad149232be3c7c67260310fa70b69e02ac245a1ccf168cbc6375ce",
       "lastServiceDate": "20270613"
     },
     "wausau-metro-ride": {
