@@ -1,0 +1,786 @@
+{
+  "viewBoxWidth": 1500,
+  "viewBoxHeight": 1060,
+  "lines": [
+    {
+      "id": "13",
+      "name": "13th Street",
+      "color": "#8CA252",
+      "points": [
+        {
+          "x": 900,
+          "y": 300
+        },
+        {
+          "x": 760,
+          "y": 440
+        },
+        {
+          "x": 260,
+          "y": 940
+        },
+        {
+          "x": 760,
+          "y": 440
+        },
+        {
+          "x": 900,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "29",
+      "name": "29th Street",
+      "color": "#6B6ECF",
+      "points": [
+        {
+          "x": 900,
+          "y": 300
+        },
+        {
+          "x": 980,
+          "y": 380
+        },
+        {
+          "x": 980,
+          "y": 480
+        },
+        {
+          "x": 800,
+          "y": 660
+        },
+        {
+          "x": 540,
+          "y": 660
+        },
+        {
+          "x": 320,
+          "y": 660
+        },
+        {
+          "x": 320,
+          "y": 600
+        },
+        {
+          "x": 440,
+          "y": 480
+        },
+        {
+          "x": 440,
+          "y": 420
+        },
+        {
+          "x": 560,
+          "y": 300
+        },
+        {
+          "x": 900,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "CT",
+      "name": "Crosstown",
+      "color": "#FD8D3C",
+      "points": [
+        {
+          "x": 900,
+          "y": 300
+        },
+        {
+          "x": 760,
+          "y": 440
+        },
+        {
+          "x": 640,
+          "y": 320
+        },
+        {
+          "x": 640,
+          "y": 300
+        },
+        {
+          "x": 720,
+          "y": 380
+        },
+        {
+          "x": 720,
+          "y": 580
+        },
+        {
+          "x": 800,
+          "y": 660
+        },
+        {
+          "x": 1040,
+          "y": 660
+        },
+        {
+          "x": 1120,
+          "y": 580
+        },
+        {
+          "x": 1120,
+          "y": 480
+        },
+        {
+          "x": 980,
+          "y": 480
+        },
+        {
+          "x": 980,
+          "y": 380
+        },
+        {
+          "x": 900,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "CB",
+      "name": "Catlettsburg",
+      "color": "#AD494A",
+      "points": [
+        {
+          "x": 900,
+          "y": 300
+        },
+        {
+          "x": 940,
+          "y": 300
+        },
+        {
+          "x": 1120,
+          "y": 480
+        },
+        {
+          "x": 1220,
+          "y": 580
+        },
+        {
+          "x": 1220,
+          "y": 700
+        },
+        {
+          "x": 1320,
+          "y": 800
+        },
+        {
+          "x": 1320,
+          "y": 960
+        },
+        {
+          "x": 1320,
+          "y": 800
+        },
+        {
+          "x": 1220,
+          "y": 700
+        },
+        {
+          "x": 1220,
+          "y": 580
+        },
+        {
+          "x": 1120,
+          "y": 480
+        },
+        {
+          "x": 940,
+          "y": 300
+        },
+        {
+          "x": 900,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "DT",
+      "name": "Downtown",
+      "color": "#1F77B4",
+      "points": [
+        {
+          "x": 900,
+          "y": 300
+        },
+        {
+          "x": 640,
+          "y": 300
+        },
+        {
+          "x": 500,
+          "y": 160
+        },
+        {
+          "x": 420,
+          "y": 160
+        },
+        {
+          "x": 200,
+          "y": 160
+        },
+        {
+          "x": 340,
+          "y": 300
+        },
+        {
+          "x": 480,
+          "y": 300
+        },
+        {
+          "x": 900,
+          "y": 300
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "abs-depot",
+      "name": "ABS Depot",
+      "x": 900,
+      "y": 300,
+      "lines": ["13", "29", "CT", "CB", "DT"],
+      "label": {
+        "x": 900,
+        "y": 270,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "central-8th",
+      "name": "Central Ave & 8th St",
+      "x": 640,
+      "y": 300,
+      "lines": ["29", "CT", "DT"],
+      "label": {
+        "x": 650,
+        "y": 272,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "town-center-mall",
+      "name": "Town Center Mall",
+      "x": 420,
+      "y": 160,
+      "lines": ["DT"],
+      "label": {
+        "x": 420,
+        "y": 130,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "us23-kroger",
+      "name": "US 23 Kroger",
+      "x": 200,
+      "y": 160,
+      "lines": ["DT"],
+      "label": {
+        "x": 200,
+        "y": 130,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "walmart",
+      "name": "Walmart",
+      "x": 480,
+      "y": 300,
+      "lines": ["DT"],
+      "label": {
+        "x": 480,
+        "y": 340,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "midtown-mall",
+      "name": "Midtown Mall",
+      "x": 760,
+      "y": 440,
+      "lines": ["13", "CT"],
+      "label": {
+        "x": 785,
+        "y": 445,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "actc-campus",
+      "name": "ACTC Ashland",
+      "x": 660,
+      "y": 540,
+      "lines": ["13"],
+      "label": {
+        "x": 635,
+        "y": 545,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "winslow-road",
+      "name": "13th St & Winslow",
+      "x": 540,
+      "y": 660,
+      "lines": ["29"],
+      "label": {
+        "x": 552,
+        "y": 696,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "us60-summit",
+      "name": "Summit Library",
+      "x": 320,
+      "y": 880,
+      "lines": ["13"],
+      "label": {
+        "x": 345,
+        "y": 885,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "camp-landing",
+      "name": "Camp Landing",
+      "x": 260,
+      "y": 940,
+      "lines": ["13"],
+      "label": {
+        "x": 260,
+        "y": 980,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "roberts-actc",
+      "name": "Roberts Dr ACTC",
+      "x": 320,
+      "y": 660,
+      "lines": ["29"],
+      "label": {
+        "x": 295,
+        "y": 665,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "ashland-terrace",
+      "name": "Ashland Terrace",
+      "x": 440,
+      "y": 480,
+      "lines": ["29"],
+      "label": {
+        "x": 415,
+        "y": 485,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "29th-blackburn",
+      "name": "29th & Blackburn",
+      "x": 800,
+      "y": 660,
+      "lines": ["29", "CT"],
+      "label": {
+        "x": 800,
+        "y": 700,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "39th-street",
+      "name": "39th Street",
+      "x": 1040,
+      "y": 660,
+      "lines": ["CT"],
+      "label": {
+        "x": 1040,
+        "y": 700,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "scope-towers",
+      "name": "Scope Towers",
+      "x": 1120,
+      "y": 480,
+      "lines": ["CT", "CB"],
+      "label": {
+        "x": 1145,
+        "y": 485,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "kdmc",
+      "name": "King's Daughters",
+      "x": 980,
+      "y": 480,
+      "lines": ["29", "CT"],
+      "label": {
+        "x": 992,
+        "y": 516,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "winchester-55th",
+      "name": "Winchester & 55th",
+      "x": 1220,
+      "y": 660,
+      "lines": ["CB"],
+      "label": {
+        "x": 1245,
+        "y": 665,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "catlettsburg-courthouse",
+      "name": "Courthouse",
+      "x": 1320,
+      "y": 800,
+      "lines": ["CB"],
+      "label": {
+        "x": 1295,
+        "y": 805,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "louisa-road",
+      "name": "Louisa Road",
+      "x": 1320,
+      "y": 960,
+      "lines": ["CB"],
+      "label": {
+        "x": 1295,
+        "y": 965,
+        "anchor": "end"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "13": ["abs-depot", "midtown-mall", "camp-landing", "us60-summit", "actc-campus"],
+    "29": [
+      "abs-depot",
+      "kdmc",
+      "29th-blackburn",
+      "winslow-road",
+      "roberts-actc",
+      "ashland-terrace",
+      "central-8th"
+    ],
+    "CT": [
+      "abs-depot",
+      "midtown-mall",
+      "central-8th",
+      "29th-blackburn",
+      "39th-street",
+      "scope-towers",
+      "kdmc"
+    ],
+    "CB": [
+      "abs-depot",
+      "scope-towers",
+      "winchester-55th",
+      "catlettsburg-courthouse",
+      "louisa-road"
+    ],
+    "DT": ["abs-depot", "central-8th", "town-center-mall", "us23-kroger", "walmart"]
+  },
+  "badges": [
+    {
+      "line": "13",
+      "num": "13",
+      "x": 432,
+      "y": 812,
+      "color": "#8CA252",
+      "textColor": "#000000"
+    },
+    {
+      "line": "29",
+      "num": "29",
+      "x": 350,
+      "y": 512,
+      "color": "#6B6ECF",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "CT",
+      "num": "CT",
+      "x": 752,
+      "y": 560,
+      "color": "#FD8D3C",
+      "textColor": "#000000"
+    },
+    {
+      "line": "CB",
+      "num": "CB",
+      "x": 1300,
+      "y": 724,
+      "color": "#AD494A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "DT",
+      "num": "DT",
+      "x": 240,
+      "y": 262,
+      "color": "#1F77B4",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 60,
+      "maxX": 1460,
+      "minY": 80,
+      "maxY": 1020
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -82.714,
+    "refLonEast": -82.598,
+    "refXWest": 160,
+    "refXEast": 1320,
+    "refLatNorth": 38.502,
+    "refLatSouth": 38.389,
+    "refYNorth": 160,
+    "refYSouth": 960
+  },
+  "cornerInsertions": [],
+  "stationAliases": {
+    "id:216973": "abs-depot",
+    "id:216890": "central-8th",
+    "id:216889": "central-8th",
+    "id:216956": "town-center-mall",
+    "id:216957": "town-center-mall",
+    "id:216965": "us23-kroger",
+    "id:216971": "walmart",
+    "id:216802": "midtown-mall",
+    "id:217250": "midtown-mall",
+    "id:216828": "actc-campus",
+    "id:216813": "winslow-road",
+    "id:216814": "winslow-road",
+    "id:216823": "us60-summit",
+    "id:216819": "camp-landing",
+    "id:216865": "roberts-actc",
+    "id:216869": "ashland-terrace",
+    "id:216855": "29th-blackburn",
+    "id:217267": "29th-blackburn",
+    "id:217285": "39th-street",
+    "id:216903": "scope-towers",
+    "id:216940": "scope-towers",
+    "id:216838": "kdmc",
+    "id:217298": "kdmc",
+    "id:216912": "winchester-55th",
+    "id:216935": "winchester-55th",
+    "id:216918": "catlettsburg-courthouse",
+    "id:216932": "catlettsburg-courthouse",
+    "id:216923": "louisa-road"
+  },
+  "stationIndex": [
+    {
+      "id": "winslow-road",
+      "schematicId": "winslow-road",
+      "name": "13th St & Winslow",
+      "lat": 38.45329722,
+      "lon": -82.67375493,
+      "lines": ["29"],
+      "platformIds": ["216813", "216814"],
+      "departureRouteIds": ["8871", "8873"]
+    },
+    {
+      "id": "29th-blackburn",
+      "schematicId": "29th-blackburn",
+      "name": "29th & Blackburn",
+      "lat": 38.45646596,
+      "lon": -82.6472141,
+      "lines": ["29", "CT"],
+      "platformIds": ["216855", "217267"],
+      "departureRouteIds": ["8872", "8873"]
+    },
+    {
+      "id": "217285",
+      "schematicId": "39th-street",
+      "name": "39th Street",
+      "lat": 38.45694545,
+      "lon": -82.63138922,
+      "lines": ["CT"],
+      "platformIds": ["217285"],
+      "departureRouteIds": ["8872"]
+    },
+    {
+      "id": "216973",
+      "schematicId": "abs-depot",
+      "name": "ABS Depot",
+      "lat": 38.48109868,
+      "lon": -82.63980048,
+      "lines": ["13", "29", "CB", "CT", "DT"],
+      "platformIds": ["216973"],
+      "departureRouteIds": ["8871", "8872", "8873", "8874", "8875"]
+    },
+    {
+      "id": "216828",
+      "schematicId": "actc-campus",
+      "name": "ACTC Ashland",
+      "lat": 38.46936023,
+      "lon": -82.65182027,
+      "lines": ["13"],
+      "platformIds": ["216828"],
+      "departureRouteIds": ["8871"]
+    },
+    {
+      "id": "216869",
+      "schematicId": "ashland-terrace",
+      "name": "Ashland Terrace",
+      "lat": 38.46681183,
+      "lon": -82.67179024,
+      "lines": ["29"],
+      "platformIds": ["216869"],
+      "departureRouteIds": ["8873"]
+    },
+    {
+      "id": "216819",
+      "schematicId": "camp-landing",
+      "name": "Camp Landing",
+      "lat": 38.4024356,
+      "lon": -82.71374365,
+      "lines": ["13"],
+      "platformIds": ["216819"],
+      "departureRouteIds": ["8871"]
+    },
+    {
+      "id": "central-8th",
+      "schematicId": "central-8th",
+      "name": "Central Ave & 8th St",
+      "lat": 38.48198989,
+      "lon": -82.65383199,
+      "lines": ["29", "CT", "DT"],
+      "platformIds": ["216889", "216890"],
+      "departureRouteIds": ["8872", "8873", "8875"]
+    },
+    {
+      "id": "catlettsburg-courthouse",
+      "schematicId": "catlettsburg-courthouse",
+      "name": "Courthouse",
+      "lat": 38.41470856,
+      "lon": -82.59826456,
+      "lines": ["CB"],
+      "platformIds": ["216918", "216932"],
+      "departureRouteIds": ["8874"]
+    },
+    {
+      "id": "kdmc",
+      "schematicId": "kdmc",
+      "name": "King's Daughters",
+      "lat": 38.47210573,
+      "lon": -82.63185946,
+      "lines": ["29", "CT"],
+      "platformIds": ["216838", "217298"],
+      "departureRouteIds": ["8872", "8873"]
+    },
+    {
+      "id": "216923",
+      "schematicId": "louisa-road",
+      "name": "Louisa Road",
+      "lat": 38.40412767,
+      "lon": -82.60102041,
+      "lines": ["CB"],
+      "platformIds": ["216923"],
+      "departureRouteIds": ["8874"]
+    },
+    {
+      "id": "midtown-mall",
+      "schematicId": "midtown-mall",
+      "name": "Midtown Mall",
+      "lat": 38.47740567,
+      "lon": -82.6491283,
+      "lines": ["13", "CT"],
+      "platformIds": ["216802", "217250"],
+      "departureRouteIds": ["8871", "8872"]
+    },
+    {
+      "id": "216865",
+      "schematicId": "roberts-actc",
+      "name": "Roberts Dr ACTC",
+      "lat": 38.44681083,
+      "lon": -82.68754859,
+      "lines": ["29"],
+      "platformIds": ["216865"],
+      "departureRouteIds": ["8873"]
+    },
+    {
+      "id": "scope-towers",
+      "schematicId": "scope-towers",
+      "name": "Scope Towers",
+      "lat": 38.46816308,
+      "lon": -82.62107035,
+      "lines": ["CB", "CT"],
+      "platformIds": ["216903", "216940"],
+      "departureRouteIds": ["8872", "8874"]
+    },
+    {
+      "id": "216823",
+      "schematicId": "us60-summit",
+      "name": "Summit Library",
+      "lat": 38.42998602,
+      "lon": -82.69524823,
+      "lines": ["13"],
+      "platformIds": ["216823"],
+      "departureRouteIds": ["8871"]
+    },
+    {
+      "id": "town-center-mall",
+      "schematicId": "town-center-mall",
+      "name": "Town Center Mall",
+      "lat": 38.48291596,
+      "lon": -82.6543458,
+      "lines": ["DT"],
+      "platformIds": ["216956", "216957"],
+      "departureRouteIds": ["8875"]
+    },
+    {
+      "id": "216965",
+      "schematicId": "us23-kroger",
+      "name": "US 23 Kroger",
+      "lat": 38.50194821,
+      "lon": -82.6818012,
+      "lines": ["DT"],
+      "platformIds": ["216965"],
+      "departureRouteIds": ["8875"]
+    },
+    {
+      "id": "216971",
+      "schematicId": "walmart",
+      "name": "Walmart",
+      "lat": 38.48556526,
+      "lon": -82.65894032,
+      "lines": ["DT"],
+      "platformIds": ["216971"],
+      "departureRouteIds": ["8875"]
+    },
+    {
+      "id": "winchester-55th",
+      "schematicId": "winchester-55th",
+      "name": "Winchester & 55th",
+      "lat": 38.4394473,
+      "lon": -82.60907972,
+      "lines": ["CB"],
+      "platformIds": ["216912", "216935"],
+      "departureRouteIds": ["8874"]
+    }
+  ]
+}
