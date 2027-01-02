@@ -46,7 +46,7 @@ import {
 import { departureGraceMs, withDepartureHold } from "~/domain/surface/departureHold";
 import { redactFeedUrl } from "./feedAuth";
 import { fetchDecodedFeeds, TransportFailure } from "./fetchDecodedFeeds";
-import { isCutShort } from "./feedMessageWalk";
+import { isCutShort, listsAnyTrip } from "./feedMessageWalk";
 import {
   RealtimeError,
   type RealtimeFetchOptions,
@@ -455,6 +455,12 @@ export function createGenericGtfsRealtimeSource(
                   Effect.map((decoded) => ({
                     ...decoded,
                     cutShort: isCutShort(bytes),
+                    // In a shared feed, they may be another agency's.
+                    listsTripsElsewhere:
+                      label === "trip" &&
+                      decoded.tripUpdates.length === 0 &&
+                      !opts.restrictToSeededTrips &&
+                      listsAnyTrip(bytes),
                     hasUnplacedCalls: [...(predictionOptions.unplacedStopIds ?? [])].some(
                       (stopId) => !options?.stopIds?.size || options.stopIds.has(stopId),
                     ),
@@ -842,6 +848,9 @@ export function createGenericGtfsRealtimeSource(
             ...arrival,
             routeId: normalizeRealtimeRouteId(arrival.routeId, topology, opts),
           })),
+          ...(tripFeedsDecoded.some((feed) => feed.listsTripsElsewhere)
+            ? { listsTripsElsewhere: true as const }
+            : {}),
         };
         if (snapshot.partial) {
           logger.warn(`${agencyId} realtime snapshot is partial`, {

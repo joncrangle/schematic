@@ -86,3 +86,28 @@ export function isCutShort(bytes: Uint8Array): boolean {
   }
   return false;
 }
+
+/** Whether the feed lists any trip at all, cancelled or not. Stops at the first. */
+export function listsAnyTrip(bytes: Uint8Array): boolean {
+  const reader = new ProtobufReader(bytes);
+  try {
+    while (reader.hasMore()) {
+      const tag = reader.readTag();
+      if (!tag) break;
+      if (tag[0] !== 2 || tag[1] !== 2) {
+        reader.skip(tag[1]);
+        continue;
+      }
+      const entity = reader.readSubReader();
+      while (entity.hasMore()) {
+        const field = entity.readTag();
+        if (!field) break;
+        if (field[0] === 3 && field[1] === 2) return true;
+        entity.skip(field[1]);
+      }
+    }
+  } catch {
+    return false;
+  }
+  return false;
+}
