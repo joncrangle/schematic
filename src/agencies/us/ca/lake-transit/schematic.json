@@ -1,0 +1,555 @@
+{
+  "viewBoxWidth": 1440,
+  "viewBoxHeight": 1060,
+  "lines": [
+    {
+      "id": "2017",
+      "name": "1",
+      "color": "#B23C5B",
+      "points": [
+        {
+          "x": 1100,
+          "y": 560
+        },
+        {
+          "x": 940,
+          "y": 400
+        },
+        {
+          "x": 940,
+          "y": 360
+        },
+        {
+          "x": 780,
+          "y": 200
+        },
+        {
+          "x": 400,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "2031",
+      "name": "2",
+      "color": "#9EBE56",
+      "points": [
+        {
+          "x": 760,
+          "y": 560
+        },
+        {
+          "x": 760,
+          "y": 660
+        },
+        {
+          "x": 940,
+          "y": 840
+        },
+        {
+          "x": 1100,
+          "y": 840
+        }
+      ]
+    },
+    {
+      "id": "2033",
+      "name": "3",
+      "color": "#585AAA",
+      "points": [
+        {
+          "x": 1100,
+          "y": 560
+        },
+        {
+          "x": 1100,
+          "y": 840
+        },
+        {
+          "x": 1220,
+          "y": 960
+        }
+      ]
+    },
+    {
+      "id": "2042",
+      "name": "4",
+      "color": "#3F9DD6",
+      "points": [
+        {
+          "x": 1100,
+          "y": 560
+        },
+        {
+          "x": 760,
+          "y": 560
+        },
+        {
+          "x": 460,
+          "y": 560
+        },
+        {
+          "x": 400,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "2018",
+      "name": "4a",
+      "color": "#ED903E",
+      "points": [
+        {
+          "x": 760,
+          "y": 560
+        },
+        {
+          "x": 680,
+          "y": 640
+        },
+        {
+          "x": 460,
+          "y": 640
+        },
+        {
+          "x": 400,
+          "y": 580
+        },
+        {
+          "x": 400,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "2041",
+      "name": "7",
+      "color": "#653436",
+      "points": [
+        {
+          "x": 400,
+          "y": 500
+        },
+        {
+          "x": 320,
+          "y": 420
+        },
+        {
+          "x": 320,
+          "y": 380
+        },
+        {
+          "x": 240,
+          "y": 300
+        },
+        {
+          "x": 120,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "19311",
+      "name": "8",
+      "color": "#1559A1",
+      "points": [
+        {
+          "x": 400,
+          "y": 200
+        },
+        {
+          "x": 400,
+          "y": 500
+        },
+        {
+          "x": 400,
+          "y": 580
+        },
+        {
+          "x": 460,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "2044",
+      "name": "10",
+      "color": "#DE957D",
+      "points": [
+        {
+          "x": 1100,
+          "y": 560
+        },
+        {
+          "x": 1100,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "2045",
+      "name": "11",
+      "color": "#C53E7C",
+      "points": [
+        {
+          "x": 1100,
+          "y": 560
+        },
+        {
+          "x": 1300,
+          "y": 360
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "clearlake",
+      "name": "Ray's Food Place / Walmart",
+      "x": 1100,
+      "y": 560,
+      "lines": ["2017", "2033", "2042", "2044", "2045"],
+      "label": {
+        "x": 1126,
+        "y": 590,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "lakeport",
+      "name": "Main & Third",
+      "x": 400,
+      "y": 500,
+      "lines": ["2042", "2018", "2041", "19311"],
+      "label": {
+        "x": 374,
+        "y": 500,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "kits-corner",
+      "name": "Kit's Corner",
+      "x": 760,
+      "y": 560,
+      "lines": ["2031", "2042", "2018"],
+      "label": {
+        "x": 760,
+        "y": 530,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "sutter-lakeside",
+      "name": "Sutter Lakeside Hospital",
+      "x": 400,
+      "y": 200,
+      "lines": ["2017", "19311"],
+      "label": {
+        "x": 400,
+        "y": 170,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "konocti-vista",
+      "name": "Konocti Vista Casino",
+      "x": 460,
+      "y": 640,
+      "lines": ["2018", "19311"],
+      "label": {
+        "x": 460,
+        "y": 682,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "middletown",
+      "name": "Middletown (Hwy 29 & Young)",
+      "x": 1100,
+      "y": 840,
+      "lines": ["2031", "2033"],
+      "label": {
+        "x": 1128,
+        "y": 845,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "st-helena",
+      "name": "St. Helena Hospital, Deer Park",
+      "x": 1220,
+      "y": 960,
+      "lines": ["2033"],
+      "label": {
+        "x": 1248,
+        "y": 965,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "pear-tree",
+      "name": "Pear Tree Center, Ukiah",
+      "x": 120,
+      "y": 300,
+      "lines": ["2041"],
+      "label": {
+        "x": 120,
+        "y": 270,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "austin-park",
+      "name": "Austin Park",
+      "x": 1100,
+      "y": 300,
+      "lines": ["2044"],
+      "label": {
+        "x": 1100,
+        "y": 270,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "senior-center",
+      "name": "Clearlake Senior Center",
+      "x": 1300,
+      "y": 360,
+      "lines": ["2045"],
+      "label": {
+        "x": 1300,
+        "y": 330,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "badges": [
+    {
+      "line": "2017",
+      "num": "1",
+      "x": 600,
+      "y": 200,
+      "color": "#B23C5B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "2031",
+      "num": "2",
+      "x": 850,
+      "y": 750,
+      "color": "#9EBE56",
+      "textColor": "#000000"
+    },
+    {
+      "line": "2033",
+      "num": "3",
+      "x": 1100,
+      "y": 700,
+      "color": "#585AAA",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "2042",
+      "num": "4",
+      "x": 900,
+      "y": 560,
+      "color": "#3F9DD6",
+      "textColor": "#000000"
+    },
+    {
+      "line": "2018",
+      "num": "4a",
+      "x": 570,
+      "y": 640,
+      "color": "#ED903E",
+      "textColor": "#000000"
+    },
+    {
+      "line": "2041",
+      "num": "7",
+      "x": 200,
+      "y": 300,
+      "color": "#653436",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "19311",
+      "num": "8",
+      "x": 400,
+      "y": 350,
+      "color": "#1559A1",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "2044",
+      "num": "10",
+      "x": 1100,
+      "y": 420,
+      "color": "#DE957D",
+      "textColor": "#000000"
+    },
+    {
+      "line": "2045",
+      "num": "11",
+      "x": 1210,
+      "y": 450,
+      "color": "#C53E7C",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "sequences": {
+    "2017": ["clearlake", "sutter-lakeside"],
+    "2031": ["kits-corner", "middletown"],
+    "2033": ["clearlake", "middletown", "st-helena"],
+    "2042": ["clearlake", "kits-corner", "lakeport"],
+    "2018": ["kits-corner", "konocti-vista", "lakeport"],
+    "2041": ["lakeport", "pear-tree"],
+    "19311": ["sutter-lakeside", "lakeport", "konocti-vista"],
+    "2044": ["clearlake", "austin-park"],
+    "2045": ["clearlake", "senior-center"]
+  },
+  "stationAliases": {
+    "id:784010": "clearlake",
+    "id:783995": "lakeport",
+    "id:783973": "kits-corner",
+    "id:784189": "sutter-lakeside",
+    "id:784228": "konocti-vista",
+    "id:783994": "middletown",
+    "id:783959": "middletown",
+    "id:783964": "st-helena",
+    "id:784015": "pear-tree",
+    "id:784045": "austin-park",
+    "id:784095": "senior-center"
+  },
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1440,
+      "minY": 0,
+      "maxY": 1060
+    },
+    "minZoom": 0.6,
+    "maxZoom": 4
+  },
+  "geoProjection": {
+    "refLonWest": -123.19923,
+    "refLonEast": -122.47557,
+    "refXWest": 120,
+    "refXEast": 1220,
+    "refLatNorth": 39.15331,
+    "refLatSouth": 38.54288,
+    "refYNorth": 300,
+    "refYSouth": 960
+  },
+  "stationIndex": [
+    {
+      "id": "784045",
+      "schematicId": "austin-park",
+      "name": "Austin Park",
+      "lat": 38.95895,
+      "lon": -122.649296,
+      "lines": ["2044"],
+      "platformIds": ["784045"],
+      "departureRouteIds": ["2044"]
+    },
+    {
+      "id": "784095",
+      "schematicId": "senior-center",
+      "name": "Clearlake Senior Center",
+      "lat": 38.965996,
+      "lon": -122.63113,
+      "lines": ["2045"],
+      "platformIds": ["784095"],
+      "departureRouteIds": ["2045"]
+    },
+    {
+      "id": "783973",
+      "schematicId": "kits-corner",
+      "name": "Kit's Corner",
+      "lat": 38.93055,
+      "lon": -122.74312,
+      "lines": ["2018", "2031", "2042"],
+      "platformIds": ["783973"],
+      "departureRouteIds": ["2018", "2031", "2042"]
+    },
+    {
+      "id": "784228",
+      "schematicId": "konocti-vista",
+      "name": "Konocti Vista Casino",
+      "lat": 39.020742,
+      "lon": -122.888641,
+      "lines": ["19311", "2018"],
+      "platformIds": ["784228"],
+      "departureRouteIds": ["19311", "2018"]
+    },
+    {
+      "id": "783995",
+      "schematicId": "lakeport",
+      "name": "Main & Third",
+      "lat": 39.043693,
+      "lon": -122.915302,
+      "lines": ["19311", "2018", "2041", "2042"],
+      "platformIds": ["783995"],
+      "departureRouteIds": ["19311", "2018", "2041", "2042"]
+    },
+    {
+      "id": "middletown",
+      "schematicId": "middletown",
+      "name": "Middletown (Hwy 29 & Young)",
+      "lat": 38.753448,
+      "lon": -122.61468,
+      "lines": ["2031", "2033"],
+      "platformIds": ["783959", "783994"],
+      "departureRouteIds": ["2031", "2033"]
+    },
+    {
+      "id": "784015",
+      "schematicId": "pear-tree",
+      "name": "Pear Tree Center, Ukiah",
+      "lat": 39.153312,
+      "lon": -123.199226,
+      "lines": ["2041"],
+      "platformIds": ["784015"],
+      "departureRouteIds": ["2041"]
+    },
+    {
+      "id": "784010",
+      "schematicId": "clearlake",
+      "name": "Ray's Food Place / Walmart",
+      "lat": 38.929897,
+      "lon": -122.615764,
+      "lines": ["2017", "2033", "2042", "2044", "2045"],
+      "platformIds": ["784010"],
+      "departureRouteIds": ["2017", "2033", "2042", "2044", "2045"]
+    },
+    {
+      "id": "783964",
+      "schematicId": "st-helena",
+      "name": "St. Helena Hospital, Deer Park",
+      "lat": 38.542878,
+      "lon": -122.475567,
+      "lines": ["2033"],
+      "platformIds": ["783964"],
+      "departureRouteIds": ["2033"]
+    },
+    {
+      "id": "784189",
+      "schematicId": "sutter-lakeside",
+      "name": "Sutter Lakeside Hospital",
+      "lat": 39.104524,
+      "lon": -122.907216,
+      "lines": ["19311", "2017"],
+      "platformIds": ["784189"],
+      "departureRouteIds": ["19311", "2017"]
+    }
+  ]
+}
