@@ -604,6 +604,16 @@ the rest of the trip on the timetable. Its first published schedules end on
 2027-01-02: reseed before then and whenever trip IDs change, or Core keeps the
 unmatched untracked repeats and shows them as live.
 
+**`activeRidesFrom`** on the `vehicle_positions` feed, set to a TripShot tenant's
+`/v1/p/liveStatus`, for one whose GTFS-RT puts parked coaches on rides still to
+run and stamps their old positions now. Only a coach on a ride listed as `Active`
+vouches for a trip; declare it with `scheduleOnlyPredictions: "drop"` so the other
+rides' timetable repeats are not marked live. The map also keeps a coach the list
+last heard from in the past five minutes, or gives no time for, so a driver who
+never starts the ride doesn't hide a running bus. A list that can't be read fails
+the vehicle read. ODOT POINT needs it: on 2026-12-28 a coach last heard from on
+2026-11-12 stood on a ride due that day.
+
 **`cancelledTripsFrom`** on the `trip_updates` feed, set to the GTFS-RT alerts
 URL, for a trip feed that still predicts trips its alerts cancelled. To check,
 take the trips in active `NO_SERVICE` alerts and look for them across a few

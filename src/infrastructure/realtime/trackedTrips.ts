@@ -1,4 +1,5 @@
 import * as Effect from "effect/Effect";
+import * as Schema from "effect/Schema";
 
 import type { RealtimeFeedConfig } from "~/agencies/types";
 import type { TripRouteLookup } from "~/domain/surface/boarding";
@@ -80,6 +81,80 @@ export function vehicleStopSequences(
   return new Map([...newest].map(([tripId, vehicle]) => [tripId, vehicle.currentStopSequence!]));
 }
 
+const LiveRides = Schema.fromJsonString(
+  Schema.Struct({
+    rides: Schema.Array(
+      Schema.Struct({ rideId: Schema.String, state: Schema.Record(Schema.String, Schema.Unknown) }),
+    ),
+    vehicleStatuses: Schema.optional(
+      Schema.Array(
+        Schema.Struct({
+          vehicleId: Schema.String,
+          when: Schema.optional(Schema.NullOr(Schema.String)),
+        }),
+      ),
+    ),
+  }),
+);
+
+export interface RideVehicles {
+  /** Vehicles to show: on a ride listed as `Active`, or not known to be silent. */
+  readonly shown: readonly LiveVehiclePosition[];
+  /** Those of them on an `Active` ride, the only ones that vouch for a trip. */
+  readonly working: readonly LiveVehiclePosition[];
+}
+
+/** Reads the vehicles against `activeRidesFrom`; without it every one is shown and working. */
+export function readRideVehicles(
+  feed: Extract<RealtimeFeedConfig, { kind: "vehicle_positions" }>,
+  vehicles: readonly LiveVehiclePosition[],
+  options: FetchDecodedFeedsOptions,
+  now: () => number,
+): Effect.Effect<RideVehicles, unknown> {
+  const url = feed.activeRidesFrom;
+  if (!url) return Effect.succeed({ shown: vehicles, working: vehicles });
+  return fetchDecodedFeeds(
+    [
+      {
+        url,
+        decode: (body: Uint8Array) =>
+          Schema.decodeUnknownEffect(LiveRides)(new TextDecoder().decode(body)),
+        mapError: (cause: unknown) => cause,
+      },
+    ],
+    options,
+  ).pipe(
+    Effect.flatMap(({ usable, firstError }) => {
+      if (firstError !== undefined) return Effect.fail(firstError);
+      // A ride ID is the trip ID and its service date. Where a trip is listed for two dates, only
+      // the newer ride speaks for it: GTFS-RT names no date, so an older one left `Active` would
+      // otherwise vouch for the next day's run.
+      const newest = new Map<string, { readonly date: string; readonly active: boolean }>();
+      for (const { rideId, state } of usable.flatMap((list) => list.rides)) {
+        const [tripId = "", date = ""] = rideId.split(":");
+        const known = newest.get(tripId);
+        if (!known || date > known.date) newest.set(tripId, { date, active: "Active" in state });
+      }
+      const lastHeard = new Map(
+        usable
+          .flatMap((list) => list.vehicleStatuses ?? [])
+          .flatMap(({ vehicleId, when }) => (when ? [[vehicleId, Date.parse(when)] as const] : [])),
+      );
+      const isWorking = ({ tripId }: LiveVehiclePosition) =>
+        tripId !== undefined && newest.get(tripId)?.active === true;
+      return Effect.succeed({
+        working: vehicles.filter(isWorking),
+        shown: vehicles.filter((vehicle) => {
+          const heard = lastHeard.get(vehicle.vehicleId);
+          return (
+            isWorking(vehicle) || heard === undefined || now() - heard <= TRACKED_FIX_MAX_AGE_MS
+          );
+        }),
+      });
+    }),
+  );
+}
+
 export interface TrackedTripsRead {
   readonly tripIds: ReadonlySet<string>;
   readonly vehicles: readonly LiveVehiclePosition[];
@@ -123,10 +198,10 @@ export function fetchTrackedTripIds(
                 vehicleTripSource: feed.vehicleTripSource,
               }),
             ),
-            Effect.map((decoded) => ({
-              vehicles: decoded.vehiclePositions,
-              cutShort: isCutShort(bytes),
-            })),
+            Effect.flatMap((decoded) =>
+              readRideVehicles(feed, decoded.vehiclePositions, options, now),
+            ),
+            Effect.map(({ working }) => ({ vehicles: working, cutShort: isCutShort(bytes) })),
           ),
         ),
       isCutShort: (decoded: { readonly cutShort: boolean }) => decoded.cutShort,

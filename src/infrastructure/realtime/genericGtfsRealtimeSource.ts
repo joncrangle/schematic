@@ -32,10 +32,12 @@ import { selectSeededTrips } from "./seededTripScope";
 import type { TripRouteLookup } from "~/domain/surface/boarding";
 import { resolveFeedTrips } from "./scheduledTripJoin";
 import * as Effect from "effect/Effect";
+import type { LiveVehiclePosition } from "~/domain/surface/types";
 import { decodeGtfsRealtimeFeed } from "./gtfsRealtimeDecoder";
 import { gtfsRealtimeBytes } from "./gtfsRealtimePascalJson";
 import { cancelledTripsSources, dropCancelledTrips, fetchCancelledTripIds } from "./cancelledTrips";
 import {
+  readRideVehicles,
   dropsScheduleOnlyPredictions,
   keepsSkippedOrigin,
   trackedFixMaxAgeMs,
@@ -452,6 +454,22 @@ export function createGenericGtfsRealtimeSource(
                         .length > 0,
                     () => new Error("every row was unreadable"),
                   ),
+                  Effect.flatMap((decoded) =>
+                    Effect.map(
+                      feed.kind === "vehicle_positions"
+                        ? readRideVehicles(feed, decoded.vehiclePositions, opts, now)
+                        : Effect.succeed({ shown: decoded.vehiclePositions, working: [] }),
+                      ({ shown, working }) => ({
+                        ...decoded,
+                        vehiclePositions: shown,
+                        // Shown on the map only: no ride of theirs is running.
+                        mapOnly:
+                          feed.kind === "vehicle_positions"
+                            ? new Set(shown.filter((vehicle) => !working.includes(vehicle)))
+                            : undefined,
+                      }),
+                    ),
+                  ),
                   Effect.map((decoded) => ({
                     ...decoded,
                     cutShort: isCutShort(bytes),
@@ -562,9 +580,18 @@ export function createGenericGtfsRealtimeSource(
             kernelOptions,
           ),
         );
+        const workingVehicles = (
+          feeds: readonly {
+            readonly vehiclePositions: readonly LiveVehiclePosition[];
+            readonly mapOnly?: ReadonlySet<LiveVehiclePosition> | undefined;
+          }[],
+        ) =>
+          feeds.flatMap((feed) =>
+            feed.vehiclePositions.filter((vehicle) => !feed.mapOnly?.has(vehicle)),
+          );
         const trackedTrips = readVehicles.pipe(
           Effect.map(({ usable }) => {
-            const vehicles = usable.flatMap((feed) => feed.vehiclePositions);
+            const vehicles = workingVehicles(usable);
             const maxAgeMs = trackedFixMaxAgeMs(tripFeeds);
             return {
               tripIds: trackedTripIds(vehicles, now(), maxAgeMs),
@@ -575,11 +602,7 @@ export function createGenericGtfsRealtimeSource(
 
         const vehicleSequences = readVehicles.pipe(
           Effect.map(({ usable }) =>
-            vehicleStopSequences(
-              usable.flatMap((feed) => feed.vehiclePositions),
-              now(),
-              trackedFixMaxAgeMs(tripFeeds),
-            ),
+            vehicleStopSequences(workingVehicles(usable), now(), trackedFixMaxAgeMs(tripFeeds)),
           ),
         );
 
@@ -732,10 +755,15 @@ export function createGenericGtfsRealtimeSource(
           ...(nextBusSnapshot?.vehicles ?? []),
           ...(tmixSnapshot?.vehicles ?? []),
         ];
+        const mapOnly = new Set(vehicleFeedsDecoded.flatMap((feed) => [...(feed.mapOnly ?? [])]));
         const tripUpdates = [
           ...dropCancelledTrips(
             tripFeedsDecoded.flatMap((feed) =>
-              withDepartureHold(feed.tripUpdates, vehiclePositions, feed.departureGraceMs),
+              withDepartureHold(
+                feed.tripUpdates,
+                vehiclePositions.filter((vehicle) => !mapOnly.has(vehicle)),
+                feed.departureGraceMs,
+              ),
             ),
             cancelledTripIds,
           ),
