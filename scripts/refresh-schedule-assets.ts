@@ -5,7 +5,7 @@
  * publishers, and writes no remote database. An agency that cannot
  * be refreshed keeps its committed assets and is reported as held back. It exits
  * with HELD_BACK_EXIT when a hold-back needs action; a publisher's failed or
- * invalid feed only warns until its calendar has ended.
+ * invalid feed only warns until a week after its calendar ended.
  *
  * With --d1-config, every agency with a static feed also gets its station index,
  * manifest indexes and interchange endpoints regenerated once a new feed takes effect, within the
@@ -75,6 +75,12 @@ import {
 import { CollapsedListError, VendorLookupError } from "./lib/manifest-indexes";
 import { RemoteCommandError } from "~/infrastructure/storage/surfaceStore/remoteCommandError";
 
+/**
+ * Publishers often empty a feed when its calendar ends and fill it days later,
+ * so only a longer gap needs someone to look for a new address.
+ */
+export const ENDED_CALENDAR_GRACE_DAYS = 7;
+
 const DOWNLOAD_CONCURRENCY = 4;
 const DOWNLOAD_TIMEOUT_MS = 5 * 60_000;
 export const HELD_BACK_EXIT = 3;
@@ -93,7 +99,7 @@ export interface AgencyRefresh {
   readonly expiry?: string;
   /** Why this agency's committed assets were kept as they were. */
   readonly heldBack?: string;
-  /** The hold-back is the publisher's and the committed calendar has not ended. */
+  /** The hold-back is the publisher's and the committed calendar is not long ended. */
   readonly tolerated?: boolean;
   /** The run reached its deadline first; the agency is queued for the next run. */
   readonly notReached?: boolean;
@@ -548,7 +554,9 @@ export async function refreshScheduleAssets(
           : {}),
         ...(expiry ? { expiry: `${expiry.message}, ${expiry.daysLeft} days left` } : {}),
         ...(held ? { heldBack: held.why } : {}),
-        ...(held?.publisher && !(expiry && expiry.daysLeft < 0) ? { tolerated: true } : {}),
+        ...(held?.publisher && !(expiry && expiry.daysLeft < -ENDED_CALENDAR_GRACE_DAYS)
+          ? { tolerated: true }
+          : {}),
         // Unreached agencies wait for the next run unless they cannot afford to.
         ...(held?.late
           ? {
