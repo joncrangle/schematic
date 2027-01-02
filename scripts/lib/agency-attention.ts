@@ -11,6 +11,6 @@ export interface AttentionReport {
   /** Every agency was checked, so one without a row here no longer needs attention. */
   readonly complete: boolean;
   readonly agencies: readonly { readonly agencyId: string; readonly problem: AgencyProblem }[];
-  /** Agencies this run did not get to check; an earlier row for one stays. */
+  /** Agencies whose own data this run could not judge; an earlier row for one stays. */
   readonly unchecked: readonly string[];
 }

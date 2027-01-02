@@ -69,6 +69,7 @@ import {
   createRemoteStationDataRefresher,
   CALENDAR_ENDING_DAYS,
   STATION_DATA_COLLAPSE_DAYS,
+  RunFaultError,
   STATION_DATA_FEED_FAILURE_DAYS,
   type StationDataDecision,
   type StationDataRefresher,
@@ -86,8 +87,13 @@ export const ENDED_CALENDAR_GRACE_DAYS = 7;
 const DOWNLOAD_CONCURRENCY = 4;
 const DOWNLOAD_TIMEOUT_MS = 5 * 60_000;
 export const HELD_BACK_EXIT = 3;
-/** This many feeds rejected in one run point at our code rather than at their operators. */
-export const REJECTED_FEEDS_LIMIT = 5;
+/** This many feeds refused in one run point at our code rather than at their operators. */
+export const REFUSED_FEEDS_LIMIT = 5;
+/** Node's file system and process errors name the system call that failed. */
+const isRunFault = (error: unknown) =>
+  error instanceof RemoteCommandError ||
+  error instanceof RunFaultError ||
+  (error instanceof Error && "syscall" in error);
 const ASSET_KINDS = [
   { catalog: "src/generated/gtfs-schedules.json", assets: "public/generated/gtfs-schedules" },
   { catalog: "src/generated/alert-identities.json", assets: "public/generated/alert-identities" },
@@ -276,7 +282,7 @@ export async function refreshScheduleAssets(
   const holdBack = (id: string, why: string, problem: AgencyProblem | "ours", publisher = false) =>
     heldBack.set(id, { why, publisher, problem });
   const holdBackError = (id: string, why: string, error: unknown) =>
-    holdBack(id, why, error instanceof RemoteCommandError ? "ours" : "rejected");
+    holdBack(id, why, isRunFault(error) ? "ours" : "rejected");
   // Tolerated only for a while: a feed with no calendar would otherwise warn forever.
   const holdBackPublisher = (provider: AgencyProvider, why: string) => {
     const { id } = provider.manifest;
@@ -672,7 +678,8 @@ export function refreshExitCode({ agencies, noFeedRead }: ScheduleAssetRefresh):
   const problems = agencies.filter((a) => a.heldBack && !a.tolerated).map((a) => a.problem);
   return noFeedRead ||
     problems.includes("ours") ||
-    problems.filter((problem) => problem === "rejected").length >= REJECTED_FEEDS_LIMIT
+    problems.filter((problem) => problem === "rejected" || problem === "shrunk").length >=
+      REFUSED_FEEDS_LIMIT
     ? HELD_BACK_EXIT
     : 0;
 }
@@ -682,17 +689,19 @@ export function refreshAttention(
   { agencies, noFeedRead, needsD1 = [] }: ScheduleAssetRefresh,
   complete: boolean,
 ): AttentionReport {
+  const listed = agencies.flatMap(({ agencyId, heldBack, tolerated, problem }) =>
+    heldBack && !tolerated && problem && problem !== "ours" ? [{ agencyId, problem }] : [],
+  );
   return {
     section: "timetables",
     complete: complete && !noFeedRead,
-    agencies: agencies.flatMap(({ agencyId, heldBack, tolerated, problem }) =>
-      heldBack && !tolerated && problem && problem !== "ours" ? [{ agencyId, problem }] : [],
-    ),
+    agencies: listed,
     unchecked: [
       ...needsD1,
       ...agencies
-        .filter((a) => a.notReached || a.nextRead || a.deferred || a.problem === "ours")
-        .map((a) => a.agencyId),
+        .filter((a) => a.heldBack || a.nextRead || a.deferred)
+        .map((a) => a.agencyId)
+        .filter((id) => !listed.some(({ agencyId }) => agencyId === id)),
     ],
   };
 }

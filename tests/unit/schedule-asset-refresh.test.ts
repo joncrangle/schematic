@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   formatRefreshSummary,
   HELD_BACK_EXIT,
-  REJECTED_FEEDS_LIMIT,
+  REFUSED_FEEDS_LIMIT,
   refreshAttention,
   refreshExitCode,
   refreshScheduleAssets,
@@ -207,6 +207,8 @@ it.each([
 
   expect(result.agencies.find((a) => a.agencyId === "timetabled")?.heldBack).toBeDefined();
   expect(refreshAttention(result, true).agencies).toEqual(listed);
+  // Held back but not yet listed, it must not read as recovered.
+  expect(refreshAttention(result, true).unchecked).toEqual(listed.length ? [] : ["timetabled"]);
   expect(refreshExitCode(result)).toBe(0);
 });
 
@@ -476,7 +478,7 @@ it("rechecks the queued writes last, and counts D1 reads made for every agency",
   expect(timings.summary()[0]).toContain("for 2 agencies; projection 0s, D1 reads 7s,");
 });
 
-it("fails when one run rejects many feeds, which points at our code", () => {
+it.each(["rejected", "shrunk"] as const)("fails when many feeds are %s in one run", (problem) => {
   const rejected = (count: number) => ({
     noFeedRead: false,
     agencies: Array.from({ length: count }, (_, index) => ({
@@ -484,10 +486,10 @@ it("fails when one run rejects many feeds, which points at our code", () => {
       readsSchedules: false,
       changed: [],
       heldBack: "broken",
-      problem: "rejected" as const,
+      problem,
     })),
   });
 
-  expect(refreshExitCode(rejected(REJECTED_FEEDS_LIMIT - 1))).toBe(0);
-  expect(refreshExitCode(rejected(REJECTED_FEEDS_LIMIT))).toBe(HELD_BACK_EXIT);
+  expect(refreshExitCode(rejected(REFUSED_FEEDS_LIMIT - 1))).toBe(0);
+  expect(refreshExitCode(rejected(REFUSED_FEEDS_LIMIT))).toBe(HELD_BACK_EXIT);
 });

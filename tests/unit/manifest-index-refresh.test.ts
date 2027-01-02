@@ -274,7 +274,26 @@ describe("agencies whose manifest holds generated indexes", () => {
     expect(agency(plain.id)?.heldBack).toBeUndefined();
     const after = readJson(file(plain.id, "schematic"));
     expect(after.stationIndex).toEqual(before.stationIndex);
-    expect(after.stationAliases).toMatchObject({ "id:A": before.stationIndex[0].schematicId });
+    expect(after.stationAliases).toMatchObject({
+      "New name A": before.stationIndex[0].schematicId,
+    });
+  });
+
+  it("drops a renamed stop's link once its ID moves to another place", async () => {
+    (await run({ [plain.id]: feed() })).writeD1();
+    const before = readJson(file(plain.id, "schematic")).stationIndex;
+    (await run({ [plain.id]: feed(STOPS, "08:00:00", moved(["A"])) })).writeD1();
+
+    await run({
+      [plain.id]: feed(STOPS, "08:00:00", (stop) => (stop === "A" ? "Elsewhere" : `Stop ${stop}`)),
+    });
+    // The same place under a third name is still the same stop.
+    expect(readJson(file(plain.id, "schematic")).stationIndex).toEqual(before);
+
+    const swapped = ["B", "A", ...STOPS.slice(2)];
+    await run({ [plain.id]: feed(swapped, "08:00:00", moved(["A"])) });
+    const station = readJson(file(plain.id, "schematic")).stationIndex[0];
+    expect(station.platformIds).toEqual([]);
   });
 
   it("does not follow a stop ID the operator gave to another place", async () => {

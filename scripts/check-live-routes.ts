@@ -18,7 +18,7 @@ import { fetchDecodedFeeds } from "~/infrastructure/realtime/fetchDecodedFeeds";
 import { gtfsRealtimeBytes } from "~/infrastructure/realtime/gtfsRealtimePascalJson";
 import { resolveFeedTrips } from "~/infrastructure/realtime/scheduledTripJoin";
 import { decodeStationTripUpdates } from "~/infrastructure/realtime/stationTripDecoder";
-import { knownRouteTest, unknownRoutes } from "~/infrastructure/realtime/unknownRoutes";
+import { knownRouteTest, MIN_TRIPS, unknownRoutes } from "~/infrastructure/realtime/unknownRoutes";
 import { hashGtfsArchives, projectGtfsTopology } from "~/infrastructure/gtfs/staticTopology";
 import { TRANSIT_BINDING_NAME } from "~/infrastructure/storage/RuntimeBindings";
 import { selectStationTripLookups } from "~/services/stationTripLookups";
@@ -41,6 +41,8 @@ const attentionFile = process.argv
 if (d1Config) useFeedLogins(remoteFeedLogins(resolve(d1Config)));
 /** Each agency's live trips at its stations, by the IDs its timetable should hold. */
 const liveTrips = new Map<string, readonly LiveTrip[]>();
+/** Agencies whose live trips could not be judged: a feed failed, or too few trips run now. */
+const unchecked = new Set<string>();
 
 const identities = createStaticAlertIdentityResolver({
   catalog: JSON.parse(readFileSync(resolve("src/generated/alert-identities.json"), "utf8")),
@@ -106,9 +108,12 @@ async function checkAgency(provider: AgencyProvider): Promise<readonly string[] 
         },
       ),
     );
+    if (read.firstError !== undefined) unchecked.add(id);
     calls.push(...read.usable.flat());
   }
-  liveTrips.set(id, [...calls, ...unrouted]);
+  const trips = [...calls, ...unrouted];
+  if (new Set(trips.map(({ tripId }) => tripId)).size < MIN_TRIPS) unchecked.add(id);
+  liveTrips.set(id, trips);
   return unknownRoutes(
     calls,
     knownRouteTest(stations, provider.manifest.alertInterpretation?.routeLineMap),
@@ -118,7 +123,6 @@ async function checkAgency(provider: AgencyProvider): Promise<readonly string[] 
 const providers = allProviders();
 const found: string[] = [];
 const attention: { agencyId: string; problem: AgencyProblem }[] = [];
-const unchecked: string[] = [];
 let next = 0;
 await Promise.all(
   Array.from({ length: 8 }, async () => {
@@ -126,7 +130,7 @@ await Promise.all(
       const provider = providers[next++]!;
       // A feed that cannot be read is another check's finding.
       const routes = await checkAgency(provider).catch(
-        () => void unchecked.push(provider.manifest.id),
+        () => void unchecked.add(provider.manifest.id),
       );
       if (!routes) continue;
       attention.push({ agencyId: provider.manifest.id, problem: "unknown-routes" });
@@ -159,7 +163,7 @@ if (d1Config) {
       },
     });
     attention.push(...outdated.map((agencyId) => ({ agencyId, problem: "outdated" as const })));
-    unchecked.push(...unread);
+    for (const id of [...unmatched, ...unread]) unchecked.add(id);
     found.push(
       ...outdated.map(
         (id) => `${id}: D1 lacks most live trips, and the operator's current feed has them`,
@@ -187,7 +191,7 @@ if (attentionFile) {
     section: "live trips",
     complete: d1Config !== undefined,
     agencies: attention,
-    unchecked,
+    unchecked: [...unchecked],
   };
   writeFileSync(resolve(attentionFile), JSON.stringify(report));
 }

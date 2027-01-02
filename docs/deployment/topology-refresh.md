@@ -215,8 +215,8 @@ Worker, and must move to a new feed together with that agency's D1 rows. The
    After that, and for any other hold-back, the agency is listed in the public
    GitHub issue "Agencies whose data needs attention", which each run updates and
    which closes when it is empty. The job itself fails, after publishing, only when
-   the fault looks like ours: no feed could be read, Wrangler or the deadline held
-   an agency back, or one run rejected five feeds.
+   the fault looks like ours: no feed could be read, D1, its write budget or the
+   deadline held an agency back, or one run refused the feeds of five agencies.
    The same step reads D1, never writes it, for every agency with a static
    feed. When D1 or `src/generated/station-data.json` records an older feed
    hash and the new feed's first service day has begun in the agency's time
@@ -250,7 +250,7 @@ Worker, and must move to a new feed together with that agency's D1 rows. The
    again if the operator renumbered its stops. A good night starts the count again.
 
    A stop the operator only renamed keeps its station. When a stop has the ID it
-   had, within 50 metres, under a name no station has, the step adds its ID to
+   had, within 50 metres, under a name no other stop has, the step adds its new name to
    `stationAliases` in `schematic.json` and commits that with the new feed.
 
    Both FlixBus feeds are built from about 900 station-board requests. They are

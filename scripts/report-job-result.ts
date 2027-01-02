@@ -49,11 +49,25 @@ const PROBLEMS: Readonly<Record<AgencyProblem, string>> = {
 };
 
 interface AttentionRow {
-  readonly section: string;
   readonly agencyId: string;
   readonly problem: AgencyProblem;
   /** YYYY-MM-DD */
   readonly since: string;
+}
+
+const sectionOf = (problem: AgencyProblem): AttentionReport["section"] =>
+  problem === "unknown-routes" || problem === "outdated" ? "live trips" : "timetables";
+
+/** The issue's own table is the record, so a row someone damaged is only dated anew. */
+function readAttentionRows(body: string): readonly AttentionRow[] {
+  return [...body.matchAll(/^\| (\S+) \| (.+) \| (\d{4}-\d\d-\d\d) \|\r?$/gm)].flatMap(
+    ([, agencyId, text, since]) => {
+      const problem = (Object.keys(PROBLEMS) as AgencyProblem[]).find(
+        (key) => PROBLEMS[key] === text,
+      );
+      return problem ? [{ agencyId: agencyId!, problem, since: since! }] : [];
+    },
+  );
 }
 
 /** Each run updates its own section's rows; the issue closes once none are left. */
@@ -64,20 +78,18 @@ export async function reportAgencyAttention(
 ): Promise<"opened" | "updated" | "closed" | "unchanged"> {
   const call = githubIssues(repository, token, request);
   const issue = await findOpenIssue(call, ATTENTION_TITLE);
-  const before: readonly AttentionRow[] = JSON.parse(
-    /<!-- rows (.*) -->/.exec(issue?.body ?? "")?.[1] ?? "[]",
-  );
+  const before = readAttentionRows(issue?.body ?? "");
   let rows = before;
   for (const { section, complete, agencies, unchecked } of reports) {
     const listed = new Map(agencies.map((row) => [row.agencyId, row.problem]));
-    const isListed = (row: AttentionRow) => row.section === section && listed.has(row.agencyId);
+    const isOwn = (row: AttentionRow) => sectionOf(row.problem) === section;
+    const isListed = (row: AttentionRow) => isOwn(row) && listed.has(row.agencyId);
     const since = new Map(rows.filter(isListed).map((row) => [row.agencyId, row.since]));
     const isKept = (row: AttentionRow) =>
-      row.section !== section || !complete || unchecked.includes(row.agencyId);
+      !isOwn(row) || !complete || unchecked.includes(row.agencyId);
     rows = [
       ...rows.filter((row) => !isListed(row) && isKept(row)),
       ...[...listed].map(([agencyId, problem]) => ({
-        section,
         agencyId,
         problem,
         since: since.get(agencyId) ?? now.toISOString().slice(0, 10),
@@ -85,12 +97,13 @@ export async function reportAgencyAttention(
     ];
   }
   rows = [...rows].sort((a, b) =>
-    `${a.agencyId} ${a.section}`.localeCompare(`${b.agencyId} ${b.section}`),
+    `${a.agencyId} ${a.problem}`.localeCompare(`${b.agencyId} ${b.problem}`),
   );
-  if (JSON.stringify(rows) === JSON.stringify(before)) return "unchanged";
-  if (!rows.length) {
-    await call("POST", `/${issue!.number}/comments`, { body: "Every agency updates again." });
-    await call("PATCH", `/${issue!.number}`, { state: "closed" });
+  if (issue ? rows.length && JSON.stringify(rows) === JSON.stringify(before) : !rows.length)
+    return "unchanged";
+  if (issue && !rows.length) {
+    await call("POST", `/${issue.number}/comments`, { body: "Every agency updates again." });
+    await call("PATCH", `/${issue.number}`, { state: "closed" });
     return "closed";
   }
   const body = [
@@ -101,7 +114,6 @@ export async function reportAgencyAttention(
       ...rows.map((row) => `| ${row.agencyId} | ${PROBLEMS[row.problem]} | ${row.since} |`),
     ].join("\n"),
     "The jobs update this list and close the issue when it is empty.",
-    `<!-- rows ${JSON.stringify(rows)} -->`,
   ].join("\n\n");
   if (issue) await call("PATCH", `/${issue.number}`, { body });
   else await call("POST", "", { title: ATTENTION_TITLE, labels: [LABEL], body });

@@ -816,7 +816,7 @@ function addStationAliases(source: string, aliases: Readonly<Record<string, stri
       "{",
       () => `{\n  "stationAliases": {\n    ${entries.join(",\n    ")}\n  },`,
     );
-  const separator = Object.keys(existing).length ? "," : "";
+  const separator = Object.keys(existing).length ? "," : "\n  ";
   return source.replace(
     /^ {2}"stationAliases": \{/m,
     (opening) => `${opening}\n    ${entries.join(",\n    ")}${separator}`,
@@ -1028,7 +1028,7 @@ export async function compileStaticStationIndex(
   let artifact = compileStationIndexArtifact(schematic, selectedRows);
   const renamed = options.readPreviousStops
     ? await aliasRenamedStops({
-        committed: schematic.stationIndex ?? [],
+        schematic,
         compiled: artifact.stations,
         rows: selectedRows,
         readPreviousStops: options.readPreviousStops,

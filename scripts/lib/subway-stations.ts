@@ -273,7 +273,8 @@ export function mergeStationIndex(
   return result;
 }
 
-function stationNameKeys(value: string): readonly string[] {
+/** The keys a feed or display name matches a station by, its own first. */
+export function stationNameKeys(value: string): readonly string[] {
   const key = alertStationKey(value);
   const withoutGoSuffix = key.replace(/\s+go$/, "");
   return withoutGoSuffix === key ? [key] : [key, withoutGoSuffix];

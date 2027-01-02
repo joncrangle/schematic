@@ -45,12 +45,12 @@ it("lists agencies that need attention in one issue until each updates again", a
   const report = (
     day: number,
     agencyIds: readonly string[],
-    { section = "timetables" as const, complete = true, unchecked = [] as string[] } = {},
+    { complete = true, unchecked = [] as string[] } = {},
   ) =>
     reportAgencyAttention(
       [
         {
-          section,
+          section: "timetables",
           complete,
           unchecked,
           agencies: agencyIds.map((agencyId) => ({ agencyId, problem: "shrunk" as const })),
@@ -72,6 +72,10 @@ it("lists agencies that need attention in one issue until each updates again", a
   expect(await report(2, ["alpha"], { unchecked: ["beta"] })).toBe("unchanged");
   expect(await report(3, ["beta"])).toBe("updated");
   expect(listed()).toEqual([expect.stringMatching(/^\| beta .* 1970-01-01 \|$/)]);
-  expect(await report(4, [])).toBe("closed");
+  issues[1]!.body = "Someone replaced the list.";
+  expect(await report(4, ["beta"])).toBe("updated");
+  expect(listed()).toHaveLength(1);
+  issues[1]!.body = "Someone replaced the list.";
+  expect(await report(5, [])).toBe("closed");
   expect(issues).toHaveLength(2);
 });
