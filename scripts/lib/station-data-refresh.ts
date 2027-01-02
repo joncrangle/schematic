@@ -116,7 +116,7 @@ export interface StationDataRefresher {
   readonly start?: () => Promise<void>;
   /** The day (YYYY-MM-DD) a feed read on a cadence is next due, or undefined to read it now. */
   readonly nextRead?: (provider: AgencyProvider, now: number) => Promise<string | undefined>;
-  /** Queues an agency a run could not reach, so the next run, morning ones included, takes it. */
+  /** Queues an agency a run could not reach, so the next run, daytime ones included, takes it. */
   readonly notReached?: (agencyId: string, now: number) => void;
   /** YYYYMMDD end of the committed feed, for the expiry warning of an agency held back. */
   readonly lastServiceDate?: (agencyId: string) => string | undefined;
@@ -133,7 +133,7 @@ export interface StationDataRefresher {
     readonly topology: GtfsTopology;
     readonly sourceHash: string;
     readonly now: number;
-    /** A morning re-read: a feed not yet in effect, or that changes no rows, is left for the nightly run. */
+    /** A daytime re-read: a feed not yet in effect, or that changes no rows, is left for the nightly run. */
     readonly republished?: boolean;
   }) => Promise<StationDataDecision>;
   /** Raises the admitted size of queued writes D1 outgrew during the run, within the same budget. */

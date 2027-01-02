@@ -5,9 +5,10 @@ name: Apply station data for feeds that took effect
 # pending feed, or one a run deferred, soon after 03:00 local time from
 # Atlantic (07:00 UTC) to Pacific (11:00 UTC). They also repair a D1 left behind
 # main, and re-read feeds republished since the nightly run.
+# The 18:00 UTC run takes what operators published during their morning.
 on:
   schedule:
-    - cron: "0 7-11 * * *"
+    - cron: "0 7-11,18 * * *"
   workflow_dispatch:
 
 concurrency:

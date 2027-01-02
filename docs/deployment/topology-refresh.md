@@ -296,9 +296,9 @@ Worker, and must move to a new feed together with that agency's D1 rows. The
    A feed that cannot be read for 21 days in a row is held back
    as an error even when its calendar has not ended, or has no service dates.
    Each workflow passes `--deadline-minutes` below its timeout: 75 of the
-   nightly job's 120 minutes and 35 of the morning job's 60. After it, the step
+   nightly job's 120 minutes and 35 of the daytime job's 60. After it, the step
    starts no further agency. Those it did not reach are recorded as waiting,
-   so the next run, a morning one included, takes them first. They are listed
+   so the next run, a daytime one included, takes them first. They are listed
    as a warning, or as an error when one had a due feed or a calendar ending
    within three days.
 
@@ -336,7 +336,7 @@ Worker, and must move to a new feed together with that agency's D1 rows. The
    one write per agency. Each of those retries a failed Wrangler command twice
    and reads D1 afresh, so repeating a half-applied import is safe. An agency's
    write larger than the one its run admitted is refused. A failed write is retried by
-   the next run, a morning one included, which finds D1 still on the older feed hash.
+   the next run, a daytime one included, which finds D1 still on the older feed hash.
    Afterwards it reads the hashes back, and fails for any agency whose new hash
    is not stored. Don't seed remote D1 by hand while this step runs: it plans
    its writes from hashes read at its start.
@@ -361,7 +361,8 @@ Worker, and must move to a new feed together with that agency's D1 rows. The
 
 `.forgejo/workflows/station-data-refresh.yml` repeats this job hourly from
 07:00 to 11:00 UTC, in the same concurrency group, so a feed reaches riders near
-the start of its service day across the Americas rather than that evening. Each
+the start of its service day across the Americas rather than that evening. Another at
+18:00 UTC takes what operators published during their morning. Each
 run spends what the account's writes that UTC day allow, and takes, in order:
 
 - Agencies whose recorded pending feed has taken effect, then those waiting.
@@ -418,7 +419,7 @@ listed in the GitHub issue "Agencies whose data needs attention"; the run logs h
 | An index cannot be built: ambiguous train numbers, or a vendor stop or line with no single match in the feed | A guess could attach live data to the wrong stop | Correct the manifest or the parser, then seed |
 | A feed or roster is unreadable for 21 days, or its calendar ended over a week ago with nothing newer | The operator moved or stopped publishing it | Find the new address, or retire the agency |
 | D1 missed a write and the operator has already replaced that feed with a future one | The committed feed can no longer be downloaded | Nothing if the gap is acceptable, since the new feed applies on its first day; otherwise seed remotely |
-| The daytime check names an agency | The operator republished with new trip IDs after the morning runs | Run the `Apply station data for feeds that took effect` workflow, or leave it for the 04:00 UTC run |
+| The daytime check names an agency | The operator republished with new trip IDs after the morning runs | The 18:00 UTC run takes it. If the agency is still listed a day later, read that run's log |
 | A write exceeds `--d1-budget` | Only on Workers Free or the 40,000 default; the supplied workflows fit every agency | Seed remotely, or raise the budget on Workers Paid |
 | New assets fail a size budget or integrity check | Shipping them could exceed Worker limits | Fix the packing |
 | A new stop belongs on a hand-drawn line, or a station needs an alias or override | Map membership is editorial | Edit `schematic.json` or the overrides, then seed |
