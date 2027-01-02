@@ -1362,6 +1362,11 @@ const gtfsRtFeedFields = {
    * old, or without one ask once more, before they are marked stale.
    */
   emptyTripUpdates: Schema.optional(Schema.Literals(["error", "momentary"])),
+  /**
+   * Another agency's route IDs, whose buses this operator runs and lists in its own feed though its
+   * timetable lacks them. They don't count as routes the operator renumbered.
+   */
+  partnerRouteIds: Schema.optional(Schema.NonEmptyArray(NonBlankStringSchema)),
   predictionTimeSource: Schema.optional(Schema.Literal("static-with-delay")),
   /**
    * The feed reports delays for trips its own calendar removed that day. A delayed trip with no

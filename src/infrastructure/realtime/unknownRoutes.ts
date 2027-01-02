@@ -1,4 +1,4 @@
-import type { SchematicStationIndexEntry } from "~/agencies/types";
+import type { RealtimeFeedConfig, SchematicStationIndexEntry } from "~/agencies/types";
 import { routeIdsMatch } from "~/domain/surface/routeIds";
 
 /** Below this many trips, one route the station index misses could read as a renumbering. */
@@ -9,7 +9,8 @@ export const MIN_TRIPS = 3;
  * calling at the agency's own stops is in its station index, so this means the feed renumbered
  * its routes: the board is missing buses, and "no departures" would be false.
  *
- * Callers pass only calls at the agency's stops, scoped to its own trips for a shared feed.
+ * Callers pass only calls at the agency's stops, scoped to its own trips for a shared feed and
+ * without the feed's `partnerRouteIds`.
  */
 export function unknownRoutes(
   calls: Iterable<{ readonly tripId?: string; readonly routeId?: string }>,
@@ -55,4 +56,14 @@ export function knownRouteTest(
     }
     return result;
   };
+}
+
+/** Whether a live call is on a route of another agency that the operator runs, by its feeds. */
+export function partnerRouteTest(
+  feeds: readonly RealtimeFeedConfig[],
+): (routeId?: string) => boolean {
+  const partner = new Set(
+    feeds.flatMap((feed) => (feed.kind === "trip_updates" ? (feed.partnerRouteIds ?? []) : [])),
+  );
+  return (routeId) => routeId !== undefined && partner.has(routeId);
 }

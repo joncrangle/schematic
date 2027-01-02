@@ -37,7 +37,7 @@ import {
   fetchMappedStopDepartures,
 } from "./mappedStationDepartures";
 import { resolveFeedTrips, timetableTripIds } from "./scheduledTripJoin";
-import { knownRouteTest, mostlyUnrouted, unknownRoutes } from "./unknownRoutes";
+import { knownRouteTest, mostlyUnrouted, partnerRouteTest, unknownRoutes } from "./unknownRoutes";
 import { gtfsRealtimeBytes } from "./gtfsRealtimePascalJson";
 import {
   staticTripFact,
@@ -2272,6 +2272,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
     opts.stations.flatMap(({ lines, departureRouteIds = [] }) => [...lines, ...departureRouteIds]),
   );
   const isKnownRoute = knownRouteTest(opts.stations, opts.routeLineMap);
+  const isPartnerRoute = partnerRouteTest(opts.feeds);
   const stationByStop = new Map<string, SchematicStationIndexEntry>();
   for (const station of opts.stations)
     for (const stopId of station.platformIds)
@@ -2528,7 +2529,9 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
         if (stationResults[index]?.stale) staleStationIds.add(station.id);
       });
       const unrouted = unknownRoutes(
-        [...tripArrivals.byStop.values()].flat().filter(({ isRealtime }) => isRealtime),
+        [...tripArrivals.byStop.values()]
+          .flat()
+          .filter(({ isRealtime, routeId }) => isRealtime && !isPartnerRoute(routeId)),
         isKnownRoute,
       );
       if (unrouted) {
