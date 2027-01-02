@@ -9,6 +9,7 @@ import { getDevRequestOrigin } from "./devRequestOrigin";
 import { getAlertIdentityLookups } from "./AlertIdentityServer";
 import { createSharedStationReads } from "./sharedStationReads";
 import { lazyAgencySurfaceStore } from "./surface/agencyStore";
+import { timetableEndCheck } from "./timetableEnd";
 import { withFeedLogins } from "./feedLogins";
 import { withSharedFeeds } from "./sharedFeeds";
 
@@ -27,6 +28,7 @@ export function createServerAgencyRuntime(
       provider.manifest.timezone ?? "UTC",
       overrides.now ?? Date.now,
     ),
+    timetableHasEnded: timetableEndCheck(provider.manifest, overrides.now),
     getRouteNames: () =>
       lazyAgencySurfaceStore(provider.manifest.id).pipe(
         Effect.flatMap((store) => store.getAllRoutes()),

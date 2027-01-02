@@ -459,6 +459,7 @@ export interface AgencyOperationalDefaults {
   readonly vehicleOnlyRouteIds?: ReadonlySet<string>;
   /** The published timetable, for an agency whose deployment carries one. */
   readonly timetable?: Pick<ScheduledStopLookup, "callsAt" | "coversServiceDate">;
+  readonly timetableHasEnded?: () => boolean;
   /** The manifest seeds this agency's topology, so an empty store means it was never seeded. */
   readonly expectsSeededTopology?: boolean;
 }
@@ -1496,7 +1497,19 @@ export const NearbyTransitLive = Layer.effect(
         const results = yield* Effect.all(routeTasks, { concurrency: ROUTE_QUERY_CONCURRENCY });
         const validResults = results.filter((r): r is NearbyRouteArrival => r !== null);
         validResults.sort((a, b) => a.distanceMeters - b.distanceMeters);
-        return validResults;
+        // The live source lists nothing and no timetable says whether that is right.
+        const departuresUnknown =
+          realtimeSnapshotExit._tag === "Success" &&
+          realtimeSnapshotExit.value.arrivals.length === 0 &&
+          !realtimeSnapshotExit.value.listsTripsElsewhere &&
+          agencyDefaults.timetableHasEnded?.() === true;
+        return departuresUnknown
+          ? validResults.map((card) =>
+              card.arrivals.length > 0 || card.directions?.some(isServed)
+                ? card
+                : { ...card, arrivalsStale: true as const },
+            )
+          : validResults;
       });
 
     return NearbyTransit.of({

@@ -21,6 +21,7 @@ import { getFeedSecret } from "~/infrastructure/env/ServerEnv";
 import { getDevRequestOrigin } from "~/services/devRequestOrigin";
 import { createServerAgencyRuntime } from "~/services/AgencyRuntimeServer";
 import { getScheduledStopTimes } from "~/services/ScheduleServer";
+import { timetableEndCheck } from "~/services/timetableEnd";
 import { getAlertIdentityLookups } from "~/services/AlertIdentityServer";
 import { memoizedStopNames, selectStationTripLookups } from "~/services/stationTripLookups";
 import type { ParsedSavedStationsInput } from "./StationsClient";
@@ -254,6 +255,7 @@ export async function handleFetchFeedStationDepartures(
           provider.manifest.timezone ?? "UTC",
           Date.now,
         ),
+        timetableHasEnded: timetableEndCheck(provider.manifest),
       }),
     );
   } catch (error) {

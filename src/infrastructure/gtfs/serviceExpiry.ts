@@ -72,6 +72,21 @@ export function localServiceDate(now: number, timeZone: string): string {
   return `${part("year")}${part("month")}${part("day")}`;
 }
 
+/** Overnight trips belong to the previous service day until 03:00 local time. */
+const SERVICE_DAY_CUTOFF_MS = 3 * 60 * 60_000;
+
+/** The YYYYMMDD service day now falls in, in the agency's time zone. */
+export function currentServiceDay(now: number, timeZone: string): string {
+  return localServiceDate(now - SERVICE_DAY_CUTOFF_MS, timeZone);
+}
+
+/** Whether a calendar's last service day is over. An unknown last day never is. */
+export function calendarHasEnded(last: string | undefined, now: number, timeZone: string): boolean {
+  const end = last ? serviceDate(last) : undefined;
+  // No time zone is past that service day at noon UTC, so a current calendar skips the formatter.
+  return end !== undefined && now > end.getTime() && currentServiceDay(now, timeZone) > last!;
+}
+
 /** Warning only: a lapsed calendar must never fail the refresh that could replace it. */
 export async function warnOnServiceExpiry(
   archives: readonly Uint8Array[],

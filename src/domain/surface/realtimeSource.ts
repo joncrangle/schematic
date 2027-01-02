@@ -28,6 +28,8 @@ export interface RealtimeSnapshot {
   readonly updatedAt: number;
   /** True when one or more requested feed sources could not be read completely. */
   readonly partial?: boolean;
+  /** A read with no arrivals came from a feed that does list trips elsewhere. */
+  readonly listsTripsElsewhere?: boolean;
   readonly vehicles: readonly LiveVehiclePosition[];
   readonly arrivals: readonly ArrivalPrediction[];
 }
