@@ -5696,6 +5696,17 @@
       },
       "tripBuckets": 1
     },
+    "radford-transit": {
+      "sourceHash": "f9004af82ff0a4242c6ffbcd90a6ec09c60969b2f4ce3c3ee51d00947c9e6679",
+      "generation": "8b17dc5a10b736fba3f16687558155794c39acfa81ee6cbf3e5b6301f198f555",
+      "trips": {
+        "0": {
+          "hash": "8bb06821dab2dc98221cde9e9d2bccd0da366de327a5101f7fea550589e385bf",
+          "bytes": 3872
+        }
+      },
+      "tripBuckets": 1
+    },
     "razorback-transit": {
       "sourceHash": "a05ce2f58a54c1a28c96f507651834c32a830fd7acb2578a08d2caa592882bb3",
       "generation": "674f043165ce86911119937ef477ec7d39b335aac4aab003511b48bd1bef9d3f",

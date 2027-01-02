@@ -3345,5 +3345,22 @@
         "dy": -28
       }
     }
+  },
+  {
+    "id": "radford-transit-valley-metro-roanoke-blacksburg",
+    "endpoints": [
+      {
+        "agencyId": "radford-transit",
+        "stationName": "Multi-Modal Transfer",
+        "feedStopIds": [
+          "183189"
+        ]
+      },
+      {
+        "agencyId": "valley-metro-roanoke",
+        "stationName": "Perry Street (Blacksburg)",
+        "stationId": "blacksburg-perry"
+      }
+    ]
   }
 ]
