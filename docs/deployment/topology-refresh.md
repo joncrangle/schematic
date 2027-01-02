@@ -211,8 +211,8 @@ Worker, and must move to a new feed together with that agency's D1 rows. The
    fail the size budget or integrity checks `deploy:check` runs. The log lists
    each one with the reason and calendar end date, and the other agencies still
    go through the steps below. A failed or invalid publisher feed only warns,
-   unless that agency's committed schedule calendar has ended or no attempted
-   feed could be read. Any other hold-back fails the job after publishing.
+   unless that agency's committed schedule calendar ended more than a week ago or
+   no attempted feed could be read. Any other hold-back fails the job after publishing.
    The same step reads D1, never writes it, for every agency with a static
    feed. When D1 or `src/generated/station-data.json` records an older feed
    hash and the new feed's first service day has begun in the agency's time
@@ -241,7 +241,7 @@ Worker, and must move to a new feed together with that agency's D1 rows. The
    An agency is held back when a new feed or roster would remove more than a
    third of a manifest index or of the stations that have platforms. Ordinary
    seasonal changes are smaller. Publishers sometimes export part of a network
-   for a night, so the first two nights only warn. From the third night it is
+   for a night, or one that matches no station, so the first two nights only warn. From the third night it is
    an error: reseed the agency if service really shrank, or map its stations
    again if the operator renamed its stops. A good night starts the count again.
 
@@ -407,7 +407,7 @@ The job reports each of these and leaves the committed data in place.
 | --- | --- | --- |
 | An index or station list lost more than a third of its entries | A broken feed and a real cut look the same | Check the operator's network. If the cut is real, seed the agency and commit the result |
 | An index cannot be built: ambiguous train numbers, or a vendor stop or line with no single match in the feed | A guess could attach live data to the wrong stop | Correct the manifest or the parser, then seed |
-| A feed or roster is unreadable for 21 days, or its calendar ended with nothing newer | The operator moved or stopped publishing it | Find the new address, or retire the agency |
+| A feed or roster is unreadable for 21 days, or its calendar ended over a week ago with nothing newer | The operator moved or stopped publishing it | Find the new address, or retire the agency |
 | D1 missed a write and the operator has already replaced that feed with a future one | The committed feed can no longer be downloaded | Nothing if the gap is acceptable, since the new feed applies on its first day; otherwise seed remotely |
 | The daytime check names an agency | The operator republished with new trip IDs after the morning runs | Run the `Apply station data for feeds that took effect` workflow, or leave it for the 04:00 UTC run |
 | A write exceeds `--d1-budget` | Only on Workers Free or the 40,000 default; the supplied workflows fit every agency | Seed remotely, or raise the budget on Workers Paid |
