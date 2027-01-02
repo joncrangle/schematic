@@ -25,7 +25,7 @@ import {
   type InterchangeHub,
 } from "~/domain/map/Interchange";
 import {
-  localServiceDate,
+  currentServiceDay,
   serviceExpiry,
   serviceWindow,
 } from "~/infrastructure/gtfs/serviceExpiry";
@@ -213,14 +213,6 @@ function writeStationDataCatalogEntry(
     join(root, STATION_DATA_CATALOG),
     `${JSON.stringify({ agencies: sorted }, null, 2)}\n`,
   );
-}
-
-/** Overnight trips belong to the previous service day until 03:00 local time. */
-const SERVICE_DAY_CUTOFF_MS = 3 * 60 * 60_000;
-
-/** The YYYYMMDD service day now falls in, in the agency's time zone. */
-export function currentServiceDay(now: number, timeZone: string): string {
-  return localServiceDate(now - SERVICE_DAY_CUTOFF_MS, timeZone);
 }
 
 /** One run's default D1 budget, and the largest single agency write; larger ones are manual. */

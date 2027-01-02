@@ -50,6 +50,7 @@ export function fetchFeedStationDepartures(
     readonly getSecret?: (name: string) => string | undefined;
     readonly devProxyOrigin?: string;
     readonly getScheduledStopTimes?: import("~/domain/surface/scheduledStopTimes").ScheduledStopLookup;
+    readonly timetableHasEnded?: () => boolean;
   },
 ): Effect.Effect<readonly BoardStationArrival[], StationsError> {
   const { provider, store } = dependencies;
@@ -169,6 +170,7 @@ export function fetchFeedStationDepartures(
           routeInterpretation: provider.manifest.routeInterpretation,
           routeLineMap: provider.manifest.alertInterpretation?.routeLineMap,
           isClosedDayCall,
+          timetableHasEnded: dependencies.timetableHasEnded,
           routeShortNames: provider.manifest.routeShortNames,
           getRouteNames,
           getStopNames: memoizedStopNames(input.agencyId, Effect.succeed(store)),

@@ -25,6 +25,7 @@ export interface AgencyRuntimeContext {
   readonly getStopNames?: import("~/domain/surface/boarding").StopNameLookup;
   readonly getRouteNames?: import("~/domain/surface/boarding").RouteNameLookup;
   readonly getScheduledStopTimes?: import("~/domain/surface/scheduledStopTimes").ScheduledStopLookup;
+  readonly timetableHasEnded?: () => boolean;
   readonly getRoutesForTrips?: TripRouteLookup;
   readonly getSourceAgencyScope?: import("~/domain/surface/boarding").SourceAgencyScopeLookup;
   readonly identityGeneration?: string;
@@ -191,6 +192,7 @@ export function createAgencyRuntime(
       getTripsByBlockStart: context.getTripsByBlockStart,
       getBlockRuns: context.getBlockRuns,
       getScheduledStopTimes: context.getScheduledStopTimes,
+      timetableHasEnded: context.timetableHasEnded,
       getSourceAgencyScope: context.getSourceAgencyScope,
       getRoutesForTrips: context.getRoutesForTrips,
       getTripTerminals: context.getTripTerminals,

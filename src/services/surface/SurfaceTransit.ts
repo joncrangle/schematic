@@ -19,6 +19,7 @@ import { selectStationTripLookups } from "~/services/stationTripLookups";
 import { getScheduledStopTimes } from "~/services/ScheduleServer";
 import { memoizedLayerContext } from "~/services/memoizedLayerContext";
 import { expectsSeededTopology } from "./unseededTopology";
+import { timetableEndCheck } from "~/services/timetableEnd";
 import {
   NearbyTransit,
   NearbyTransitLive,
@@ -91,6 +92,7 @@ export function makeLiveSurfaceTransitLayer(
     focus: manifestFocus(manifest),
     fallbackBounds: manifestFallbackBounds(manifest),
     timetable: getScheduledStopTimes(manifest.id, manifest.timezone ?? "UTC", Date.now),
+    timetableHasEnded: timetableEndCheck(manifest),
     expectsSeededTopology: expectsSeededTopology(provider.staticTopology),
     vehicleOnlyRouteIds: new Set(
       provider.staticTopology.vehicleOnlyRoutes?.map((route) => route.id),
