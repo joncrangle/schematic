@@ -1,0 +1,160 @@
+{
+  "id": "blacksburg-transit",
+  "name": "Blacksburg Transit",
+  "shortName": "BT",
+  "serviceArea": "Blacksburg and Christiansburg, Virginia",
+  "brandColor": "#862633",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "va"
+  },
+  "bounds": [
+    {
+      "minLat": 37.12,
+      "maxLat": 37.262,
+      "minLon": -80.46,
+      "maxLon": -80.35
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Virginia Tech",
+      "lat": 37.2307,
+      "lon": -80.4255
+    },
+    {
+      "name": "Downtown Blacksburg",
+      "lat": 37.2299,
+      "lon": -80.4146
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Blacksburg Transit; live data via Swiftly",
+    "url": "https://ridebt.org/",
+    "license": "No explicit licence or reuse terms were found for Blacksburg Transit's GTFS feed or its Swiftly estimates. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "popularSurfaceRoutes": ["CRC", "TCP", "HWC", "PHD", "HDG", "NMG"],
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Blacksburg Transit GTFS",
+        "url": "https://www.bt4uclassic.org/gtfs/google_transit.zip",
+        "cacheFileName": "blacksburg-transit-gtfs.zip"
+      }
+    ]
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "swiftly",
+        "url": "https://api.goswift.ly/real-time/blacksburg",
+        "format": "json",
+        "pollIntervalSeconds": 10,
+        "auth": {
+          "type": "header",
+          "headerName": "Authorization",
+          "secretName": "FEED_SWIFTLY_PUBLIC_TOKEN"
+        }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://ridebt.org/news-alerts",
+      "coverage": "partial",
+      "language": "en",
+      "noticeBlocks": {
+        "block": ".accordion-group",
+        "title": ".accordion-toggle",
+        "body": ".accordion-inner"
+      },
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "pollIntervalSeconds": 300
+    }
+  ],
+  "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2027-01-01",
+        "text": "Blacksburg Transit does not operate on the following holidays, applies to all BT services: New Year's Day (January 1)",
+        "url": "https://ridebt.org/hours-service-info"
+      }
+    ],
+    "datedSentencesTimezone": "America/New_York",
+    "lineIds": ["HWC", "TCP", "NMG", "PHD", "HDG", "SMA", "CRC"],
+    "rules": [
+      {
+        "priority": 630,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true,
+          "textPatterns": [
+            "^(?![\\s\\S]*\\b(?:suspen\\w+|cancel\\w*|until further notice|strike|detour\\w*)\\b)[\\s\\S]*\\bbt offices closed, no bus service\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 620,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": [
+            "^(?![\\s\\S]*\\bbt offices closed\\b)[\\s\\S]*\\bno (bus |transit )?service\\b",
+            "^(?![\\s\\S]*\\bbt offices closed\\b)[\\s\\S]*\\b(service|services|transit|buses|routes?)\\b[^.]{0,40}\\b(is|are|be|been|remain|remains) (currently |temporarily )?(suspended|cancell?ed|not (running|operating))\\b",
+            "^(?![\\s\\S]*\\bbt offices closed\\b)[\\s\\S]*\\b(service|services|buses|routes?)\\b[^.]{0,40}\\b(will not|won['’]t) (be )?(run|running|operate|operating)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 610,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing)|closed|closing|closures?|relocat\\w*|delay(s|ed)?|disrupt\\w*)\\b",
+            "\\breduced (holiday )?(schedule|service|hours)\\b",
+            "\\bservices? (will )?ends?\\b",
+            "\\b(service|schedule|route|stop) (changes?|modifications?|updates?)\\b",
+            "\\binclement weather\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 605,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      }
+    ]
+  }
+}
