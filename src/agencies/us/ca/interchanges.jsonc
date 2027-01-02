@@ -6395,38 +6395,6 @@
     ]
   },
   {
-    "id": "eastern-sierra-transit-flixbus-us-kern-transit-mojave",
-    "endpoints": [
-      {
-        "agencyId": "eastern-sierra-transit",
-        "stationName": "Mojave",
-        "stationId": "mojave"
-      },
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Mojave (Carl's Jr.)",
-        "feedStopIds": [
-          "17510f41-25ea-4f88-98d9-2d76b6440ae0"
-        ]
-      },
-      {
-        "agencyId": "kern-transit",
-        "stationName": "Mojave",
-        "stationId": "mojave"
-      }
-    ],
-    "badgeOffsets": {
-      "eastern-sierra-transit": {
-        "dx": -84.3,
-        "dy": 0
-      },
-      "kern-transit": {
-        "dx": -53.5,
-        "dy": 28
-      }
-    }
-  },
-  {
     "id": "eastern-sierra-transit-flixbus-us-rtc-washoe-renocentennialplaza",
     "endpoints": [
       {
@@ -6554,6 +6522,31 @@
       "metrolink": {
         "dx": 0,
         "dy": -28
+      }
+    }
+  },
+  {
+    "id": "eastern-sierra-transit-kern-transit-mojave",
+    "endpoints": [
+      {
+        "agencyId": "eastern-sierra-transit",
+        "stationName": "Mojave",
+        "stationId": "mojave"
+      },
+      {
+        "agencyId": "kern-transit",
+        "stationName": "Mojave",
+        "stationId": "mojave"
+      }
+    ],
+    "badgeOffsets": {
+      "eastern-sierra-transit": {
+        "dx": -84.3,
+        "dy": 0
+      },
+      "kern-transit": {
+        "dx": -53.5,
+        "dy": 28
       }
     }
   },
@@ -11901,6 +11894,8 @@
         "stationId": "allen",
         "feedStopIds": [
           "396",
+          "397",
+          "398",
           "582",
           "584",
           "637",
@@ -14538,13 +14533,6 @@
         "agencyId": "tehama-trax",
         "stationName": "Anderson Walmart",
         "stationId": "anderson-walmart"
-      },
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Anderson",
-        "feedStopIds": [
-          "4acd5db0-4ed7-4e43-888e-4df9363eb795"
-        ]
       }
     ],
     "badgeOffsets": {

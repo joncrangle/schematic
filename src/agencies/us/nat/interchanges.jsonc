@@ -2036,25 +2036,6 @@
     ]
   },
   {
-    "id": "amtrak-flixbus-us-barstow",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Barstow",
-        "feedStopIds": [
-          "BAR"
-        ]
-      },
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Barstow (N 1st Ave)",
-        "feedStopIds": [
-          "b4446287-ecaa-4b00-bca8-640ecdd404c0"
-        ]
-      }
-    ]
-  },
-  {
     "id": "amtrak-flixbus-us-biloxiamtraksta",
     "endpoints": [
       {
@@ -2086,25 +2067,6 @@
         "stationName": "Birmingham Intermodal Facility",
         "feedStopIds": [
           "489c7fe5-16c2-4659-b0c8-addac8a8ec08"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "amtrak-flixbus-us-carpinteriaamtrak",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Carpinteria Amtrak",
-        "feedStopIds": [
-          "CPN"
-        ]
-      },
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Carpinteria (Linden Ave & 5th St)",
-        "feedStopIds": [
-          "791f2c62-d011-44ed-ac12-d64a83e6770b"
         ]
       }
     ]
@@ -2519,47 +2481,6 @@
         "dy": 0
       }
     }
-  },
-  {
-    "id": "amtrak-flixbus-us-gold-coast-transit-venturaamtrak",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Ventura Amtrak",
-        "feedStopIds": [
-          "VEC"
-        ]
-      },
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Ventura Station",
-        "feedStopIds": [
-          "a622cb65-52eb-4935-9610-bc1549354572"
-        ]
-      },
-      {
-        "agencyId": "gold-coast-transit",
-        "stationName": "Downtown Ventura",
-        "stationId": "downtown-ventura",
-        "feedStopIds": [
-          "3286157",
-          "3286158",
-          "3286159",
-          "3286922",
-          "3286923",
-          "3286924",
-          "3286925",
-          "3286926",
-          "5884945",
-          "5884946",
-          "5884947",
-          "5884953",
-          "5884955",
-          "7962335",
-          "7962337"
-        ]
-      }
-    ]
   },
   {
     "id": "amtrak-flixbus-us-greensboro-transit-galyon-depot",
@@ -4494,32 +4415,6 @@
     ]
   },
   {
-    "id": "amtrak-flixbus-us-santa-barbara-mtd-santabarbara",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Santa Barbara",
-        "stationId": "santa-barbara"
-      },
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Santa Barbara (Train Station)",
-        "feedStopIds": [
-          "f3793355-23f6-4b42-bd61-75d54597eea4"
-        ]
-      },
-      {
-        "agencyId": "santa-barbara-mtd",
-        "stationName": "Amtrak Santa Barbara",
-        "feedStopIds": [
-          "1215",
-          "330",
-          "589"
-        ]
-      }
-    ]
-  },
-  {
     "id": "amtrak-flixbus-us-septa-regional-rail-wilmington",
     "endpoints": [
       {
@@ -5627,6 +5522,40 @@
         "dy": -28
       }
     }
+  },
+  {
+    "id": "amtrak-gold-coast-transit-venturaamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Ventura Amtrak",
+        "feedStopIds": [
+          "VEC"
+        ]
+      },
+      {
+        "agencyId": "gold-coast-transit",
+        "stationName": "Downtown Ventura",
+        "stationId": "downtown-ventura",
+        "feedStopIds": [
+          "3286157",
+          "3286158",
+          "3286159",
+          "3286922",
+          "3286923",
+          "3286924",
+          "3286925",
+          "3286926",
+          "5884945",
+          "5884946",
+          "5884947",
+          "5884953",
+          "5884955",
+          "7962335",
+          "7962337"
+        ]
+      }
+    ]
   },
   {
     "id": "amtrak-goraleigh-raleigh-union-station",
@@ -7894,7 +7823,6 @@
           "18835-3B",
           "18835-4A",
           "18835-4B",
-          "18835-PLZA_WST",
           "18857-..",
           "18857-RYMND",
           "18858",
@@ -8303,6 +8231,25 @@
         "stationName": "Amtrak Goleta",
         "feedStopIds": [
           "1175"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-santa-barbara-mtd-santabarbara",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Santa Barbara",
+        "stationId": "santa-barbara"
+      },
+      {
+        "agencyId": "santa-barbara-mtd",
+        "stationName": "Amtrak Santa Barbara",
+        "feedStopIds": [
+          "1215",
+          "330",
+          "589"
         ]
       }
     ]
@@ -10343,23 +10290,6 @@
         "agencyId": "kanawha-valley-rta",
         "stationName": "City Center",
         "stationId": "city-center"
-      }
-    ]
-  },
-  {
-    "id": "flixbus-us-kern-transit-tehachapiparkride",
-    "endpoints": [
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Tehachapi (W Tehachapi Blvd)",
-        "feedStopIds": [
-          "11bd962f-350f-4e0d-bce9-d079e14e2386"
-        ]
-      },
-      {
-        "agencyId": "kern-transit",
-        "stationName": "Tehachapi Park & Ride",
-        "stationId": "tehachapi"
       }
     ]
   },
@@ -12582,46 +12512,6 @@
     ]
   },
   {
-    "id": "flixbus-us-redding-area-bus-authority-canbytransfercenter",
-    "endpoints": [
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Canby Transfer Center",
-        "feedStopIds": [
-          "2dfac94d-7119-40be-aa96-46d5e45cf0a5"
-        ]
-      },
-      {
-        "agencyId": "redding-area-bus-authority",
-        "stationName": "Canby Transfer Center",
-        "stationId": "canby",
-        "feedStopIds": [
-          "1421",
-          "1422",
-          "4000",
-          "4059"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "flixbus-us-redding-area-bus-authority-shastacollege",
-    "endpoints": [
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Shasta College",
-        "feedStopIds": [
-          "651b209b-a68c-4852-bcf9-617afc28e992"
-        ]
-      },
-      {
-        "agencyId": "redding-area-bus-authority",
-        "stationName": "Shasta College",
-        "stationId": "college"
-      }
-    ]
-  },
-  {
     "id": "flixbus-us-redwood-coast-transit-gasquet",
     "endpoints": [
       {
@@ -12724,30 +12614,13 @@
     ]
   },
   {
-    "id": "flixbus-us-rtc-southern-nevada-southstriptransit-06a65123f696",
+    "id": "flixbus-us-rtc-southern-nevada-southstriptransit",
     "endpoints": [
       {
         "agencyId": "flixbus-us",
         "stationName": "Las Vegas (South Strip Transit)",
         "feedStopIds": [
           "41928df1-c9b8-452d-916e-33234c337a57"
-        ]
-      },
-      {
-        "agencyId": "rtc-southern-nevada",
-        "stationName": "South Strip Transit Terminal",
-        "stationId": "sstt"
-      }
-    ]
-  },
-  {
-    "id": "flixbus-us-rtc-southern-nevada-southstriptransit-be417cbaa502",
-    "endpoints": [
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Las Vegas Strip (Gilespie St)",
-        "feedStopIds": [
-          "351019e9-33ff-4929-81cd-26538a13573b"
         ]
       },
       {
@@ -13077,9 +12950,8 @@
     "endpoints": [
       {
         "agencyId": "flixbus-us",
-        "stationName": "Santa Barbara (UC Santa Barbara Bus Loop - University of California, Santa Barbara)",
+        "stationName": "Isla Vista (UC Santa Barbara)",
         "feedStopIds": [
-          "024eaf54-d500-475a-97a7-2fb5dfbd85bf",
           "923bf45b-93c0-4ace-91fd-f6b787905001"
         ]
       },
@@ -13353,23 +13225,6 @@
           "198675",
           "216705"
         ]
-      }
-    ]
-  },
-  {
-    "id": "flixbus-us-slo-transit-santabarbaraathigh",
-    "endpoints": [
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "San Luis Obispo Railroad Museum",
-        "feedStopIds": [
-          "48b96d1a-f75c-47a3-90f1-aef2e5211cf7"
-        ]
-      },
-      {
-        "agencyId": "slo-transit",
-        "stationName": "Santa Barbara at High",
-        "stationId": "santa-barbara-high"
       }
     ]
   },

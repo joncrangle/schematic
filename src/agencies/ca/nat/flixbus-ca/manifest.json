@@ -949,7 +949,7 @@
           "2705": ["0886c1c7-c8f7-46b9-b760-1b1a138f3333"],
           "2707": ["2ae92e46-5e22-4991-af03-51574f963ccd"],
           "2708": ["2ae92e46-5e22-4991-af03-51574f963ccd"],
-          "2709": ["38de6116-0649-4af3-b224-e457994af740"],
+          "2709": ["aafae0fb-8d4d-4c26-bd2b-ad3963ee0045", "38de6116-0649-4af3-b224-e457994af740"],
           "2710": ["0886c1c7-c8f7-46b9-b760-1b1a138f3333"],
           "2711": ["2ae92e46-5e22-4991-af03-51574f963ccd"],
           "2714": ["22d67de2-09ef-43f6-99de-4d09451474d4"],
@@ -962,9 +962,7 @@
           "2730": ["4e0aec17-a7b9-4126-a709-ca2691ec2e0a"],
           "2700A": ["4d271c57-fbb6-44e9-b02b-0839c7c787e6"],
           "2702A": ["131ffb41-a46e-4b1a-8eaf-c4ec332d692b"],
-          "2704A": ["38de6116-0649-4af3-b224-e457994af740"],
           "2720A": ["198e003c-1501-4f7e-b7da-8cc4f046d34d", "0009f6b7-af3a-4efd-9f08-ea7c769a2f7f"],
-          "2721A": ["4e62f650-6938-423a-8276-687ed7757352"],
           "ADA278D": ["ae812ac8-2e42-4529-a12d-11c8dfb470dc"],
           "ADA287D": ["d3acc9d6-cc18-4512-abe6-635e698c5281"],
           "ADA297D": ["d3acc9d6-cc18-4512-abe6-635e698c5281"],
@@ -973,6 +971,13 @@
           "ADN809D": ["aafae0fb-8d4d-4c26-bd2b-ad3963ee0045"],
           "ADN813D": ["aafae0fb-8d4d-4c26-bd2b-ad3963ee0045"],
           "ADN816D": ["6a20302c-a631-4a97-8df5-d57ca0853ab8"],
+          "ADT_A278": ["ae812ac8-2e42-4529-a12d-11c8dfb470dc"],
+          "ADT_A287": ["d3acc9d6-cc18-4512-abe6-635e698c5281"],
+          "ADT_A297": ["d3acc9d6-cc18-4512-abe6-635e698c5281"],
+          "ADT_A508": ["ae812ac8-2e42-4529-a12d-11c8dfb470dc"],
+          "ADT_N809": ["aafae0fb-8d4d-4c26-bd2b-ad3963ee0045"],
+          "ADT_N813": ["aafae0fb-8d4d-4c26-bd2b-ad3963ee0045"],
+          "ADT_N816": ["6a20302c-a631-4a97-8df5-d57ca0853ab8"],
           "CUS3332": [
             "0e880928-b37e-44ed-828b-039512e66259",
             "6a638e84-b941-4cd8-a4fe-ed1ce667fdee"
@@ -1000,8 +1005,8 @@
             "Vancouver (Pacific Central Station)": 1
           },
           "2526": {
-            "Columbus (E Rich St)": 0,
-            "Toronto (Union Station Bus Terminal)": 1
+            "Toronto (Union Station Bus Terminal)": 1,
+            "Columbus (E Rich St)": 0
           },
           "2677": {
             "New York Midtown (31st St & 8th Ave)": 0,
@@ -1030,8 +1035,8 @@
           "2701": {
             "Toronto Pearson Airport (Terminal 1)": 0,
             "Detroit Bus Station": 0,
-            "Scarborough Centre": 1,
             "Ottawa (St. Laurent)": 1,
+            "Scarborough Centre": 1,
             "Toronto (Union Station Bus Terminal)": 0
           },
           "2702": {
@@ -1060,9 +1065,10 @@
             "Sudbury (Ontario Northland Terminal)": 1
           },
           "2709": {
+            "Mississauga (Duke of York Blvd)": 0,
             "Niagara Falls Canada (Rapidsview)": 0,
-            "Toronto (Union Station Bus Terminal)": 1,
-            "Ottawa (Gloucester Centre)": 1
+            "Ottawa (Gloucester Centre)": 1,
+            "Toronto (Union Station Bus Terminal)": 1
           },
           "2710": {
             "Ottawa (St. Laurent)": 0,
@@ -1101,10 +1107,10 @@
             "Winnipeg (Grey Wolf Terminal)": 1
           },
           "2725": {
+            "Edmonton (Belvedere Transit Centre)": 1,
             "Banff": 0,
             "Calgary (Downtown - 11 Ave SE)": 0,
-            "Calgary Int. Airport (Door 14, Bay 31)": 1,
-            "Edmonton (Belvedere Transit Centre)": 1
+            "Calgary Int. Airport (Door 14, Bay 31)": 1
           },
           "2726": {
             "Regina (Victoria Square Mall)": 0,
@@ -1124,10 +1130,6 @@
             "Toronto (Union Station Bus Terminal)": 0,
             "London (Western Univ.)": 1
           },
-          "2704A": {
-            "Niagara Falls Canada (Rapidsview)": 0,
-            "Toronto Pearson Airport (Terminal 1)": 1
-          },
           "2720A": {
             "Lethbridge (Downtown)": 0,
             "Edmonton (Downtown - Jasper Ave)": 1,
@@ -1135,10 +1137,6 @@
             "Calgary (Whitehorn)": 0,
             "Calgary (Anderson)": 0,
             "Calgary Int. Airport (Door 14, Bay 31)": 1
-          },
-          "2721A": {
-            "Banff": 0,
-            "Calgary (Downtown - 11 Ave SE)": 1
           },
           "ADA278D": {
             "Montreal (Gare d'autocars de Montreal)": 0
@@ -1162,6 +1160,27 @@
             "New York Port Authority": 0
           },
           "ADN816D": {
+            "Toronto (Union Station Bus Terminal)": 0
+          },
+          "ADT_A278": {
+            "Montreal (Gare d'autocars de Montreal)": 0
+          },
+          "ADT_A287": {
+            "New York (Hudson Yards Trailways)": 0
+          },
+          "ADT_A297": {
+            "New York Port Authority": 0
+          },
+          "ADT_A508": {
+            "Montreal (Gare d'autocars de Montreal)": 0
+          },
+          "ADT_N809": {
+            "New York Port Authority": 0
+          },
+          "ADT_N813": {
+            "New York Port Authority": 0
+          },
+          "ADT_N816": {
             "Toronto (Union Station Bus Terminal)": 0
           },
           "CUS3332": {

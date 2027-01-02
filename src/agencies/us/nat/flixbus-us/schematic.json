@@ -1288,13 +1288,19 @@
         "ADP704",
         "ADP706D",
         "ADP707D",
-        "ADP707FD",
         "ADP708D",
         "ADP709",
         "ADP711D",
         "ADP757D",
         "ADP758D",
-        "ADP775D"
+        "ADP775D",
+        "ADTP707F",
+        "ADT_P702",
+        "ADT_P704",
+        "ADT_P706",
+        "ADT_P707",
+        "ADT_P708",
+        "ADT_P711"
       ]
     },
     {
@@ -1322,7 +1328,7 @@
       "lon": -122.3927,
       "lines": [],
       "platformIds": ["00fc1ff4-6d4e-4e74-aa93-aba3b8d999a8"],
-      "departureRouteIds": ["CUS3468", "CUS3469", "CUS3470", "CUS3729", "US0500"]
+      "departureRouteIds": ["US0500"]
     },
     {
       "id": "FTL6",
@@ -1349,7 +1355,18 @@
       "lon": -73.644908,
       "lines": ["UP"],
       "platformIds": ["010d0162-47a8-4818-b3d2-b65b123bad2d"],
-      "departureRouteIds": ["ADA112D", "ADA113D", "ADA278D", "ADA287D", "ADA508D"]
+      "departureRouteIds": [
+        "ADA112D",
+        "ADA113D",
+        "ADA278D",
+        "ADA287D",
+        "ADA508D",
+        "ADTA113",
+        "ADT_A112",
+        "ADT_A278",
+        "ADT_A287",
+        "ADT_A508"
+      ]
     },
     {
       "id": "LAT6",
@@ -1394,7 +1411,17 @@
       "lon": -74.164185,
       "lines": ["BF"],
       "platformIds": ["042e89d1-a76d-4d83-96cc-f0b3cd6eb5e2"],
-      "departureRouteIds": ["ADN809D", "ADN810D", "ADN813D", "ADN816D", "ADN823D"]
+      "departureRouteIds": [
+        "ADN809D",
+        "ADN810D",
+        "ADN813D",
+        "ADN816D",
+        "ADN823D",
+        "ADT_N809",
+        "ADT_N810",
+        "ADT_N813",
+        "ADT_N816"
+      ]
     },
     {
       "id": "FOT6",
@@ -1462,7 +1489,8 @@
         "US0646S",
         "US0648S",
         "US0670",
-        "US0670d"
+        "US0670d",
+        "US0671"
       ]
     },
     {
@@ -1498,6 +1526,10 @@
         "ADA287D",
         "ADA297D",
         "ADA508D",
+        "ADT_A278",
+        "ADT_A287",
+        "ADT_A297",
+        "ADT_A508",
         "US0200",
         "US0200D"
       ]
@@ -1518,7 +1550,7 @@
       "lon": -74.432744,
       "lines": [],
       "platformIds": ["07b049c7-d9ff-42ff-8f2e-e820ee51af27"],
-      "departureRouteIds": ["ADA104D", "ADA121D", "ADA121FD"]
+      "departureRouteIds": ["ADA104D", "ADA121D", "ADTA121F", "ADTA121_", "ADT_A104"]
     },
     {
       "id": "RHT6",
@@ -1536,7 +1568,14 @@
         "ADN813D",
         "ADN816D",
         "ADN823D",
-        "ADN829D"
+        "ADN829D",
+        "ADT_N805",
+        "ADT_N808",
+        "ADT_N809",
+        "ADT_N810",
+        "ADT_N813",
+        "ADT_N816",
+        "ADT_N829"
       ]
     },
     {
@@ -1560,10 +1599,15 @@
         "ADP704",
         "ADP706D",
         "ADP707D",
-        "ADP707FD",
         "ADP709",
         "ADP711D",
-        "ADP775D"
+        "ADP775D",
+        "ADTP707F",
+        "ADT_P702",
+        "ADT_P704",
+        "ADT_P706",
+        "ADT_P707",
+        "ADT_P711"
       ]
     },
     {
@@ -1610,7 +1654,6 @@
       "lines": ["BF"],
       "platformIds": ["0a997460-d871-4ec6-a0bc-dde77536b0c3"],
       "departureRouteIds": [
-        "FAB_770",
         "FAB_771",
         "FMT_102",
         "FMT_102W",
@@ -1659,10 +1702,9 @@
       "name": "Santa Barbara Bus Stop",
       "lat": 34.413554,
       "lon": -119.693269,
-      "lines": ["SF"],
+      "lines": [],
       "platformIds": ["0b303dc4-4b16-466f-bca6-be42fee6f3a4"],
       "departureRouteIds": [
-        "2005",
         "ANS_6238",
         "ANS_6241",
         "ANS_6286",
@@ -1689,7 +1731,7 @@
       "lon": -74.929951,
       "lines": [],
       "platformIds": ["0bb54d82-2340-4435-9aea-e44451547363"],
-      "departureRouteIds": ["ADP704", "ADP707D", "ADP707FD"]
+      "departureRouteIds": ["ADP704", "ADP707D", "ADTP707F", "ADT_P704", "ADT_P707"]
     },
     {
       "id": "CDT6",
@@ -1749,13 +1791,10 @@
       "departureRouteIds": [
         "ADA104D",
         "ADA121D",
-        "ADA121FD",
         "ADA276D",
         "ADA290D",
         "ADA290UD",
         "ADA291D",
-        "ADA411D",
-        "ADA412D",
         "ADA524D",
         "ADA525D",
         "ADA540D",
@@ -1765,26 +1804,43 @@
         "ADP704",
         "ADP706D",
         "ADP707D",
-        "ADP707FD",
         "ADP708D",
         "ADP710D",
         "ADP713D",
         "ADP718D",
-        "ADP724D",
         "ADP733D",
         "ADP735D",
         "ADP740D",
         "ADP740UD",
         "ADP755D",
         "ADP758D",
-        "ADP769D",
         "ADP769UD",
-        "ADP772D",
         "ADP773D",
         "ADP774D",
         "ADP777D",
-        "ADP777FD",
-        "ADP781D"
+        "ADP781D",
+        "ADTA121F",
+        "ADTA121_",
+        "ADTP707F",
+        "ADT_A104",
+        "ADT_A276",
+        "ADT_A290",
+        "ADT_A291",
+        "ADT_A411",
+        "ADT_A412",
+        "ADT_A524",
+        "ADT_A540",
+        "ADT_P701",
+        "ADT_P702",
+        "ADT_P703",
+        "ADT_P704",
+        "ADT_P706",
+        "ADT_P707",
+        "ADT_P708",
+        "ADT_P713",
+        "ADT_P718",
+        "ADT_P724",
+        "ADT_P733"
       ]
     },
     {
@@ -1905,7 +1961,7 @@
       "lon": -115.19369686654822,
       "lines": ["LV", "SD"],
       "platformIds": ["10f66ac1-7146-4a73-96d1-85f2fcf57a91"],
-      "departureRouteIds": ["2030", "US0900", "US0900D", "US0901", "US1020S", "US1200"]
+      "departureRouteIds": ["2030", "US0900", "US0901", "US1020S", "US1200"]
     },
     {
       "id": "ACY6",
@@ -1979,6 +2035,7 @@
         "US0430",
         "US0600",
         "US0670",
+        "US0671",
         "US0700"
       ]
     },
@@ -2003,10 +2060,15 @@
         "ADP704",
         "ADP706D",
         "ADP707D",
-        "ADP707FD",
         "ADP709",
         "ADP711D",
-        "ADP775D"
+        "ADP775D",
+        "ADTP707F",
+        "ADT_P702",
+        "ADT_P704",
+        "ADT_P706",
+        "ADT_P707",
+        "ADT_P711"
       ]
     },
     {
@@ -2016,7 +2078,7 @@
       "lon": -74.010029,
       "lines": [],
       "platformIds": ["13c1cb58-a2ad-45c7-8235-aab2fcac0b37"],
-      "departureRouteIds": ["ADA104D", "ADA121D", "ADA121FD"]
+      "departureRouteIds": ["ADA104D", "ADA121D", "ADTA121F", "ADTA121_", "ADT_A104"]
     },
     {
       "id": "HAJ6",
@@ -2034,7 +2096,7 @@
       "lon": -74.206986,
       "lines": [],
       "platformIds": ["1584202a-7e22-468e-b01b-ca4a680f82f5"],
-      "departureRouteIds": ["ADA104D", "ADA121D", "ADA121FD"]
+      "departureRouteIds": ["ADA104D", "ADA121D", "ADTA121F", "ADTA121_", "ADT_A104"]
     },
     {
       "id": "BHH6",
@@ -2052,7 +2114,7 @@
       "lon": -114.60491,
       "lines": ["LD"],
       "platformIds": ["1698ad38-f27a-49dd-90b9-52dad3c2f024"],
-      "departureRouteIds": ["US1000", "US1001", "US1002D", "US1210"]
+      "departureRouteIds": ["US1000", "US1001", "US1210"]
     },
     {
       "id": "SLB6",
@@ -2115,7 +2177,7 @@
       "lon": -78.388351,
       "lines": ["SE"],
       "platformIds": ["1bc72813-fd7a-41de-8820-605344e961c2"],
-      "departureRouteIds": ["US0670"]
+      "departureRouteIds": ["US0670", "US0671"]
     },
     {
       "id": "LFY6",
@@ -2179,13 +2241,13 @@
       "lines": [],
       "platformIds": ["1d23b2c5-244e-4fda-9d0d-6c7df1381e73"],
       "departureRouteIds": [
-        "ADA121FD",
-        "ADA411D",
-        "ADA412D",
         "ADP704",
-        "ADP707FD",
         "ADP710D",
-        "ADP777FD"
+        "ADTA121F",
+        "ADTP707F",
+        "ADT_A411",
+        "ADT_A412",
+        "ADT_P704"
       ]
     },
     {
@@ -2195,7 +2257,7 @@
       "lon": -73.990683,
       "lines": [],
       "platformIds": ["1d37b7ab-0189-43eb-9b03-9aed78d23353"],
-      "departureRouteIds": ["ADA104D", "ADA121D", "ADA121FD"]
+      "departureRouteIds": ["ADA104D", "ADA121D", "ADTA121F", "ADTA121_", "ADT_A104"]
     },
     {
       "id": "BYB6",
@@ -2231,7 +2293,7 @@
       "lon": -75.688994,
       "lines": [],
       "platformIds": ["1f9df7b8-01b3-4992-962b-2fa1e8c9205e"],
-      "departureRouteIds": ["SHOR401", "SHOR402", "SHOR403", "SHOR404", "US0355"]
+      "departureRouteIds": ["US0355"]
     },
     {
       "id": "CHO6",
@@ -2245,12 +2307,11 @@
     {
       "id": "SJO6",
       "name": "San Jose Diridon Station",
-      "lat": 37.33072,
-      "lon": -121.902,
+      "lat": 37.330131,
+      "lon": -121.901872,
       "lines": ["CV", "SF"],
       "platformIds": ["229b2dc8-6a3d-4659-9e9a-80b25561f5a0"],
       "departureRouteIds": [
-        "2005",
         "ANS_6238",
         "ANS_6241",
         "ANS_6286",
@@ -2308,14 +2369,11 @@
       "departureRouteIds": [
         "ADA104D",
         "ADA121D",
-        "ADA121FD",
         "ADA276D",
         "ADA288D",
         "ADA290D",
         "ADA290UD",
         "ADA291D",
-        "ADA411D",
-        "ADA412D",
         "ADA524D",
         "ADA525D",
         "ADA540D",
@@ -2325,26 +2383,44 @@
         "ADP704",
         "ADP706D",
         "ADP707D",
-        "ADP707FD",
         "ADP708D",
         "ADP710D",
         "ADP713D",
         "ADP718D",
-        "ADP724D",
         "ADP733D",
         "ADP735D",
         "ADP740D",
         "ADP740UD",
         "ADP755D",
         "ADP758D",
-        "ADP769D",
         "ADP769UD",
-        "ADP772D",
         "ADP773D",
         "ADP774D",
         "ADP777D",
-        "ADP777FD",
-        "ADP781D"
+        "ADP781D",
+        "ADTA121F",
+        "ADTA121_",
+        "ADTP707F",
+        "ADT_A104",
+        "ADT_A276",
+        "ADT_A288",
+        "ADT_A290",
+        "ADT_A291",
+        "ADT_A411",
+        "ADT_A412",
+        "ADT_A524",
+        "ADT_A540",
+        "ADT_P701",
+        "ADT_P702",
+        "ADT_P703",
+        "ADT_P704",
+        "ADT_P706",
+        "ADT_P707",
+        "ADT_P708",
+        "ADT_P713",
+        "ADT_P718",
+        "ADT_P724",
+        "ADT_P733"
       ]
     },
     {
@@ -2360,7 +2436,11 @@
         "ADA264D",
         "ADP704",
         "ADP707D",
-        "ADP707FD",
+        "ADTP707F",
+        "ADT_A253",
+        "ADT_A264",
+        "ADT_P704",
+        "ADT_P707",
         "US0171",
         "US0270"
       ]
@@ -2483,7 +2563,8 @@
         "US0140",
         "US0647S",
         "US0654s",
-        "US0670"
+        "US0670",
+        "US0671"
       ]
     },
     {
@@ -2576,17 +2657,26 @@
       "departureRouteIds": [
         "ADA104D",
         "ADA121D",
-        "ADA121FD",
         "ADA133D",
         "ADA134D",
         "ADP702D",
         "ADP704",
         "ADP706D",
         "ADP707D",
-        "ADP707FD",
         "ADP709",
         "ADP711D",
-        "ADP775D"
+        "ADP775D",
+        "ADTA121F",
+        "ADTA121_",
+        "ADTP707F",
+        "ADT_A104",
+        "ADT_A133",
+        "ADT_A134",
+        "ADT_P702",
+        "ADT_P704",
+        "ADT_P706",
+        "ADT_P707",
+        "ADT_P711"
       ]
     },
     {
@@ -2628,10 +2718,15 @@
         "ADP704",
         "ADP706D",
         "ADP707D",
-        "ADP707FD",
         "ADP709",
         "ADP711D",
-        "ADP775D"
+        "ADP775D",
+        "ADTP707F",
+        "ADT_P702",
+        "ADT_P704",
+        "ADT_P706",
+        "ADT_P707",
+        "ADT_P711"
       ]
     },
     {
@@ -2650,7 +2745,7 @@
       "lon": -75.004518,
       "lines": [],
       "platformIds": ["2f8ab85d-d8c9-40de-a339-b53f0b896be4"],
-      "departureRouteIds": ["ADP704", "ADP707D", "ADP707FD"]
+      "departureRouteIds": ["ADP704", "ADP707D", "ADTP707F", "ADT_P704", "ADT_P707"]
     },
     {
       "id": "NSM6",
@@ -2760,13 +2855,19 @@
         "ADP704",
         "ADP706D",
         "ADP707D",
-        "ADP707FD",
         "ADP708D",
         "ADP709",
         "ADP711D",
         "ADP757D",
         "ADP758D",
-        "ADP775D"
+        "ADP775D",
+        "ADTP707F",
+        "ADT_P702",
+        "ADT_P704",
+        "ADT_P706",
+        "ADT_P707",
+        "ADT_P708",
+        "ADT_P711"
       ]
     },
     {
@@ -2778,7 +2879,6 @@
       "platformIds": ["32dc9241-0e62-47f9-8793-8724dd93cdef"],
       "departureRouteIds": [
         "FAB_201",
-        "FAB_202",
         "FAB_203",
         "FAB_204",
         "FAB_600",
@@ -2815,13 +2915,14 @@
       "lines": [],
       "platformIds": ["345aebf2-996f-456b-b8d6-836fe24acd94"],
       "departureRouteIds": [
-        "ADA411D",
-        "ADA412D",
         "ADA515D",
         "ADA518D",
         "ADP740D",
-        "ADP769D",
-        "ADP781D"
+        "ADP781D",
+        "ADT_A411",
+        "ADT_A412",
+        "ADT_A515",
+        "ADT_A518"
       ]
     },
     {
@@ -3025,7 +3126,6 @@
         "JL_967",
         "JL_968",
         "US0150",
-        "US0156",
         "US0158S"
       ]
     },
@@ -3036,7 +3136,7 @@
       "lon": -74.982,
       "lines": [],
       "platformIds": ["3d02b731-367d-465d-961f-175e3bf9426c"],
-      "departureRouteIds": ["ADP704", "ADP707D", "ADP707FD"]
+      "departureRouteIds": ["ADP704", "ADP707D", "ADTP707F", "ADT_P704", "ADT_P707"]
     },
     {
       "id": "NRT6",
@@ -3126,7 +3226,7 @@
       "lon": -73.975783,
       "lines": [],
       "platformIds": ["4031071c-93a6-49d8-90c0-5eb8cc329d0e"],
-      "departureRouteIds": ["ADA104D", "ADA121D", "ADA121FD"]
+      "departureRouteIds": ["ADA104D", "ADA121D", "ADTA121F", "ADTA121_", "ADT_A104"]
     },
     {
       "id": "BRV6",
@@ -3230,7 +3330,7 @@
       "lon": -116.215,
       "lines": ["LD"],
       "platformIds": ["428a7e06-8aea-4d00-9de0-f95d18c97702"],
-      "departureRouteIds": ["2054", "US0850", "US1000", "US1001", "US1002D", "US1210"]
+      "departureRouteIds": ["2054", "US0850", "US1000", "US1001", "US1210"]
     },
     {
       "id": "YAK6",
@@ -3248,7 +3348,7 @@
       "lon": -74.844325,
       "lines": [],
       "platformIds": ["4441a635-5657-461f-8ae2-d9ba7ac2c648"],
-      "departureRouteIds": ["ADA104D", "ADA121D", "ADA121FD"]
+      "departureRouteIds": ["ADA104D", "ADA121D", "ADTA121F", "ADTA121_", "ADT_A104"]
     },
     {
       "id": "PSY6",
@@ -3284,7 +3384,7 @@
       "lon": -79.070549,
       "lines": ["SE"],
       "platformIds": ["461b90c4-47ed-4e2a-ba4f-f403a79fb5af"],
-      "departureRouteIds": ["N2471", "US0654s", "US0670"]
+      "departureRouteIds": ["N2471", "US0654s", "US0670", "US0671"]
     },
     {
       "id": "USF",
@@ -3294,7 +3394,7 @@
       "lon": -122.3973169706714,
       "lines": ["SF"],
       "platformIds": ["46589f71-1e02-4832-9261-cd7904ace0e7"],
-      "departureRouteIds": ["2005", "N2003"]
+      "departureRouteIds": ["N2003"]
     },
     {
       "id": "MEV6",
@@ -3353,15 +3453,6 @@
       "lines": [],
       "platformIds": ["48adecdf-e31a-4e7f-9a56-effeb04ed896"],
       "departureRouteIds": ["BHL_119", "BHL_120", "US0123S"]
-    },
-    {
-      "id": "ULO",
-      "name": "San Luis Obispo Railroad Museum",
-      "lat": 35.272426,
-      "lon": -120.655311,
-      "lines": ["SF"],
-      "platformIds": ["48b96d1a-f75c-47a3-90f1-aef2e5211cf7"],
-      "departureRouteIds": ["2005"]
     },
     {
       "id": "NEM6",
@@ -3426,6 +3517,11 @@
         "ADA278D",
         "ADA287D",
         "ADA508D",
+        "ADTA113",
+        "ADT_A112",
+        "ADT_A278",
+        "ADT_A287",
+        "ADT_A508",
         "US0200",
         "US0200D"
       ]
@@ -3500,7 +3596,7 @@
       "lon": -111.99089,
       "lines": ["LD"],
       "platformIds": ["50707e2e-100c-4b1e-bdee-946217f16d9f"],
-      "departureRouteIds": ["2040", "2042", "2047", "2054", "US1030s"]
+      "departureRouteIds": ["2040", "2047", "2054", "US1030s"]
     },
     {
       "id": "PRO6",
@@ -3527,7 +3623,7 @@
       "lon": -74.823119,
       "lines": [],
       "platformIds": ["51797793-103e-4740-99d8-70f8f6b2bd74"],
-      "departureRouteIds": ["FMT_138", "FMT_153", "FMT_382"]
+      "departureRouteIds": ["FMT_138", "FMT_153", "FMT_1535", "FMT_382"]
     },
     {
       "id": "DOR6",
@@ -3545,7 +3641,7 @@
       "lon": -119.17621,
       "lines": [],
       "platformIds": ["51f1022d-af3a-4202-9b1c-47e7d1a8469c"],
-      "departureRouteIds": ["ANS_6238", "ANS_6241", "ANS_6286", "ANS_6287", "CUS144"]
+      "departureRouteIds": ["ANS_6238", "ANS_6241", "ANS_6286", "ANS_6287"]
     },
     {
       "id": "BT6",
@@ -3656,6 +3752,7 @@
         "US0646S",
         "US0660s",
         "US0670",
+        "US0671",
         "US0700"
       ]
     },
@@ -3779,7 +3876,7 @@
       "lon": -74.333403,
       "lines": [],
       "platformIds": ["5965ec42-d012-46fe-994d-828e59ce9454"],
-      "departureRouteIds": ["ADA104D", "ADA121D", "ADA121FD"]
+      "departureRouteIds": ["ADA104D", "ADA121D", "ADTA121F", "ADTA121_", "ADT_A104"]
     },
     {
       "id": "MOC6",
@@ -3868,13 +3965,19 @@
         "ADP704",
         "ADP706D",
         "ADP707D",
-        "ADP707FD",
         "ADP708D",
         "ADP709",
         "ADP711D",
         "ADP757D",
         "ADP758D",
-        "ADP775D"
+        "ADP775D",
+        "ADTP707F",
+        "ADT_P702",
+        "ADT_P704",
+        "ADT_P706",
+        "ADT_P707",
+        "ADT_P708",
+        "ADT_P711"
       ]
     },
     {
@@ -3907,13 +4010,19 @@
         "ADP704",
         "ADP706D",
         "ADP707D",
-        "ADP707FD",
         "ADP708D",
         "ADP709",
         "ADP711D",
         "ADP757D",
         "ADP758D",
-        "ADP775D"
+        "ADP775D",
+        "ADTP707F",
+        "ADT_P702",
+        "ADT_P704",
+        "ADT_P706",
+        "ADT_P707",
+        "ADT_P708",
+        "ADT_P711"
       ]
     },
     {
@@ -4046,10 +4155,15 @@
         "ADP704",
         "ADP706D",
         "ADP707D",
-        "ADP707FD",
         "ADP709",
         "ADP711D",
-        "ADP775D"
+        "ADP775D",
+        "ADTP707F",
+        "ADT_P702",
+        "ADT_P704",
+        "ADT_P706",
+        "ADT_P707",
+        "ADT_P711"
       ]
     },
     {
@@ -4213,7 +4327,7 @@
       "lon": -75.9765,
       "lines": [],
       "platformIds": ["677c98d7-adf6-43ab-9e8c-2d16c670f96d"],
-      "departureRouteIds": ["FAB_10", "FAB_11", "FAB_20", "FAB_21", "FAB_770", "FAB_771"]
+      "departureRouteIds": ["FAB_10", "FAB_11", "FAB_20", "FAB_21", "FAB_771"]
     },
     {
       "id": "TCN6",
@@ -4295,6 +4409,7 @@
         "FMT_132",
         "FMT_138",
         "FMT_153",
+        "FMT_1535",
         "FMT_182",
         "FMT_188",
         "FMT_323",
@@ -4380,7 +4495,7 @@
       "lon": -78.109,
       "lines": ["SE"],
       "platformIds": ["6df4c21e-30a2-4d50-8578-e2fd68d5b0fa"],
-      "departureRouteIds": ["US0670"]
+      "departureRouteIds": ["US0670", "US0671"]
     },
     {
       "id": "OSC6",
@@ -4499,6 +4614,7 @@
         "US0600",
         "US0670",
         "US0670d",
+        "US0671",
         "US0700"
       ]
     },
@@ -4540,7 +4656,7 @@
       "lon": -74.1909,
       "lines": [],
       "platformIds": ["729ee3c2-244d-496a-8756-a2d251a3b82d"],
-      "departureRouteIds": ["ADA253D", "ADA264D", "US0270"]
+      "departureRouteIds": ["ADA253D", "ADA264D", "ADT_A253", "ADT_A264", "US0270"]
     },
     {
       "id": "UBR",
@@ -4549,16 +4665,7 @@
       "lon": -116.998941,
       "lines": ["LV", "SD"],
       "platformIds": ["73ea7cfa-31a9-400c-80f0-a0bf859823b9"],
-      "departureRouteIds": [
-        "2030",
-        "2037",
-        "2038",
-        "CUS144",
-        "US0900",
-        "US0900D",
-        "US0901",
-        "US1020S"
-      ]
+      "departureRouteIds": ["2030", "2037", "2038", "US0900", "US0901", "US1020S"]
     },
     {
       "id": "MIL6",
@@ -4627,7 +4734,6 @@
         "FAB_204",
         "FAB_26",
         "FAB_29",
-        "FAB_770",
         "FAB_771",
         "N2640",
         "N2642",
@@ -4726,7 +4832,7 @@
       "lon": -93.3311,
       "lines": [],
       "platformIds": ["7c72c334-3669-4d83-905f-3061afcf1d3c"],
-      "departureRouteIds": ["JL_803", "JL_804", "JL_963"]
+      "departureRouteIds": ["JL_963"]
     },
     {
       "id": "MDA6",
@@ -4790,7 +4896,7 @@
       "lon": -119.009854,
       "lines": ["CV", "LV"],
       "platformIds": ["80975130-a40c-4c3f-9914-bf289eb0bdde"],
-      "departureRouteIds": ["2006", "2007", "2038", "CUS144", "US0810", "US0831"]
+      "departureRouteIds": ["2006", "2007", "2038", "US0810", "US0831"]
     },
     {
       "id": "LBN6",
@@ -4811,13 +4917,10 @@
       "departureRouteIds": [
         "ADA104D",
         "ADA121D",
-        "ADA121FD",
         "ADA276D",
         "ADA290D",
         "ADA290UD",
         "ADA291D",
-        "ADA411D",
-        "ADA412D",
         "ADA524D",
         "ADA525D",
         "ADA540D",
@@ -4827,26 +4930,43 @@
         "ADP704",
         "ADP706D",
         "ADP707D",
-        "ADP707FD",
         "ADP708D",
         "ADP710D",
         "ADP713D",
         "ADP718D",
-        "ADP724D",
         "ADP733D",
         "ADP735D",
         "ADP740D",
         "ADP740UD",
         "ADP755D",
         "ADP758D",
-        "ADP769D",
         "ADP769UD",
-        "ADP772D",
         "ADP773D",
         "ADP774D",
         "ADP777D",
-        "ADP777FD",
-        "ADP781D"
+        "ADP781D",
+        "ADTA121F",
+        "ADTA121_",
+        "ADTP707F",
+        "ADT_A104",
+        "ADT_A276",
+        "ADT_A290",
+        "ADT_A291",
+        "ADT_A411",
+        "ADT_A412",
+        "ADT_A524",
+        "ADT_A540",
+        "ADT_P701",
+        "ADT_P702",
+        "ADT_P703",
+        "ADT_P704",
+        "ADT_P706",
+        "ADT_P707",
+        "ADT_P708",
+        "ADT_P713",
+        "ADT_P718",
+        "ADT_P724",
+        "ADT_P733"
       ]
     },
     {
@@ -4856,7 +4976,7 @@
       "lon": -74.1338,
       "lines": [],
       "platformIds": ["81f7ea7d-6201-47f0-a9a8-155a53fec94d"],
-      "departureRouteIds": ["ADA104D", "ADA121D", "ADA121FD"]
+      "departureRouteIds": ["ADA104D", "ADA121D", "ADTA121F", "ADTA121_", "ADT_A104"]
     },
     {
       "id": "BRZ6",
@@ -4951,13 +5071,19 @@
         "ADP704",
         "ADP706D",
         "ADP707D",
-        "ADP707FD",
         "ADP708D",
         "ADP709",
         "ADP711D",
         "ADP757D",
         "ADP758D",
-        "ADP775D"
+        "ADP775D",
+        "ADTP707F",
+        "ADT_P702",
+        "ADT_P704",
+        "ADT_P706",
+        "ADT_P707",
+        "ADT_P708",
+        "ADT_P711"
       ]
     },
     {
@@ -4976,7 +5102,7 @@
       "lon": -82.600886,
       "lines": ["SE"],
       "platformIds": ["87d91d8e-5bd2-4bb8-a78c-89ed3d34a845"],
-      "departureRouteIds": ["US0670"]
+      "departureRouteIds": ["US0670", "US0671"]
     },
     {
       "id": "RAL6",
@@ -4999,6 +5125,7 @@
         "US0656S",
         "US0670",
         "US0670d",
+        "US0671",
         "US0700"
       ]
     },
@@ -5054,7 +5181,7 @@
       "lon": -84.175281,
       "lines": ["SE"],
       "platformIds": ["89bfbbd4-0af4-4390-bfc0-605323f8a553"],
-      "departureRouteIds": ["US0670"]
+      "departureRouteIds": ["US0670", "US0671"]
     },
     {
       "id": "CRT6",
@@ -5063,7 +5190,17 @@
       "lon": -76.176439,
       "lines": ["BF"],
       "platformIds": ["89ed6f6e-dba2-4e6c-880a-d848aa600470"],
-      "departureRouteIds": ["ADN805D", "ADN809D", "ADN810D", "ADN814D", "US0215"]
+      "departureRouteIds": [
+        "ADN805D",
+        "ADN809D",
+        "ADN810D",
+        "ADN814D",
+        "ADT_N805",
+        "ADT_N809",
+        "ADT_N810",
+        "ADT_N814",
+        "US0215"
+      ]
     },
     {
       "id": "UME",
@@ -5135,13 +5272,10 @@
       "departureRouteIds": [
         "ADA104D",
         "ADA121D",
-        "ADA121FD",
         "ADA276D",
         "ADA290D",
         "ADA290UD",
         "ADA291D",
-        "ADA411D",
-        "ADA412D",
         "ADA524D",
         "ADA525D",
         "ADA540D",
@@ -5151,26 +5285,43 @@
         "ADP704",
         "ADP706D",
         "ADP707D",
-        "ADP707FD",
         "ADP708D",
         "ADP710D",
         "ADP713D",
         "ADP718D",
-        "ADP724D",
         "ADP733D",
         "ADP735D",
         "ADP740D",
         "ADP740UD",
         "ADP755D",
         "ADP758D",
-        "ADP769D",
         "ADP769UD",
-        "ADP772D",
         "ADP773D",
         "ADP774D",
         "ADP777D",
-        "ADP777FD",
-        "ADP781D"
+        "ADP781D",
+        "ADTA121F",
+        "ADTA121_",
+        "ADTP707F",
+        "ADT_A104",
+        "ADT_A276",
+        "ADT_A290",
+        "ADT_A291",
+        "ADT_A411",
+        "ADT_A412",
+        "ADT_A524",
+        "ADT_A540",
+        "ADT_P701",
+        "ADT_P702",
+        "ADT_P703",
+        "ADT_P704",
+        "ADT_P706",
+        "ADT_P707",
+        "ADT_P708",
+        "ADT_P713",
+        "ADT_P718",
+        "ADT_P724",
+        "ADT_P733"
       ]
     },
     {
@@ -5189,7 +5340,8 @@
         "HCL_44",
         "N2471",
         "US0654s",
-        "US0670"
+        "US0670",
+        "US0671"
       ]
     },
     {
@@ -5260,8 +5412,6 @@
         "ADA290UD",
         "ADA291D",
         "ADA297D",
-        "ADA411D",
-        "ADA412D",
         "ADA501D",
         "ADA508D",
         "ADA515D",
@@ -5270,8 +5420,32 @@
         "ADA525D",
         "ADA531D",
         "ADA532D",
-        "ADA537D",
         "ADA540D",
+        "ADTA113",
+        "ADT_A112",
+        "ADT_A133",
+        "ADT_A134",
+        "ADT_A253",
+        "ADT_A264",
+        "ADT_A276",
+        "ADT_A278",
+        "ADT_A287",
+        "ADT_A288",
+        "ADT_A289",
+        "ADT_A290",
+        "ADT_A291",
+        "ADT_A297",
+        "ADT_A411",
+        "ADT_A412",
+        "ADT_A501",
+        "ADT_A508",
+        "ADT_A515",
+        "ADT_A518",
+        "ADT_A524",
+        "ADT_A531",
+        "ADT_A532",
+        "ADT_A537",
+        "ADT_A540",
         "PRC_6064",
         "PRC_6280",
         "PRC_6281",
@@ -5312,7 +5486,7 @@
       "lon": -74.216764,
       "lines": [],
       "platformIds": ["8ea19b99-5a35-4f43-8fe9-1c5606acce23"],
-      "departureRouteIds": ["ADA104D", "ADA121D", "ADA121FD"]
+      "departureRouteIds": ["ADA104D", "ADA121D", "ADTA121F", "ADTA121_", "ADT_A104"]
     },
     {
       "id": "CHD6",
@@ -5373,7 +5547,7 @@
       "lon": -73.884849,
       "lines": [],
       "platformIds": ["9068eb42-d261-4abc-85d7-df07f1192e0d"],
-      "departureRouteIds": ["ADA276D", "ADA411D", "ADA412D", "ADA501D"]
+      "departureRouteIds": ["ADA276D", "ADA501D", "ADT_A276", "ADT_A411", "ADT_A412", "ADT_A501"]
     },
     {
       "id": "BME6",
@@ -5432,8 +5606,6 @@
         "JL_702",
         "JL_801",
         "JL_802",
-        "JL_803",
-        "JL_804",
         "JL_805",
         "JL_806",
         "JL_906",
@@ -5458,7 +5630,6 @@
         "JL_968",
         "US0150",
         "US0150S",
-        "US0156",
         "US0158S"
       ]
     },
@@ -5506,16 +5677,7 @@
       "lon": -112.035612,
       "lines": ["LD", "LV"],
       "platformIds": ["925e377a-a621-4652-b639-fea7e2c81613"],
-      "departureRouteIds": [
-        "2054",
-        "US0851S",
-        "US1000",
-        "US1001",
-        "US1002D",
-        "US1020S",
-        "US1030s",
-        "US1210"
-      ]
+      "departureRouteIds": ["2054", "US0851S", "US1000", "US1001", "US1020S", "US1030s", "US1210"]
     },
     {
       "id": "OGD6",
@@ -5547,13 +5709,19 @@
         "ADP704",
         "ADP706D",
         "ADP707D",
-        "ADP707FD",
         "ADP708D",
         "ADP709",
         "ADP711D",
         "ADP757D",
         "ADP758D",
-        "ADP775D"
+        "ADP775D",
+        "ADTP707F",
+        "ADT_P702",
+        "ADT_P704",
+        "ADT_P706",
+        "ADT_P707",
+        "ADT_P708",
+        "ADT_P711"
       ]
     },
     {
@@ -5600,7 +5768,7 @@
       "lon": -75.1093316936338,
       "lines": [],
       "platformIds": ["95968780-80e9-4d75-b2d7-fbf0ff378ec0"],
-      "departureRouteIds": ["FMT_153", "FMT_382"]
+      "departureRouteIds": ["FMT_153", "FMT_1535", "FMT_382"]
     },
     {
       "id": "RVA6",
@@ -5619,6 +5787,7 @@
         "N2605",
         "US0670",
         "US0670d",
+        "US0671",
         "US0700"
       ]
     },
@@ -5674,6 +5843,7 @@
         "US0420",
         "US0421",
         "US0670",
+        "US0671",
         "US0700"
       ]
     },
@@ -5702,7 +5872,7 @@
       "lon": -74.494271,
       "lines": [],
       "platformIds": ["9905b5e5-8ede-48ec-a0a8-62d26ca23182"],
-      "departureRouteIds": ["ADA104D", "ADA121D", "ADA121FD"]
+      "departureRouteIds": ["ADA104D", "ADA121D", "ADTA121F", "ADTA121_", "ADT_A104"]
     },
     {
       "id": "ROC6",
@@ -5742,6 +5912,12 @@
         "ADN813D",
         "ADN816D",
         "ADN829D",
+        "ADT_N805",
+        "ADT_N809",
+        "ADT_N810",
+        "ADT_N813",
+        "ADT_N816",
+        "ADT_N829",
         "BSB_10",
         "BSB_11",
         "FAB_510",
@@ -5847,12 +6023,20 @@
         "ADA288D",
         "ADA289D",
         "ADA290UD",
-        "ADA411D",
-        "ADA412D",
         "ADA515D",
         "ADA518D",
         "ADA532D",
-        "ADA537D",
+        "ADT_A133",
+        "ADT_A134",
+        "ADT_A264",
+        "ADT_A288",
+        "ADT_A289",
+        "ADT_A411",
+        "ADT_A412",
+        "ADT_A515",
+        "ADT_A518",
+        "ADT_A532",
+        "ADT_A537",
         "N2679"
       ]
     },
@@ -5991,6 +6175,8 @@
         "ADN806D",
         "ADN809D",
         "ADN816D",
+        "ADT_N809",
+        "ADT_N816",
         "N2685",
         "N2686",
         "N2687"
@@ -6174,7 +6360,7 @@
       "lon": -78.907523,
       "lines": ["SE"],
       "platformIds": ["9b6c1fbe-3ecb-11ea-8017-02437075395e"],
-      "departureRouteIds": ["2470", "N2470", "N2471", "US0670"]
+      "departureRouteIds": ["2470", "N2470", "N2471", "US0670", "US0671"]
     },
     {
       "id": "4RK",
@@ -6221,6 +6407,21 @@
         "ADN816D",
         "ADN915D",
         "ADN916D",
+        "ADTA113",
+        "ADT_A112",
+        "ADT_A143",
+        "ADT_A144",
+        "ADT_A253",
+        "ADT_A264",
+        "ADT_N805",
+        "ADT_N808",
+        "ADT_N809",
+        "ADT_N810",
+        "ADT_N813",
+        "ADT_N814",
+        "ADT_N816",
+        "ADT_N915",
+        "ADT_N916",
         "N2685",
         "N2686",
         "US0171",
@@ -6253,6 +6454,15 @@
         "ADN814D",
         "ADN816D",
         "ADN823D",
+        "ADT_A133",
+        "ADT_A134",
+        "ADT_A143",
+        "ADT_A144",
+        "ADT_N805",
+        "ADT_N809",
+        "ADT_N810",
+        "ADT_N814",
+        "ADT_N816",
         "N2685",
         "N2686",
         "N2687",
@@ -6312,7 +6522,7 @@
       "lon": -74.988,
       "lines": [],
       "platformIds": ["9f601d35-5f7b-472f-933f-828d452bca4a"],
-      "departureRouteIds": ["ADP704", "ADP707D", "ADP707FD"]
+      "departureRouteIds": ["ADP704", "ADP707D", "ADTP707F", "ADT_P704", "ADT_P707"]
     },
     {
       "id": "SCA6",
@@ -6357,7 +6567,7 @@
       "lon": -74.10495,
       "lines": [],
       "platformIds": ["a0ebc402-d1a3-4b28-aa8d-d48857348d62"],
-      "departureRouteIds": ["ADA104D", "ADA121D", "ADA121FD"]
+      "departureRouteIds": ["ADA104D", "ADA121D", "ADTA121F", "ADTA121_", "ADT_A104"]
     },
     {
       "id": "SEM6",
@@ -6426,13 +6636,10 @@
       "departureRouteIds": [
         "ADA104D",
         "ADA121D",
-        "ADA121FD",
         "ADA276D",
         "ADA290D",
         "ADA290UD",
         "ADA291D",
-        "ADA411D",
-        "ADA412D",
         "ADA524D",
         "ADA525D",
         "ADA540D",
@@ -6442,26 +6649,43 @@
         "ADP704",
         "ADP706D",
         "ADP707D",
-        "ADP707FD",
         "ADP708D",
         "ADP710D",
         "ADP713D",
         "ADP718D",
-        "ADP724D",
         "ADP733D",
         "ADP735D",
         "ADP740D",
         "ADP740UD",
         "ADP755D",
         "ADP758D",
-        "ADP769D",
         "ADP769UD",
-        "ADP772D",
         "ADP773D",
         "ADP774D",
         "ADP777D",
-        "ADP777FD",
-        "ADP781D"
+        "ADP781D",
+        "ADTA121F",
+        "ADTA121_",
+        "ADTP707F",
+        "ADT_A104",
+        "ADT_A276",
+        "ADT_A290",
+        "ADT_A291",
+        "ADT_A411",
+        "ADT_A412",
+        "ADT_A524",
+        "ADT_A540",
+        "ADT_P701",
+        "ADT_P702",
+        "ADT_P703",
+        "ADT_P704",
+        "ADT_P706",
+        "ADT_P707",
+        "ADT_P708",
+        "ADT_P713",
+        "ADT_P718",
+        "ADT_P724",
+        "ADT_P733"
       ]
     },
     {
@@ -6633,14 +6857,11 @@
         "JL_1402",
         "JL_801",
         "JL_802",
-        "JL_803",
-        "JL_804",
         "JL_805",
         "JL_806",
         "US0123S",
         "US0154S",
         "US0155S",
-        "US0156",
         "US0157S",
         "US0158S"
       ]
@@ -6764,7 +6985,6 @@
       "lines": ["CV", "LD", "LV", "SD", "SF"],
       "platformIds": ["acb94a08-0b28-4d03-8730-c8279b512da1"],
       "departureRouteIds": [
-        "2005",
         "2007",
         "2017",
         "2030",
@@ -6784,11 +7004,9 @@
         "US0831",
         "US0850",
         "US0900",
-        "US0900D",
         "US0901",
         "US1000",
         "US1001",
-        "US1002D",
         "US1020S",
         "US1210"
       ]
@@ -6870,13 +7088,19 @@
         "ADP704",
         "ADP706D",
         "ADP707D",
-        "ADP707FD",
         "ADP708D",
         "ADP709",
         "ADP711D",
         "ADP757D",
         "ADP758D",
-        "ADP775D"
+        "ADP775D",
+        "ADTP707F",
+        "ADT_P702",
+        "ADT_P704",
+        "ADT_P706",
+        "ADT_P707",
+        "ADT_P708",
+        "ADT_P711"
       ]
     },
     {
@@ -6918,10 +7142,15 @@
         "ADP704",
         "ADP706D",
         "ADP707D",
-        "ADP707FD",
         "ADP709",
         "ADP711D",
-        "ADP775D"
+        "ADP775D",
+        "ADTP707F",
+        "ADT_P702",
+        "ADT_P704",
+        "ADT_P706",
+        "ADT_P707",
+        "ADT_P711"
       ]
     },
     {
@@ -6949,7 +7178,7 @@
       "lon": -75.063628,
       "lines": [],
       "platformIds": ["b4e1588f-d84d-415a-945f-a1d8397ef881"],
-      "departureRouteIds": ["ADA121FD", "ADP706D"]
+      "departureRouteIds": ["ADP706D", "ADTA121F", "ADT_P706"]
     },
     {
       "id": "MADI",
@@ -6995,7 +7224,10 @@
         "ADA290UD",
         "ADP703D",
         "ADP777D",
-        "ADP777FD"
+        "ADT_A278",
+        "ADT_A287",
+        "ADT_A290",
+        "ADT_P703"
       ]
     },
     {
@@ -7010,13 +7242,19 @@
         "ADP704",
         "ADP706D",
         "ADP707D",
-        "ADP707FD",
         "ADP708D",
         "ADP709",
         "ADP711D",
         "ADP757D",
         "ADP758D",
-        "ADP775D"
+        "ADP775D",
+        "ADTP707F",
+        "ADT_P702",
+        "ADT_P704",
+        "ADT_P706",
+        "ADT_P707",
+        "ADT_P708",
+        "ADT_P711"
       ]
     },
     {
@@ -7180,7 +7418,7 @@
       "lon": -74.918661,
       "lines": [],
       "platformIds": ["bc5c860a-4842-4f84-9daf-ce67a82319f5"],
-      "departureRouteIds": ["ADA104D", "ADA121D", "ADA121FD"]
+      "departureRouteIds": ["ADA104D", "ADA121D", "ADTA121F", "ADTA121_", "ADT_A104"]
     },
     {
       "id": "UVS",
@@ -7293,7 +7531,7 @@
       "lon": -74.621495,
       "lines": [],
       "platformIds": ["befc1300-bd3a-4e7e-80e9-4ea069e66306"],
-      "departureRouteIds": ["ADA104D", "ADA121D", "ADA121FD"]
+      "departureRouteIds": ["ADA104D", "ADA121D", "ADTA121F", "ADTA121_", "ADT_A104"]
     },
     {
       "id": "UBV",
@@ -7325,12 +7563,17 @@
         "ADP704",
         "ADP706D",
         "ADP707D",
-        "ADP707FD",
         "ADP709",
         "ADP711D",
         "ADP757D",
         "ADP758D",
-        "ADP775D"
+        "ADP775D",
+        "ADTP707F",
+        "ADT_P702",
+        "ADT_P704",
+        "ADT_P706",
+        "ADT_P707",
+        "ADT_P711"
       ]
     },
     {
@@ -7376,7 +7619,7 @@
       "lon": -74.252059,
       "lines": [],
       "platformIds": ["c39e1419-0559-405a-8bfd-978833f64a06"],
-      "departureRouteIds": ["ADA104D", "ADA121D", "ADA121FD"]
+      "departureRouteIds": ["ADA104D", "ADA121D", "ADTA121F", "ADTA121_", "ADT_A104"]
     },
     {
       "id": "4MN",
@@ -7523,10 +7766,15 @@
         "ADP704",
         "ADP706D",
         "ADP707D",
-        "ADP707FD",
         "ADP709",
         "ADP711D",
-        "ADP775D"
+        "ADP775D",
+        "ADTP707F",
+        "ADT_P702",
+        "ADT_P704",
+        "ADT_P706",
+        "ADT_P707",
+        "ADT_P711"
       ]
     },
     {
@@ -7575,21 +7823,17 @@
       "departureRouteIds": [
         "ADA104D",
         "ADA121D",
-        "ADA121FD",
         "ADA276D",
         "ADA288D",
         "ADA290D",
         "ADA290UD",
         "ADA291D",
-        "ADA411D",
-        "ADA412D",
         "ADA501D",
         "ADA515D",
         "ADA518D",
         "ADA524D",
         "ADA525D",
         "ADA531D",
-        "ADA537D",
         "ADA540D",
         "ADP701D",
         "ADP702D",
@@ -7597,14 +7841,12 @@
         "ADP704",
         "ADP706D",
         "ADP707D",
-        "ADP707FD",
         "ADP708D",
         "ADP709",
         "ADP710D",
         "ADP711D",
         "ADP713D",
         "ADP718D",
-        "ADP724D",
         "ADP733D",
         "ADP735D",
         "ADP740D",
@@ -7612,15 +7854,41 @@
         "ADP755D",
         "ADP757D",
         "ADP758D",
-        "ADP769D",
         "ADP769UD",
-        "ADP772D",
         "ADP773D",
         "ADP774D",
         "ADP775D",
         "ADP777D",
-        "ADP777FD",
-        "ADP781D"
+        "ADP781D",
+        "ADTA121F",
+        "ADTA121_",
+        "ADTP707F",
+        "ADT_A104",
+        "ADT_A276",
+        "ADT_A288",
+        "ADT_A290",
+        "ADT_A291",
+        "ADT_A411",
+        "ADT_A412",
+        "ADT_A501",
+        "ADT_A515",
+        "ADT_A518",
+        "ADT_A524",
+        "ADT_A531",
+        "ADT_A537",
+        "ADT_A540",
+        "ADT_P701",
+        "ADT_P702",
+        "ADT_P703",
+        "ADT_P704",
+        "ADT_P706",
+        "ADT_P707",
+        "ADT_P708",
+        "ADT_P711",
+        "ADT_P713",
+        "ADT_P718",
+        "ADT_P724",
+        "ADT_P733"
       ]
     },
     {
@@ -7702,7 +7970,7 @@
       "lon": -122.294484,
       "lines": ["CV", "SF"],
       "platformIds": ["cf749715-93fe-4dc0-8762-7ad2a1cf8ff4"],
-      "departureRouteIds": ["2005", "N2003", "US0800", "US0831", "US0870"]
+      "departureRouteIds": ["N2003", "US0800", "US0831", "US0870"]
     },
     {
       "id": "KSM6",
@@ -7762,7 +8030,6 @@
         "2654",
         "CUS2314",
         "FAB_201",
-        "FAB_202",
         "FAB_510",
         "FAB_530",
         "FAB_600",
@@ -7821,7 +8088,7 @@
       "lon": -117.31222,
       "lines": ["LD", "LV"],
       "platformIds": ["d66ff6ec-3e78-4d55-be80-05c303d33105"],
-      "departureRouteIds": ["US0850", "US0900", "US0900D", "US1000", "US1001", "US1002D", "US1210"]
+      "departureRouteIds": ["US0850", "US0900", "US1000", "US1001", "US1210"]
     },
     {
       "id": "DVN6",
@@ -7876,7 +8143,7 @@
       "lon": -88.0027768986494,
       "lines": ["CD", "CM"],
       "platformIds": ["d810f7f3-81bd-4617-ade2-2d2cc74289a3"],
-      "departureRouteIds": ["2550", "LAB_310", "LAB_311", "US0150S"]
+      "departureRouteIds": ["2550", "US0150S"]
     },
     {
       "id": "TUL6",
@@ -7912,7 +8179,7 @@
       "lon": -73.745228,
       "lines": [],
       "platformIds": ["d946e8cc-36c3-4b11-a12f-85a0d003fdca"],
-      "departureRouteIds": ["ADA411D", "ADA412D", "US0250"]
+      "departureRouteIds": ["ADT_A411", "ADT_A412", "US0250"]
     },
     {
       "id": "HTG6",
@@ -7926,10 +8193,15 @@
         "ADP704",
         "ADP706D",
         "ADP707D",
-        "ADP707FD",
         "ADP709",
         "ADP711D",
-        "ADP775D"
+        "ADP775D",
+        "ADTP707F",
+        "ADT_P702",
+        "ADT_P704",
+        "ADT_P706",
+        "ADT_P707",
+        "ADT_P711"
       ]
     },
     {
@@ -7957,7 +8229,7 @@
       "lon": -73.774277,
       "lines": ["NE"],
       "platformIds": ["dbae4f78-c80e-47f9-b10e-b13c750fed8f"],
-      "departureRouteIds": ["ADA411D", "ADA412D", "US0236S", "US0240"]
+      "departureRouteIds": ["ADT_A411", "ADT_A412", "US0236S", "US0240"]
     },
     {
       "id": "MVT6",
@@ -8053,7 +8325,7 @@
       "lon": -83.800615,
       "lines": ["SE"],
       "platformIds": ["df8b6347-8d72-42a1-ad65-1f44dd1349a2"],
-      "departureRouteIds": ["US0670"]
+      "departureRouteIds": ["US0670", "US0671"]
     },
     {
       "id": "BTA6",
@@ -8070,6 +8342,12 @@
         "ADN813D",
         "ADN816D",
         "ADN829D",
+        "ADT_N805",
+        "ADT_N809",
+        "ADT_N810",
+        "ADT_N813",
+        "ADT_N816",
+        "ADT_N829",
         "US0205",
         "US0215"
       ]
@@ -8082,7 +8360,6 @@
       "lines": [],
       "platformIds": ["dfc54e83-ff89-4d94-915c-be1d8bc236b6"],
       "departureRouteIds": [
-        "FAB_770",
         "FAB_771",
         "FAB_805",
         "FAB_815",
@@ -8154,7 +8431,6 @@
       "departureRouteIds": [
         "ADA104D",
         "ADA121D",
-        "ADA121FD",
         "ADA143D",
         "ADA144D",
         "ADA276D",
@@ -8174,7 +8450,6 @@
         "ADA525D",
         "ADA531D",
         "ADA532D",
-        "ADA537D",
         "ADA540D",
         "ADN805D",
         "ADN806D",
@@ -8190,30 +8465,64 @@
         "ADP704",
         "ADP706D",
         "ADP707D",
-        "ADP707FD",
         "ADP708D",
         "ADP710D",
         "ADP713D",
         "ADP718D",
-        "ADP724D",
         "ADP733D",
         "ADP735D",
         "ADP740D",
         "ADP740UD",
         "ADP755D",
         "ADP758D",
-        "ADP769D",
         "ADP769UD",
-        "ADP772D",
         "ADP773D",
         "ADP774D",
         "ADP777D",
-        "ADP777FD",
         "ADP781D",
+        "ADTA121F",
+        "ADTA121_",
+        "ADTP707F",
+        "ADT_A104",
+        "ADT_A143",
+        "ADT_A144",
+        "ADT_A276",
+        "ADT_A278",
+        "ADT_A287",
+        "ADT_A288",
+        "ADT_A289",
+        "ADT_A290",
+        "ADT_A291",
+        "ADT_A297",
+        "ADT_A501",
+        "ADT_A508",
+        "ADT_A515",
+        "ADT_A518",
+        "ADT_A524",
+        "ADT_A531",
+        "ADT_A532",
+        "ADT_A537",
+        "ADT_A540",
+        "ADT_N805",
+        "ADT_N809",
+        "ADT_N810",
+        "ADT_N813",
+        "ADT_N814",
+        "ADT_N816",
+        "ADT_P701",
+        "ADT_P702",
+        "ADT_P703",
+        "ADT_P704",
+        "ADT_P706",
+        "ADT_P707",
+        "ADT_P708",
+        "ADT_P713",
+        "ADT_P718",
+        "ADT_P724",
+        "ADT_P733",
         "FAB_10",
         "FAB_11",
         "FAB_201",
-        "FAB_202",
         "FMT_102",
         "FMT_102W",
         "FMT_104",
@@ -8231,6 +8540,7 @@
         "FMT_132",
         "FMT_138",
         "FMT_153",
+        "FMT_1535",
         "FMT_182",
         "FMT_188",
         "FMT_323",
@@ -8258,6 +8568,7 @@
         "US0420",
         "US0421",
         "US0670",
+        "US0671",
         "US0700"
       ]
     },
@@ -8331,7 +8642,7 @@
       "lon": -118.45452,
       "lines": ["CV", "SF"],
       "platformIds": ["e5d0cb4b-bb2c-4365-b660-030c098f3e37"],
-      "departureRouteIds": ["2005", "2006", "2007", "US0800", "US0810", "US0831"]
+      "departureRouteIds": ["2006", "2007", "US0800", "US0810", "US0831"]
     },
     {
       "id": "ALB6",
@@ -8404,7 +8715,7 @@
       "lon": -74.915995,
       "lines": [],
       "platformIds": ["e77ab6b2-064d-4db0-afd8-2ec3f9ba74f4"],
-      "departureRouteIds": ["ADP704", "ADP706D", "ADP711D"]
+      "departureRouteIds": ["ADP704", "ADP706D", "ADP711D", "ADT_P704", "ADT_P706", "ADT_P711"]
     },
     {
       "id": "GER6",
@@ -8467,7 +8778,7 @@
       "lon": -115.149671,
       "lines": ["LV"],
       "platformIds": ["e9e9f4df-046a-4cc8-a48f-7af8ce9d88d6"],
-      "departureRouteIds": ["2030", "2040", "CUS144"]
+      "departureRouteIds": ["2030", "2040"]
     },
     {
       "id": "RNC6",
@@ -8535,7 +8846,6 @@
       "departureRouteIds": [
         "ADA104D",
         "ADA121D",
-        "ADA121FD",
         "ADA143D",
         "ADA144D",
         "ADA276D",
@@ -8555,7 +8865,6 @@
         "ADA525D",
         "ADA531D",
         "ADA532D",
-        "ADA537D",
         "ADA540D",
         "ADP701D",
         "ADP702D",
@@ -8563,26 +8872,55 @@
         "ADP704",
         "ADP706D",
         "ADP707D",
-        "ADP707FD",
         "ADP708D",
         "ADP710D",
         "ADP713D",
         "ADP718D",
-        "ADP724D",
         "ADP733D",
         "ADP735D",
         "ADP740D",
         "ADP740UD",
         "ADP755D",
         "ADP758D",
-        "ADP769D",
         "ADP769UD",
-        "ADP772D",
         "ADP773D",
         "ADP774D",
         "ADP777D",
-        "ADP777FD",
-        "ADP781D"
+        "ADP781D",
+        "ADTA121F",
+        "ADTA121_",
+        "ADTP707F",
+        "ADT_A104",
+        "ADT_A143",
+        "ADT_A144",
+        "ADT_A276",
+        "ADT_A278",
+        "ADT_A287",
+        "ADT_A288",
+        "ADT_A289",
+        "ADT_A290",
+        "ADT_A291",
+        "ADT_A297",
+        "ADT_A501",
+        "ADT_A508",
+        "ADT_A515",
+        "ADT_A518",
+        "ADT_A524",
+        "ADT_A531",
+        "ADT_A532",
+        "ADT_A537",
+        "ADT_A540",
+        "ADT_P701",
+        "ADT_P702",
+        "ADT_P703",
+        "ADT_P704",
+        "ADT_P706",
+        "ADT_P707",
+        "ADT_P708",
+        "ADT_P713",
+        "ADT_P718",
+        "ADT_P724",
+        "ADT_P733"
       ]
     },
     {
@@ -8615,10 +8953,15 @@
         "ADP704",
         "ADP706D",
         "ADP707D",
-        "ADP707FD",
         "ADP709",
         "ADP711D",
-        "ADP775D"
+        "ADP775D",
+        "ADTP707F",
+        "ADT_P702",
+        "ADT_P704",
+        "ADT_P706",
+        "ADT_P707",
+        "ADT_P711"
       ]
     },
     {
@@ -8669,13 +9012,19 @@
         "ADP704",
         "ADP706D",
         "ADP707D",
-        "ADP707FD",
         "ADP708D",
         "ADP709",
         "ADP711D",
         "ADP757D",
         "ADP758D",
-        "ADP775D"
+        "ADP775D",
+        "ADTP707F",
+        "ADT_P702",
+        "ADT_P704",
+        "ADT_P706",
+        "ADT_P707",
+        "ADT_P708",
+        "ADT_P711"
       ]
     },
     {
@@ -8690,10 +9039,15 @@
         "ADP704",
         "ADP706D",
         "ADP707D",
-        "ADP707FD",
         "ADP709",
         "ADP711D",
-        "ADP775D"
+        "ADP775D",
+        "ADTP707F",
+        "ADT_P702",
+        "ADT_P704",
+        "ADT_P706",
+        "ADT_P707",
+        "ADT_P711"
       ]
     },
     {
@@ -8703,7 +9057,7 @@
       "lon": -88.405525,
       "lines": ["CD"],
       "platformIds": ["edd79069-19cc-4d15-918f-8d48f94b4829"],
-      "departureRouteIds": ["2550", "LAB_210", "LAB_211", "LAB_310", "LAB_311"]
+      "departureRouteIds": ["2550", "LAB_210", "LAB_211"]
     },
     {
       "id": "USY",
@@ -8721,7 +9075,7 @@
       "lon": -74.6835,
       "lines": [],
       "platformIds": ["ef759a63-cb7f-43fb-b2b1-2ceab37b3404"],
-      "departureRouteIds": ["ADA104D", "ADA121D", "ADA121FD"]
+      "departureRouteIds": ["ADA104D", "ADA121D", "ADTA121F", "ADTA121_", "ADT_A104"]
     },
     {
       "id": "HWI6",
@@ -8730,7 +9084,7 @@
       "lon": -74.948,
       "lines": [],
       "platformIds": ["ef900af6-5b86-4d81-93b0-9eaafd1a38ce"],
-      "departureRouteIds": ["ADP704", "ADP707D", "ADP707FD"]
+      "departureRouteIds": ["ADP704", "ADP707D", "ADTP707F", "ADT_P704", "ADT_P707"]
     },
     {
       "id": "WOR6",
@@ -8845,6 +9199,12 @@
         "ADA518D",
         "ADA531D",
         "ADA532D",
+        "ADT_A287",
+        "ADT_A297",
+        "ADT_A501",
+        "ADT_A518",
+        "ADT_A531",
+        "ADT_A532",
         "PRC_6064",
         "PRC_6280",
         "PRC_6281",
@@ -9059,7 +9419,7 @@
       "lon": -82.359027,
       "lines": ["SE"],
       "platformIds": ["9b6c1f51-3ecb-11ea-8017-02437075395e"],
-      "departureRouteIds": ["N2471", "US0670"]
+      "departureRouteIds": ["N2471", "US0670", "US0671"]
     },
     {
       "id": "6BE",
@@ -9104,7 +9464,7 @@
       "lon": -76.134244,
       "lines": [],
       "platformIds": ["6626e584-fdaa-4cae-977e-13564a593f43"],
-      "departureRouteIds": ["ADA144D", "ADA264D"]
+      "departureRouteIds": ["ADA144D", "ADA264D", "ADT_A144", "ADT_A264"]
     },
     {
       "id": "MDE6",
@@ -9113,7 +9473,7 @@
       "lon": -74.35852,
       "lines": [],
       "platformIds": ["7d8072f0-1e61-4958-9247-8fb5e67fd3f7"],
-      "departureRouteIds": ["ADA143D", "ADA144D"]
+      "departureRouteIds": ["ADA143D", "ADA144D", "ADT_A143", "ADT_A144"]
     },
     {
       "id": "CEL6",
@@ -9167,7 +9527,7 @@
       "lon": -74.028,
       "lines": [],
       "platformIds": ["ed204658-878f-4725-8112-597ba2ed0799"],
-      "departureRouteIds": ["ADN805D"]
+      "departureRouteIds": ["ADN805D", "ADT_N805"]
     },
     {
       "id": "1SA",
@@ -9249,7 +9609,7 @@
       "lon": -93.244075,
       "lines": [],
       "platformIds": ["010948df-9a3b-4bd5-8672-8e50fdd7713a"],
-      "departureRouteIds": ["JL_801", "JL_802", "JL_803", "JL_804", "JL_805", "JL_806"]
+      "departureRouteIds": ["JL_801", "JL_802", "JL_805", "JL_806"]
     },
     {
       "id": "TEX6",
@@ -9295,15 +9655,6 @@
       "lines": [],
       "platformIds": ["023cbda6-1beb-4a8f-9f01-a2577b5a6b5e"],
       "departureRouteIds": ["US1159S"]
-    },
-    {
-      "id": "0GL",
-      "name": "Santa Barbara (UC Santa Barbara Bus Loop - University of California, Santa Barbara)",
-      "lat": 34.41497,
-      "lon": -119.848,
-      "lines": [],
-      "platformIds": ["024eaf54-d500-475a-97a7-2fb5dfbd85bf"],
-      "departureRouteIds": ["CUS144"]
     },
     {
       "id": "SSI6",
@@ -9428,7 +9779,16 @@
       "lon": -75.806,
       "lines": [],
       "platformIds": ["04301154-0e12-4527-97e6-32ea047c9f6b"],
-      "departureRouteIds": ["ADA112D", "ADA113D", "ADN915D", "ADN916D"]
+      "departureRouteIds": [
+        "ADA112D",
+        "ADA113D",
+        "ADN915D",
+        "ADN916D",
+        "ADTA113",
+        "ADT_A112",
+        "ADT_N915",
+        "ADT_N916"
+      ]
     },
     {
       "id": "SNT6",
@@ -9552,7 +9912,7 @@
       "lon": -91.229797,
       "lines": ["CM"],
       "platformIds": ["072bf77c-2642-4d70-9d45-2cb1858a037b"],
-      "departureRouteIds": ["JL_965", "JL_966", "JL_967", "JL_968", "LAB_310", "LAB_311"]
+      "departureRouteIds": ["JL_965", "JL_966", "JL_967", "JL_968"]
     },
     {
       "id": "PRSD",
@@ -9678,15 +10038,6 @@
       "lines": [],
       "platformIds": ["0af2ad08-4023-495c-9154-4bb2f9a5d312"],
       "departureRouteIds": ["BHL_41", "BHL_42"]
-    },
-    {
-      "id": "SP0",
-      "name": "Santa Paula (S Palm Ave)",
-      "lat": 34.3462077832501,
-      "lon": -119.06911234259593,
-      "lines": [],
-      "platformIds": ["0af312aa-2e59-4098-9d2f-880ae3f59a07"],
-      "departureRouteIds": ["CUS144"]
     },
     {
       "id": "CSU6",
@@ -9896,31 +10247,13 @@
       "departureRouteIds": ["FAB_510", "FAB_530", "FAB_600", "FAB_605"]
     },
     {
-      "id": "GBC6",
-      "name": "Green Bay (De Pere Park & Ride)",
-      "lat": 44.451465,
-      "lon": -88.08851,
-      "lines": [],
-      "platformIds": ["10852ccc-d2ba-4780-8d7d-ce3f3d6ba991"],
-      "departureRouteIds": ["LAB_310", "LAB_311"]
-    },
-    {
       "id": "UTP",
       "name": "Tempe (University Dr/Rural Rd)",
       "lat": 33.4206925546237,
       "lon": -111.92728459733189,
       "lines": [],
       "platformIds": ["10949a97-d95d-4f8a-b501-8effe98e178f"],
-      "departureRouteIds": ["2040", "2042", "2047"]
-    },
-    {
-      "id": "DUX6",
-      "name": "Latimer (Dudleys Corner)",
-      "lat": 42.74624,
-      "lon": -93.392694,
-      "lines": [],
-      "platformIds": ["10984f7b-abb6-4a57-aa9f-9bda66ae6a05"],
-      "departureRouteIds": ["JL_803", "JL_804"]
+      "departureRouteIds": ["2040", "2047"]
     },
     {
       "id": "SLU6",
@@ -9948,24 +10281,6 @@
       "lines": [],
       "platformIds": ["10f8f5e2-5c82-447b-b4b7-5fc2cdd702ee"],
       "departureRouteIds": ["US1100"]
-    },
-    {
-      "id": "MVC6",
-      "name": "Millville",
-      "lat": 40.5492327,
-      "lon": -122.1774198,
-      "lines": [],
-      "platformIds": ["117218bc-da48-44aa-a24c-caade2d01660"],
-      "departureRouteIds": ["CUS3729"]
-    },
-    {
-      "id": "TC0",
-      "name": "Tehachapi (W Tehachapi Blvd)",
-      "lat": 35.13276946852839,
-      "lon": -118.45114872234485,
-      "lines": [],
-      "platformIds": ["11bd962f-350f-4e0d-bce9-d079e14e2386"],
-      "departureRouteIds": ["CUS144"]
     },
     {
       "id": "LAR6",
@@ -10037,7 +10352,16 @@
       "lon": -75.467965,
       "lines": [],
       "platformIds": ["13cd9724-8cf4-4d32-8724-a53bd5295a33"],
-      "departureRouteIds": ["ADA112D", "ADA113D", "ADN915D", "ADN916D"]
+      "departureRouteIds": [
+        "ADA112D",
+        "ADA113D",
+        "ADN915D",
+        "ADN916D",
+        "ADTA113",
+        "ADT_A112",
+        "ADT_N915",
+        "ADT_N916"
+      ]
     },
     {
       "id": "MLC6",
@@ -10132,15 +10456,6 @@
       "departureRouteIds": ["FAB_510", "FAB_530"]
     },
     {
-      "id": "MJ0",
-      "name": "Mojave (Carl's Jr.)",
-      "lat": 35.052687,
-      "lon": -118.173533,
-      "lines": [],
-      "platformIds": ["17510f41-25ea-4f88-98d9-2d76b6440ae0"],
-      "departureRouteIds": ["CUS144"]
-    },
-    {
       "id": "MEP6",
       "name": "Maple Grove Transit Station",
       "lat": 45.091633,
@@ -10165,7 +10480,7 @@
       "lon": -89.119432,
       "lines": [],
       "platformIds": ["18250b4c-9335-49c8-9910-fb0b7ec1a817"],
-      "departureRouteIds": ["LAB_210", "LAB_211", "LAB_310", "LAB_311"]
+      "departureRouteIds": ["LAB_210", "LAB_211"]
     },
     {
       "id": "OMK6",
@@ -10363,7 +10678,7 @@
       "lon": -94.011493,
       "lines": [],
       "platformIds": ["1fc8f9ce-88ac-4d49-bcbe-73a626f04bc2"],
-      "departureRouteIds": ["JL_801", "JL_802", "JL_804", "JL_805", "JL_806", "US0156", "US0158S"]
+      "departureRouteIds": ["JL_801", "JL_802", "JL_805", "JL_806", "US0158S"]
     },
     {
       "id": "BRN6",
@@ -10891,15 +11206,6 @@
       "departureRouteIds": ["TAC_8041", "TAC_8048"]
     },
     {
-      "id": "CNB6",
-      "name": "Canby Transfer Center",
-      "lat": 40.589336,
-      "lon": -122.353589,
-      "lines": [],
-      "platformIds": ["2dfac94d-7119-40be-aa96-46d5e45cf0a5"],
-      "departureRouteIds": ["CUS3729"]
-    },
-    {
       "id": "2AS",
       "name": "Downtown Austin (9th St)",
       "lat": 30.268572,
@@ -11080,15 +11386,6 @@
       "departureRouteIds": ["BSB_30", "BSB_31"]
     },
     {
-      "id": "GP0",
-      "name": "Las Vegas Strip (Gilespie St)",
-      "lat": 36.069258568496046,
-      "lon": -115.1636172354697,
-      "lines": [],
-      "platformIds": ["351019e9-33ff-4929-81cd-26538a13573b"],
-      "departureRouteIds": ["CUS144"]
-    },
-    {
       "id": "FOO6",
       "name": "Frostburg (Frostburg St Univ)",
       "lat": 39.648311,
@@ -11250,7 +11547,7 @@
       "lon": -74.65779,
       "lines": [],
       "platformIds": ["3a55f73b-1313-48b6-a57d-4272ed6a0f2e"],
-      "departureRouteIds": ["ADA112D", "ADA113D"]
+      "departureRouteIds": ["ADA112D", "ADA113D", "ADTA113", "ADT_A112"]
     },
     {
       "id": "STB6",
@@ -11295,16 +11592,7 @@
       "lon": -93.315324,
       "lines": [],
       "platformIds": ["3b6f0105-63b7-4bcf-b1db-4fb05edd1b0d"],
-      "departureRouteIds": [
-        "JL_701",
-        "JL_702",
-        "JL_801",
-        "JL_802",
-        "JL_803",
-        "JL_804",
-        "JL_805",
-        "JL_806"
-      ]
+      "departureRouteIds": ["JL_701", "JL_702", "JL_801", "JL_802", "JL_805", "JL_806"]
     },
     {
       "id": "HKC6",
@@ -11358,7 +11646,7 @@
       "lon": -93.340734,
       "lines": [],
       "platformIds": ["3d9eca30-6cc0-4c46-b14a-4a3c7f9bc7f3"],
-      "departureRouteIds": ["US0156", "US0158S"]
+      "departureRouteIds": ["US0158S"]
     },
     {
       "id": "EVN6",
@@ -11475,16 +11763,7 @@
       "lon": -93.8943,
       "lines": [],
       "platformIds": ["4172f20c-a331-4066-bc44-fb0cf5b16a66"],
-      "departureRouteIds": ["JL_801", "JL_802", "JL_803", "JL_804", "JL_805", "JL_806"]
-    },
-    {
-      "id": "RMT6",
-      "name": "Round Mountain",
-      "lat": 40.803707,
-      "lon": -121.939776,
-      "lines": [],
-      "platformIds": ["418fad9d-7491-4176-b0bb-8de69018fe7f"],
-      "departureRouteIds": ["CUS3468"]
+      "departureRouteIds": ["JL_801", "JL_802", "JL_805", "JL_806"]
     },
     {
       "id": "9LV",
@@ -11538,7 +11817,7 @@
       "lon": -89.575,
       "lines": [],
       "platformIds": ["4306eaf2-d557-48e6-8658-60a312462eb1"],
-      "departureRouteIds": ["LAB_210", "LAB_211", "LAB_310", "LAB_311"]
+      "departureRouteIds": ["LAB_210", "LAB_211"]
     },
     {
       "id": "WRR6",
@@ -11574,7 +11853,7 @@
       "lon": -76.227409,
       "lines": [],
       "platformIds": ["440c34c2-fe88-480e-b0bd-5630bd75f15e"],
-      "departureRouteIds": ["FAB_770", "FAB_771"]
+      "departureRouteIds": ["FAB_771"]
     },
     {
       "id": "PMP6",
@@ -11583,7 +11862,16 @@
       "lon": -74.985446,
       "lines": [],
       "platformIds": ["444c800b-2223-433c-be46-c0b072aef977"],
-      "departureRouteIds": ["ADA112D", "ADA113D", "ADN915D", "ADN916D"]
+      "departureRouteIds": [
+        "ADA112D",
+        "ADA113D",
+        "ADN915D",
+        "ADN916D",
+        "ADTA113",
+        "ADT_A112",
+        "ADT_N915",
+        "ADT_N916"
+      ]
     },
     {
       "id": "OGO6",
@@ -11738,7 +12026,7 @@
       "lon": -74.00125,
       "lines": [],
       "platformIds": ["473546d8-eb8f-4a52-9153-58faaad6dbf8"],
-      "departureRouteIds": ["ADA112D", "ADA113D"]
+      "departureRouteIds": ["ADA112D", "ADA113D", "ADTA113", "ADT_A112"]
     },
     {
       "id": "SNY6",
@@ -11820,15 +12108,6 @@
       "lines": [],
       "platformIds": ["4a8e1db3-2207-4769-817f-1c6b2e3f8a50"],
       "departureRouteIds": ["IBU_1", "IBU_2", "IBU_3", "IBU_4"]
-    },
-    {
-      "id": "AND6",
-      "name": "Anderson",
-      "lat": 40.431205,
-      "lon": -122.289627,
-      "lines": [],
-      "platformIds": ["4acd5db0-4ed7-4e43-888e-4df9363eb795"],
-      "departureRouteIds": ["CUS3470"]
     },
     {
       "id": "BDR6",
@@ -12062,15 +12341,6 @@
       "departureRouteIds": ["2605"]
     },
     {
-      "id": "BCA6",
-      "name": "Burney",
-      "lat": 40.888965,
-      "lon": -121.653668,
-      "lines": [],
-      "platformIds": ["5091a18d-8225-469d-8513-b8f527f038c1"],
-      "departureRouteIds": ["CUS3468"]
-    },
-    {
       "id": "OSZ6",
       "name": "Osceola (The Country Side Stop)",
       "lat": 37.9542,
@@ -12134,7 +12404,7 @@
       "lon": -89.5742,
       "lines": [],
       "platformIds": ["51db0169-f42c-46d0-b868-9e71c8e8e049"],
-      "departureRouteIds": ["LAB_210", "LAB_211", "LAB_310", "LAB_311"]
+      "departureRouteIds": ["LAB_210", "LAB_211"]
     },
     {
       "id": "AAG6",
@@ -12541,7 +12811,7 @@
       "lon": -110.954194,
       "lines": [],
       "platformIds": ["5d1cafdf-bd19-4b48-af5a-22ff61121e4b"],
-      "departureRouteIds": ["2040", "2042", "2047"]
+      "departureRouteIds": ["2040", "2047"]
     },
     {
       "id": "2LS",
@@ -12727,7 +12997,16 @@
       "lon": -75.705929,
       "lines": [],
       "platformIds": ["62999d2f-f4da-4101-a5ea-78b725c7f4f9"],
-      "departureRouteIds": ["ADA112D", "ADA113D", "ADN915D", "ADN916D"]
+      "departureRouteIds": [
+        "ADA112D",
+        "ADA113D",
+        "ADN915D",
+        "ADN916D",
+        "ADTA113",
+        "ADT_A112",
+        "ADT_N915",
+        "ADT_N916"
+      ]
     },
     {
       "id": "FNT6",
@@ -12829,15 +13108,6 @@
       ]
     },
     {
-      "id": "SCL6",
-      "name": "Shasta College",
-      "lat": 40.625582,
-      "lon": -122.32067,
-      "lines": [],
-      "platformIds": ["651b209b-a68c-4852-bcf9-617afc28e992"],
-      "departureRouteIds": ["CUS3468", "CUS3729"]
-    },
-    {
       "id": "WVV6",
       "name": "Wytheville (Circle K)",
       "lat": 36.946669,
@@ -12890,15 +13160,6 @@
       "lines": [],
       "platformIds": ["66ec75a2-796a-4495-a2eb-6ac60c968814"],
       "departureRouteIds": ["JL_113", "JL_114"]
-    },
-    {
-      "id": "PCC6",
-      "name": "Palo Cedro",
-      "lat": 40.55909167,
-      "lon": -122.23837773,
-      "lines": [],
-      "platformIds": ["6721e5de-3ddd-448c-9ffd-2b5c001b3947"],
-      "departureRouteIds": ["CUS3729"]
     },
     {
       "id": "PRR6",
@@ -13042,7 +13303,7 @@
       "lon": -74.498863,
       "lines": [],
       "platformIds": ["6aacec07-3671-4729-94da-9e15ba3c03fb"],
-      "departureRouteIds": ["ADA133D", "ADA134D"]
+      "departureRouteIds": ["ADA133D", "ADA134D", "ADT_A133", "ADT_A134"]
     },
     {
       "id": "CSE6",
@@ -13124,12 +13385,9 @@
         "JL_706",
         "JL_801",
         "JL_802",
-        "JL_803",
-        "JL_804",
         "JL_805",
         "JL_806",
         "US0136S",
-        "US0156",
         "US0158S",
         "US0175s",
         "US0180s",
@@ -13377,22 +13635,13 @@
       "departureRouteIds": ["2452", "US0636s"]
     },
     {
-      "id": "WSG6",
-      "name": "Walsenburg (Paperback Trading Post)",
-      "lat": 37.625498,
-      "lon": -104.78215,
-      "lines": [],
-      "platformIds": ["724d63ad-788b-46a9-8992-888faedffbed"],
-      "departureRouteIds": ["US1140"]
-    },
-    {
       "id": "KVL6",
       "name": "Keen Valley",
       "lat": 44.189623,
       "lon": -73.786399,
       "lines": [],
       "platformIds": ["72b8d42b-d4de-49cb-bcc9-b518f10f8054"],
-      "departureRouteIds": ["ADA112D", "ADA113D"]
+      "departureRouteIds": ["ADA112D", "ADA113D", "ADTA113", "ADT_A112"]
     },
     {
       "id": "GRM6",
@@ -13491,7 +13740,7 @@
       "lon": -91.252969,
       "lines": ["CM"],
       "platformIds": ["75f084b8-755d-4ba7-bc0e-4d9942a75920"],
-      "departureRouteIds": ["JL_965", "JL_966", "JL_967", "JL_968", "LAB_310", "LAB_311"]
+      "departureRouteIds": ["JL_965", "JL_966", "JL_967", "JL_968"]
     },
     {
       "id": "CBU6",
@@ -13509,7 +13758,7 @@
       "lon": -74.095125,
       "lines": [],
       "platformIds": ["769143d2-1962-4052-b544-cea94612301f"],
-      "departureRouteIds": ["ADA112D", "ADA113D"]
+      "departureRouteIds": ["ADA112D", "ADA113D", "ADTA113", "ADT_A112"]
     },
     {
       "id": "SUP6",
@@ -13615,15 +13864,6 @@
       "departureRouteIds": ["TAC_8041", "TAC_8048"]
     },
     {
-      "id": "CP0",
-      "name": "Carpinteria (Linden Ave & 5th St)",
-      "lat": 34.3961272423428,
-      "lon": -119.52208058726744,
-      "lines": [],
-      "platformIds": ["791f2c62-d011-44ed-ac12-d64a83e6770b"],
-      "departureRouteIds": ["CUS144"]
-    },
-    {
       "id": "2WS",
       "name": "Waco",
       "lat": 31.549433,
@@ -13684,7 +13924,7 @@
       "lon": -74.483829,
       "lines": [],
       "platformIds": ["79c670d6-2019-4d67-a906-01863cc866ed"],
-      "departureRouteIds": ["ADA133D", "ADA134D"]
+      "departureRouteIds": ["ADA133D", "ADA134D", "ADT_A133", "ADT_A134"]
     },
     {
       "id": "GVV6",
@@ -13883,7 +14123,16 @@
       "lon": -75.171219,
       "lines": [],
       "platformIds": ["7f9bb266-aabe-4f37-9c38-425c52dc9c4a"],
-      "departureRouteIds": ["ADA112D", "ADA113D", "ADN915D", "ADN916D"]
+      "departureRouteIds": [
+        "ADA112D",
+        "ADA113D",
+        "ADN915D",
+        "ADN916D",
+        "ADTA113",
+        "ADT_A112",
+        "ADT_N915",
+        "ADT_N916"
+      ]
     },
     {
       "id": "SMS6",
@@ -14108,7 +14357,7 @@
       "lon": -74.256044,
       "lines": [],
       "platformIds": ["83e1ff19-eb9d-4d05-aa57-5d24cdeb0c5e"],
-      "departureRouteIds": ["ADA112D", "ADA113D"]
+      "departureRouteIds": ["ADA112D", "ADA113D", "ADTA113", "ADT_A112"]
     },
     {
       "id": "6MO",
@@ -14180,7 +14429,16 @@
       "lon": -76.112845,
       "lines": [],
       "platformIds": ["857dda6b-1c4c-423c-8dd2-a11447fff4f6"],
-      "departureRouteIds": ["ADA112D", "ADA113D", "ADN915D", "ADN916D"]
+      "departureRouteIds": [
+        "ADA112D",
+        "ADA113D",
+        "ADN915D",
+        "ADN916D",
+        "ADTA113",
+        "ADT_A112",
+        "ADT_N915",
+        "ADT_N916"
+      ]
     },
     {
       "id": "ALR6",
@@ -14225,7 +14483,7 @@
       "lon": -75.186055,
       "lines": [],
       "platformIds": ["874a059b-169c-4a05-a925-0484730b9e38"],
-      "departureRouteIds": ["ADN915D", "ADN916D"]
+      "departureRouteIds": ["ADN915D", "ADN916D", "ADT_N915", "ADT_N916"]
     },
     {
       "id": "SLE6",
@@ -14297,7 +14555,7 @@
       "lon": -76.1885963,
       "lines": [],
       "platformIds": ["8900e087-64d3-4545-8abc-a676e219cf9a"],
-      "departureRouteIds": ["FAB_770", "FAB_771"]
+      "departureRouteIds": ["FAB_771"]
     },
     {
       "id": "MKM6",
@@ -14378,7 +14636,7 @@
       "lon": -74.56651,
       "lines": [],
       "platformIds": ["8bd4d5af-58fc-4594-a160-445313c032b3"],
-      "departureRouteIds": ["ADA253D", "ADA264D"]
+      "departureRouteIds": ["ADA253D", "ADA264D", "ADT_A253", "ADT_A264"]
     },
     {
       "id": "WP1",
@@ -14414,7 +14672,7 @@
       "lon": -74.973619,
       "lines": [],
       "platformIds": ["8c67ef30-6ceb-454a-a9de-3f3c6ad04369"],
-      "departureRouteIds": ["ADN915D", "ADN916D"]
+      "departureRouteIds": ["ADN915D", "ADN916D", "ADT_N915", "ADT_N916"]
     },
     {
       "id": "KGK6",
@@ -14627,7 +14885,16 @@
       "lon": -75.9326,
       "lines": [],
       "platformIds": ["92226a8f-4669-4487-bfb3-422af4f2c4e7"],
-      "departureRouteIds": ["ADA112D", "ADA113D", "ADN915D", "ADN916D"]
+      "departureRouteIds": [
+        "ADA112D",
+        "ADA113D",
+        "ADN915D",
+        "ADN916D",
+        "ADTA113",
+        "ADT_A112",
+        "ADT_N915",
+        "ADT_N916"
+      ]
     },
     {
       "id": "NSI6",
@@ -14645,7 +14912,7 @@
       "lon": -93.652317,
       "lines": [],
       "platformIds": ["92a4fcc1-d6a2-4e07-842c-5264ef740878"],
-      "departureRouteIds": ["JL_801", "JL_802", "JL_803", "JL_804", "JL_805", "JL_806"]
+      "departureRouteIds": ["JL_801", "JL_802", "JL_805", "JL_806"]
     },
     {
       "id": "LKF6",
@@ -15093,7 +15360,7 @@
       "lon": -110.968566,
       "lines": [],
       "platformIds": ["9b6b7af4-3ecb-11ea-8017-02437075395e"],
-      "departureRouteIds": ["2040", "2042", "2047"]
+      "departureRouteIds": ["2040", "2047"]
     },
     {
       "id": "5CG",
@@ -15148,15 +15415,6 @@
       "lines": [],
       "platformIds": ["9cec7669-482f-470f-8001-1de8045e3310"],
       "departureRouteIds": ["CUS2269"]
-    },
-    {
-      "id": "BVC6",
-      "name": "Bella Vista",
-      "lat": 40.638226,
-      "lon": -122.242531,
-      "lines": [],
-      "platformIds": ["9d154f11-70a6-45e4-9d45-3494413dc21f"],
-      "departureRouteIds": ["CUS3468"]
     },
     {
       "id": "ATS6",
@@ -15219,7 +15477,7 @@
       "lon": -73.8206,
       "lines": [],
       "platformIds": ["9e2fc234-a42b-4ce7-a6b0-d976f94b6f2c"],
-      "departureRouteIds": ["ADA112D", "ADA113D"]
+      "departureRouteIds": ["ADA112D", "ADA113D", "ADTA113", "ADT_A112"]
     },
     {
       "id": "KYY6",
@@ -15284,7 +15542,16 @@
       "lon": -73.947764,
       "lines": [],
       "platformIds": ["9fef9e4d-192f-458a-a441-c46fcb411f13"],
-      "departureRouteIds": ["ADA133D", "ADA134D", "ADA253D", "ADA264D"]
+      "departureRouteIds": [
+        "ADA133D",
+        "ADA134D",
+        "ADA253D",
+        "ADA264D",
+        "ADT_A133",
+        "ADT_A134",
+        "ADT_A253",
+        "ADT_A264"
+      ]
     },
     {
       "id": "LUB6",
@@ -15365,7 +15632,7 @@
       "lon": -76.11249,
       "lines": [],
       "platformIds": ["a2363a21-12eb-4082-a19d-93fbe45dfafc"],
-      "departureRouteIds": ["ADN915D", "ADN916D"]
+      "departureRouteIds": ["ADN915D", "ADN916D", "ADT_N915", "ADT_N916"]
     },
     {
       "id": "KNR6",
@@ -15478,7 +15745,7 @@
       "lon": -93.305998,
       "lines": [],
       "platformIds": ["a546953e-4adb-40e3-a26b-7b09f7b6d25e"],
-      "departureRouteIds": ["JL_803", "JL_804", "JL_806"]
+      "departureRouteIds": ["JL_806"]
     },
     {
       "id": "DIC6",
@@ -15497,15 +15764,6 @@
       "lines": [],
       "platformIds": ["a55c1d33-f146-4c5d-b989-d0ac1687620e"],
       "departureRouteIds": ["NWL_730", "NWL_731", "NWL_732", "NWL_733", "NWL_734", "NWL_735"]
-    },
-    {
-      "id": "UVN",
-      "name": "Ventura Station",
-      "lat": 34.276825,
-      "lon": -119.299652,
-      "lines": [],
-      "platformIds": ["a622cb65-52eb-4935-9610-bc1549354572"],
-      "departureRouteIds": ["CUS144"]
     },
     {
       "id": "PAT6",
@@ -15670,15 +15928,6 @@
       "departureRouteIds": ["SLE_73", "SLE_74"]
     },
     {
-      "id": "FL0",
-      "name": "Fillmore (CA 126)",
-      "lat": 34.39601345231905,
-      "lon": -118.91835473107304,
-      "lines": [],
-      "platformIds": ["aa7472fc-1ef1-41e6-a8bf-428e40dbaf41"],
-      "departureRouteIds": ["CUS144"]
-    },
-    {
       "id": "CAR6",
       "name": "Casper Bus Depot",
       "lat": 42.85642,
@@ -15713,15 +15962,6 @@
       "lines": [],
       "platformIds": ["ab680497-48dd-4e7e-b0cc-1b984bcdeb90"],
       "departureRouteIds": ["US1146S"]
-    },
-    {
-      "id": "TOA6",
-      "name": "Tomah",
-      "lat": 44.985996,
-      "lon": -90.505409,
-      "lines": [],
-      "platformIds": ["ab8ce620-8c4b-449d-815c-c64aae3e54d8"],
-      "departureRouteIds": ["LAB_310", "LAB_311"]
     },
     {
       "id": "MBK6",
@@ -15928,7 +16168,7 @@
       "lon": -73.776639,
       "lines": [],
       "platformIds": ["b0a2c5a5-0768-48af-8bec-b3c18a3a3d6f"],
-      "departureRouteIds": ["ADA112D", "ADA113D"]
+      "departureRouteIds": ["ADA112D", "ADA113D", "ADTA113", "ADT_A112"]
     },
     {
       "id": "HUI6",
@@ -16077,15 +16317,6 @@
       "departureRouteIds": ["US0760S", "US0799"]
     },
     {
-      "id": "BR0",
-      "name": "Barstow (N 1st Ave)",
-      "lat": 34.90492649322653,
-      "lon": -117.02570211967138,
-      "lines": [],
-      "platformIds": ["b4446287-ecaa-4b00-bca8-640ecdd404c0"],
-      "departureRouteIds": ["CUS144"]
-    },
-    {
       "id": "BDO6",
       "name": "Bedford (Walmart)",
       "lat": 38.8802,
@@ -16138,15 +16369,6 @@
       "lines": [],
       "platformIds": ["b5afe355-fae6-48d9-997b-bd8bdad22a65"],
       "departureRouteIds": ["TAC_8711", "TAC_8714"]
-    },
-    {
-      "id": "SHC6",
-      "name": "Shasta Lake(Cascade Blvd&Shasta Dam)",
-      "lat": 40.679785,
-      "lon": -122.351128,
-      "lines": [],
-      "platformIds": ["b5bfaceb-ab99-4a76-a3e3-3413f3880bde"],
-      "departureRouteIds": ["CUS3469"]
     },
     {
       "id": "SES6",
@@ -16290,7 +16512,7 @@
       "lon": -93.276061,
       "lines": [],
       "platformIds": ["ba1738f0-4771-4ad7-8aa3-6667d12c014f"],
-      "departureRouteIds": ["JL_701", "JL_801", "JL_803", "JL_804", "JL_805", "JL_806"]
+      "departureRouteIds": ["JL_701", "JL_801", "JL_805", "JL_806"]
     },
     {
       "id": "NAC6",
@@ -16401,15 +16623,6 @@
       "departureRouteIds": ["JL_941", "JL_948"]
     },
     {
-      "id": "SGL6",
-      "name": "Black Butte",
-      "lat": 40.50146018,
-      "lon": -121.99403,
-      "lines": [],
-      "platformIds": ["bf350946-e17d-4ad6-8288-d29a3d86861d"],
-      "departureRouteIds": ["CUS3729"]
-    },
-    {
       "id": "KTLF",
       "name": "Kettle Falls Information Center",
       "lat": 48.6104,
@@ -16515,7 +16728,7 @@
       "lon": -74.030306,
       "lines": [],
       "platformIds": ["c0d387f6-d0e2-4c65-adcf-508a1ec03ad2"],
-      "departureRouteIds": ["ADA411D", "ADA412D"]
+      "departureRouteIds": ["ADT_A411", "ADT_A412"]
     },
     {
       "id": "PLA6",
@@ -16701,22 +16914,13 @@
       "departureRouteIds": ["2230", "2241", "2242"]
     },
     {
-      "id": "WCS6",
-      "name": "Wisconsin Rapids",
-      "lat": 44.39703014937663,
-      "lon": -89.85652144651807,
-      "lines": [],
-      "platformIds": ["c6a72b5d-8907-472b-bc8b-6fa9a0b5b135"],
-      "departureRouteIds": ["LAB_310", "LAB_311"]
-    },
-    {
       "id": "COW6",
       "name": "Chestertown",
       "lat": 43.6554,
       "lon": -73.8009,
       "lines": [],
       "platformIds": ["c6c28802-d578-4920-8c2c-69852f1ed4cd"],
-      "departureRouteIds": ["ADA112D", "ADA113D"]
+      "departureRouteIds": ["ADA112D", "ADA113D", "ADTA113", "ADT_A112"]
     },
     {
       "id": "RSW6",
@@ -16984,7 +17188,9 @@
       "departureRouteIds": [
         "ADA112D",
         "ADA113D",
-        "ADA411D",
+        "ADTA113",
+        "ADT_A112",
+        "ADT_A411",
         "PRC_6064",
         "PRC_6280",
         "PRC_6281",
@@ -17079,7 +17285,7 @@
       "lon": -75.002022,
       "lines": [],
       "platformIds": ["d08a3ac3-28e5-4774-9702-339f410b60c8"],
-      "departureRouteIds": ["ADN915D", "ADN916D"]
+      "departureRouteIds": ["ADN915D", "ADN916D", "ADT_N915", "ADT_N916"]
     },
     {
       "id": "KSI6",
@@ -17314,15 +17520,6 @@
       "lines": [],
       "platformIds": ["d5a02d1d-46fd-4348-be8e-14d2339ef09c"],
       "departureRouteIds": ["BRS_200", "BRS_203", "BRS_204", "BRS_207"]
-    },
-    {
-      "id": "MCR6",
-      "name": "Montgomery Creek",
-      "lat": 40.842068,
-      "lon": -121.92398,
-      "lines": [],
-      "platformIds": ["d5d95177-6ee3-4e81-ad7b-4f8100319278"],
-      "departureRouteIds": ["CUS3468"]
     },
     {
       "id": "NRE6",
@@ -17641,7 +17838,16 @@
       "lon": -75.301,
       "lines": [],
       "platformIds": ["de763a28-2b45-48ad-97a0-658d4337b8b3"],
-      "departureRouteIds": ["ADA112D", "ADA113D", "ADN915D", "ADN916D"]
+      "departureRouteIds": [
+        "ADA112D",
+        "ADA113D",
+        "ADN915D",
+        "ADN916D",
+        "ADTA113",
+        "ADT_A112",
+        "ADT_N915",
+        "ADT_N916"
+      ]
     },
     {
       "id": "MSA6",
@@ -17650,7 +17856,7 @@
       "lon": -74.945455,
       "lines": [],
       "platformIds": ["de7ead77-3647-42e5-b1fb-aede3bdf97bc"],
-      "departureRouteIds": ["ADN915D", "ADN916D"]
+      "departureRouteIds": ["ADN915D", "ADN916D", "ADT_N915", "ADT_N916"]
     },
     {
       "id": "TDD6",
@@ -17731,7 +17937,7 @@
       "lon": -73.712387,
       "lines": [],
       "platformIds": ["e18f63fd-c5ed-4014-81e2-e74abef6768f"],
-      "departureRouteIds": ["ADA112D", "ADA113D"]
+      "departureRouteIds": ["ADA112D", "ADA113D", "ADTA113", "ADT_A112"]
     },
     {
       "id": "WF6",
@@ -17776,7 +17982,7 @@
       "lon": -74.296266,
       "lines": [],
       "platformIds": ["e2e597df-821b-4045-bc43-fd3650cfd105"],
-      "departureRouteIds": ["ADA112D", "ADA113D"]
+      "departureRouteIds": ["ADA112D", "ADA113D", "ADTA113", "ADT_A112"]
     },
     {
       "id": "LGW6",
@@ -17922,7 +18128,7 @@
       "lon": -74.125982,
       "lines": [],
       "platformIds": ["e7a2a67d-9140-4ddd-97ab-3ebb3ab19e28"],
-      "departureRouteIds": ["ADA112D", "ADA113D"]
+      "departureRouteIds": ["ADA112D", "ADA113D", "ADTA113", "ADT_A112"]
     },
     {
       "id": "%DE1",
@@ -17994,7 +18200,7 @@
       "lon": -73.753072,
       "lines": [],
       "platformIds": ["e9bb08db-b33a-4fef-a9ee-01521ab5e896"],
-      "departureRouteIds": ["ADA112D", "ADA113D"]
+      "departureRouteIds": ["ADA112D", "ADA113D", "ADTA113", "ADT_A112"]
     },
     {
       "id": "ASS6",
@@ -18251,15 +18457,6 @@
       "departureRouteIds": ["GLW_1", "GLW_2", "GLW_3", "GLW_4"]
     },
     {
-      "id": "SHI6",
-      "name": "Shingletown Park and Ride",
-      "lat": 40.492723,
-      "lon": -121.8876728,
-      "lines": [],
-      "platformIds": ["f28c75c3-af69-4d73-b86d-61cc14a1e30b"],
-      "departureRouteIds": ["CUS3729"]
-    },
-    {
       "id": "SVR6",
       "name": "Sunriver (Shell)",
       "lat": 43.866933,
@@ -18276,15 +18473,6 @@
       "lines": [],
       "platformIds": ["f3491e01-b0cd-4937-932a-064256d7ec14"],
       "departureRouteIds": ["JL_927", "JL_928"]
-    },
-    {
-      "id": "SB0",
-      "name": "Santa Barbara (Train Station)",
-      "lat": 34.41358572366672,
-      "lon": -119.69276404640475,
-      "lines": [],
-      "platformIds": ["f3793355-23f6-4b42-bd61-75d54597eea4"],
-      "departureRouteIds": ["CUS144"]
     },
     {
       "id": "BAS6",
@@ -18330,15 +18518,6 @@
       "lines": [],
       "platformIds": ["f5f016f2-5f0b-4903-8362-0850b9617faf"],
       "departureRouteIds": ["US0645S"]
-    },
-    {
-      "id": "WMS6",
-      "name": "TA Travel Center",
-      "lat": 42.472029,
-      "lon": -93.565625,
-      "lines": [],
-      "platformIds": ["f615580a-7164-4241-8745-d212b985c5af"],
-      "departureRouteIds": ["JL_803", "JL_804"]
     },
     {
       "id": "CDI6",
@@ -18511,7 +18690,7 @@
       "lon": -93.206081,
       "lines": [],
       "platformIds": ["fc4988d1-b6d1-4185-8d79-f3a985b5bc3b"],
-      "departureRouteIds": ["JL_682", "JL_683", "JL_684", "JL_685", "JL_803", "JL_925", "JL_926"]
+      "departureRouteIds": ["JL_682", "JL_683", "JL_684", "JL_685", "JL_925", "JL_926"]
     },
     {
       "id": "KEE6",
@@ -18520,7 +18699,7 @@
       "lon": -73.7825,
       "lines": [],
       "platformIds": ["fc5ecb09-1617-4ca7-a2b4-d09e25f21c4e"],
-      "departureRouteIds": ["ADA112D", "ADA113D"]
+      "departureRouteIds": ["ADA112D", "ADA113D", "ADTA113", "ADT_A112"]
     },
     {
       "id": "ALX6",
@@ -18620,15 +18799,6 @@
       "lines": [],
       "platformIds": ["ffb58ee9-c5ef-415e-a0f0-f17d5e0d60dc"],
       "departureRouteIds": ["SLE_4010", "SLE_4011", "SLE_4015", "SLE_4016", "SLE_4020", "SLE_4021"]
-    },
-    {
-      "id": "0TE",
-      "name": "Tucson (East)",
-      "lat": 32.222499,
-      "lon": -110.872578,
-      "lines": [],
-      "platformIds": ["9b6b7b95-3ecb-11ea-8017-02437075395e"],
-      "departureRouteIds": ["2042"]
     },
     {
       "id": "CWZ6",

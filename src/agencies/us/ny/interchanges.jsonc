@@ -2107,7 +2107,8 @@
         "stationName": "PEARL ST/FULTON ST",
         "feedStopIds": [
           "403590",
-          "404850"
+          "404850",
+          "405683"
         ]
       },
       {
@@ -4935,8 +4936,7 @@
         "feedStopIds": [
           "402504",
           "402662",
-          "405473",
-          "903375"
+          "405473"
         ]
       }
     ],
@@ -5784,26 +5784,6 @@
     ]
   },
   {
-    "id": "mta-bus-mta-subway-14st-472783713b39",
-    "endpoints": [
-      {
-        "agencyId": "mta-bus",
-        "stationName": "6 AV/W 15 ST",
-        "feedStopIds": [
-          "400726"
-        ]
-      },
-      {
-        "agencyId": "mta-subway",
-        "stationName": "14 St",
-        "feedStopIds": [
-          "D19N",
-          "D19S"
-        ]
-      }
-    ]
-  },
-  {
     "id": "mta-bus-mta-subway-14st-926eed8c9ec2",
     "endpoints": [
       {
@@ -5819,6 +5799,27 @@
         "feedStopIds": [
           "132N",
           "132S"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mta-bus-mta-subway-14st-d97dbf2fedbd",
+    "endpoints": [
+      {
+        "agencyId": "mta-bus",
+        "stationName": "6 AV/W 15 ST",
+        "feedStopIds": [
+          "400726",
+          "903176"
+        ]
+      },
+      {
+        "agencyId": "mta-subway",
+        "stationName": "14 St",
+        "feedStopIds": [
+          "D19N",
+          "D19S"
         ]
       }
     ]
@@ -7174,9 +7175,10 @@
     "endpoints": [
       {
         "agencyId": "mta-bus",
-        "stationName": "7 AV/W 55 ST",
+        "stationName": "W 57 ST/7 AV",
         "feedStopIds": [
-          "405293"
+          "400744",
+          "403736"
         ]
       },
       {
@@ -12868,8 +12870,8 @@
         "agencyId": "mta-bus",
         "stationName": "STEINWAY ST/34 AV",
         "feedStopIds": [
-          "552042",
-          "552043"
+          "552043",
+          "982517"
         ]
       },
       {
@@ -13088,8 +13090,8 @@
         "agencyId": "mta-bus",
         "stationName": "3 AV/UNION ST",
         "feedStopIds": [
-          "302917",
-          "302957"
+          "302957",
+          "308999"
         ]
       },
       {
