@@ -459,6 +459,44 @@
     ]
   },
   {
+    "id": "frta-montachusett-rta-orange",
+    "endpoints": [
+      {
+        "agencyId": "frta",
+        "stationName": "Orange",
+        "stationId": "orange"
+      },
+      {
+        "agencyId": "montachusett-rta",
+        "stationName": "Orange Center/Main St (EB)",
+        "feedStopIds": [
+          "171186",
+          "171187",
+          "69824",
+          "69825"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "frta-montachusett-rta-orangeinnovationcenter",
+    "endpoints": [
+      {
+        "agencyId": "frta",
+        "stationName": "West River St & Roche Ave",
+        "feedStopIds": [
+          "105246",
+          "222826"
+        ]
+      },
+      {
+        "agencyId": "montachusett-rta",
+        "stationName": "Orange Innovation Center",
+        "stationId": "orange-innovation-center"
+      }
+    ]
+  },
+  {
     "id": "frta-pvta-franklinmedicalcenter",
     "endpoints": [
       {
@@ -1232,6 +1270,57 @@
         "dy": -28
       }
     }
+  },
+  {
+    "id": "mbta-montachusett-rta-littletonroute495",
+    "endpoints": [
+      {
+        "agencyId": "mbta",
+        "stationName": "Littleton/Route 495",
+        "stationId": "littleton-route-495"
+      },
+      {
+        "agencyId": "montachusett-rta",
+        "stationName": "Rt 2/495 Littleton Station",
+        "feedStopIds": [
+          "69843"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mbta-montachusett-rta-northleominster",
+    "endpoints": [
+      {
+        "agencyId": "mbta",
+        "stationName": "North Leominster",
+        "stationId": "north-leominster"
+      },
+      {
+        "agencyId": "montachusett-rta",
+        "stationName": "Main & Nashua (Commuter Rail)",
+        "feedStopIds": [
+          "60428"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mbta-montachusett-rta-wachusett",
+    "endpoints": [
+      {
+        "agencyId": "mbta",
+        "stationName": "Wachusett",
+        "stationId": "wachusett"
+      },
+      {
+        "agencyId": "montachusett-rta",
+        "stationName": "Wachusett",
+        "feedStopIds": [
+          "60214"
+        ]
+      }
+    ]
   },
   {
     "id": "mbta-ripta-pawtucketcentralfalls",

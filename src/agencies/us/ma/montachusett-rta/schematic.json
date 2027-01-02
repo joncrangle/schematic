@@ -1,0 +1,594 @@
+{
+  "viewBoxWidth": 1600,
+  "viewBoxHeight": 1040,
+  "lines": [
+    {
+      "id": "AOL",
+      "name": "Athol/Orange",
+      "color": "#FF9B57",
+      "points": [
+        {
+          "x": 100,
+          "y": 300
+        },
+        {
+          "x": 420,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "GAL",
+      "name": "Gardner/Athol Link",
+      "color": "#C00000",
+      "points": [
+        {
+          "x": 260,
+          "y": 300
+        },
+        {
+          "x": 740,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "IC",
+      "name": "Intercity Gardner-Fitchburg",
+      "color": "#1FA88A",
+      "points": [
+        {
+          "x": 740,
+          "y": 300
+        },
+        {
+          "x": 1100,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Route 4",
+      "color": "#BF9000",
+      "points": [
+        {
+          "x": 1100,
+          "y": 300
+        },
+        {
+          "x": 1100,
+          "y": 140
+        },
+        {
+          "x": 1180,
+          "y": 140
+        },
+        {
+          "x": 1180,
+          "y": 220
+        },
+        {
+          "x": 1100,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Route 2",
+      "color": "#FF0000",
+      "points": [
+        {
+          "x": 1100,
+          "y": 300
+        },
+        {
+          "x": 1200,
+          "y": 400
+        },
+        {
+          "x": 1200,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "name": "Route 9",
+      "color": "#9B2D5C",
+      "points": [
+        {
+          "x": 1200,
+          "y": 640
+        },
+        {
+          "x": 1200,
+          "y": 780
+        },
+        {
+          "x": 1320,
+          "y": 780
+        },
+        {
+          "x": 1320,
+          "y": 760
+        },
+        {
+          "x": 1200,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "WOR",
+      "name": "Fitchburg-Leominster-Worcester Commuter",
+      "color": "#1E4180",
+      "points": [
+        {
+          "x": 1100,
+          "y": 300
+        },
+        {
+          "x": 1100,
+          "y": 540
+        },
+        {
+          "x": 1200,
+          "y": 640
+        },
+        {
+          "x": 1060,
+          "y": 780
+        },
+        {
+          "x": 1060,
+          "y": 900
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "orange-innovation-center",
+      "name": "Orange Innovation Center",
+      "x": 100,
+      "y": 300,
+      "lines": ["AOL"],
+      "label": {
+        "x": 100,
+        "y": 340,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "athol-depot",
+      "name": "Athol Depot",
+      "x": 260,
+      "y": 300,
+      "lines": ["AOL", "GAL"],
+      "label": {
+        "x": 260,
+        "y": 270,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "athol-market-basket",
+      "name": "Market Basket Athol",
+      "x": 420,
+      "y": 300,
+      "lines": ["AOL", "GAL"],
+      "label": {
+        "x": 420,
+        "y": 340,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "templeton-center",
+      "name": "Templeton Center",
+      "x": 580,
+      "y": 300,
+      "lines": ["GAL"],
+      "label": {
+        "x": 580,
+        "y": 270,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "gardner-city-hall",
+      "name": "Gardner City Hall",
+      "x": 740,
+      "y": 300,
+      "lines": ["GAL", "IC"],
+      "label": {
+        "x": 740,
+        "y": 340,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "mwcc-gardner",
+      "name": "Mt. Wachusett CC",
+      "x": 880,
+      "y": 300,
+      "lines": ["IC"],
+      "label": {
+        "x": 880,
+        "y": 270,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mart-intermodal-center",
+      "name": "MART Intermodal Center",
+      "x": 1100,
+      "y": 300,
+      "lines": ["IC", "4", "2", "WOR"],
+      "label": {
+        "x": 1074,
+        "y": 340,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "fitchburg-state-university",
+      "name": "Fitchburg State University",
+      "x": 1100,
+      "y": 180,
+      "lines": ["4"],
+      "label": {
+        "x": 1072,
+        "y": 188,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "wallace-civic-center",
+      "name": "Wallace Civic Center",
+      "x": 1180,
+      "y": 140,
+      "lines": ["4"],
+      "label": {
+        "x": 1206,
+        "y": 148,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "water-tower-plaza",
+      "name": "Water Tower Plaza",
+      "x": 1200,
+      "y": 480,
+      "lines": ["2"],
+      "label": {
+        "x": 1228,
+        "y": 488,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "monument-square",
+      "name": "Monument Square",
+      "x": 1200,
+      "y": 640,
+      "lines": ["2", "9", "WOR"],
+      "label": {
+        "x": 1228,
+        "y": 636,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "johnny-appleseed-plaza",
+      "name": "Johnny Appleseed Plaza",
+      "x": 1200,
+      "y": 780,
+      "lines": ["9"],
+      "label": {
+        "x": 1200,
+        "y": 816,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "walmart-leominster",
+      "name": "Walmart Plaza Leominster",
+      "x": 1320,
+      "y": 780,
+      "lines": ["9"],
+      "label": {
+        "x": 1346,
+        "y": 788,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "worcester-union-station",
+      "name": "Union Station Worcester",
+      "x": 1060,
+      "y": 900,
+      "lines": ["WOR"],
+      "label": {
+        "x": 1086,
+        "y": 908,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "AOL": ["orange-innovation-center", "athol-depot", "athol-market-basket"],
+    "GAL": ["athol-depot", "athol-market-basket", "templeton-center", "gardner-city-hall"],
+    "IC": ["gardner-city-hall", "mwcc-gardner", "mart-intermodal-center"],
+    "4": ["mart-intermodal-center", "fitchburg-state-university", "wallace-civic-center"],
+    "2": ["mart-intermodal-center", "water-tower-plaza", "monument-square"],
+    "9": ["monument-square", "johnny-appleseed-plaza", "walmart-leominster"],
+    "WOR": ["mart-intermodal-center", "monument-square", "worcester-union-station"]
+  },
+  "stationAliases": {
+    "id:60378": "orange-innovation-center",
+    "id:60340": "athol-depot",
+    "id:171161": "athol-depot",
+    "id:146013": "athol-depot",
+    "id:60364": "athol-market-basket",
+    "id:60336": "templeton-center",
+    "id:161399": "gardner-city-hall",
+    "id:60334": "gardner-city-hall",
+    "id:60365": "mwcc-gardner",
+    "id:60278": "mart-intermodal-center",
+    "id:166415": "mart-intermodal-center",
+    "id:60296": "fitchburg-state-university",
+    "id:60297": "wallace-civic-center",
+    "id:60294": "water-tower-plaza",
+    "id:60281": "monument-square",
+    "id:60432": "monument-square",
+    "id:60291": "johnny-appleseed-plaza",
+    "id:60293": "walmart-leominster",
+    "id:60443": "worcester-union-station"
+  },
+  "badges": [
+    {
+      "line": "AOL",
+      "num": "AOL",
+      "x": 180,
+      "y": 266,
+      "color": "#FF9B57",
+      "textColor": "#000000"
+    },
+    {
+      "line": "GAL",
+      "num": "GAL",
+      "x": 660,
+      "y": 334,
+      "color": "#C00000",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "IC",
+      "num": "IC",
+      "x": 990,
+      "y": 266,
+      "color": "#1FA88A",
+      "textColor": "#000000"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 1214,
+      "y": 190,
+      "color": "#BF9000",
+      "textColor": "#000000"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 1234,
+      "y": 420,
+      "color": "#FF0000",
+      "textColor": "#000000"
+    },
+    {
+      "line": "9",
+      "num": "9",
+      "x": 1300,
+      "y": 690,
+      "color": "#9B2D5C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "WOR",
+      "num": "WOR",
+      "x": 1066,
+      "y": 520,
+      "color": "#1E4180",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1580,
+      "minY": 40,
+      "maxY": 1000
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -72.315,
+    "refLonEast": -71.793,
+    "refXWest": 100,
+    "refXEast": 1100,
+    "refLatNorth": 42.593,
+    "refLatSouth": 42.261,
+    "refYNorth": 300,
+    "refYSouth": 900
+  },
+  "stationIndex": [
+    {
+      "id": "athol-depot",
+      "schematicId": "athol-depot",
+      "name": "Athol Depot",
+      "lat": 42.592530696,
+      "lon": -72.229626042,
+      "lines": ["AOL", "GAL"],
+      "platformIds": ["146013", "171161", "60340"],
+      "departureRouteIds": ["2552", "2556"]
+    },
+    {
+      "id": "60296",
+      "schematicId": "fitchburg-state-university",
+      "name": "Fitchburg State University",
+      "lat": 42.589172806,
+      "lon": -71.789912649,
+      "lines": ["4"],
+      "platformIds": ["60296"],
+      "departureRouteIds": ["2547", "2564"]
+    },
+    {
+      "id": "gardner-city-hall",
+      "schematicId": "gardner-city-hall",
+      "name": "Gardner City Hall",
+      "lat": 42.574515701,
+      "lon": -71.996627611,
+      "lines": ["GAL", "IC"],
+      "platformIds": ["161399", "60334"],
+      "departureRouteIds": ["2553", "2554", "2556", "2559", "3090", "6021"]
+    },
+    {
+      "id": "60291",
+      "schematicId": "johnny-appleseed-plaza",
+      "name": "Johnny Appleseed Plaza",
+      "lat": 42.500102295,
+      "lon": -71.745025767,
+      "lines": ["9"],
+      "platformIds": ["60291"],
+      "departureRouteIds": ["2569", "6284"]
+    },
+    {
+      "id": "60364",
+      "schematicId": "athol-market-basket",
+      "name": "Market Basket Athol",
+      "lat": 42.57866195,
+      "lon": -72.187997334,
+      "lines": ["AOL", "GAL"],
+      "platformIds": ["60364"],
+      "departureRouteIds": ["2552", "2556"]
+    },
+    {
+      "id": "mart-intermodal-center",
+      "schematicId": "mart-intermodal-center",
+      "name": "MART Intermodal Center",
+      "lat": 42.581305542,
+      "lon": -71.79296266,
+      "lines": ["2", "4", "IC", "WOR"],
+      "platformIds": ["166415", "60278"],
+      "departureRouteIds": [
+        "2545",
+        "2546",
+        "2547",
+        "2555",
+        "2559",
+        "2561",
+        "2564",
+        "2565",
+        "2566",
+        "2567",
+        "2570",
+        "6244",
+        "6267",
+        "6283",
+        "6469"
+      ]
+    },
+    {
+      "id": "monument-square",
+      "schematicId": "monument-square",
+      "name": "Monument Square",
+      "lat": 42.526438023,
+      "lon": -71.760077958,
+      "lines": ["2", "9", "WOR"],
+      "platformIds": ["60281", "60432"],
+      "departureRouteIds": ["2545", "2546", "2555", "2568", "2569", "6244", "6267", "6284", "6469"]
+    },
+    {
+      "id": "60365",
+      "schematicId": "mwcc-gardner",
+      "name": "Mount Wachusett Community College",
+      "lat": 42.592566755,
+      "lon": -71.98307208,
+      "lines": ["IC"],
+      "platformIds": ["60365"],
+      "departureRouteIds": ["2554", "2559", "3090", "6021"]
+    },
+    {
+      "id": "60378",
+      "schematicId": "orange-innovation-center",
+      "name": "Orange Innovation Center",
+      "lat": 42.591782265,
+      "lon": -72.315241712,
+      "lines": ["AOL"],
+      "platformIds": ["60378"],
+      "departureRouteIds": ["2552"]
+    },
+    {
+      "id": "60336",
+      "schematicId": "templeton-center",
+      "name": "Templeton Center",
+      "lat": 42.55574928,
+      "lon": -72.06762844,
+      "lines": ["GAL"],
+      "platformIds": ["60336"],
+      "departureRouteIds": ["2556"]
+    },
+    {
+      "id": "60443",
+      "schematicId": "worcester-union-station",
+      "name": "Union Station Worcester",
+      "lat": 42.261459,
+      "lon": -71.794829,
+      "lines": ["WOR"],
+      "platformIds": ["60443"],
+      "departureRouteIds": ["6469"]
+    },
+    {
+      "id": "60297",
+      "schematicId": "wallace-civic-center",
+      "name": "Wallace Civic Center",
+      "lat": 42.596025208,
+      "lon": -71.78563071,
+      "lines": ["4"],
+      "platformIds": ["60297"],
+      "departureRouteIds": ["2547", "2564"]
+    },
+    {
+      "id": "60293",
+      "schematicId": "walmart-leominster",
+      "name": "Walmart Plaza Leominster",
+      "lat": 42.492409543,
+      "lon": -71.729137744,
+      "lines": ["9"],
+      "platformIds": ["60293"],
+      "departureRouteIds": ["2569", "6284"]
+    },
+    {
+      "id": "60294",
+      "schematicId": "water-tower-plaza",
+      "name": "Water Tower Plaza",
+      "lat": 42.54297632,
+      "lon": -71.75782717,
+      "lines": ["2"],
+      "platformIds": ["60294"],
+      "departureRouteIds": ["2546", "6267"]
+    }
+  ]
+}
