@@ -273,7 +273,12 @@ export function mergeStationIndex(
   return result;
 }
 
-function stationNameKeys(value: string): readonly string[] {
+/** The `stationAliases` key for one stop ID while it has one name, however that is punctuated. */
+export const renamedStopAlias = (stopId: string, name: string) =>
+  `stop:${stopId}:${alertStationKey(name) || name}`;
+
+/** The keys a feed or display name matches a station by, its own first. */
+export function stationNameKeys(value: string): readonly string[] {
   const key = alertStationKey(value);
   const withoutGoSuffix = key.replace(/\s+go$/, "");
   return withoutGoSuffix === key ? [key] : [key, withoutGoSuffix];
@@ -384,9 +389,14 @@ export function buildSubwayStationIndex(
   const aliasesByKey = new Map<string, SchematicStationId>();
   const aliasesByCode = new Map<string, SchematicStationId>();
   const aliasesById = new Map<string, SchematicStationId>();
+  const aliasesByStop = new Map<string, SchematicStationId>();
   for (const [alias, id] of Object.entries(stationAliases)) {
     if (alias.startsWith("id:")) {
       aliasesById.set(alias.slice(3), id);
+      continue;
+    }
+    if (alias.startsWith("stop:")) {
+      aliasesByStop.set(alias, id);
       continue;
     }
     if (alias.startsWith("code:")) {
@@ -425,7 +435,9 @@ export function buildSubwayStationIndex(
     stopId?: string,
   ): readonly { lineId: string; id: SchematicStationId; name: string }[] => {
     const aliasId =
-      (stopId ? aliasesById.get(stopId) : undefined) ??
+      (stopId
+        ? (aliasesById.get(stopId) ?? aliasesByStop.get(renamedStopAlias(stopId, upstreamName)))
+        : undefined) ??
       (stopCode ? aliasesByCode.get(stopCode) : undefined) ??
       aliasesByKey.get(alertStationKey(upstreamName));
     const matches = aliasId
@@ -484,7 +496,8 @@ export function buildSubwayStationIndex(
       hasStandardParentStations &&
       !aliasesByKey.has(alertStationKey(row.stopName)) &&
       !aliasesByCode.has(row.stopCode ?? "") &&
-      !aliasesById.has(row.stopId)
+      !aliasesById.has(row.stopId) &&
+      !aliasesByStop.has(renamedStopAlias(row.stopId, row.stopName))
     ) {
       const direct = resolveMatches(row.stopName, row.stopCode, row.stopId);
       if (direct.length > 0) {

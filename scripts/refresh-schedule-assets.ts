@@ -3,9 +3,10 @@
  * Regenerates the deploy-bundled assets that follow operator GTFS: static
  * schedule packs and alert identities. It uses the seeder's downloader and
  * publishers, and writes no remote database. An agency that cannot
- * be refreshed keeps its committed assets and is reported as held back. It exits
- * with HELD_BACK_EXIT when a hold-back needs action; a publisher's failed or
- * invalid feed only warns until a week after its calendar ended.
+ * be refreshed keeps its committed assets and is reported as held back. Once that
+ * needs attention it is listed in the --attention file; a publisher's failed or
+ * invalid feed only warns until a week after its calendar ended. It exits with
+ * HELD_BACK_EXIT only when the fault looks like ours.
  *
  * With --d1-config, every agency with a static feed also gets its station index,
  * manifest indexes and interchange endpoints regenerated once a new feed takes effect, within the
@@ -16,7 +17,7 @@
  * the nightly run. --seed-missing also seeds registered agencies D1 has never stored.
  *
  * Usage:
- *   bun scripts/refresh-schedule-assets.ts [--agency=<id>[,<id>]] [--d1-config=<path> --station-data=<dir> [--station-data-only] [--seed-missing] [--d1-budget=<writes>] [--d1-daily-cap=<writes>]]
+ *   bun scripts/refresh-schedule-assets.ts [--agency=<id>[,<id>]] [--d1-config=<path> --station-data=<dir> [--station-data-only] [--seed-missing] [--d1-budget=<writes>] [--d1-daily-cap=<writes>]] [--attention=<file>]
  */
 import {
   existsSync,
@@ -68,10 +69,12 @@ import {
   createRemoteStationDataRefresher,
   CALENDAR_ENDING_DAYS,
   STATION_DATA_COLLAPSE_DAYS,
+  RunFaultError,
   STATION_DATA_FEED_FAILURE_DAYS,
   type StationDataDecision,
   type StationDataRefresher,
 } from "./lib/station-data-refresh";
+import type { AgencyProblem, AttentionReport } from "./lib/agency-attention";
 import { CollapsedListError, VendorLookupError } from "./lib/manifest-indexes";
 import { RemoteCommandError } from "~/infrastructure/storage/surfaceStore/remoteCommandError";
 
@@ -84,6 +87,16 @@ export const ENDED_CALENDAR_GRACE_DAYS = 7;
 const DOWNLOAD_CONCURRENCY = 4;
 const DOWNLOAD_TIMEOUT_MS = 5 * 60_000;
 export const HELD_BACK_EXIT = 3;
+/**
+ * This many refused feeds point at our code rather than at their operators. A few agencies can be
+ * refused for months, and a fault that hits fewer shows as new rows in the issue.
+ */
+export const REFUSED_FEEDS_LIMIT = 20;
+/** Node's file system and process errors name the system call that failed. */
+const isRunFault = (error: unknown) =>
+  error instanceof RemoteCommandError ||
+  error instanceof RunFaultError ||
+  (error instanceof Error && "syscall" in error);
 const ASSET_KINDS = [
   { catalog: "src/generated/gtfs-schedules.json", assets: "public/generated/gtfs-schedules" },
   { catalog: "src/generated/alert-identities.json", assets: "public/generated/alert-identities" },
@@ -101,6 +114,8 @@ export interface AgencyRefresh {
   readonly heldBack?: string;
   /** The hold-back is the publisher's and the committed calendar is not long ended. */
   readonly tolerated?: boolean;
+  /** What is wrong with its data, or "ours" when the run itself failed it. */
+  readonly problem?: AgencyProblem | "ours";
   /** The run reached its deadline first; the agency is queued for the next run. */
   readonly notReached?: boolean;
   /** YYYY-MM-DD a published feed takes effect; committed assets wait for it. */
@@ -258,28 +273,35 @@ export async function refreshScheduleAssets(
   const stationChanged = new Set<string>();
   const heldBack = new Map<
     string,
-    { why: string; publisher: boolean; late?: { readonly urgent: boolean } }
+    {
+      why: string;
+      publisher: boolean;
+      problem: AgencyProblem | "ours";
+      late?: { readonly urgent: boolean };
+    }
   >();
   /** A feed that arrived, even broken, shows this host's network works. */
   let hasFeedArrived = false;
-  const holdBack = (id: string, why: string, publisher = false) =>
-    heldBack.set(id, { why, publisher });
+  const holdBack = (id: string, why: string, problem: AgencyProblem | "ours", publisher = false) =>
+    heldBack.set(id, { why, publisher, problem });
+  const holdBackError = (id: string, why: string, error: unknown) =>
+    holdBack(id, why, isRunFault(error) ? "ours" : "rejected");
   // Tolerated only for a while: a feed with no calendar would otherwise warn forever.
   const holdBackPublisher = (provider: AgencyProvider, why: string) => {
     const { id } = provider.manifest;
     // The nightly run keeps the count; a morning re-read must not commit one.
-    if (due.get(id) === "republished") return holdBack(id, why, true);
+    if (due.get(id) === "republished") return holdBack(id, why, "unreadable", true);
     const days = owned(provider) ? (options.stationData?.feedFailed?.(id, now) ?? 0) : 0;
-    if (days < STATION_DATA_FEED_FAILURE_DAYS) return holdBack(id, why, true);
-    holdBack(id, `${why}; unreadable for ${days} days`);
+    if (days < STATION_DATA_FEED_FAILURE_DAYS) return holdBack(id, why, "unreadable", true);
+    holdBack(id, `${why}; unreadable for ${days} days`, "unreadable");
   };
   // Call after any restore, which would undo the record.
   const holdBackCollapse = (provider: AgencyProvider, why: string) => {
     const { id } = provider.manifest;
-    if (due.get(id) === "republished") return holdBack(id, why, true);
+    if (due.get(id) === "republished") return holdBack(id, why, "shrunk", true);
     const days = options.stationData?.feedCollapsed?.(id, now) ?? STATION_DATA_COLLAPSE_DAYS;
-    if (days < STATION_DATA_COLLAPSE_DAYS) return holdBack(id, why, true);
-    holdBack(id, `${why}; held back for ${days} days`);
+    if (days < STATION_DATA_COLLAPSE_DAYS) return holdBack(id, why, "shrunk", true);
+    holdBack(id, `${why}; held back for ${days} days`, "shrunk");
   };
   // The checks deploy:check runs, so one agency's failure cannot stop the others.
   const verifyAgency = (id: string) => {
@@ -335,6 +357,7 @@ export async function refreshScheduleAssets(
       heldBack.set(config.id, {
         why: "the run reached its deadline before this agency; the next run takes it first",
         publisher: false,
+        problem: "ours",
         late: { urgent: !!due.get(config.id) && !republished },
       });
       if (owned(provider) && !republished) options.stationData?.notReached?.(config.id, now);
@@ -412,7 +435,7 @@ export async function refreshScheduleAssets(
       } catch (error) {
         const why = `unusable feed: ${reason(error)}`;
         if (findFeedSourceError(error)) holdBackPublisher(provider, why);
-        else holdBack(config.id, why);
+        else holdBackError(config.id, why, error);
         return;
       }
       // Recorded before a pending feed is set aside: the live feed may switch first.
@@ -421,7 +444,7 @@ export async function refreshScheduleAssets(
           recordRouteIds(options.root, provider, buffers, config, now),
         );
       } catch (error) {
-        return holdBack(config.id, `route IDs: ${reason(error)}`);
+        return holdBackError(config.id, `route IDs: ${reason(error)}`, error);
       }
       const feedRead = () => {
         if (owned(provider) && !republished) options.stationData?.feedRead?.(config.id);
@@ -447,7 +470,7 @@ export async function refreshScheduleAssets(
           else {
             feedRead();
             if (error instanceof CollapsedListError) holdBackCollapse(provider, why);
-            else holdBack(config.id, why);
+            else holdBackError(config.id, why, error);
           }
           return;
         }
@@ -503,7 +526,7 @@ export async function refreshScheduleAssets(
       } catch (error) {
         restore();
         if (error instanceof CollapsedListError) holdBackCollapse(provider, reason(error));
-        else holdBack(config.id, reason(error));
+        else holdBackError(config.id, reason(error), error);
       }
     };
     await previous;
@@ -553,7 +576,7 @@ export async function refreshScheduleAssets(
           ? { lastServiceDate: `${last.slice(0, 4)}-${last.slice(4, 6)}-${last.slice(6)}` }
           : {}),
         ...(expiry ? { expiry: `${expiry.message}, ${expiry.daysLeft} days left` } : {}),
-        ...(held ? { heldBack: held.why } : {}),
+        ...(held ? { heldBack: held.why, problem: held.problem } : {}),
         ...(held?.publisher && !(expiry && expiry.daysLeft < -ENDED_CALENDAR_GRACE_DAYS)
           ? { tolerated: true }
           : {}),
@@ -653,13 +676,41 @@ export function formatRefreshSummary({
   return lines;
 }
 
-/** Nonzero when a hold-back needs action; the other agencies are still fit to publish. */
+/** Nonzero when the run itself is at fault; the other agencies are still fit to publish. */
 export function refreshExitCode({ agencies, noFeedRead }: ScheduleAssetRefresh): number {
-  return noFeedRead || agencies.some((a) => a.heldBack && !a.tolerated) ? HELD_BACK_EXIT : 0;
+  const problems = agencies.filter((a) => a.heldBack && !a.tolerated).map((a) => a.problem);
+  return noFeedRead ||
+    problems.includes("ours") ||
+    problems.filter((problem) => problem === "rejected" || problem === "shrunk").length >=
+      REFUSED_FEEDS_LIMIT
+    ? HELD_BACK_EXIT
+    : 0;
+}
+
+/** The agencies to list for a person, whose own data keeps them from updating. */
+export function refreshAttention(
+  { agencies, noFeedRead, needsD1 = [] }: ScheduleAssetRefresh,
+  complete: boolean,
+): AttentionReport {
+  const listed = agencies.flatMap(({ agencyId, heldBack, tolerated, problem }) =>
+    heldBack && !tolerated && problem && problem !== "ours" ? [{ agencyId, problem }] : [],
+  );
+  return {
+    section: "timetables",
+    complete: complete && !noFeedRead,
+    agencies: listed,
+    unchecked: [
+      ...needsD1,
+      ...agencies
+        .filter((a) => a.heldBack || a.nextRead || a.deferred || a.pending)
+        .map((a) => a.agencyId)
+        .filter((id) => !listed.some(({ agencyId }) => agencyId === id)),
+    ],
+  };
 }
 
 const USAGE =
-  "Usage: bun scripts/refresh-schedule-assets.ts [--agency=<id>[,<id>]] [--deadline-minutes=<n>] [--d1-config=<path> --station-data=<dir> [--station-data-only] [--seed-missing] [--d1-budget=<writes>] [--d1-daily-cap=<writes>]]";
+  "Usage: bun scripts/refresh-schedule-assets.ts [--agency=<id>[,<id>]] [--deadline-minutes=<n>] [--d1-config=<path> --station-data=<dir> [--station-data-only] [--seed-missing] [--d1-budget=<writes>] [--d1-daily-cap=<writes>]] [--attention=<file>]";
 
 async function main(args: readonly string[]): Promise<number> {
   let agencyIds: string[] | undefined;
@@ -670,10 +721,12 @@ async function main(args: readonly string[]): Promise<number> {
   let maxWrites: number | undefined;
   let dailyCap: number | undefined;
   let deadlineMinutes: number | undefined;
+  let attentionFile: string | undefined;
   for (const arg of args) {
     if (arg.startsWith("--agency=")) agencyIds = arg.slice(9).split(",");
     else if (arg.startsWith("--d1-config=")) configPath = resolve(arg.slice(12));
     else if (arg.startsWith("--station-data=")) workDir = resolve(arg.slice(15));
+    else if (arg.startsWith("--attention=")) attentionFile = resolve(arg.slice(12));
     else if (arg === "--station-data-only") stationDataOnly = true;
     else if (arg === "--seed-missing") seedMissing = true;
     else if (/^--d1-budget=\d+$/.test(arg)) maxWrites = Number(arg.slice(12));
@@ -722,6 +775,11 @@ async function main(args: readonly string[]): Promise<number> {
         : {}),
     });
     console.log([...formatRefreshSummary(result), ...timings.summary()].join("\n"));
+    if (attentionFile)
+      writeFileSync(
+        attentionFile,
+        JSON.stringify(refreshAttention(result, !stationDataOnly && !agencyIds)),
+      );
     return refreshExitCode(result);
   } finally {
     rmSync(cache, { recursive: true, force: true });

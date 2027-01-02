@@ -153,6 +153,9 @@ export interface StationDataPlanEntry {
 
 export const PLAN_FILE = "plan.jsonl";
 
+/** D1 or its write budget keeps an agency back, not the agency's own data. */
+export class RunFaultError extends Error {}
+
 /** Repository record of the feed each agency's committed station data came from. */
 export const STATION_DATA_CATALOG = "src/generated/station-data.json";
 
@@ -750,7 +753,7 @@ export function createStationDataRefresher(options: {
     const hash = hashes ? hashes.get(agencyId) : (await store.readMeta(agencyId))?.feedHash;
     if (hash !== undefined || (await store.hasTopology(agencyId))) return hash;
     if (!options.seedMissing)
-      throw new Error("no stored topology; seed this agency manually first");
+      throw new RunFaultError("no stored topology; seed this agency manually first");
     return null;
   };
 
@@ -1049,7 +1052,7 @@ export function createStationDataRefresher(options: {
       ) {
         // The feed main holds can no longer be downloaded, so a lagging D1 needs a person.
         if (committed?.feedHash && applied !== committed.feedHash)
-          throw new Error(
+          throw new RunFaultError(
             `D1 is not on the committed feed and the published feed takes effect ${isoDate(window.from)}; run bun scripts/seed.ts --agency=${config.id} --db=remote`,
           );
         if (republished)
@@ -1065,6 +1068,8 @@ export function createStationDataRefresher(options: {
         removeProjection(sqlitePath);
         record(config.id, {
           ...settled,
+          // The feed in use is unchanged, and may be the one that collapsed.
+          ...(collapsedSince ? { collapsedSince } : {}),
           pending: { feedHash: sourceHash, effective: window.from, estimatedWrites },
         });
         return {
@@ -1104,7 +1109,7 @@ export function createStationDataRefresher(options: {
       }
       const { tables, statements, estimatedWrites } = planned;
       if (estimatedWrites > largestWrite)
-        throw new Error(
+        throw new RunFaultError(
           `D1 write of ${estimatedWrites} rows and index entries exceeds the per-run ceiling of ${largestWrite}; run bun scripts/seed.ts --agency=${config.id} --db=remote once the feed has taken effect`,
         );
       if (estimatedWrites > available) {
@@ -1121,7 +1126,7 @@ export function createStationDataRefresher(options: {
         });
         const expiry = serviceExpiry(committed?.lastServiceDate, now);
         if (runs > 1 || days >= 1 || (expiry && expiry.daysLeft <= CALENDAR_ENDING_DAYS))
-          throw new Error(
+          throw new RunFaultError(
             `${reason}, deferred ${runs} runs since ${since}${expiry ? ` while the committed calendar ends ${expiry.lastServiceDate}` : ""}; leave D1 writes for it or run bun scripts/seed.ts --agency=${config.id} --db=remote`,
           );
         return {
@@ -1157,7 +1162,28 @@ export function createStationDataRefresher(options: {
           // Main was regenerated from this very feed, so only D1 has to catch up.
           if (committed?.feedHash === sourceHash && manifest === undefined)
             return files.some((file, index) => read(file) !== before[index]);
-          await compileStaticStationIndex(config, archives, { topology, schematicPath });
+          await compileStaticStationIndex(config, archives, {
+            topology,
+            schematicPath,
+            readPreviousStops: async () => {
+              // Stops of an older feed can't show what this one renamed.
+              if (committed?.feedHash && applied !== committed.feedHash)
+                throw new RunFaultError(
+                  `a station lost its stop, and D1 is not on the committed feed to tell why; run bun scripts/seed.ts --agency=${config.id} --db=remote`,
+                );
+              return new Map(
+                (await store.readTable("stops", config.id)).map((row) => [
+                  String(row.id),
+                  {
+                    name: String(row.name),
+                    lat: Number(row.lat),
+                    lon: Number(row.lon),
+                    ...(row.parent_station ? { parentStation: String(row.parent_station) } : {}),
+                  },
+                ]),
+              );
+            },
+          });
           assertNotCollapsed({
             name: "stations with platforms",
             before: servedStations(schematicBefore),
