@@ -14846,6 +14846,42 @@
         ]
       }
     },
+    "tuscaloosa-transit": {
+      "sourceHash": "f68c206d7fd0cb5043ebbccee38383b7f98c00149dc1498f8c60399163676daf",
+      "serviceDates": {
+        "from": "20250101",
+        "to": "20271231"
+      },
+      "packs": [
+        {
+          "hash": "f1dda099b4b4be42d4084c04873060a457834fee877b60aa142a910025b910f0",
+          "bytes": 10297
+        }
+      ],
+      "routes": {
+        "5553": [
+          0
+        ],
+        "5555": [
+          0
+        ],
+        "5556": [
+          0
+        ],
+        "5557": [
+          0
+        ],
+        "5558": [
+          0
+        ],
+        "5559": [
+          0
+        ],
+        "8040": [
+          0
+        ]
+      }
+    },
     "ucat": {
       "sourceHash": "fe8f18478dd1f8a98e99dda9cbd55695df2cac21d095b2e69c029ce5603f00b7",
       "serviceDates": {

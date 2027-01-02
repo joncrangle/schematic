@@ -7833,6 +7833,17 @@
       },
       "tripBuckets": 1
     },
+    "tuscaloosa-transit": {
+      "sourceHash": "f68c206d7fd0cb5043ebbccee38383b7f98c00149dc1498f8c60399163676daf",
+      "generation": "4b9c20e437d414c07970ebeef095cd3c4eff145e0e4370dd3e21e3f4deb3d96c",
+      "trips": {
+        "0": {
+          "hash": "ea3f6bec26a9c1eac09f8ff07cab4e2df971f30131d410421381b0d7192d11f0",
+          "bytes": 1884
+        }
+      },
+      "tripBuckets": 1
+    },
     "ucat": {
       "sourceHash": "fe8f18478dd1f8a98e99dda9cbd55695df2cac21d095b2e69c029ce5603f00b7",
       "generation": "94630d4fb1dd0ea2fa83c8c945ab64fc06f8437d22f56feb2f3def90ee8e2f9d",
