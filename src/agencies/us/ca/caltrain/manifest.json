@@ -155,6 +155,15 @@
         "priority": 460,
         "match": {
           "textPatterns": [
+            "^(?:transit alert )*(?:(?:help keep caltrain safe and comfortable for all\\.(?: please review our list of prohibited items and rider code of conduct before boarding\\.)?|clipper changes in effect\\.(?: tap on and tap off every trip\\. info: caltrain\\.com/clipper\\.)?) ?)+(?:[a-z_-]+)?$"
+          ]
+        },
+        "result": { "kind": "information", "severity": "normal" }
+      },
+      {
+        "priority": 460,
+        "match": {
+          "textPatterns": [
             "^(?:(?:transit alert|kick off the new year with caltrain) )*(?:(?:caltrain free rides starting at 8pm until last train departs san francisco\\.|post firework service at san francisco station: additional southbound local trains\\.(?: last train departs 2:00am\\. more info: ?caltrain\\.com\\.)?|caltrain is offering free rides on new year['’]s eve to help revelers get home safely after celebrating\\. all rides will be free starting at 8 p\\.m\\. in addition to regularly scheduled service, three additional southbound trains will depart from san francisco station at 1 a\\.m\\., 1:30 a\\.m\\. and 2 a\\.m\\., making all local stops to san jose diridon following the fireworks\\.) ?)+(?:[a-z_-]+)?$"
           ]
         },
