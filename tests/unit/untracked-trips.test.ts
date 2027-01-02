@@ -108,6 +108,24 @@ async function board(
             }),
           ),
         ),
+      tripsBetween: () =>
+        Effect.succeed(
+          Object.entries(TIMETABLE).map(([number, minutes]) => ({
+            tripId: `SL_X${number}_A`,
+            routeId: timetableRoute,
+            startsAt: NOW,
+            serviceDate: "20261228",
+            baseSeconds: 0,
+            calls: [
+              {
+                sequence: hubSequence,
+                stopId: "platform-hub",
+                arrival: null,
+                departure: minutes * 60,
+              },
+            ],
+          })),
+        ),
     }) satisfies ScheduledStopLookup,
   });
   const [card] = await Effect.runPromise(source.fetchByIds({ stationIds: ["hub"] }));
@@ -160,6 +178,33 @@ it("lists a named trip's calls past the last one its update lists, where asked",
   expect(await read(listsPast, 3)).toContainEqual([20, "timetable"]);
   // A call the update reaches stays the feed's.
   expect(await read(listsPast, 1)).not.toContainEqual([20, "timetable"]);
+});
+
+it("leaves out the timetabled trip a bus under another trip's name could be running", async () => {
+  const misnames = { ...timetable, misnamesTrips: true };
+  const sequenced = (minutes: number) =>
+    encodeMessage(
+      2,
+      concatBuffers(
+        encodeVarintField(1, 1),
+        encodeMessage(3, encodeVarintField(2, SECONDS + minutes * 60)),
+        encodeString(4, "platform-hub"),
+      ),
+    );
+  const named = async (number: number, minutes: number, settings: object = misnames) =>
+    (
+      await board(settings, {
+        trips: encodeFeed(SECONDS, [update(number, sequenced(minutes))]),
+      })
+    ).rows;
+  // 807 was due nine minutes ago, so its bus is on one of the trips that leave before it calls.
+  expect(await named(807, 30, timetable)).toContainEqual([5, "timetable"]);
+  expect(await named(807, 30)).toEqual([[30, "live"]]);
+  // A bus on its own trip leaves the others listed, but not one close enough to be the same bus.
+  const own = await named(801, 9);
+  expect(own).toContainEqual([9, "live"]);
+  expect(own).toContainEqual([30, "timetable"]);
+  expect(own).not.toContainEqual([20, "timetable"]);
 });
 
 it("lists unnamed trips of the declared routes only", async () => {
