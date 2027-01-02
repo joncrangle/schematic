@@ -13,7 +13,7 @@ import {
 import { stationDataPaths } from "../../scripts/publish-schedule-refresh";
 import {
   formatRefreshSummary,
-  HELD_BACK_EXIT,
+  refreshAttention,
   refreshExitCode,
   refreshScheduleAssets,
 } from "../../scripts/refresh-schedule-assets";
@@ -35,13 +35,13 @@ vi.mock("~/agencies/agencyCatalog", async () => {
 });
 
 /** One bus route calling at the given stops; `clock` changes the bytes but not the network. */
-const feed = (stops = STOPS, clock = "08:00:00") =>
+const feed = (stops = STOPS, clock = "08:00:00", named = (stop: string) => `Stop ${stop}`) =>
   Buffer.from(
     gtfsZip({
       "routes.txt": "route_id,route_short_name,route_long_name,route_type\nR,R,R,3\n",
       "trips.txt": "route_id,service_id,trip_id,trip_headsign,direction_id\nR,S,T,End,0\n",
       "stops.txt": `stop_id,stop_code,stop_name,stop_lat,stop_lon\n${stops
-        .map((stop, index) => `${stop},${stop},Stop ${stop},43.${index + 1},-79.5\n`)
+        .map((stop, index) => `${stop},${stop},${named(stop)},43.${index + 1},-79.5\n`)
         .join("")}`,
       "stop_times.txt": `trip_id,stop_id,stop_sequence,arrival_time,departure_time\n${stops
         .map((stop, index) => `T,${stop},${index + 1},${clock},${clock}\n`)
@@ -219,9 +219,12 @@ describe("agencies whose manifest holds generated indexes", () => {
     expect(writeD1()).toEqual([]);
   });
 
+  /** The problems listed for a person after one night's run, which never fails over them. */
   const night = async (day: number, work: () => ReturnType<typeof run>) => {
     now = NOW + day * DAY;
-    return refreshExitCode((await work()).result);
+    const { result } = await work();
+    expect(refreshExitCode(result)).toBe(0);
+    return refreshAttention(result, true).agencies.map(({ problem }) => problem);
   };
   const collapses = [
     {
@@ -241,12 +244,12 @@ describe("agencies whose manifest holds generated indexes", () => {
     },
   ];
 
-  it.each(collapses)("fails the job on the third night of $name", async ({ broken, whole }) => {
+  it.each(collapses)("lists the agency on the third night of $name", async ({ broken, whole }) => {
     (await whole()).writeD1();
 
-    expect(await night(1, broken)).toBe(0);
-    expect(await night(2, broken)).toBe(0);
-    expect(await night(3, broken)).toBe(HELD_BACK_EXIT);
+    expect(await night(1, broken)).toEqual([]);
+    expect(await night(2, broken)).toEqual([]);
+    expect(await night(3, broken)).toEqual(["shrunk"]);
   });
 
   it.each(collapses)("counts again after one good night of $name", async ({ broken, whole }) => {
@@ -254,9 +257,73 @@ describe("agencies whose manifest holds generated indexes", () => {
     await night(1, broken);
     await night(2, whole);
 
-    expect(await night(3, broken)).toBe(0);
-    expect(await night(4, broken)).toBe(0);
-    expect(await night(5, broken)).toBe(HELD_BACK_EXIT);
+    expect(await night(3, broken)).toEqual([]);
+    expect(await night(4, broken)).toEqual([]);
+    expect(await night(5, broken)).toEqual(["shrunk"]);
+  });
+
+  const moved = (stops: readonly string[]) => (stop: string) =>
+    stops.includes(stop) ? `New name ${stop}` : `Stop ${stop}`;
+
+  it("keeps a station whose stop was only renamed, and writes the link down", async () => {
+    (await run({ [plain.id]: feed() })).writeD1();
+    const before = readJson(file(plain.id, "schematic"));
+
+    const { agency } = await run({ [plain.id]: feed(STOPS, "08:00:00", moved(STOPS)) });
+
+    expect(agency(plain.id)?.heldBack).toBeUndefined();
+    const after = readJson(file(plain.id, "schematic"));
+    expect(after.stationIndex).toEqual(before.stationIndex);
+    expect(after.stationAliases).toMatchObject({
+      "stop:A:new name a": before.stationIndex[0].schematicId,
+    });
+  });
+
+  it("keeps updating when a renamed stop is renamed or respelled again", async () => {
+    (await run({ [plain.id]: feed() })).writeD1();
+    const before = readJson(file(plain.id, "schematic")).stationIndex;
+
+    for (const name of ["Union & 1st", "UNION / 1st", "駅前", "港"]) {
+      const renamed = feed(STOPS, "08:00:00", (stop) => (stop === "A" ? name : `Stop ${stop}`));
+      const { agency, writeD1 } = await run({ [plain.id]: renamed });
+      expect(agency(plain.id)?.heldBack).toBeUndefined();
+      writeD1();
+    }
+
+    expect(readJson(file(plain.id, "schematic")).stationIndex).toEqual(before);
+  });
+
+  it("drops a renamed stop's link once its ID moves to another place", async () => {
+    (await run({ [plain.id]: feed() })).writeD1();
+    const before = readJson(file(plain.id, "schematic")).stationIndex;
+    (await run({ [plain.id]: feed(STOPS, "08:00:00", moved(["A"])) })).writeD1();
+
+    (
+      await run({
+        [plain.id]: feed(STOPS, "08:00:00", (stop) =>
+          stop === "A" ? "Elsewhere" : `Stop ${stop}`,
+        ),
+      })
+    ).writeD1();
+    // The same place under a third name is still the same stop.
+    expect(readJson(file(plain.id, "schematic")).stationIndex).toEqual(before);
+
+    // B now has the linked name, and A is another place.
+    const swapped = ["B", "A", ...STOPS.slice(2)];
+    const name = (stop: string) => ({ A: "Plaza", B: "Elsewhere" })[stop] ?? `Stop ${stop}`;
+    await run({ [plain.id]: feed(swapped, "08:00:00", name) });
+    const station = readJson(file(plain.id, "schematic")).stationIndex[0];
+    expect(station.platformIds).toEqual([]);
+  });
+
+  it("does not follow a stop ID the operator gave to another place", async () => {
+    (await run({ [plain.id]: feed() })).writeD1();
+
+    const { agency } = await run({
+      [plain.id]: feed([...STOPS].reverse(), "08:00:00", moved(STOPS)),
+    });
+
+    expect(agency(plain.id)?.heldBack).toContain("station identities");
   });
 
   it("publishes a seasonal cut of an index", async () => {

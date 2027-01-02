@@ -82,7 +82,8 @@ feed-owned fields from current GTFS data.
 To change station membership or map unmatched stops, edit `sequences`,
 `stationAliases`, `departureStopAliases`, `interchanges.overrides.json`, or the feed, then run
 `bun scripts/seed.ts --agency=<id> --db=sqlite` and commit the generated result.
-Do not hand-edit these feed-owned fields.
+Do not hand-edit these feed-owned fields. The scheduled refresh also adds to `stationAliases`
+when an operator renames a stop.
 
 ## Parser parity
 
