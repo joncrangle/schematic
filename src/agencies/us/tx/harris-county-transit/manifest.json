@@ -36,7 +36,7 @@
       "lon": -95.0156
     }
   ],
-  "popularSurfaceRoutes": ["5461", "5462", "5463", "5479", "5475", "5476", "9147", "5295"],
+  "popularSurfaceRoutes": ["5461", "5462", "5463", "5475", "5476"],
   "modes": ["bus"],
   "stationService": {
     "routeType": "bus"
@@ -71,7 +71,7 @@
       {
         "kind": "passio_boards",
         "untrackedTrips": "timetable",
-        "untrackedTripRouteIds": ["5462", "5461", "5463", "5479", "5475", "5476", "9147", "5295"],
+        "untrackedTripRouteIds": ["5462", "5461", "5463", "5475", "5476"],
         "timetableDuringOutage": true,
         "url": "https://www.passiogo.com/mapGetData.php",
         "format": "json",
@@ -116,16 +116,13 @@
     }
   ],
   "alertInterpretation": {
-    "lineIds": ["01", "02", "03", "05", "07", "13", "14", "1112"],
+    "lineIds": ["01", "02", "03", "05", "07"],
     "routeLineMap": {
       "5461": "01",
       "5462": "02",
       "5463": "03",
-      "5479": "13",
       "5475": "05",
-      "5476": "07",
-      "9147": "1112",
-      "5295": "14"
+      "5476": "07"
     },
     "rules": [
       {
