@@ -3,7 +3,11 @@ import { findHiddenLoopOrigins, findUnboardableStationLines } from "./lib/agency
 import { pruneObsoleteSchedules, publishSchedules } from "./lib/schedule-publication";
 import { alertIdentityNeeds, generateAgencyAlertIdentities } from "./generate-alert-identities";
 import { formatJsonLikeFormatter } from "./lib/json-format";
-import { compileManifestIndexes, writesManifestIndexes } from "./lib/manifest-indexes";
+import {
+  CollapsedListError,
+  compileManifestIndexes,
+  writesManifestIndexes,
+} from "./lib/manifest-indexes";
 import { recordRouteIds } from "./lib/route-id-claims";
 import { recordRouteNames } from "./lib/route-name-catalog";
 import { minAlertTripBuckets } from "./lib/alert-identity-artifacts";
@@ -1155,7 +1159,7 @@ export async function compileStaticStationIndex(
     });
   }
   if (artifact.stations.length === 0) {
-    throw new Error(
+    throw new CollapsedListError(
       `[seed:${config.id}:station-index] GTFS archives produced no schematic station identities`,
     );
   }
