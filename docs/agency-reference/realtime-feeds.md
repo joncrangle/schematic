@@ -1917,6 +1917,14 @@ two at a time, as TTC's subway feed is while it is rebuilt. Station boards then
 list a complete read under 45 seconds old without a stale mark and without
 another request. If neither the Worker instance nor its data centre has one, they
 ask once more after a second. A feed that stays empty is still marked stale.
+
+When most live trips are on routes the agency's station index doesn't know, Core
+takes the feed as renumbered and marks the agency's boards stale. Some operators
+also run another agency's buses and list them in their own feed, as Golden Gate
+Transit does Marin Transit's. Name those routes in the `trip_updates` feed's
+`partnerRouteIds` and neither the boards nor the daily live timetable check
+counts them. List only routes another agency already publishes.
+
 TransLoc feeds have the equivalent `emptyArrivals: "error"` option, which
 requires an unexpired vehicle-assigned estimate on a declared route before
 applying caller filters.

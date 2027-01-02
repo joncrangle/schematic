@@ -106,6 +106,7 @@
         "kind": "trip_updates",
         "url": "https://realtime.goldengate.org/gtfsrealtime/TripUpdates",
         "format": "protobuf",
+        "partnerRouteIds": ["17", "22", "23", "35", "36"],
         "tripDirectionSource": "static",
         "pollIntervalSeconds": 30
       }

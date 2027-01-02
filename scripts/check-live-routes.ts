@@ -18,7 +18,12 @@ import { fetchDecodedFeeds } from "~/infrastructure/realtime/fetchDecodedFeeds";
 import { gtfsRealtimeBytes } from "~/infrastructure/realtime/gtfsRealtimePascalJson";
 import { resolveFeedTrips } from "~/infrastructure/realtime/scheduledTripJoin";
 import { decodeStationTripUpdates } from "~/infrastructure/realtime/stationTripDecoder";
-import { knownRouteTest, MIN_TRIPS, unknownRoutes } from "~/infrastructure/realtime/unknownRoutes";
+import {
+  knownRouteTest,
+  MIN_TRIPS,
+  partnerRouteTest,
+  unknownRoutes,
+} from "~/infrastructure/realtime/unknownRoutes";
 import { hashGtfsArchives, projectGtfsTopology } from "~/infrastructure/gtfs/staticTopology";
 import { TRANSIT_BINDING_NAME } from "~/infrastructure/storage/RuntimeBindings";
 import { selectStationTripLookups } from "~/services/stationTripLookups";
@@ -109,7 +114,8 @@ async function checkAgency(provider: AgencyProvider): Promise<readonly string[] 
       ),
     );
     if (read.firstError !== undefined) unchecked.add(id);
-    calls.push(...read.usable.flat());
+    const isPartnerRoute = partnerRouteTest([feed]);
+    calls.push(...read.usable.flat().filter(({ routeId }) => !isPartnerRoute(routeId)));
   }
   const trips = [...calls, ...unrouted];
   if (new Set(trips.map(({ tripId }) => tripId)).size < MIN_TRIPS) unchecked.add(id);
