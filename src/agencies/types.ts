@@ -3655,7 +3655,10 @@ const schematicSemanticCheck = Schema.makeFilter<SchematicValidationShape>((sche
   }
 
   const aliases = schematic.stationAliases ?? {};
-  const aliasKeys = Object.keys(aliases).map(schematicAliasKey);
+  // A renamed stop's alias holds its exact ID, and IDs can differ by punctuation alone.
+  const aliasKeys = Object.keys(aliases)
+    .filter((alias) => !alias.startsWith("stop:"))
+    .map(schematicAliasKey);
   issues.push(...duplicateIssue(["stationAliases"], aliasKeys));
   for (const [alias, stationId] of Object.entries(aliases)) {
     if (!declaredStationIds.has(stationId)) {

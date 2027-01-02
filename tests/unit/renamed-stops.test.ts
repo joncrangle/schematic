@@ -36,24 +36,24 @@ const parent = row("P", "Union", { locationType: 1 });
 const platform = row("1", "Platform 1", { parentStation: "P" });
 
 it.each([
-  ["a renamed stop", [row("1", "Union")], {}, ["stop:1:Union"]],
+  ["a renamed stop", [row("1", "Union")], {}, ["stop:1:union"]],
   [
     "a renamed parent of an unmoved platform",
     [parent, platform],
     { name: "Platform 1", parentStation: "P" },
-    ["stop:P:Union"],
+    ["stop:P:union"],
   ],
   [
     "the unused stop across the road",
     [row("1", "Union"), row("2", "Union")],
     {},
-    ["stop:1:Union", "stop:2:Union"],
+    ["stop:1:union", "stop:2:union"],
   ],
   [
     "a stop given its station's own name",
     [row("1", "Central")],
     { name: "Old" },
-    ["stop:1:Central"],
+    ["stop:1:central"],
   ],
 ])("links %s by ID and new name", async (_, rows, before, expected) => {
   expect(await aliases(rows, before)).toEqual(
@@ -77,7 +77,7 @@ it("follows a linked stop only while both its ID and its name stay", () => {
       rows,
       { R: ["central" as never] },
       undefined,
-      { "stop:1:Union": "central" as never },
+      { "stop:1:union": "central" as never },
       new Map([["central" as never, "Central"]]),
     ).stations.flatMap(({ platformIds }) => platformIds);
 

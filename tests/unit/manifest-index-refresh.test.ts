@@ -275,8 +275,22 @@ describe("agencies whose manifest holds generated indexes", () => {
     const after = readJson(file(plain.id, "schematic"));
     expect(after.stationIndex).toEqual(before.stationIndex);
     expect(after.stationAliases).toMatchObject({
-      "stop:A:New name A": before.stationIndex[0].schematicId,
+      "stop:A:new name a": before.stationIndex[0].schematicId,
     });
+  });
+
+  it("keeps updating when a renamed stop is renamed or respelled again", async () => {
+    (await run({ [plain.id]: feed() })).writeD1();
+    const before = readJson(file(plain.id, "schematic")).stationIndex;
+
+    for (const name of ["Union & 1st", "UNION / 1st", "駅前", "港"]) {
+      const renamed = feed(STOPS, "08:00:00", (stop) => (stop === "A" ? name : `Stop ${stop}`));
+      const { agency, writeD1 } = await run({ [plain.id]: renamed });
+      expect(agency(plain.id)?.heldBack).toBeUndefined();
+      writeD1();
+    }
+
+    expect(readJson(file(plain.id, "schematic")).stationIndex).toEqual(before);
   });
 
   it("drops a renamed stop's link once its ID moves to another place", async () => {

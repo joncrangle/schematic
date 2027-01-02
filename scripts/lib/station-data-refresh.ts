@@ -1169,7 +1169,7 @@ export function createStationDataRefresher(options: {
               // Stops of an older feed can't show what this one renamed.
               if (committed?.feedHash && applied !== committed.feedHash)
                 throw new RunFaultError(
-                  "a station lost its stop, and D1 is not on the committed feed to tell why",
+                  `a station lost its stop, and D1 is not on the committed feed to tell why; run bun scripts/seed.ts --agency=${config.id} --db=remote`,
                 );
               return new Map(
                 (await store.readTable("stops", config.id)).map((row) => [

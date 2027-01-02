@@ -273,8 +273,9 @@ export function mergeStationIndex(
   return result;
 }
 
-/** The `stationAliases` key for one stop ID while it has one name. */
-export const renamedStopAlias = (stopId: string, name: string) => `stop:${stopId}:${name}`;
+/** The `stationAliases` key for one stop ID while it has one name, however that is punctuated. */
+export const renamedStopAlias = (stopId: string, name: string) =>
+  `stop:${stopId}:${alertStationKey(name) || name}`;
 
 /** The keys a feed or display name matches a station by, its own first. */
 export function stationNameKeys(value: string): readonly string[] {
