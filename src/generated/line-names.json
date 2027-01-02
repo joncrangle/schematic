@@ -3154,6 +3154,15 @@
       "Local 2": "7",
       "Local 3": "8"
     },
+    "montachusett-rta": {
+      "2": "2",
+      "4": "4",
+      "9": "9",
+      "Athol/Orange": "AOL",
+      "Fitchburg-Leominster-Worcester Commuter": "WOR",
+      "Gardner/Athol Link": "GAL",
+      "Intercity Gardner-Fitchburg": "IC"
+    },
     "montclair-shuttles": {
       "ACL": "ACL",
       "Bloomfield": "Bloomfield",
