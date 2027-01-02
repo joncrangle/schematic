@@ -296,9 +296,9 @@ Worker, and must move to a new feed together with that agency's D1 rows. The
    A feed that cannot be read for 21 days in a row is held back
    as an error even when its calendar has not ended, or has no service dates.
    Each workflow passes `--deadline-minutes` below its timeout: 75 of the
-   nightly job's 120 minutes and 35 of the morning job's 60. After it, the step
+   nightly job's 120 minutes and 35 of the daytime job's 60. After it, the step
    starts no further agency. Those it did not reach are recorded as waiting,
-   so the next run, a morning one included, takes them first. They are listed
+   so the next run, a daytime one included, takes them first. They are listed
    as a warning, or as an error when one had a due feed or a calendar ending
    within three days.
 
@@ -336,7 +336,7 @@ Worker, and must move to a new feed together with that agency's D1 rows. The
    one write per agency. Each of those retries a failed Wrangler command twice
    and reads D1 afresh, so repeating a half-applied import is safe. An agency's
    write larger than the one its run admitted is refused. A failed write is retried by
-   the next run, a morning one included, which finds D1 still on the older feed hash.
+   the next run, a daytime one included, which finds D1 still on the older feed hash.
    Afterwards it reads the hashes back, and fails for any agency whose new hash
    is not stored. Don't seed remote D1 by hand while this step runs: it plans
    its writes from hashes read at its start.

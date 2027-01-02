@@ -289,7 +289,7 @@ export async function refreshScheduleAssets(
   // Tolerated only for a while: a feed with no calendar would otherwise warn forever.
   const holdBackPublisher = (provider: AgencyProvider, why: string) => {
     const { id } = provider.manifest;
-    // The nightly run keeps the count; a morning re-read must not commit one.
+    // The nightly run keeps the count; a daytime re-read must not commit one.
     if (due.get(id) === "republished") return holdBack(id, why, "unreadable", true);
     const days = owned(provider) ? (options.stationData?.feedFailed?.(id, now) ?? 0) : 0;
     if (days < STATION_DATA_FEED_FAILURE_DAYS) return holdBack(id, why, "unreadable", true);
