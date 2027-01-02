@@ -4,8 +4,10 @@
  *
  * With `--d1-config`, it also reports agencies whose live trips are mostly missing from D1 but not
  * from the operator's published timetable. It only reads D1.
+ *
+ * With `--attention`, it lists the agencies in that file instead of exiting 1.
  */
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import * as Effect from "effect/Effect";
@@ -25,6 +27,7 @@ import {
   fetchAllAgencyArchives,
   TRANSIT_SEED_SCHEMA_STATEMENTS,
 } from "./lib/gtfs-seeder-core";
+import type { AgencyProblem, AttentionReport } from "./lib/agency-attention";
 import { findOutdatedTimetables, type LiveTrip } from "./lib/live-timetable-check";
 import { feedLoginFetch, remoteFeedLogins, useFeedLogins } from "./lib/feed-logins";
 import { createRemoteSeedSyncStore } from "./lib/remote-seed-store";
@@ -32,6 +35,9 @@ import { createRemoteSeedSyncStore } from "./lib/remote-seed-store";
 const d1Config = process.argv
   .find((arg) => arg.startsWith("--d1-config="))
   ?.slice("--d1-config=".length);
+const attentionFile = process.argv
+  .find((arg) => arg.startsWith("--attention="))
+  ?.slice("--attention=".length);
 if (d1Config) useFeedLogins(remoteFeedLogins(resolve(d1Config)));
 /** Each agency's live trips at its stations, by the IDs its timetable should hold. */
 const liveTrips = new Map<string, readonly LiveTrip[]>();
@@ -111,17 +117,22 @@ async function checkAgency(provider: AgencyProvider): Promise<readonly string[] 
 
 const providers = allProviders();
 const found: string[] = [];
+const attention: { agencyId: string; problem: AgencyProblem }[] = [];
+const unchecked: string[] = [];
 let next = 0;
 await Promise.all(
   Array.from({ length: 8 }, async () => {
     while (next < providers.length) {
       const provider = providers[next++]!;
       // A feed that cannot be read is another check's finding.
-      const routes = await checkAgency(provider).catch(() => undefined);
-      if (routes)
-        found.push(
-          `${provider.manifest.id}: most live trips are on unknown routes, such as ${routes.slice(0, 8).join(", ")}`,
-        );
+      const routes = await checkAgency(provider).catch(
+        () => void unchecked.push(provider.manifest.id),
+      );
+      if (!routes) continue;
+      attention.push({ agencyId: provider.manifest.id, problem: "unknown-routes" });
+      found.push(
+        `${provider.manifest.id}: most live trips are on unknown routes, such as ${routes.slice(0, 8).join(", ")}`,
+      );
     }
   }),
 );
@@ -147,6 +158,8 @@ if (d1Config) {
         return (await projectGtfsTopology(buffers, config)).route_direction_trips;
       },
     });
+    attention.push(...outdated.map((agencyId) => ({ agencyId, problem: "outdated" as const })));
+    unchecked.push(...unread);
     found.push(
       ...outdated.map(
         (id) => `${id}: D1 lacks most live trips, and the operator's current feed has them`,
@@ -168,4 +181,14 @@ if (d1Config) {
   }
 }
 console.log(found.sort().join("\n") || "Every live trip feed read matches its agency.");
-process.exit(found.length ? 1 : 0);
+if (attentionFile) {
+  // Few agencies run overnight, so only the daytime check, which reads D1, can clear a row.
+  const report: AttentionReport = {
+    section: "live trips",
+    complete: d1Config !== undefined,
+    agencies: attention,
+    unchecked,
+  };
+  writeFileSync(resolve(attentionFile), JSON.stringify(report));
+}
+process.exit(found.length && !attentionFile ? 1 : 0);

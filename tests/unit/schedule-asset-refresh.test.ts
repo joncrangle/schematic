@@ -5,6 +5,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   formatRefreshSummary,
   HELD_BACK_EXIT,
+  REJECTED_FEEDS_LIMIT,
+  refreshAttention,
   refreshExitCode,
   refreshScheduleAssets,
 } from "../../scripts/refresh-schedule-assets";
@@ -194,9 +196,9 @@ it("only warns about an unreadable or cut-off feed and keeps its committed asset
 });
 
 it.each([
-  ["warns", "a week", "20261211", 0],
-  ["fails", "more than a week", "20261210", HELD_BACK_EXIT],
-])("%s on an unreachable feed %s after its committed calendar ended", async (_, __, end, exit) => {
+  ["a week", "20261211", []],
+  ["more than a week", "20261210", [{ agencyId: "timetabled", problem: "unreadable" }]],
+])("lists an unreachable feed only late: %s after its calendar ended", async (_, end, listed) => {
   const available = { identified: feed("20270630") };
 
   await refresh(both(end));
@@ -204,7 +206,8 @@ it.each([
   const result = await refresh(available as Record<string, Uint8Array>);
 
   expect(result.agencies.find((a) => a.agencyId === "timetabled")?.heldBack).toBeDefined();
-  expect(refreshExitCode(result)).toBe(exit);
+  expect(refreshAttention(result, true).agencies).toEqual(listed);
+  expect(refreshExitCode(result)).toBe(0);
 });
 
 it("does not blame this host's network for feeds that arrive broken", async () => {
@@ -283,7 +286,7 @@ describe("station data", () => {
     expect(prepare).toHaveBeenCalledOnce();
   });
 
-  it("fails once an owned feed has been unreadable for three weeks, even without service dates", async () => {
+  it("lists an owned feed unreadable for three weeks, even without service dates", async () => {
     await refresh(both("20270630"));
 
     const result = await refresh(
@@ -294,7 +297,9 @@ describe("station data", () => {
     expect(result.agencies.find((a) => a.agencyId === "timetabled")?.heldBack).toContain(
       "unreadable for 21 days",
     );
-    expect(refreshExitCode(result)).toBe(HELD_BACK_EXIT);
+    expect(refreshAttention(result, true).agencies).toEqual([
+      { agencyId: "timetabled", problem: "unreadable" },
+    ]);
   });
 
   it("queues the agencies a run past its deadline did not reach, and only warns", async () => {
@@ -403,7 +408,10 @@ it.each([["more assets than one refresh may read", manyTrips(9000, 800, 1), "rea
       ["identified", ["alert identities"]],
       ["timetabled", []],
     ]);
-    expect(refreshExitCode(result)).toBe(HELD_BACK_EXIT);
+    expect(refreshAttention(result, true).agencies).toEqual([
+      { agencyId: "timetabled", problem: "rejected" },
+    ]);
+    expect(refreshExitCode(result)).toBe(0);
     const summary = formatRefreshSummary(result).join("\n");
     const [, held] = summary.split("held back");
     expect(held).toContain("timetabled: ");
@@ -466,4 +474,20 @@ it("rechecks the queued writes last, and counts D1 reads made for every agency",
 
   expect(steps).toEqual([expect.any(String), expect.any(String), "finish"]);
   expect(timings.summary()[0]).toContain("for 2 agencies; projection 0s, D1 reads 7s,");
+});
+
+it("fails when one run rejects many feeds, which points at our code", () => {
+  const rejected = (count: number) => ({
+    noFeedRead: false,
+    agencies: Array.from({ length: count }, (_, index) => ({
+      agencyId: `agency-${index}`,
+      readsSchedules: false,
+      changed: [],
+      heldBack: "broken",
+      problem: "rejected" as const,
+    })),
+  });
+
+  expect(refreshExitCode(rejected(REJECTED_FEEDS_LIMIT - 1))).toBe(0);
+  expect(refreshExitCode(rejected(REJECTED_FEEDS_LIMIT))).toBe(HELD_BACK_EXIT);
 });

@@ -1157,7 +1157,17 @@ export function createStationDataRefresher(options: {
           // Main was regenerated from this very feed, so only D1 has to catch up.
           if (committed?.feedHash === sourceHash && manifest === undefined)
             return files.some((file, index) => read(file) !== before[index]);
-          await compileStaticStationIndex(config, archives, { topology, schematicPath });
+          await compileStaticStationIndex(config, archives, {
+            topology,
+            schematicPath,
+            readPreviousStops: async () =>
+              new Map(
+                (await store.readTable("stops", config.id)).map((row) => [
+                  String(row.id),
+                  { name: String(row.name), lat: Number(row.lat), lon: Number(row.lon) },
+                ]),
+              ),
+          });
           assertNotCollapsed({
             name: "stations with platforms",
             before: servedStations(schematicBefore),
