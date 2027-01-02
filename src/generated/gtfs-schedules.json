@@ -1530,15 +1530,15 @@
       }
     },
     "cheyenne-transit": {
-      "sourceHash": "6e2b0f004ed08851bb9e43708bf42ed99948dae8e5c62ead7bbc228d01f01bdc",
+      "sourceHash": "1ae72b862f0d31c6b254ae6142178ebe0292f292f7fba0dff0e2ab85dc75e86f",
       "serviceDates": {
         "from": "20260101",
         "to": "20301231"
       },
       "packs": [
         {
-          "hash": "56164e8926511bf2bc9397318380164659bc385f7e2875af576c1e613d6e4a51",
-          "bytes": 9698
+          "hash": "4f96823c8bd4808ccde5511ce206dd5cf1fe867092548102bca8fb17d5ab5842",
+          "bytes": 9685
         }
       ],
       "routes": {
@@ -4106,15 +4106,15 @@
       }
     },
     "golden-empire-transit": {
-      "sourceHash": "6702ad5a56c52e2ce3547db74ac6899a9922692ff68ddcc3d8922b5b05f74c58",
+      "sourceHash": "847ddf5d73b0723be4386ad0723afcc8177dfe00320ca20020e85d68970ee3a3",
       "serviceDates": {
-        "from": "20270101",
+        "from": "20270102",
         "to": "20281231"
       },
       "packs": [
         {
-          "hash": "eb222e2c0a546b81b95190c6f81de3159fec494b3fc3ccc233a4486a520f82be",
-          "bytes": 157994
+          "hash": "f7414b75ff16a5f38d73acda238462969974bc0f3cf7f91d06e2f042ed581dfc",
+          "bytes": 146577
         }
       ],
       "routes": {
@@ -7493,15 +7493,15 @@
       }
     },
     "pasadena-transit": {
-      "sourceHash": "26deb3e2a2a413a17ab86a7d3623dc94a232d17e47fb3b1202e123e7e8c2915e",
+      "sourceHash": "db003f69a16792acfac86d41a587f302dc3a0cdef46074256c0fb4e30f57465d",
       "serviceDates": {
-        "from": "20270101",
+        "from": "20270102",
         "to": "20281231"
       },
       "packs": [
         {
-          "hash": "0e1e9017656901cc00cc04d8d67976889a07f93b7576f421f984a9dee8ca683c",
-          "bytes": 125553
+          "hash": "c7c297b10fcf8abc516ea46d3fda3a34a02b054d4ba56a63b46cdbec5743220c",
+          "bytes": 122273
         }
       ],
       "routes": {
@@ -11732,15 +11732,15 @@
       }
     },
     "santa-clarita-transit": {
-      "sourceHash": "154eadadf3a4f030a9746c22be6d13d3db426e2cdc76e379fa49585f21211e7a",
+      "sourceHash": "00a617958fb0b9a6d61d80b22180b762b628eff2cf0ec678d082563b2437e875",
       "serviceDates": {
-        "from": "20261106",
+        "from": "20270101",
         "to": "20281231"
       },
       "packs": [
         {
-          "hash": "83e80be7442d05b2f4ab978b8e6cfa2e3eb2a38be6561c3f97dcb3d23d003640",
-          "bytes": 137340
+          "hash": "4ec4e0d78ef5dda6a860e122dc42e588e347f6c54482ab83a5e3ac8ec80169a7",
+          "bytes": 137316
         }
       ],
       "routes": {
@@ -12184,15 +12184,15 @@
       }
     },
     "slo-rta": {
-      "sourceHash": "e4ee3da2d72883049a319e813518b5be0b92fbc2cf92d6fe5d8474c90a532d31",
+      "sourceHash": "bf9333fc82dbda243d5d3d25c8aa20c27a50d9bbb3eaaf6160d753af0c9a303c",
       "serviceDates": {
-        "from": "20261220",
+        "from": "20260816",
         "to": "20281231"
       },
       "packs": [
         {
-          "hash": "9a7bf74fa289960c096dbe50802c74f62437735bbee182e87e8d232e0a14799a",
-          "bytes": 35076
+          "hash": "20a84587aaa09844b09bdd0a52e98fd3efbbad4db7a76bdaa7f632dc3a5a595e",
+          "bytes": 34837
         }
       ],
       "routes": {
@@ -12289,15 +12289,15 @@
       }
     },
     "soltrans": {
-      "sourceHash": "dec072cad7c2a08bc263282643eece98b47c0ffce1819491f2e317e886fafdfc",
+      "sourceHash": "edd9549c79c09f74d338d318fa1a4cb2417eb91f20c96c7d235572a8398a8f6e",
       "serviceDates": {
-        "from": "20261231",
+        "from": "20270102",
         "to": "20281231"
       },
       "packs": [
         {
-          "hash": "c5250feb2ab0f910e1c8bb64406da08c393ed9d556832274fd6fb236933c204e",
-          "bytes": 19235
+          "hash": "c07e94a2f3abb6d8783b8b320bd4e6f0549a49c3c19492288875dce76b341c15",
+          "bytes": 14716
         }
       ],
       "routes": {
