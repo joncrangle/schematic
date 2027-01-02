@@ -1,5 +1,6 @@
 import { createMemo, For, Show } from "solid-js";
 import type { LiveVehiclePosition, RouteTrackingData, SurfaceStop } from "~/domain/surface/types";
+import { isDrawnInDirection } from "~/domain/surface/direction";
 import {
   DEFAULT_SURFACE_ROUTE_COLOR,
   followsDrawnLine,
@@ -111,7 +112,7 @@ export function TargetedRouteOverlay(props: TargetedRouteOverlayProps) {
     const lineId = drawnLineId();
     return keyListById(
       (data()?.vehicles ?? [])
-        .filter((v) => v.directionId === activeDirectionId())
+        .filter((v) => isDrawnInDirection(v, activeDirectionId()))
         .map((v) => {
           const placement = lineId
             ? props.geometry.placeVehicleOnLine(

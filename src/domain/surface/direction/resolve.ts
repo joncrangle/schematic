@@ -81,3 +81,16 @@ export function resolveDirectionId(
 
   return fallbackIndex;
 }
+
+/** GTFS numbers a route's directions 0 and 1. Any other number is a vendor code nothing explains. */
+export function isVendorDirectionCode(directionId: number | undefined): boolean {
+  return directionId !== undefined && directionId !== 0 && directionId !== 1;
+}
+
+/** Whether to draw a vehicle with this direction. One nothing places is drawn either way. */
+export function isDrawnInDirection(
+  vehicle: { readonly directionId: number },
+  directionId: number,
+): boolean {
+  return vehicle.directionId === directionId || isVendorDirectionCode(vehicle.directionId);
+}

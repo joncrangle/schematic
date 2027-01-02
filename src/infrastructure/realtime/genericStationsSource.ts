@@ -66,6 +66,7 @@ import {
   isUninformativeLoopSign,
   scheduledHeadsignDirection,
   type GeneratedBearingLabel,
+  isVendorDirectionCode,
 } from "~/domain/surface/direction";
 import { lineNameFor, type LineMetadata } from "~/domain/lineColors";
 import { calculateWalkingMinutes } from "~/domain/proximity";
@@ -744,6 +745,10 @@ function resolveStationDirection(
 
   return { directionId, label, ...(generatedLabel ? { generatedLabel } : {}), stated: true };
 }
+
+/** Whether an entity's own word, not its number, gives the direction. */
+const statesDirection = (word: string | undefined): boolean =>
+  word === "inbound" || word === "outbound" || (!!word && directionLabelFor(word) !== "");
 
 const STATION_DEPARTURES_STOP_PLACEHOLDER = "{stopId}";
 const STATION_DEPARTURES_TIMEOUT_MS = 8_000;
@@ -2913,6 +2918,8 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
        */
       directionInferred: boolean;
       headsignPreferred: boolean;
+      /** Only a vendor's own direction number is known, so the direction names no terminal. */
+      isUnplaced?: true;
       /** Where the trips go by the static schedule, for rows the feed leaves unnamed. */
       scheduledDestination?: string;
       /** The bare direction the trips' own signs state, when they name no place. */
@@ -3036,6 +3043,17 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
         inferenceMode,
         invertNorthSouth,
       );
+
+      // The number is no direction, so a word drawn from it would be a guess.
+      const isUnplaced =
+        joinedDirection === undefined &&
+        isVendorDirectionCode(prediction.directionId) &&
+        !statesDirection(rawDirection);
+      if (isUnplaced) {
+        label = "";
+        generatedLabel = undefined;
+        stated = false;
+      }
 
       const terminus = getTerminusConfigForRoute(normalizedRouteId ?? prediction.routeId);
       const furthestStopSequence = tripFurthestSequence?.get(prediction.tripId);
@@ -3190,6 +3208,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
         liveTimes: new Set(),
         directionInferred: prediction.directionInferred === true,
         headsignPreferred: prediction.headsignPreferred === true || !stated,
+        ...(isUnplaced && !stated ? { isUnplaced: true as const } : {}),
         ...(scheduledDestination ? { scheduledDestination } : {}),
         ...(signedDirection ? { signedDirection } : {}),
         loops: true,
@@ -3309,7 +3328,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
         // pre-existing rule unchanged.
         const terminal = station.directionTermini?.[group.label.toLowerCase()];
         const railDestination =
-          opts.routeType === "rail"
+          opts.routeType === "rail" && !group.isUnplaced
             ? railTerminalForDirection(
                 group.lineId ?? lineId,
                 group.directionId,

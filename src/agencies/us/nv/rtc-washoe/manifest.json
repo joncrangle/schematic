@@ -179,14 +179,22 @@
         "url": "https://gtfs-rt.rtcwashoe.vontascloud.com/TMGTFSRealTimeWebService/Vehicle/VehiclePositions.pb",
         "format": "protobuf",
         "pollIntervalSeconds": 15,
-        "tripDirectionSource": "static"
+        "tripDirectionSource": "static",
+        "tripDirectionCodes": {
+          "values": { "10": 1, "11": 0, "13": 0, "14": 0, "15": 1, "16": 1 },
+          "byLastStop": { "CRSN": { "1845": 0, "1983": 1 } }
+        }
       },
       {
         "kind": "trip_updates",
         "url": "https://gtfs-rt.rtcwashoe.vontascloud.com/TMGTFSRealTimeWebService/TripUpdate/TripUpdates.pb",
         "format": "protobuf",
         "pollIntervalSeconds": 15,
-        "tripDirectionSource": "static"
+        "tripDirectionSource": "static",
+        "tripDirectionCodes": {
+          "values": { "10": 1, "11": 0, "13": 0, "14": 0, "15": 1, "16": 1 },
+          "byLastStop": { "CRSN": { "1845": 0, "1983": 1 } }
+        }
       }
     ]
   },
