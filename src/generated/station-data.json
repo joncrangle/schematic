@@ -998,7 +998,7 @@
       "lastServiceDate": "20270329"
     },
     "kamloops": {
-      "feedHash": "11a2de128af6879f3316154b954806e8b7f159377c086b6f82c5d198c85aeda6",
+      "feedHash": "2de4fb34ec162f4a50bfc650c0af9725a383a124a51f6d23b5d38f6a834829a3",
       "lastServiceDate": "20270424"
     },
     "kanan-shuttle": {
@@ -1030,7 +1030,7 @@
       "lastServiceDate": "20270424"
     },
     "kenosha-area-transit": {
-      "feedHash": "cd6cc6d8e5fff47ff205b089d1daf3e22ef2d3506c91f1632a87ba6faf17ef17",
+      "feedHash": "af39549b5b4378089f470d0198e82c4c121ed21d9199312c34045ee7fdaf23b9",
       "lastServiceDate": "20991231"
     },
     "kern-transit": {
@@ -1062,7 +1062,7 @@
       "lastServiceDate": "20270502"
     },
     "kitimat-stikine": {
-      "feedHash": "a5fbb97c770688fab90c70c796e7f3f42ade145b5d70f5ed2bb17c50c7ef5991",
+      "feedHash": "766e46ff6374a5797eb3563ffbda7e3341bb247b1a5083c0166e932ff67959c8",
       "lastServiceDate": "20270626"
     },
     "kitsap-transit": {
@@ -1454,7 +1454,7 @@
       "lastServiceDate": "20270131"
     },
     "nanaimo": {
-      "feedHash": "412c16aa87f423eb88c4863e566d656b2a02ed20a7fa55eae80affbc2f99724b",
+      "feedHash": "b4438601a1620d47c8828ca90a95c319acc99004c51a7e0282b50f8716c39ff9",
       "lastServiceDate": "20270410"
     },
     "nashua-transit-system": {
@@ -1533,7 +1533,12 @@
     },
     "nyc-ferry": {
       "feedHash": "c11c7f85b3a585bb60efd884e90227df2fed28066b3dfaa45bd0de6aa97ccaf6",
-      "lastServiceDate": "20281231"
+      "lastServiceDate": "20281231",
+      "pending": {
+        "feedHash": "caddc42bfb6d47ce3e072c9f1e7f9f92e2eae86f75a66e883f9c1938d67a7c5b",
+        "effective": "20270102",
+        "estimatedWrites": 109
+      }
     },
     "oakville": {
       "feedHash": "c2c85b74239280d8c699074f6a0ca104808ef0873b521b5226546971c35d3f15",
@@ -1621,7 +1626,7 @@
       "lastServiceDate": "20270116"
     },
     "pasadena-transit": {
-      "feedHash": "8f333e943fae419eabf7bd7415a4b3f6789d7e855412e08a84549973dbddc6d8",
+      "feedHash": "26deb3e2a2a413a17ab86a7d3623dc94a232d17e47fb3b1202e123e7e8c2915e",
       "lastServiceDate": "20281231"
     },
     "path": {
@@ -1701,11 +1706,11 @@
       "lastServiceDate": "20281229"
     },
     "prince-george": {
-      "feedHash": "fbef4953bbfddbeca8012f1c05fe1d3a46f689cf8b4819a994c8196ec38b0b0c",
+      "feedHash": "7c0bd6c0388af86c5cc8e20681fb918990c31e70826c9d2515dc2fa9db01ad3b",
       "lastServiceDate": "20270424"
     },
     "prince-rupert": {
-      "feedHash": "3ffbaddcab2059f3ccc821d497774143263057eccbce4b9f41f47f1c38892da9",
+      "feedHash": "bf4b1255a1a7c8c6bae31edcbd69678fbe86e5b259ea253298fc3b1abf736e91",
       "lastServiceDate": "20270626"
     },
     "psta": {
@@ -1807,7 +1812,12 @@
     },
     "rochester-public-transit": {
       "feedHash": "646f065418c8cb1cec5e0452deb6cd5cce9b9cf2839fda2dedd8a64fd2ba0ea2",
-      "lastServiceDate": "20270331"
+      "lastServiceDate": "20270331",
+      "pending": {
+        "feedHash": "c801826abb45d9261c9151ea32f067bebd726f11008808966bc85f25e1c0ef4d",
+        "effective": "20270102",
+        "estimatedWrites": 5
+      }
     },
     "rock-region-metro": {
       "feedHash": "414f84e6e8faa76d3b4017b54824a75ac1f2f45f52b75600a3e83d935728f34c",
@@ -2114,7 +2124,7 @@
       "lastServiceDate": "20270205"
     },
     "squamish": {
-      "feedHash": "e616f75bb42fc354af1a0f773d2f1e9f65a8045d14f21af2d5010f8e95bf3790",
+      "feedHash": "63f448213179f897f868ca7f90bbebd195b86add0635dee159b4d2ca37cb1f01",
       "lastServiceDate": "20270614"
     },
     "st-albert-transit": {
@@ -2465,7 +2475,7 @@
       "lastServiceDate": "20270613"
     },
     "wausau-metro-ride": {
-      "feedHash": "0747dad5476d6bbbb8d64ab20ecd1a51560287a18520b80e1a0a23a6c7a66439",
+      "feedHash": "f2b688817e3099509bb9f7f4cdc2e36ffec91db0ec42be9fb6392cf0a12b7a45",
       "lastServiceDate": "20991231"
     },
     "wave-transit": {
