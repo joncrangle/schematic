@@ -1281,6 +1281,8 @@ import golineManifestRaw from "./us/fl/goline/manifest.json";
 import golineSchematicRaw from "./us/fl/goline/schematic.json";
 import gobgManifestRaw from "./us/ky/gobg/manifest.json";
 import gobgSchematicRaw from "./us/ky/gobg/schematic.json";
+import ashlandBusSystemManifestRaw from "./us/ky/ashland-bus-system/manifest.json";
+import ashlandBusSystemSchematicRaw from "./us/ky/ashland-bus-system/schematic.json";
 import washingtonCountyTransitManifestRaw from "./us/md/washington-county-transit/manifest.json";
 import washingtonCountyTransitSchematicRaw from "./us/md/washington-county-transit/schematic.json";
 import citylinkLewistonAuburnManifestRaw from "./us/me/citylink-lewiston-auburn/manifest.json";
@@ -1978,6 +1980,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(richlandCountyTransitManifestRaw, richlandCountyTransitSchematicRaw),
   lazyDefinition(golineManifestRaw, golineSchematicRaw),
   lazyDefinition(gobgManifestRaw, gobgSchematicRaw),
+  lazyDefinition(ashlandBusSystemManifestRaw, ashlandBusSystemSchematicRaw),
   lazyDefinition(washingtonCountyTransitManifestRaw, washingtonCountyTransitSchematicRaw),
   lazyDefinition(citylinkLewistonAuburnManifestRaw, citylinkLewistonAuburnSchematicRaw),
   lazyDefinition(skatRockinghamManifestRaw, skatRockinghamSchematicRaw),
