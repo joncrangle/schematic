@@ -4591,12 +4591,12 @@
       "tripBuckets": 1
     },
     "mountain-transit": {
-      "sourceHash": "824039c59232f27d48ded66fa4677ac6b49add9f230a6c763e10f1643de0e54e",
-      "generation": "116bb0a7b6eb7f0ac9497c3d5abb5d67dedab80e5eef7b4e2b3f7bf354b4ec27",
+      "sourceHash": "afc953089cf8f6d2dabef50427020cd453c3f0b5ba93858a3f00e0537a842453",
+      "generation": "b90a6cc54e3745535940552c5834178889dd390625e7bf647ec8e6d26daf5d5c",
       "trips": {
         "0": {
-          "hash": "73c257767f97879090b8dc2361cc4a37a8c9989b6e04fcb386cd5a034f9fe53f",
-          "bytes": 11218
+          "hash": "ca3029092e7f03606008f00796a349b233dc1dd5a8003c23edf50451f500ad74",
+          "bytes": 9812
         }
       },
       "tripBuckets": 1
