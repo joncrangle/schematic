@@ -167,6 +167,7 @@ workflow files, not these settings.
 | Secret | `FEED_NJT_API_USERNAME`, `FEED_NJT_API_PASSWORD` | Asset, station data and live timetable jobs: the NJ TRANSIT developer login in [`.env.example`](../../.env.example). The jobs share the deployed app's stored token rather than logging in again, so `CLOUDFLARE_API_TOKEN` needs D1 edit. Without them NJ TRANSIT is reported as a failed feed and keeps its stored data |
 | Secret | `FEED_EMBARK_API_KEY` | Asset job: the key EMBARK issues, sent as a query parameter to download its timetable. Without it EMBARK is reported as a failed feed and keeps its stored data |
 | Secret | `FEED_511_API_KEY` | Asset job: the key 511 SF Bay issues, sent as a query parameter to download LAVTA Wheels' timetable. Without it LAVTA is reported as a failed feed and keeps its stored data |
+| Secret | `FEED_ONEBUSAWAY_API_KEY` | Live timetable and station data jobs: the key in [`.env.example`](../../.env.example) for ST Express live trips. Without it those trips aren't compared |
 | Secret | `PUSH_TOKEN_FORGEJO` | Optional: a `write:repository` token, only if the automatic job token cannot push to Forgejo `main` |
 
 The workflow strips whitespace and surrounding quotes from both Cloudflare secrets, then requires the account ID to be 32 lowercase hex characters.
@@ -248,6 +249,41 @@ Worker, and must move to a new feed together with that agency's D1 rows. The
    for a night, or one that matches no station, so the first two nights only warn. From the third night the
    agency is listed: reseed it if service really shrank, or map its stations
    again if the operator renumbered its stops. A good night starts the count again.
+
+   A smaller station list is accepted without a person once the operator's live trips
+   bear it out. Every run compares them, by trip ID, with the stored timetable and the
+   smaller feed, and logs the result with a fixed reason word. When in doubt the feed stays
+   held back and the agency stays listed.
+
+   - Any run can disagree, which starts the count again. Live trips disagree when one, even
+     cancelled or deleted, is a trip or route only the stored timetable has; when a trip or
+     vehicle calls at a station the cut would drop; when an unknown trip doesn't name a route
+     the smaller feed has; or when over a tenth of trips are unknown.
+   - Only the 18:00 and 22:00 UTC runs count a day as agreeing, once a day. At least five
+     tracked trips must run, on at least half the routes the smaller feed schedules that day,
+     and one must be of each lost route's mode.
+   - A day proves nothing when any of the agency's live feeds can't be read whole, or states
+     a time over 15 minutes off either way; when its trips or stops are matched other than by
+     ID; or when it also relies on a live source other than GTFS-Realtime that could show
+     more vehicles.
+   - Every lost route must have been due on an agreeing day. That goes by the weekdays it ran
+     in the last 28 days the stored calendar covers. A lost route with no service then, such
+     as a school or seasonal one, leaves the cut to a person.
+   - The 22:00 UTC run applies the feed after five agreeing days in the last 21, three of them
+     weekdays in the agency's time zone, at least seven days after the count began. The count
+     also starts again when the feed serves other stations or routes, or another number of
+     trips on a route, or when a whole feed returns. A feed that waits for its first day or
+     for D1 writes leaves the count as it is.
+
+   D1 holds no trip times, so a lost route that runs only when no run looks, such as one early
+   peak trip, can be missed. The runs look at 04:00, 07:00 to 11:00, 18:00 and 22:00 UTC.
+
+   `src/generated/station-data.json` holds the count in `cut`. A feed that serves none of our
+   stations, or a manifest index that shrank, is never accepted this way. An accepted
+   agency gets `cutAccepted` there and stays in the issue, because its map may still
+   draw service that ended. Stations that return later come back by themselves, and so do
+   interchanges within the agency's own region. An interchange with an agency in another
+   region doesn't: once the cut removes it, it needs an interchange reseed.
 
    A stop the operator only renamed keeps its station. When a stop has the ID it
    had, within 50 metres, under a name that isn't another station's, the step adds
@@ -360,9 +396,9 @@ Worker, and must move to a new feed together with that agency's D1 rows. The
    final step.
 
 `.forgejo/workflows/station-data-refresh.yml` repeats this job hourly from
-07:00 to 11:00 UTC, in the same concurrency group, so a feed reaches riders near
-the start of its service day across the Americas rather than that evening. Each
-run spends what the account's writes that UTC day allow, and takes, in order:
+07:00 to 11:00 UTC and again at 18:00 and 22:00, in the same concurrency group, so a feed
+reaches riders near the start of its service day across the Americas rather than
+that evening. Each run spends what the account's writes that UTC day allow, and takes, in order:
 
 - Agencies whose recorded pending feed has taken effect, then those waiting.
 - Agencies D1 holds on another feed than `main` records, as after a skipped
@@ -375,6 +411,9 @@ run spends what the account's writes that UTC day allow, and takes, in order:
   A feed that changes no stored row or schedule pack is left for the nightly
   run, so a re-zipped archive causes no deploy. So is one not yet in effect, and
   one that can't be read.
+- Agencies whose much smaller feed is held back, to compare it with their live trips.
+  This adds a read of each one's live feeds and its stored timetable in D1. A day
+  that agrees is committed and deployed with the run's other changes.
 
 On 2026-12-24, 73 agencies had a feed dated from 04:00 to 11:00 UTC and 188 had
 none to go by. Together they were 360 MB, and 22 of them changed about 8,000 D1
@@ -414,7 +453,8 @@ listed in the GitHub issue "Agencies whose data needs attention"; the run logs h
 
 | Case | Why | Action |
 | --- | --- | --- |
-| An index or station list lost more than a third of its entries | A broken feed and a real cut look the same | Check the operator's network. If the cut is real, seed the agency and commit the result |
+| An index or station list lost more than a third of its entries | A broken feed and a real cut look the same until live trips agree with the cut for a week, and some agencies publish none to compare | Nothing if the feed is partial or the count in `cut` is rising. If the cut is real and can't be shown by live trips, seed the agency and commit the result |
+| A smaller timetable was accepted | The map may still draw service that ended | Remove ended lines and stations from `schematic.json`, or confirm the map is right. Check its interchanges, above all those shared with another region, and reseed them if service has returned. Then delete the agency's `cutAccepted` from `src/generated/station-data.json` and commit it |
 | An index cannot be built: ambiguous train numbers, or a vendor stop or line with no single match in the feed | A guess could attach live data to the wrong stop | Correct the manifest or the parser, then seed |
 | A feed or roster is unreadable for 21 days, or its calendar ended over a week ago with nothing newer | The operator moved or stopped publishing it | Find the new address, or retire the agency |
 | D1 missed a write and the operator has already replaced that feed with a future one | The committed feed can no longer be downloaded | Nothing if the gap is acceptable, since the new feed applies on its first day; otherwise seed remotely |

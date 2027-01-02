@@ -66,8 +66,21 @@ import { TRANSIT_BINDING_NAME } from "~/infrastructure/storage/RuntimeBindings";
 import {
   assertNotCollapsed,
   compileManifestIndexes,
+  hasCollapsed,
   writesManifestIndexes,
 } from "./manifest-indexes";
+import {
+  compareLiveTrips,
+  droppedStops,
+  followCut,
+  isLastingCut,
+  lostRouteWeekdays,
+  readLiveTrips,
+  servedDigest,
+  type CutEvidence,
+  type ServiceCut,
+  type Timetable,
+} from "./service-cut";
 
 /** True for agencies whose station data and D1 rows follow their static feed nightly. */
 export function appliesStationDataOnRefresh(provider: AgencyProvider): boolean {
@@ -99,7 +112,8 @@ export type StationDataDecision =
       readonly record: () => void;
     };
 
-export type DueKind = "pending" | "waiting" | "behind" | "republished";
+/** "shrunk" is a held-back smaller feed whose live trips each run compares. */
+export type DueKind = "pending" | "waiting" | "behind" | "republished" | "shrunk";
 
 export interface StationDataRefresher {
   readonly owns: (provider: AgencyProvider) => boolean;
@@ -123,7 +137,9 @@ export interface StationDataRefresher {
   /** Records an unreadable publisher feed and returns whole days since the first such run. */
   readonly feedFailed?: (agencyId: string, now: number) => number;
   /** Records a feed that lost most of a station list, and returns whole days since the first such run. */
-  feedCollapsed?(agencyId: string, now: number): number;
+  feedCollapsed?(agencyId: string, now: number, cut?: ServiceCut): number;
+  /** The day (YYYY-MM-DD) a much smaller timetable was accepted, until a person removes the record. */
+  readonly cutAccepted?: (agencyId: string) => string | undefined;
   /** Clears the failure record once the publisher's feed reads again. */
   readonly feedRead?: (agencyId: string) => void;
   readonly prepare: (input: {
@@ -179,6 +195,13 @@ export interface StationDataCatalogEntry {
   readonly failingSince?: string;
   /** First run (YYYY-MM-DD) that held back a feed which lost most of a station list. */
   readonly collapsedSince?: string;
+  /** What that feed serves, and the days live trips agreed with it. */
+  readonly cut?: ServiceCut;
+  /**
+   * Day (YYYY-MM-DD) such a feed was accepted without a person. The map may still draw service
+   * that ended, so the agency stays listed until someone checks it and removes this.
+   */
+  readonly cutAccepted?: string;
   /** Day (YYYY-MM-DD) an archive read on a cadence was last applied. */
   readonly readOn?: string;
 }
@@ -242,7 +265,7 @@ export const STATION_DATA_FALLBACK_WRITES = 10_000;
 export const STATION_DATA_FEED_FAILURE_DAYS = 21;
 
 /**
- * A feed that lost most of a station list fails the job from the third night.
+ * A feed that lost most of a station list is listed for a person from the third night.
  * Publishers often export part of a network for a night and then correct it.
  */
 export const STATION_DATA_COLLAPSE_DAYS = 2;
@@ -413,12 +436,8 @@ function mentionsAgency(region: InterchangeRegion, agencyId: string) {
 }
 
 /** A station whose platforms all left the feed stays listed, so only served ones count. */
-const servedStations = (schematic: string) =>
-  schematic
-    ? ((JSON.parse(schematic) as Schematic).stationIndex ?? []).filter(
-        (station) => station.platformIds.length > 0,
-      ).length
-    : 0;
+const servedStations = (schematic: Schematic) =>
+  (schematic.stationIndex ?? []).filter((station) => station.platformIds.length > 0).length;
 
 /** Feed metadata, service days and the hash stamps say nothing about the network. */
 const changesNetwork = (statement: SeedStatement) =>
@@ -682,8 +701,10 @@ export function createStationDataRefresher(options: {
   readonly maxFirstRuns?: number;
   /** Seeds registered agencies D1 has never stored, within the same write limits. */
   readonly seedMissing?: boolean;
-  /** Reads the vendor rosters some manifest indexes join to the feed. */
+  /** Reads vendor rosters and live trips. */
   readonly fetch?: typeof fetch;
+  /** The time a live feed's own is compared with; a run's start can be an hour earlier. */
+  readonly clock?: () => number;
   /** Writes the SQLite projection D1 will receive and returns its rows. */
   readonly project?: (
     config: AgencySeedConfig,
@@ -866,7 +887,9 @@ export function createStationDataRefresher(options: {
         entry.pending.effective <= currentServiceDay(now, provider.manifest.timezone)
       )
         return "pending";
-      return entry?.waiting ? "waiting" : (found.get(provider.manifest.id) ?? false);
+      if (entry?.waiting) return "waiting";
+      if (entry?.collapsedSince) return "shrunk";
+      return found.get(provider.manifest.id) ?? false;
     },
     findDue: async (providers, now) => {
       const hashes = await loadHashes(options.store());
@@ -927,10 +950,11 @@ export function createStationDataRefresher(options: {
       record(agencyId, { ...entry, failingSince: since });
       return Math.floor((Date.parse(isoDay(now)) - Date.parse(since)) / DAY_MS);
     },
-    feedCollapsed: (agencyId, now) => {
-      const entry = catalog()[agencyId] ?? {};
+    cutAccepted: (agencyId) => catalog()[agencyId]?.cutAccepted,
+    feedCollapsed: (agencyId, now, cut) => {
+      const { cut: _previous, ...entry } = catalog()[agencyId] ?? {};
       const since = entry.collapsedSince ?? isoDay(now);
-      record(agencyId, { ...entry, collapsedSince: since });
+      record(agencyId, { ...entry, collapsedSince: since, ...(cut ? { cut } : {}) });
       return Math.floor((Date.parse(isoDay(now)) - Date.parse(since)) / DAY_MS);
     },
     feedRead: (agencyId) => {
@@ -943,7 +967,12 @@ export function createStationDataRefresher(options: {
       const store = options.store();
       const applied = await appliedHash(store, config.id);
       const committed = catalog()[config.id];
-      const { pending, waiting, collapsedSince, ...settled } = committed ?? {};
+      const { pending, waiting, collapsedSince, cut, ...settled } = committed ?? {};
+      // Kept while a feed waits unjudged. Once it is, its digest decides whether the count goes on.
+      const unjudged = {
+        ...(collapsedSince ? { collapsedSince } : {}),
+        ...(cut ? { cut } : {}),
+      };
       const agencyDir = resolve(options.root, "src/agencies", config.scopePath);
       const schematicPath = join(agencyDir, "schematic.json");
       const manifestPath = join(agencyDir, "manifest.json");
@@ -978,6 +1007,42 @@ export function createStationDataRefresher(options: {
         );
         if (issues.length)
           throw new Error(issues.map(({ check, detail }) => `${check}: ${detail}`).join("; "));
+      };
+      /** The record of a much smaller network after this run's live trips, and whether it lasts. */
+      const followSmallerNetwork = async (before: Schematic, after: Schematic) => {
+        const today = localServiceDate(now, provider.manifest.timezone);
+        const published = topology as unknown as Timetable;
+        const compare = async (): Promise<{ evidence: CutEvidence; stored?: Timetable }> => {
+          const none = (reason: Extract<CutEvidence, { verdict: "none" }>["reason"]) => ({
+            evidence: { verdict: "none", reason } as const,
+          });
+          if (!collapsedSince) return none("first-seen");
+          // Trips D1 holds from another feed can't show what this one lost.
+          if (!applied || applied !== committed?.feedHash) return none("stored-timetable-differs");
+          const live = await readLiveTrips(provider, options.clock ?? Date.now, options.fetch);
+          if (typeof live === "string") return none(live);
+          const [trips, routes, days] = await Promise.all(
+            ["route_direction_trips", "routes", "route_service_days"].map((table) =>
+              store.readTable(table, config.id),
+            ),
+          );
+          const stored = {
+            route_direction_trips: trips!,
+            routes: routes!,
+            route_service_days: days!,
+          };
+          const dropped = droppedStops(before, after);
+          return { stored, evidence: compareLiveTrips(live, stored, published, dropped, today) };
+        };
+        const { evidence, stored } = await compare();
+        const next = followCut(cut, servedDigest(after, published), evidence, today, now);
+        log.log(
+          `[station-data:${config.id}] Smaller network since ${isoDate(next.since)}; live trips now: ${evidence.verdict} (${evidence.reason}); days agreed: ${next.agreed.length}`,
+        );
+        const isLasting =
+          stored !== undefined &&
+          isLastingCut(next, evidence, lostRouteWeekdays(stored, published, today), today, now);
+        return { cut: next, isLasting };
       };
       const isSettled = applied === sourceHash && committed?.feedHash === sourceHash;
       // Only D1 changes, and a few agencies a run keep it short.
@@ -1069,7 +1134,7 @@ export function createStationDataRefresher(options: {
         record(config.id, {
           ...settled,
           // The feed in use is unchanged, and may be the one that collapsed.
-          ...(collapsedSince ? { collapsedSince } : {}),
+          ...unjudged,
           pending: { feedHash: sourceHash, effective: window.from, estimatedWrites },
         });
         return {
@@ -1121,6 +1186,7 @@ export function createStationDataRefresher(options: {
         const days = Math.floor((Date.parse(isoDay(now)) - Date.parse(since)) / DAY_MS);
         record(config.id, {
           ...settled,
+          ...unjudged,
           ...(pending ? { pending } : {}),
           waiting: { feedHash: sourceHash, since, runs },
         });
@@ -1157,6 +1223,7 @@ export function createStationDataRefresher(options: {
             feedHash: sourceHash,
             ...(window ? { lastServiceDate: window.to } : {}),
             ...(readsStationBoards(provider) ? { readOn: isoDay(now) } : {}),
+            ...(committed?.cutAccepted ? { cutAccepted: committed.cutAccepted } : {}),
           });
           if (manifest !== undefined) writeFileSync(manifestPath, manifest);
           // Main was regenerated from this very feed, so only D1 has to catch up.
@@ -1184,11 +1251,22 @@ export function createStationDataRefresher(options: {
               );
             },
           });
-          assertNotCollapsed({
+          const [drawn, compiled] = [schematicBefore, read(schematicPath)].map(
+            (source) => (source ? JSON.parse(source) : {}) as Schematic,
+          );
+          const stations = {
             name: "stations with platforms",
-            before: servedStations(schematicBefore),
-            after: servedStations(read(schematicPath)),
-          });
+            before: servedStations(drawn!),
+            after: servedStations(compiled!),
+          };
+          // A feed that serves nothing is never a cut to follow.
+          const smaller =
+            hasCollapsed(stations) && stations.after > 0
+              ? await followSmallerNetwork(drawn!, compiled!)
+              : undefined;
+          if (smaller?.isLasting)
+            record(config.id, { ...catalog()[config.id], cutAccepted: isoDay(now) });
+          else assertNotCollapsed(stations, smaller?.cut);
           // Unchanged stations compile the same hubs, so no endpoint can move.
           // An agency D1 never stored has no earlier stations to compare; its
           // interchanges are the ones committed with its registration.

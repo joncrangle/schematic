@@ -16,6 +16,7 @@ import { buildTsimobileGtfsIndex } from "~/infrastructure/gtfs/tsimobileIndex";
 import { buildZenbusIndex, buildZenbusStopCodeMap } from "~/infrastructure/gtfs/zenbusArchive";
 import type { AgencySeedConfig } from "./gtfs-seeder-core";
 import { formatJsonLikeFormatter } from "./json-format";
+import type { ServiceCut } from "./service-cut";
 
 type Fields = Readonly<Record<string, unknown>>;
 type RawManifest = {
@@ -172,16 +173,27 @@ export async function compileManifestIndexes(input: {
 const MAX_LOST_SHARE = 1 / 3;
 
 /** A feed that lost most of a list: a partial export, or service that really shrank. */
-export class CollapsedListError extends Error {}
+export class CollapsedListError extends Error {
+  /** What is known of the smaller network so far; absent for a manifest index. */
+  readonly cut?: ServiceCut;
+  constructor(message: string, cut?: ServiceCut) {
+    super(message);
+    this.cut = cut;
+  }
+}
+
+export const hasCollapsed = ({ before, after }: Pick<IndexSize, "before" | "after">): boolean =>
+  before - after > before * MAX_LOST_SHARE;
 
 /**
  * Throws when a regenerated list lost more than a third of its committed
  * entries, which would hide service. Entries may all be renamed, so only their
  * number counts. A manual seed accepts the smaller list.
  */
-export function assertNotCollapsed({ name, before, after }: IndexSize): void {
-  if (before - after > before * MAX_LOST_SHARE)
+export function assertNotCollapsed({ name, before, after }: IndexSize, cut?: ServiceCut): void {
+  if (hasCollapsed({ before, after }))
     throw new CollapsedListError(
       `${name} fell from ${before} to ${after} entries, more than a third; if service really shrank, reseed this agency and commit the result`,
+      cut,
     );
 }

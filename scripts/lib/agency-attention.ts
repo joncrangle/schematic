@@ -3,7 +3,13 @@
  * its report job, which lists them in a public GitHub issue, so a report holds IDs and fixed
  * problem names only, never an error's text.
  */
-export type AgencyProblem = "unreadable" | "shrunk" | "rejected" | "unknown-routes" | "outdated";
+export type AgencyProblem =
+  | "unreadable"
+  | "shrunk"
+  | "cut-accepted"
+  | "rejected"
+  | "unknown-routes"
+  | "outdated";
 
 export interface AttentionReport {
   /** Each section of the issue has one kind of check, and replaces only its own rows. */

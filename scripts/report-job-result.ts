@@ -43,6 +43,7 @@ const ATTENTION_TITLE = "Agencies whose data needs attention";
 const PROBLEMS: Readonly<Record<AgencyProblem, string>> = {
   unreadable: "Its timetable file can't be read or holds no service",
   shrunk: "Its timetable or stop list lost more than a third of our stations",
+  "cut-accepted": "Its smaller timetable was accepted; the map may still draw service that ended",
   rejected: "Its new timetable can't be applied",
   "unknown-routes": "Most of its live trips are on routes we don't know",
   outdated: "Its live trips aren't in our stored timetable, but are in the published one",
@@ -110,7 +111,7 @@ export async function reportAgencyAttention(
     return "closed";
   }
   const body = [
-    "The scheduled jobs in Forgejo Actions update every other agency. These keep their last good timetable until their own data reads again or someone corrects the setup. The run logs hold the details.",
+    "The scheduled jobs in Forgejo Actions update every other agency. Unless the row says otherwise, these keep their last good timetable until their own data reads again or someone corrects the setup. The run logs hold the details.",
     [
       "| Agency | Problem | Since |",
       "| --- | --- | --- |",

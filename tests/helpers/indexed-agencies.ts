@@ -37,7 +37,7 @@ export const manifests: Record<string, AgencyManifestConfig> = {
   }),
   [plain.id]: makeTestManifest({
     id: plain.id,
-    modes: ["bus"],
+    modes: ["bus", "ferry"],
     stationService: { routeType: "bus" },
     alerts: undefined,
     staticTopology: feeds(plain.id),

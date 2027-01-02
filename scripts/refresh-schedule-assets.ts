@@ -14,7 +14,9 @@
  * scripts/apply-station-data.ts to write to D1 after the commit reaches main.
  * --station-data-only refreshes only agencies whose recorded pending feed has
  * taken effect, that D1 holds behind main, or whose feed was republished since
- * the nightly run. --seed-missing also seeds registered agencies D1 has never stored.
+ * the nightly run, or whose much smaller feed is held back. Live trips that bear
+ * that one out for days get it accepted.
+ * --seed-missing also seeds registered agencies D1 has never stored.
  *
  * Usage:
  *   bun scripts/refresh-schedule-assets.ts [--agency=<id>[,<id>]] [--d1-config=<path> --station-data=<dir> [--station-data-only] [--seed-missing] [--d1-budget=<writes>] [--d1-daily-cap=<writes>]] [--attention=<file>]
@@ -116,6 +118,8 @@ export interface AgencyRefresh {
   readonly tolerated?: boolean;
   /** What is wrong with its data, or "ours" when the run itself failed it. */
   readonly problem?: AgencyProblem | "ours";
+  /** YYYY-MM-DD its much smaller timetable was accepted; its map needs a person's look. */
+  readonly cutAccepted?: string;
   /** The run reached its deadline first; the agency is queued for the next run. */
   readonly notReached?: boolean;
   /** YYYY-MM-DD a published feed takes effect; committed assets wait for it. */
@@ -286,20 +290,23 @@ export async function refreshScheduleAssets(
     heldBack.set(id, { why, publisher, problem });
   const holdBackError = (id: string, why: string, error: unknown) =>
     holdBack(id, why, isRunFault(error) ? "ours" : "rejected");
+  /** Read again only to look, so a failure is the nightly run's to record. */
+  const isReread = (id: string) => due.get(id) === "republished" || due.get(id) === "shrunk";
   // Tolerated only for a while: a feed with no calendar would otherwise warn forever.
   const holdBackPublisher = (provider: AgencyProvider, why: string) => {
     const { id } = provider.manifest;
-    // The nightly run keeps the count; a morning re-read must not commit one.
-    if (due.get(id) === "republished") return holdBack(id, why, "unreadable", true);
+    // The nightly run keeps the count; a re-read must not commit one.
+    if (isReread(id)) return holdBack(id, why, "unreadable", true);
     const days = owned(provider) ? (options.stationData?.feedFailed?.(id, now) ?? 0) : 0;
     if (days < STATION_DATA_FEED_FAILURE_DAYS) return holdBack(id, why, "unreadable", true);
     holdBack(id, `${why}; unreadable for ${days} days`, "unreadable");
   };
   // Call after any restore, which would undo the record.
-  const holdBackCollapse = (provider: AgencyProvider, why: string) => {
+  const holdBackCollapse = (provider: AgencyProvider, why: string, error: CollapsedListError) => {
     const { id } = provider.manifest;
     if (due.get(id) === "republished") return holdBack(id, why, "shrunk", true);
-    const days = options.stationData?.feedCollapsed?.(id, now) ?? STATION_DATA_COLLAPSE_DAYS;
+    const days =
+      options.stationData?.feedCollapsed?.(id, now, error.cut) ?? STATION_DATA_COLLAPSE_DAYS;
     if (days < STATION_DATA_COLLAPSE_DAYS) return holdBack(id, why, "shrunk", true);
     holdBack(id, `${why}; held back for ${days} days`, "shrunk");
   };
@@ -327,6 +334,7 @@ export async function refreshScheduleAssets(
     ...queued("pending"),
     ...queued("waiting"),
     ...queued("behind"),
+    ...queued("shrunk"),
     ...queued("republished"),
     ...rest.slice(offset),
     ...rest.slice(0, offset),
@@ -358,9 +366,10 @@ export async function refreshScheduleAssets(
         why: "the run reached its deadline before this agency; the next run takes it first",
         publisher: false,
         problem: "ours",
-        late: { urgent: !!due.get(config.id) && !republished },
+        late: { urgent: !!due.get(config.id) && !isReread(config.id) },
       });
-      if (owned(provider) && !republished) options.stationData?.notReached?.(config.id, now);
+      if (owned(provider) && !isReread(config.id))
+        options.stationData?.notReached?.(config.id, now);
     };
     // An agency named on the command line is read whatever its cadence.
     const nextRead =
@@ -469,7 +478,7 @@ export async function refreshScheduleAssets(
             holdBackPublisher(provider, why);
           else {
             feedRead();
-            if (error instanceof CollapsedListError) holdBackCollapse(provider, why);
+            if (error instanceof CollapsedListError) holdBackCollapse(provider, why, error);
             else holdBackError(config.id, why, error);
           }
           return;
@@ -525,7 +534,7 @@ export async function refreshScheduleAssets(
         await measureStage("publishing", publishAssets);
       } catch (error) {
         restore();
-        if (error instanceof CollapsedListError) holdBackCollapse(provider, reason(error));
+        if (error instanceof CollapsedListError) holdBackCollapse(provider, reason(error), error);
         else holdBackError(config.id, reason(error), error);
       }
     };
@@ -567,6 +576,7 @@ export async function refreshScheduleAssets(
       options.stationData?.lastServiceDate?.(agencyId);
     const expiry = serviceExpiry(last, now);
     const held = heldBack.get(agencyId);
+    const cutAccepted = options.stationData?.cutAccepted?.(agencyId);
     return [
       {
         agencyId,
@@ -589,6 +599,7 @@ export async function refreshScheduleAssets(
                 : {}),
             }
           : {}),
+        ...(cutAccepted ? { cutAccepted } : {}),
         ...(pending.has(agencyId) ? { pending: pending.get(agencyId) } : {}),
         ...(nextReads.has(agencyId) ? { nextRead: nextReads.get(agencyId) } : {}),
         ...(deferred.has(agencyId) ? { deferred: deferred.get(agencyId) } : {}),
@@ -652,6 +663,10 @@ export function formatRefreshSummary({
     agencies.filter((a) => a.nextRead).map((a) => `${a.agencyId}: next read ${a.nextRead}`),
   );
   section("Skipped; station data or a feed login needs --d1-config", needsD1 ?? []);
+  section(
+    "Smaller timetable accepted, map to check",
+    agencies.filter((a) => a.cutAccepted).map((a) => `${a.agencyId}: accepted ${a.cutAccepted}`),
+  );
   if (!changed.length) lines.push("No generated schedule asset changed.");
   const heldRow = (a: AgencyRefresh) => {
     const end = a.lastServiceDate
@@ -687,13 +702,17 @@ export function refreshExitCode({ agencies, noFeedRead }: ScheduleAssetRefresh):
     : 0;
 }
 
-/** The agencies to list for a person, whose own data keeps them from updating. */
+/** The agencies to list for a person: their own data stops an update, or their map needs a look. */
 export function refreshAttention(
   { agencies, noFeedRead, needsD1 = [] }: ScheduleAssetRefresh,
   complete: boolean,
 ): AttentionReport {
-  const listed = agencies.flatMap(({ agencyId, heldBack, tolerated, problem }) =>
-    heldBack && !tolerated && problem && problem !== "ours" ? [{ agencyId, problem }] : [],
+  const listed = agencies.flatMap(({ agencyId, heldBack, tolerated, problem, cutAccepted }) =>
+    heldBack && !tolerated && problem && problem !== "ours"
+      ? [{ agencyId, problem }]
+      : cutAccepted
+        ? [{ agencyId, problem: "cut-accepted" as const }]
+        : [],
   );
   return {
     section: "timetables",
