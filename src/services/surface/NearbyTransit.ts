@@ -41,8 +41,10 @@ import {
   deriveApproachingVehicleEtas,
   getRouteDirectionsForRoute,
   inferRouteHeadsign,
+  isDrawnInDirection,
   isNorthSouthDirectionIdsInverted,
   isTripLabel,
+  isVendorDirectionCode,
   resolveDirectionAxis,
 } from "~/domain/surface/direction";
 import { orderStopsAlongCorridor } from "~/domain/surface/corridor/index";
@@ -382,7 +384,8 @@ export function createRealtimeCacheLayer(
               if (input.directionId === undefined) return vehicles;
               const filtered = vehicles.filter(
                 (vehicle: LiveVehiclePosition) =>
-                  vehicle.directionId === undefined || vehicle.directionId === input.directionId,
+                  vehicle.directionId === undefined ||
+                  isDrawnInDirection(vehicle, input.directionId!),
               );
               return filtered.length > 0 ? filtered : vehicles;
             }
@@ -1320,10 +1323,11 @@ export const NearbyTransitLive = Layer.effect(
                     ),
                   );
                 const directionUnknown =
-                  directionPredictions.length > 0 &&
-                  directionPredictions.every((p) => p.directionUnknown);
+                  isVendorDirectionCode(directionId) ||
+                  (directionPredictions.length > 0 &&
+                    directionPredictions.every((p) => p.directionUnknown));
                 const headsign = directionUnknown
-                  ? ""
+                  ? (firstHeadsign(boardable) ?? "")
                   : (inferredHeadsign ??
                     liveConfig?.headsign ??
                     liveConfig?.label ??

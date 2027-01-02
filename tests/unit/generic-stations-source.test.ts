@@ -2413,6 +2413,86 @@ it("names trips the feed numbers its own way by their last listed call", async (
   expect(lookedUp).toEqual([]);
 });
 
+it("reads a vendor's direction codes only for trips the timetable lacks, and guesses no other", async () => {
+  const trip = (tripId: string, routeId: string, code: number, minutes: number, end: string) =>
+    townTrip(
+      concatBuffers(encodeString(1, tripId), encodeString(5, routeId), encodeVarintField(6, code)),
+      [
+        ["main-kerb", 3, minutes],
+        [end, 9, minutes + 20],
+      ],
+      tripId,
+    );
+  const bytes = encodeFeed(1_700_000_000, [
+    trip("published", "4", 15, 1, "quay-kerb"),
+    trip("coded", "4", 14, 2, "harbour-kerb"),
+    trip("unexplained", "4", 99, 3, "mill-kerb"),
+    trip("by-stop", "X", 15, 4, "depot-kerb"),
+    trip("ending", "4", 14, -15, "main-kerb"),
+    townTrip(
+      concatBuffers(encodeString(1, "lone"), encodeString(5, "4"), encodeVarintField(6, 14)),
+      [["main-kerb", 3, 6]],
+      "lone",
+    ),
+  ]);
+  const source = createGenericStationsSource({
+    agencyId: "town",
+    routeType: "bus",
+    stations: [{ ...townStop("main", "Main Street", 44), lines: ["4", "X"] }],
+    feeds: [
+      {
+        kind: "trip_updates",
+        url: "https://example.test/vendor-codes",
+        format: "protobuf",
+        tripDirectionSource: "static",
+        tripDirectionCodes: {
+          values: { "14": 0, "15": 1 },
+          byLastStop: { X: { "depot-kerb": 0 } },
+        },
+      },
+    ],
+    fetch: vi.fn(async () => new Response(new Uint8Array(bytes))) as typeof fetch,
+    now: () => 1_700_000_000_000,
+    getRoutesForTrips: () =>
+      Effect.succeed(new Map([["published", { routeId: "4", directionId: 0 }]])),
+    getDirectionsForTrips: () => Effect.succeed(new Map([["published", 0]])),
+    getTripTerminals: () =>
+      Effect.succeed(
+        new Map([["published", { stopId: "quay-kerb", stopSequence: 9, headsign: "Quay" }]]),
+      ),
+    getStopNames: (ids) => Effect.succeed(new Map(ids.map((id) => [id, id.replace("-kerb", "")]))),
+  });
+
+  const [card] = await Effect.runPromise(source.fetchByIds({ stationIds: ["main"] }));
+
+  const rows = card!.arrivals.map(({ directionId, label, times }) => [
+    (times[0]! - 1_700_000_000_000) / 60_000,
+    label,
+    directionId,
+  ]);
+  expect(rows.sort((a, b) => Number(a[0]) - Number(b[0]))).toEqual([
+    [1, "→ Quay", 0],
+    [2, "→ harbour", 0],
+    [3, "→ mill", 1],
+    [4, "→ depot", 0],
+    [6, "", 0],
+  ]);
+});
+
+it("draws no direction word from a number that is no direction", async () => {
+  const trip = concatBuffers(
+    encodeString(1, "coded"),
+    encodeString(5, "4"),
+    encodeVarintField(6, 14),
+  );
+
+  const rows = await townRows([townTrip(trip, [["main-kerb", 3, 5]])], {
+    routeInterpretation: { directionInference: { default: "north-south" } },
+  });
+
+  expect(rows).toEqual([{ label: "", minutes: [5] }]);
+});
+
 it.each([
   ["a ring", [0, 1, 2, 0], { label: "Loop", isLoop: true }],
   ["out and back", [0, 1, 2, 1, 0], { label: "", isLoop: undefined }],
