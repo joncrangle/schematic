@@ -193,14 +193,18 @@ it("only warns about an unreadable or cut-off feed and keeps its committed asset
   }
 });
 
-it("fails on an unreachable feed when its committed calendar has ended", async () => {
+it.each([
+  ["warns", "a week", "20261211", 0],
+  ["fails", "more than a week", "20261210", HELD_BACK_EXIT],
+])("%s on an unreachable feed %s after its committed calendar ended", async (_, __, end, exit) => {
   const available = { identified: feed("20270630") };
 
-  await refresh(both("20261217"));
+  await refresh(both(end));
 
   const result = await refresh(available as Record<string, Uint8Array>);
 
-  expect(refreshExitCode(result)).toBe(HELD_BACK_EXIT);
+  expect(result.agencies.find((a) => a.agencyId === "timetabled")?.heldBack).toBeDefined();
+  expect(refreshExitCode(result)).toBe(exit);
 });
 
 it("does not blame this host's network for feeds that arrive broken", async () => {

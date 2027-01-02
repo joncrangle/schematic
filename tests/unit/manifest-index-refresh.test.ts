@@ -230,6 +230,11 @@ describe("agencies whose manifest holds generated indexes", () => {
       whole: () => run({ [plain.id]: feed() }),
     },
     {
+      name: "a feed that matches no station",
+      broken: () => run({ [plain.id]: feed(["U", "V", "W", "X", "Y", "Z"]) }),
+      whole: () => run({ [plain.id]: feed() }),
+    },
+    {
       name: "a vendor roster that lost most stops",
       broken: () => run({ [indexed.id]: feed() }, () => roster(STOPS.slice(0, 3))),
       whole: () => run({ [indexed.id]: feed() }),
