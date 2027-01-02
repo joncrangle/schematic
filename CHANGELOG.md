@@ -2,6 +2,190 @@
 
 Schematic uses calendar versions (`vYYYY.M.N`). See [releasing](docs/releasing.md).
 
+## v2027.1.0
+
+### New agencies
+
+- Avon Transit
+- Kayak Public Transit
+- DCTA
+- GoPGC
+- Miami Beach Trolley
+- Miami Gardens Express
+- Flint Hills ATA Bus
+- Oshkosh GO Transit
+- RTS Monroe
+- Chatham Area Transit
+- Breeze Transit
+- Macon-Bibb County Transit
+- Butler County RTA
+- Richland County Transit
+- GoLine
+- GoBG Transit
+- Beaumont Transit
+- Washington County Transit
+- Citylink of Lewiston and Auburn
+- Skat of Rockingham County
+- Sunset Empire Transportation District
+- Tri River Transit
+- NMDOT Park and Ride
+- Redwood Coast Transit
+- NJ TRANSIT Rail
+- NJ TRANSIT Bus
+- Banning Connect
+- Tillamook County Transportation District
+- Green Mountain Express
+- EMBARK
+- Sun Shuttle
+- VanGO
+- Pace Suburban Bus
+- Go COMO
+- Greater Bridgeport Transit
+- Tuolumne County Transit
+- RIDE Tulare County
+- Columbia County Public Transportation
+- Santa Fe Trails
+- Freedom Transit
+- Montachusett RTA
+- Ashland Bus System
+
+### Features
+
+- **realtime:** List timetable times past a Downtowner feed's live limit
+- **realtime:** Let a route keep its far estimates, dashed
+- **realtime:** Let a Connexionz feed drop estimates no trip explains
+- Map Avon's Restaurant Shuttle
+- **transloc:** List timetable times past a feed's live limit
+- **swiftly:** List timetable times past a feed's live limit
+- **feeds:** Share one temporary token login across every reader
+- **seeding:** Download timetables behind a temporary token login
+- **seeder:** Read extended railway route types as rail
+- **alerts:** Scope a notice by the routes it opens with
+- **alerts:** List a notice repeated per route once
+- **realtime:** List unreliable routes from the timetable
+- **realtime:** List the timetable while a stop board can't be read
+- **realtime:** Read stop times from WebWatch trackers
+- **realtime:** Map WebWatch stops whose numbers are not stop codes
+- **boards:** List the timetable while a tracker or trip feed can't be read
+- **realtime:** Narrow a published timetable by the route IDs topology uses
+- Read RCT's service notices from its site
+- **realtime:** Read BusWhere route documents
+- **realtime:** List the timetable beside San Diego's and New Orleans's trip matching
+- List timetabled buses that Passio leaves out at eight agencies
+- List timetabled buses that Passio leaves out at six more agencies
+- List timetabled buses that Passio leaves out at three more agencies
+- **seed:** Warn when a drawn line can never list a departure at a station
+- List timetabled buses that Passio leaves out
+- **refresh:** Keep renamed stops and list agency problems in one issue
+- **refresh:** Also take republished timetables in the afternoon
+
+### Fixes
+
+- Restore NICE Bus departures and alerts after its site moved
+- Show Miami-Dade Transit's service alerts
+- **realtime:** Keep an unlisted train's timetable row until ten minutes past its time
+- **alerts:** Read Connexionz notice route numbers through the feed's map
+- **realtime:** Count a timetable call published twice once
+- List Avon's timetable times past five minutes
+- **alerts:** Stop reading dates, times and stop numbers as routes
+- **alerts:** Show a suspension on the card of a station it names
+- **alerts:** Rate suspensions that are over or only of quiet cars as normal
+- **alerts:** Believe a suspension is over only when a notice says nothing else
+- **alerts:** Show a station named only in words as a delay
+- **alerts:** Keep every number that may be a route
+- **nearby:** Read the terminal gate a route is leaving from
+- **realtime:** Keep shared-feed rows that name a raw route ID
+- **realtime:** List untracked trips as timetable times on station boards
+- **realtime:** Always list the next departure before later live times
+- **alerts:** Keep a loss to the routes and days a notice names
+- **alerts:** Rate named trip cancellations below a stopped route
+- **realtime:** List Swiftly trips the feed stops naming
+- **alerts:** Link each page once in a notice card
+- List Go COMO's timetable where its feed is silent
+- **departures:** Answer hub boards from the stops the database has
+- List departures the live feed leaves out
+- **departures:** Keep a partner's route IDs whole on shared hub boards
+- Keep boards filled when a tracker or trip feed falls silent
+- List the timetable on rail lines without live times
+- Fill boards whose trackers leave coming trips out
+- **lindsay:** Ask for the hub by the stop ID its tracker uses
+- **tidal-transit:** Read stops and live departures from MyRide
+- Keep Sun Shuttle timetable echoes off closed days
+- **alerts:** Stop rating past or closed-day holiday notices as delays
+- **nearby:** Read a saved route at the gate it is leaving from
+- **alerts:** Keep an NJ TRANSIT login for after an outage
+- **miami-dade:** Key routes by public number
+- **translink:** List the timetable on SkyTrain, SeaBus and West Coast Express
+- List the timetable on western lines their feeds leave out
+- List the timetable on eastern and central lines their feeds leave out
+- **metro-stl:** Recognise MetroLink's current route IDs
+- List MVgo trips the feed never names as timetable times
+- **alerts:** Recognise a renumbered line by its public name
+- Read CATA's and Citilink's current timetables and CATA's new live server
+- **realtime:** Keep a station's first read from coming back empty
+- List the coming departures at three cities' terminals
+- **realtime:** Share one read of exo's and RTL's feeds between instances
+- Keep Broome County's timetable off boards that couldn't be read
+- List the timetable for Miami Beach's water taxi and Port Liberté's ferry
+- **passio:** List no departure for a row the board prints without a time
+- **realtime:** List a named trip's calls past the last one its update predicts
+- **realtime:** Dash SWIV and Peak Transit times past a live window
+- **realtime:** Dash departure board times past a live window
+- **realtime:** Dash departures whose source says they aren't live
+- **feeds:** Spend fewer NJ TRANSIT logins per outage and keep every all-clear
+- **passio:** Dash times that aren't a tracked bus
+- **realtime:** Dash the SEPTA Regional Rail departures no train is reporting
+- **passio:** Keep the estimate of a bus whose named trip is hours away
+- **passio:** Keep a waiting bus's departure listed
+- **mbta:** List commuter rail trains the feed doesn't report yet
+- **realtime:** List trains and buses waiting to leave their first stop
+- **passio:** Drop live times for a bus that has already left
+- **alerts:** Record New Year closures operators state on their own pages
+- **passio:** List a bus once when its board names another lap
+- List departures at stations matched only to a line's last stop
+- List lines whose buses stop beside a drawn station at thirteen agencies
+- List lines whose buses stop beside a drawn station at thirteen more agencies
+- Stop drawing lines at stations where their buses never call
+- Redraw seven lines through the stations they serve now, and add SEAT Route 9
+- **concho-valley:** List the stops Routes 3, 5 and 7 leave out of the live feed
+- **tri-river:** List timetabled Logan–Barboursville buses the live feed leaves out
+- Record New River's New Year closure and Ozark Route 16's day off (needed for December 31)
+- Record New Year closures at Lakeway, Lextran, Linn Shuttle and NCRTD
+- **alerts:** Stop rating New Year closure notices as suspensions on other days
+- **alerts:** Record two missed January 1 closures and a trolley's last day
+- **space-coast:** Stop showing January 1's closure as a suspension on December 31
+- **notifications:** Send a closure's all-clear beside a closed stop
+- **rtd-denver:** Stop rating schedule changes and free rides as suspensions
+- **alerts:** Read a stop's days apart from the days the same title says service runs
+- **rtd-denver:** Show a plain delay of stated minutes as a delay
+- **notifications:** Stop reading percentages and a notice's own route name as other routes
+- **seed:** Keep a station's platforms when a stop id rewrite joins them
+- **boards:** Stop listing timetabled buses at two agencies closing early
+- **boards:** Keep the stored timetables of two agencies closing early
+- **station-data:** Judge missing D1 rows by the tables read for that agency
+- **alerts:** Stop showing suspensions at seven agencies with buses running
+- **alerts:** Stop showing New Year's Eve suspensions at three running agencies
+- **alerts:** Record New Year's Day closures and lower four early notices
+- **boards:** List timetabled buses again at Cheyenne and SCRTD (hold until this evening)
+- **haut-saint-laurent:** Match stations by stop ID
+- **station-data:** Warn for two nights before failing on a partial feed
+- **alerts:** Record four missed January 1 closures and lower one false suspension
+- **refresh:** Wait before failing on an emptied feed
+- **alerts:** Stop showing suspensions for Caltrain reminders and a Bloomington route
+- **departures:** Say departures are unknown when the timetable has ended and nothing is live
+- Remove Harris County Transit's discontinued routes
+- **golden-gate-transit:** Stop marking boards stale for Marin Transit buses
+- **realtime:** Read vendor direction codes for trips the timetable lacks
+
+### Performance
+
+- **realtime:** Decode only what a station board shows of a large feed
+- **alerts:** Match each wording against the rules once
+- **realtime:** Look up a line's feed route once instead of scanning every route
+- **interchanges:** Compare only stations near each other when compiling hubs
+- **station-data:** Share D1 reads and imports between agencies
+- **station-data:** Log refresh time by stage and share one D1 store
+
 ## v2026.12.4
 
 ### New agencies
