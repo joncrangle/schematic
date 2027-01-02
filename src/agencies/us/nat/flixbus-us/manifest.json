@@ -9740,7 +9740,6 @@
         "lookbackHours": 23,
         "lookaheadHours": 12,
         "routeStations": {
-          "2005": ["0b303dc4-4b16-466f-bca6-be42fee6f3a4"],
           "2006": ["260858b9-d592-474f-97c6-6dc9a5ea789a"],
           "2007": ["455d6fcf-d3b1-4f97-801c-791cec5962b4"],
           "2015": ["211dd3c5-6b7b-4fec-9d51-ca64cadecb59"],
@@ -9749,7 +9748,6 @@
           "2037": ["211dd3c5-6b7b-4fec-9d51-ca64cadecb59"],
           "2038": ["6359b5af-2192-4c30-a392-918630eb2a32"],
           "2040": ["10949a97-d95d-4f8a-b501-8effe98e178f"],
-          "2042": ["10949a97-d95d-4f8a-b501-8effe98e178f"],
           "2047": ["50707e2e-100c-4b1e-bdee-946217f16d9f"],
           "2054": ["24972fe9-f153-47e9-a63b-fbe8833c5e4e"],
           "2110": ["659980ed-ab55-4f1f-8826-59e451e7e515"],
@@ -9840,7 +9838,6 @@
           "ADA112D": ["010d0162-47a8-4818-b3d2-b65b123bad2d"],
           "ADA113D": ["010d0162-47a8-4818-b3d2-b65b123bad2d"],
           "ADA121D": ["07b049c7-d9ff-42ff-8f2e-e820ee51af27"],
-          "ADA121FD": ["07b049c7-d9ff-42ff-8f2e-e820ee51af27"],
           "ADA133D": ["2b498c3d-3215-4e71-b87d-0eabcccc1517"],
           "ADA134D": ["2b498c3d-3215-4e71-b87d-0eabcccc1517"],
           "ADA143D": ["7d8072f0-1e61-4958-9247-8fb5e67fd3f7"],
@@ -9856,8 +9853,6 @@
           "ADA290UD": ["0dc96347-013b-49e9-87df-88b3310275f5"],
           "ADA291D": ["0dc96347-013b-49e9-87df-88b3310275f5"],
           "ADA297D": ["07837c33-19ae-4b2c-b280-09f5efcace3e"],
-          "ADA411D": ["0dc96347-013b-49e9-87df-88b3310275f5"],
-          "ADA412D": ["0dc96347-013b-49e9-87df-88b3310275f5"],
           "ADA501D": ["8ded5e5b-ff83-4422-ad6d-71f3ba213b74"],
           "ADA508D": ["010d0162-47a8-4818-b3d2-b65b123bad2d"],
           "ADA515D": ["345aebf2-996f-456b-b8d6-836fe24acd94"],
@@ -9866,7 +9861,6 @@
           "ADA525D": ["0dc96347-013b-49e9-87df-88b3310275f5"],
           "ADA531D": ["8ded5e5b-ff83-4422-ad6d-71f3ba213b74"],
           "ADA532D": ["8ded5e5b-ff83-4422-ad6d-71f3ba213b74"],
-          "ADA537D": ["8ded5e5b-ff83-4422-ad6d-71f3ba213b74"],
           "ADA540D": ["0dc96347-013b-49e9-87df-88b3310275f5"],
           "ADN805D": ["08408e9c-4814-412b-8067-2e50cc3cb3f3"],
           "ADN806D": ["08408e9c-4814-412b-8067-2e50cc3cb3f3"],
@@ -9886,14 +9880,12 @@
           "ADP704": ["00816ccf-4e3b-4e47-aa86-bc28c9d79fb5"],
           "ADP706D": ["00816ccf-4e3b-4e47-aa86-bc28c9d79fb5"],
           "ADP707D": ["00816ccf-4e3b-4e47-aa86-bc28c9d79fb5"],
-          "ADP707FD": ["00816ccf-4e3b-4e47-aa86-bc28c9d79fb5"],
           "ADP708D": ["00816ccf-4e3b-4e47-aa86-bc28c9d79fb5"],
           "ADP709": ["00816ccf-4e3b-4e47-aa86-bc28c9d79fb5"],
           "ADP710D": ["0dc96347-013b-49e9-87df-88b3310275f5"],
           "ADP711D": ["00816ccf-4e3b-4e47-aa86-bc28c9d79fb5"],
           "ADP713D": ["0dc96347-013b-49e9-87df-88b3310275f5"],
           "ADP718D": ["0dc96347-013b-49e9-87df-88b3310275f5"],
-          "ADP724D": ["0dc96347-013b-49e9-87df-88b3310275f5"],
           "ADP733D": ["0dc96347-013b-49e9-87df-88b3310275f5"],
           "ADP735D": ["0dc96347-013b-49e9-87df-88b3310275f5"],
           "ADP740D": ["0dc96347-013b-49e9-87df-88b3310275f5"],
@@ -9901,15 +9893,65 @@
           "ADP755D": ["0dc96347-013b-49e9-87df-88b3310275f5"],
           "ADP757D": ["00816ccf-4e3b-4e47-aa86-bc28c9d79fb5"],
           "ADP758D": ["00816ccf-4e3b-4e47-aa86-bc28c9d79fb5"],
-          "ADP769D": ["0dc96347-013b-49e9-87df-88b3310275f5"],
           "ADP769UD": ["0dc96347-013b-49e9-87df-88b3310275f5"],
-          "ADP772D": ["0dc96347-013b-49e9-87df-88b3310275f5"],
           "ADP773D": ["0dc96347-013b-49e9-87df-88b3310275f5"],
           "ADP774D": ["0dc96347-013b-49e9-87df-88b3310275f5"],
           "ADP775D": ["00816ccf-4e3b-4e47-aa86-bc28c9d79fb5"],
           "ADP777D": ["0dc96347-013b-49e9-87df-88b3310275f5"],
-          "ADP777FD": ["0dc96347-013b-49e9-87df-88b3310275f5"],
           "ADP781D": ["0dc96347-013b-49e9-87df-88b3310275f5"],
+          "ADT_A104": ["07b049c7-d9ff-42ff-8f2e-e820ee51af27"],
+          "ADT_A112": ["010d0162-47a8-4818-b3d2-b65b123bad2d"],
+          "ADT_A133": ["2b498c3d-3215-4e71-b87d-0eabcccc1517"],
+          "ADT_A134": ["2b498c3d-3215-4e71-b87d-0eabcccc1517"],
+          "ADT_A143": ["7d8072f0-1e61-4958-9247-8fb5e67fd3f7"],
+          "ADT_A144": ["6626e584-fdaa-4cae-977e-13564a593f43"],
+          "ADT_A253": ["2409127e-d5e8-4baf-a248-4590fcabca92"],
+          "ADT_A264": ["2409127e-d5e8-4baf-a248-4590fcabca92"],
+          "ADT_A276": ["0dc96347-013b-49e9-87df-88b3310275f5"],
+          "ADT_A278": ["010d0162-47a8-4818-b3d2-b65b123bad2d"],
+          "ADT_A287": ["010d0162-47a8-4818-b3d2-b65b123bad2d"],
+          "ADT_A288": ["23d48e1b-ba3b-40d4-bea9-9b0f7e28d316"],
+          "ADT_A289": ["8ded5e5b-ff83-4422-ad6d-71f3ba213b74"],
+          "ADT_A290": ["0dc96347-013b-49e9-87df-88b3310275f5"],
+          "ADT_A291": ["0dc96347-013b-49e9-87df-88b3310275f5"],
+          "ADT_A297": ["07837c33-19ae-4b2c-b280-09f5efcace3e"],
+          "ADT_A411": ["0dc96347-013b-49e9-87df-88b3310275f5"],
+          "ADT_A412": ["0dc96347-013b-49e9-87df-88b3310275f5"],
+          "ADT_A501": ["8ded5e5b-ff83-4422-ad6d-71f3ba213b74"],
+          "ADT_A508": ["010d0162-47a8-4818-b3d2-b65b123bad2d"],
+          "ADT_A515": ["345aebf2-996f-456b-b8d6-836fe24acd94"],
+          "ADT_A518": ["345aebf2-996f-456b-b8d6-836fe24acd94"],
+          "ADT_A524": ["0dc96347-013b-49e9-87df-88b3310275f5"],
+          "ADT_A531": ["8ded5e5b-ff83-4422-ad6d-71f3ba213b74"],
+          "ADT_A532": ["8ded5e5b-ff83-4422-ad6d-71f3ba213b74"],
+          "ADT_A537": ["8ded5e5b-ff83-4422-ad6d-71f3ba213b74"],
+          "ADT_A540": ["0dc96347-013b-49e9-87df-88b3310275f5"],
+          "ADT_N805": ["08408e9c-4814-412b-8067-2e50cc3cb3f3"],
+          "ADT_N808": ["9b850136-6cc5-4982-b6aa-5b7209f432c9"],
+          "ADT_N809": ["042e89d1-a76d-4d83-96cc-f0b3cd6eb5e2"],
+          "ADT_N810": ["042e89d1-a76d-4d83-96cc-f0b3cd6eb5e2"],
+          "ADT_N813": ["042e89d1-a76d-4d83-96cc-f0b3cd6eb5e2"],
+          "ADT_N814": ["89ed6f6e-dba2-4e6c-880a-d848aa600470"],
+          "ADT_N816": ["042e89d1-a76d-4d83-96cc-f0b3cd6eb5e2"],
+          "ADT_N829": ["9a1b39b7-d723-4cf7-85dd-a34e3521568c"],
+          "ADT_N915": ["04301154-0e12-4527-97e6-32ea047c9f6b"],
+          "ADT_N916": ["04301154-0e12-4527-97e6-32ea047c9f6b"],
+          "ADT_P701": ["0dc96347-013b-49e9-87df-88b3310275f5"],
+          "ADT_P702": ["00816ccf-4e3b-4e47-aa86-bc28c9d79fb5"],
+          "ADT_P703": ["0dc96347-013b-49e9-87df-88b3310275f5"],
+          "ADT_P704": ["00816ccf-4e3b-4e47-aa86-bc28c9d79fb5"],
+          "ADT_P706": ["00816ccf-4e3b-4e47-aa86-bc28c9d79fb5"],
+          "ADT_P707": ["00816ccf-4e3b-4e47-aa86-bc28c9d79fb5"],
+          "ADT_P708": ["00816ccf-4e3b-4e47-aa86-bc28c9d79fb5"],
+          "ADT_P711": ["00816ccf-4e3b-4e47-aa86-bc28c9d79fb5"],
+          "ADT_P713": ["0dc96347-013b-49e9-87df-88b3310275f5"],
+          "ADT_P718": ["0dc96347-013b-49e9-87df-88b3310275f5"],
+          "ADT_P724": ["0dc96347-013b-49e9-87df-88b3310275f5"],
+          "ADT_P733": ["0dc96347-013b-49e9-87df-88b3310275f5"],
+          "ADTA113": ["010d0162-47a8-4818-b3d2-b65b123bad2d"],
+          "ADTA121_": ["07b049c7-d9ff-42ff-8f2e-e820ee51af27"],
+          "ADTA121F": ["07b049c7-d9ff-42ff-8f2e-e820ee51af27"],
+          "ADTP707F": ["00816ccf-4e3b-4e47-aa86-bc28c9d79fb5"],
           "ANS_6238": ["0aa0e1cc-616e-424c-a5ca-385ca15b1124"],
           "ANS_6241": ["0aa0e1cc-616e-424c-a5ca-385ca15b1124"],
           "ANS_6286": ["0aa0e1cc-616e-424c-a5ca-385ca15b1124"],
@@ -9976,7 +10018,6 @@
           "BSB_59": ["0cbb826e-557f-43aa-b5fe-60854b828986"],
           "BSB_60": ["19796b8b-ea2f-4e13-9d1c-aacf69e6ca4e"],
           "CUS039": ["694d9293-43cd-4abc-bd8c-ef154f73f66e"],
-          "CUS144": ["0af312aa-2e59-4098-9d2f-880ae3f59a07"],
           "CUS2268": ["37eece7f-4fdb-4280-ad89-3b8210be8271"],
           "CUS2269": ["9cec7669-482f-470f-8001-1de8045e3310"],
           "CUS2273": ["a90feee6-b935-4dcc-bbf2-78396266ae0c"],
@@ -9992,17 +10033,7 @@
             "3ad7e16c-2d3c-476f-9b6d-1a692213235e",
             "4fb62cc5-843b-4cf9-9b83-e7e23918ce0f"
           ],
-          "CUS3468": ["418fad9d-7491-4176-b0bb-8de69018fe7f"],
-          "CUS3469": [
-            "00fc1ff4-6d4e-4e74-aa93-aba3b8d999a8",
-            "b5bfaceb-ab99-4a76-a3e3-3413f3880bde"
-          ],
-          "CUS3470": [
-            "00fc1ff4-6d4e-4e74-aa93-aba3b8d999a8",
-            "4acd5db0-4ed7-4e43-888e-4df9363eb795"
-          ],
           "CUS3725": ["fe4c583e-f536-4309-a9dc-9949bfc029c4"],
-          "CUS3729": ["117218bc-da48-44aa-a24c-caade2d01660"],
           "DEA_1": ["0d00830d-29af-44cc-a018-f6be2af4ba15"],
           "DEA_3": ["0d00830d-29af-44cc-a018-f6be2af4ba15"],
           "DEA_4": ["0d00830d-29af-44cc-a018-f6be2af4ba15"],
@@ -10017,7 +10048,6 @@
           "FAB_11": ["08c51e8d-6c59-409b-b652-e552d373a6f7"],
           "FAB_20": ["1a542f47-3d1b-48ce-9caf-8f8f3394a60b"],
           "FAB_201": ["32dc9241-0e62-47f9-8793-8724dd93cdef"],
-          "FAB_202": ["32dc9241-0e62-47f9-8793-8724dd93cdef"],
           "FAB_203": ["32dc9241-0e62-47f9-8793-8724dd93cdef"],
           "FAB_204": ["5b6f1c87-d6fb-448a-a57f-3e7f28b44a63"],
           "FAB_21": ["1a542f47-3d1b-48ce-9caf-8f8f3394a60b"],
@@ -10027,7 +10057,6 @@
           "FAB_530": ["09951dcf-fdad-4e82-abdf-9a740199ec51"],
           "FAB_600": ["05b8d8d7-6d4c-477c-94a4-00b63f76e2d6"],
           "FAB_605": ["05b8d8d7-6d4c-477c-94a4-00b63f76e2d6"],
-          "FAB_770": ["440c34c2-fe88-480e-b0bd-5630bd75f15e"],
           "FAB_771": ["0a997460-d871-4ec6-a0bc-dde77536b0c3"],
           "FAB_805": ["0f9647e1-b9bc-46a1-9839-22755eb4f2f3"],
           "FAB_815": ["0f9647e1-b9bc-46a1-9839-22755eb4f2f3"],
@@ -10048,6 +10077,7 @@
           "FMT_132": ["0a997460-d871-4ec6-a0bc-dde77536b0c3"],
           "FMT_138": ["51797793-103e-4740-99d8-70f8f6b2bd74"],
           "FMT_153": ["51797793-103e-4740-99d8-70f8f6b2bd74"],
+          "FMT_1535": ["51797793-103e-4740-99d8-70f8f6b2bd74"],
           "FMT_182": ["0a997460-d871-4ec6-a0bc-dde77536b0c3"],
           "FMT_188": ["0a997460-d871-4ec6-a0bc-dde77536b0c3"],
           "FMT_201": ["0a997460-d871-4ec6-a0bc-dde77536b0c3"],
@@ -10109,8 +10139,6 @@
           "JL_706": ["0d405e05-5d86-429e-b12a-347c80d7853a"],
           "JL_801": ["010948df-9a3b-4bd5-8672-8e50fdd7713a"],
           "JL_802": ["1fc8f9ce-88ac-4d49-bcbe-73a626f04bc2"],
-          "JL_803": ["010948df-9a3b-4bd5-8672-8e50fdd7713a"],
-          "JL_804": ["010948df-9a3b-4bd5-8672-8e50fdd7713a"],
           "JL_805": ["010948df-9a3b-4bd5-8672-8e50fdd7713a"],
           "JL_806": ["010948df-9a3b-4bd5-8672-8e50fdd7713a"],
           "JL_829": ["0ad7e724-31b6-4550-a90c-2eca601fcb89"],
@@ -10145,8 +10173,6 @@
           "JL_968": ["072bf77c-2642-4d70-9d45-2cb1858a037b"],
           "LAB_210": ["18250b4c-9335-49c8-9910-fb0b7ec1a817"],
           "LAB_211": ["18250b4c-9335-49c8-9910-fb0b7ec1a817"],
-          "LAB_310": ["10852ccc-d2ba-4780-8d7d-ce3f3d6ba991"],
-          "LAB_311": ["072bf77c-2642-4d70-9d45-2cb1858a037b"],
           "MRT_10": ["40f3b23b-c4b3-46bd-81c7-a1855b70beb9"],
           "MRT_354": ["40f3b23b-c4b3-46bd-81c7-a1855b70beb9"],
           "MRT_355": ["52d0d383-a0fd-471b-9567-45df45e7e1b4"],
@@ -10345,7 +10371,6 @@
           "US0150S": ["02a38c5d-21ba-49cf-a07c-c52ee03a5894"],
           "US0154S": ["078f6979-c4e3-44d0-97a7-af94dbf53931"],
           "US0155S": ["078f6979-c4e3-44d0-97a7-af94dbf53931"],
-          "US0156": ["1fc8f9ce-88ac-4d49-bcbe-73a626f04bc2"],
           "US0157S": ["202a14cc-f3f7-4b32-8723-b8688aa340b5"],
           "US0158S": ["1fc8f9ce-88ac-4d49-bcbe-73a626f04bc2"],
           "US0160": ["2f4322ee-8f77-4ea8-923c-1c7e42755b3c"],
@@ -10377,7 +10402,7 @@
             "e204bb66-8ab9-4437-8d0d-2b603cdf0c43"
           ],
           "US0235": ["74b8f0dc-56a2-4d1b-b0a4-abe9df30a007"],
-          "US0235D": ["96f408ea-c731-4fb3-a9d3-721f7cf31dd1"],
+          "US0235D": ["61dc1d26-3264-4cce-908c-72411bb2b354"],
           "US0236S": ["4322c5f4-c24e-4b3a-ae40-8e58e8f5b193"],
           "US0240": ["61dc1d26-3264-4cce-908c-72411bb2b354"],
           "US0250": ["d946e8cc-36c3-4b11-a12f-85a0d003fdca"],
@@ -10469,6 +10494,10 @@
             "4dbc7d5c-b852-4e70-b5a8-aa80c5e88352",
             "71914082-fe6c-40ff-902e-c84e5c227f8d"
           ],
+          "US0671": [
+            "5361ea13-751f-4177-b0ee-fddc25e94fd1",
+            "71914082-fe6c-40ff-902e-c84e5c227f8d"
+          ],
           "US0700": ["71914082-fe6c-40ff-902e-c84e5c227f8d"],
           "US0710s": ["00fd2204-6b5f-4b52-a606-472f191e51a9"],
           "US0720s": ["57155d01-eacd-4b7b-ae27-48a27b6fa07d"],
@@ -10493,7 +10522,6 @@
             "d66ff6ec-3e78-4d55-be80-05c303d33105",
             "10f66ac1-7146-4a73-96d1-85f2fcf57a91"
           ],
-          "US0900D": ["73ea7cfa-31a9-400c-80f0-a0bf859823b9"],
           "US0901": ["522211a4-f03a-47cf-b6e5-2808ceb25828"],
           "US1000": [
             "f2e73050-5a4f-4d71-a81d-9f8aab514b66",
@@ -10503,7 +10531,6 @@
             "69bcd6de-a4a5-4af5-9eea-919f9e30dcb9",
             "049a9447-2544-4f5a-b4dd-3470eb261c59"
           ],
-          "US1002D": ["1698ad38-f27a-49dd-90b9-52dad3c2f024"],
           "US1020S": ["10f66ac1-7146-4a73-96d1-85f2fcf57a91"],
           "US1030s": ["262cba94-2498-4f04-9f88-be7c612e29d0"],
           "US1100": [
@@ -10574,10 +10601,6 @@
           "WHT_2W": ["06ad3fd7-a355-43fb-9cb9-986bedb8936b"]
         },
         "directions": {
-          "2005": {
-            "Oakland (West Oakland Bart Station)": 0,
-            "Los Angeles Union Station": 1
-          },
           "2006": {
             "Fresno Bus Station": 0,
             "San Ysidro Bus Terminal": 1
@@ -10614,11 +10637,6 @@
             "Tucson (6th Street Garage - University of Arizona, Tucson)": 1,
             "Phoenix Sky Harbor Airport/44th Street Station": 0,
             "Las Vegas Strip (Las Vegas Blvd)": 0
-          },
-          "2042": {
-            "Tucson (6th Street Garage - University of Arizona, Tucson)": 0,
-            "Tucson (East)": 0,
-            "Phoenix Sky Harbor Airport/44th Street Station": 1
           },
           "2047": {
             "Flagstaff Train Station": 0,
@@ -10922,9 +10940,6 @@
           "ADA121D": {
             "New York Port Authority": 0
           },
-          "ADA121FD": {
-            "New York Port Authority": 0
-          },
           "ADA133D": {
             "Albany (Green St)": 0
           },
@@ -10970,12 +10985,6 @@
           "ADA297D": {
             "New York Port Authority": 0
           },
-          "ADA411D": {
-            "Queens Village (7-11)": 0
-          },
-          "ADA412D": {
-            "Albany (Green St)": 0
-          },
           "ADA501D": {
             "New York Port Authority": 0
           },
@@ -10999,9 +11008,6 @@
           },
           "ADA532D": {
             "Albany (SUNY Albany)": 0
-          },
-          "ADA537D": {
-            "New York Port Authority": 0
           },
           "ADA540D": {
             "Albany (Green St)": 0
@@ -11060,9 +11066,6 @@
           "ADP707D": {
             "New York Port Authority": 0
           },
-          "ADP707FD": {
-            "New York Port Authority": 0
-          },
           "ADP708D": {
             "Phoenicia (Phoenicia Supply)": 0
           },
@@ -11079,9 +11082,6 @@
             "New York Port Authority": 0
           },
           "ADP718D": {
-            "Kingston Bus Station": 0
-          },
-          "ADP724D": {
             "Kingston Bus Station": 0
           },
           "ADP733D": {
@@ -11105,14 +11105,8 @@
           "ADP758D": {
             "Allaben": 0
           },
-          "ADP769D": {
-            "New York Port Authority": 0
-          },
           "ADP769UD": {
             "New York Port Authority": 0
-          },
-          "ADP772D": {
-            "Kingston Bus Station": 0
           },
           "ADP773D": {
             "New York Port Authority": 0
@@ -11126,10 +11120,166 @@
           "ADP777D": {
             "New York (Hudson Yards Trailways)": 0
           },
-          "ADP777FD": {
+          "ADP781D": {
+            "New York Port Authority": 0
+          },
+          "ADT_A104": {
+            "Oneonta": 0
+          },
+          "ADT_A112": {
+            "Syracuse Bus Station": 0
+          },
+          "ADT_A133": {
+            "Albany (Green St)": 0
+          },
+          "ADT_A134": {
+            "Binghamton": 0
+          },
+          "ADT_A143": {
+            "New York Port Authority": 0
+          },
+          "ADT_A144": {
+            "Syracuse Bus Station": 0
+          },
+          "ADT_A253": {
+            "Albany (Green St)": 0
+          },
+          "ADT_A264": {
+            "Syracuse University": 0
+          },
+          "ADT_A276": {
+            "Albany (Green St)": 0
+          },
+          "ADT_A278": {
+            "Montreal (Gare d'autocars de Montreal)": 0
+          },
+          "ADT_A287": {
             "New York (Hudson Yards Trailways)": 0
           },
-          "ADP781D": {
+          "ADT_A288": {
+            "Albany (SUNY Albany)": 0
+          },
+          "ADT_A289": {
+            "New York Port Authority": 0
+          },
+          "ADT_A290": {
+            "Albany (Green St)": 0
+          },
+          "ADT_A291": {
+            "New York Port Authority": 0
+          },
+          "ADT_A297": {
+            "New York Port Authority": 0
+          },
+          "ADT_A411": {
+            "Queens Village (7-11)": 0
+          },
+          "ADT_A412": {
+            "Albany (Green St)": 0
+          },
+          "ADT_A501": {
+            "New York Port Authority": 0
+          },
+          "ADT_A508": {
+            "Montreal (Gare d'autocars de Montreal)": 0
+          },
+          "ADT_A515": {
+            "New York Port Authority": 0
+          },
+          "ADT_A518": {
+            "Albany (SUNY Albany)": 0
+          },
+          "ADT_A524": {
+            "Albany (Green St)": 0
+          },
+          "ADT_A531": {
+            "New York Port Authority": 0
+          },
+          "ADT_A532": {
+            "Albany (SUNY Albany)": 0
+          },
+          "ADT_A537": {
+            "New York Port Authority": 0
+          },
+          "ADT_A540": {
+            "Albany (Green St)": 0
+          },
+          "ADT_N805": {
+            "New York Port Authority": 0
+          },
+          "ADT_N808": {
+            "Rochester (Cumberland)": 0
+          },
+          "ADT_N809": {
+            "New York Port Authority": 0
+          },
+          "ADT_N810": {
+            "Buffalo": 0
+          },
+          "ADT_N813": {
+            "New York Port Authority": 0
+          },
+          "ADT_N814": {
+            "Syracuse Bus Station": 0
+          },
+          "ADT_N816": {
+            "Toronto (Union Station Bus Terminal)": 0
+          },
+          "ADT_N829": {
+            "Rochester (Cumberland)": 0
+          },
+          "ADT_N915": {
+            "Syracuse Bus Station": 0
+          },
+          "ADT_N916": {
+            "Massena": 0
+          },
+          "ADT_P701": {
+            "New York Port Authority": 0
+          },
+          "ADT_P702": {
+            "Oneonta": 0
+          },
+          "ADT_P703": {
+            "New York (Hudson Yards Trailways)": 0
+          },
+          "ADT_P704": {
+            "Utica Bus Stop": 0
+          },
+          "ADT_P706": {
+            "Oneonta (Suny)": 0
+          },
+          "ADT_P707": {
+            "New York Port Authority": 0
+          },
+          "ADT_P708": {
+            "Phoenicia (Phoenicia Supply)": 0
+          },
+          "ADT_P711": {
+            "Kingston Bus Station": 0
+          },
+          "ADT_P713": {
+            "New York Port Authority": 0
+          },
+          "ADT_P718": {
+            "Kingston Bus Station": 0
+          },
+          "ADT_P724": {
+            "Kingston Bus Station": 0
+          },
+          "ADT_P733": {
+            "New York Port Authority": 0
+          },
+          "ADTA113": {
+            "Albany (Green St)": 0
+          },
+          "ADTA121_": {
+            "New York Port Authority": 0
+          },
+          "ADTA121F": {
+            "New York Port Authority": 0
+          },
+          "ADTP707F": {
             "New York Port Authority": 0
           },
           "ANS_6238": {
@@ -11331,10 +11481,6 @@
             "Wenatchee Columbia Station": 0,
             "Seattle Tacoma Intl Airport": 1
           },
-          "CUS144": {
-            "Las Vegas Downtown (1st St)": 0,
-            "Santa Barbara (UC Santa Barbara Bus Loop - University of California, Santa Barbara)": 1
-          },
           "CUS2268": {
             "Tucson Bus Station": 0,
             "Ajo (AJo Transportation Offices)": 1
@@ -11373,25 +11519,9 @@
             "Bridgeport Saltwell Park & Ride": 1,
             "Bridgeport Bridgeport Bus Stop": 1
           },
-          "CUS3468": {
-            "Burney": 0,
-            "Redding Bus Station": 1
-          },
-          "CUS3469": {
-            "Shasta Lake(Cascade Blvd&Shasta Dam)": 0,
-            "Redding Bus Station": 1
-          },
-          "CUS3470": {
-            "Anderson": 0,
-            "Redding Bus Station": 1
-          },
           "CUS3725": {
             "Austin Eastside Bus Plaza": 0,
             "CARTS Taylor": 1
-          },
-          "CUS3729": {
-            "Shingletown Park and Ride": 0,
-            "Redding Bus Station": 1
           },
           "DEA_1": {
             "Jackson (Union Station)": 0
@@ -11435,9 +11565,6 @@
           "FAB_201": {
             "New York Port Authority": 0
           },
-          "FAB_202": {
-            "Pittsburgh Intermodal Station": 0
-          },
           "FAB_203": {
             "Philadelphia Bus Station": 0
           },
@@ -11464,9 +11591,6 @@
           },
           "FAB_605": {
             "State College Regional Airport": 0
-          },
-          "FAB_770": {
-            "Scranton Bus Station": 0
           },
           "FAB_771": {
             "Harrisburg Bus Station": 0
@@ -11526,6 +11650,9 @@
             "Mount Pocono (Martz Express)": 0
           },
           "FMT_153": {
+            "New York Port Authority": 0
+          },
+          "FMT_1535": {
             "New York Port Authority": 0
           },
           "FMT_182": {
@@ -11711,12 +11838,6 @@
           "JL_802": {
             "Minneapolis Bus Station": 0
           },
-          "JL_803": {
-            "Kansas City Bus Station": 0
-          },
-          "JL_804": {
-            "Minneapolis Bus Station": 0
-          },
           "JL_805": {
             "Kansas City Bus Station": 0
           },
@@ -11818,12 +11939,6 @@
           },
           "LAB_211": {
             "Milwaukee Mitchell Airport": 0
-          },
-          "LAB_310": {
-            "U of W La Crosse (Union W Side)": 0
-          },
-          "LAB_311": {
-            "Green Bay Transit Center": 0
           },
           "MRT_10": {
             "Indianapolis International Airport": 0
@@ -11930,10 +12045,10 @@
             "Chicago Bus Station": 1
           },
           "N2642": {
+            "Chicago Bus Station": 1,
             "Cincinnati (University of Cincinnati)": 0,
             "New York Midtown (31st St & 8th Ave)": 0,
-            "Cincinnati (Downtown)": 1,
-            "Chicago Bus Station": 1
+            "Cincinnati (Downtown)": 1
           },
           "N2679": {
             "New York Midtown (31st St & 8th Ave)": 0,
@@ -12064,15 +12179,13 @@
             "Baltimore Downtown Bus Station": 0
           },
           "SHOR402": {
-            "Mardela Springs (Goose Creek)": 0,
-            "Princess Anne (UMES)": 0
+            "Mardela Springs (Goose Creek)": 0
           },
           "SHOR403": {
             "Baltimore Downtown Bus Station": 0
           },
           "SHOR404": {
-            "Mardela Springs (Goose Creek)": 0,
-            "Princess Anne (UMES)": 0
+            "Mardela Springs (Goose Creek)": 0
           },
           "SLE_1": {
             "Idaho Falls (Salt Lake Office)": 0
@@ -12436,10 +12549,6 @@
             "Des Moines": 0,
             "Chicago Bus Station": 1
           },
-          "US0156": {
-            "Minneapolis Bus Station": 0,
-            "Kansas City Bus Station": 1
-          },
           "US0157S": {
             "Des Moines": 0,
             "Indianapolis Bus Station": 1
@@ -12516,8 +12625,7 @@
             "Washington Union Station": 1
           },
           "US0235D": {
-            "Boston (South Station)": 0,
-            "Philadelphia Bus Station": 1
+            "Philadelphia Bus Station": 0
           },
           "US0236S": {
             "New York Port Authority": 0,
@@ -12750,6 +12858,11 @@
             "Atlanta Bus Station": 1,
             "Fayetteville Bus Station": 0
           },
+          "US0671": {
+            "Raleigh Bus Station": 0,
+            "New York Port Authority": 0,
+            "Atlanta Bus Station": 1
+          },
           "US0700": {
             "New York Port Authority": 0,
             "Charlotte Bus Station": 1
@@ -12826,9 +12939,6 @@
             "Los Angeles Union Station": 0,
             "Las Vegas Bus Terminal": 1
           },
-          "US0900D": {
-            "Las Vegas Bus Terminal": 0
-          },
           "US0901": {
             "San Ysidro Bus Terminal": 0,
             "Las Vegas Bus Terminal": 1
@@ -12842,10 +12952,6 @@
             "El Paso Bus Station (W San Antonio St)": 0,
             "Houston Bus Station (Greyhound)": 0,
             "Los Angeles Union Station": 0
-          },
-          "US1002D": {
-            "Los Angeles Union Station": 0,
-            "Phoenix Bus Station": 1
           },
           "US1020S": {
             "Los Angeles Union Station": 0,

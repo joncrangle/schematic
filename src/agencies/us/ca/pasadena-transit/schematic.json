@@ -703,7 +703,7 @@
       "lon": -118.113,
       "lines": ["10", "40"],
       "platformIds": ["582", "584", "637", "644"],
-      "departureRouteIds": ["10", "40"]
+      "departureRouteIds": ["10", "31", "32", "33", "40"]
     },
     {
       "id": "art-center",
@@ -742,7 +742,7 @@
       "lat": 34.141434,
       "lon": -118.148956,
       "lines": ["20cc", "20cw", "51"],
-      "platformIds": ["579", "580", "607", "713"],
+      "platformIds": ["579", "580", "607"],
       "departureRouteIds": ["20cc", "20cw", "51", "52", "53"]
     },
     {
@@ -839,10 +839,10 @@
       "id": "washington-altadena",
       "schematicId": "washington-altadena",
       "name": "Washington & Altadena",
-      "lat": 34.169703,
-      "lon": -118.098211,
+      "lat": 34.168626,
+      "lon": -118.09842,
       "lines": ["31", "32", "33"],
-      "platformIds": ["281", "282", "635"],
+      "platformIds": ["282", "283", "635"],
       "departureRouteIds": ["31", "32", "33"]
     },
     {
