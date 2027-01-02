@@ -118,6 +118,40 @@
     ]
   },
   {
+    "id": "barta-flixbus-us-bartatransportationcenter",
+    "endpoints": [
+      {
+        "agencyId": "barta",
+        "stationName": "BARTA Transportation Center",
+        "stationId": "btc"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Reading (BARTA Transportation Center)",
+        "feedStopIds": [
+          "aee3ec29-a524-4717-bd3f-8c3670c37cb5"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "barta-lebanon-transit-womelsdorf",
+    "endpoints": [
+      {
+        "agencyId": "barta",
+        "stationName": "Rt 422 & Rt 419 Mcdonalds",
+        "feedStopIds": [
+          "273"
+        ]
+      },
+      {
+        "agencyId": "lebanon-transit",
+        "stationName": "Womelsdorf",
+        "stationId": "womelsdorf"
+      }
+    ]
+  },
+  {
     "id": "beaver-county-transit-pittsburgh-regional-transit-ambridgeparkride",
     "endpoints": [
       {

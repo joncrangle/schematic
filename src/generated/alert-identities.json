@@ -259,6 +259,21 @@
       },
       "tripBuckets": 1
     },
+    "barta": {
+      "sourceHash": "8f380ddbf214f15996d21ed9eff07fe7f0b3f3c9ff522b90bf3f3b867d67c0ae",
+      "generation": "fb264c672ee22036f5ab2a6299858646232afd127b24e7b5d960410f713101b7",
+      "scope": {
+        "hash": "19a743627570a09991a3b65babf42134a55c69748acb287aa725459d2484bced",
+        "bytes": 13201
+      },
+      "trips": {
+        "0": {
+          "hash": "62b2d537cfebc5adcea23aab3ddd927c5252aa57d1e22f636685aa299a0755c8",
+          "bytes": 38362
+        }
+      },
+      "tripBuckets": 1
+    },
     "bata": {
       "sourceHash": "d04f96e3d9f9c390c25b129b1bc1058b095b86996b01eefd9ddce3d7a63178da",
       "generation": "6f6a4d22f16654a43846e5133dcc71486db6531128a08eb1164acf1526d4681c",
