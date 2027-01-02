@@ -194,14 +194,14 @@
       }
     },
     "ashland-bus-system": {
-      "sourceHash": "dcb530a240b6452fa69f744e0b14f7a829e98d14177353eaf0e12674376288f3",
+      "sourceHash": "6909f2aeefbc3161cb07536f9932453d36fc663e03cbab832389f916a798d387",
       "serviceDates": {
-        "from": "20250101",
-        "to": "20271231"
+        "from": "20260101",
+        "to": "20281231"
       },
       "packs": [
         {
-          "hash": "7460c1e71a3fb875394288d67a7ec7874ccb2a0a2194d10e4337acfe046afcd1",
+          "hash": "b8cf788dd7e583efe1c8846c2d62496857d8a0c3eb2ee921e552313196292a03",
           "bytes": 11124
         }
       ],
@@ -1164,15 +1164,15 @@
       }
     },
     "cecil-transit": {
-      "sourceHash": "feca3acd9adede09355fbd920d95502bff83014290300300a11b924a231b1eb3",
+      "sourceHash": "bfeb6a901ef8cfd24d84d87ac782ab45359c90df5bfb497e60f4ac199aaba594",
       "serviceDates": {
         "from": "20241201",
-        "to": "20271231"
+        "to": "20281231"
       },
       "packs": [
         {
-          "hash": "62da584286d7a70b1acce0db15d82afeea2dd52163d7f9a494d2564eb8806a7d",
-          "bytes": 29883
+          "hash": "274429cb5fa5611c072bb1cc70f9ad276920e1b35143ba8a9180e249894b4e83",
+          "bytes": 29844
         }
       ],
       "routes": {
@@ -6290,14 +6290,14 @@
       }
     },
     "montachusett-rta": {
-      "sourceHash": "2eec5e4d7b727a67f3ff9ece4f58a115a177635a324271d4ffa601d1e4c15f41",
+      "sourceHash": "eba7ac6934f2b4a2ea61709a37c272afae873471d070b31a98bb5cdf7b936646",
       "serviceDates": {
-        "from": "20250101",
-        "to": "20271231"
+        "from": "20260101",
+        "to": "20281231"
       },
       "packs": [
         {
-          "hash": "07960cb581fecb305f94fd13ead0a889b8edc7d3e827253deee8368f91019175",
+          "hash": "fddb14860e684f62e8eec407a77ab1a78e6e6824d78cead945c9a661b0d79b80",
           "bytes": 43504
         }
       ],
