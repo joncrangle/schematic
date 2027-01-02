@@ -132,9 +132,11 @@
         "pollIntervalSeconds": 30
       },
       {
-        "kind": "trip_updates",
-        "url": "https://passio3.com/parta/passioTransit/gtfs/realtime/tripUpdates",
-        "format": "protobuf",
+        "kind": "passio_boards",
+        "format": "json",
+        "url": "https://www.passiogo.com/mapGetData.php",
+        "userId": "3420",
+        "timeZone": "America/New_York",
         "pollIntervalSeconds": 30
       }
     ]

@@ -104,10 +104,11 @@
         "pollIntervalSeconds": 30
       },
       {
-        "kind": "trip_updates",
-        "url": "https://passio3.com/transpo/passioTransit/gtfs/realtime/tripUpdates",
-        "format": "protobuf",
-        "tripDirectionSource": "static",
+        "kind": "passio_boards",
+        "format": "json",
+        "url": "https://www.passiogo.com/mapGetData.php",
+        "userId": "3490",
+        "timeZone": "America/Indiana/Indianapolis",
         "pollIntervalSeconds": 30
       }
     ]
