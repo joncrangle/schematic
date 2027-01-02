@@ -407,7 +407,8 @@ function placeReader(network: NamedNetwork): PlaceReader {
   };
   const named = [
     ...network.stations.map(({ id, name }) => [name, id] as const),
-    ...Object.entries(network.stationAliases ?? {}),
+    // A stop ID isn't part of any name.
+    ...Object.entries(network.stationAliases ?? {}).filter(([alias]) => !alias.startsWith("stop:")),
   ];
   for (const [name, id] of named) add(name, id);
   const whole = new Set(ids.keys());

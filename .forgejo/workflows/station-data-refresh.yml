@@ -24,6 +24,8 @@ jobs:
     container:
       image: node:24-bookworm
     timeout-minutes: 60
+    outputs:
+      attention: ${{ steps.refresh.outputs.attention }}
     env:
       # Generated assets are sorted by locale; match the one they are authored in.
       LANG: en_US.UTF-8
@@ -46,8 +48,9 @@ jobs:
       - name: Install locked dependencies
         run: bun install --frozen-lockfile
       - name: Regenerate station data and its alert identities
-        # Exit 3 means a hold-back needs action: publish the rest, then fail.
-        # A publisher's failed feed only warns until its calendar has ended.
+        id: refresh
+        # Exit 3 means the run is at fault for a hold-back: publish the rest, then fail.
+        # Agencies whose own data needs a person go to the report job, which lists them.
         # D1 is read here for applied feed hashes and interchange peers. Its only write is the
         # shared login of a feed that needs a temporary token.
         env:
@@ -85,6 +88,7 @@ jobs:
           # Admits D1 writes only while the account's writes today stay under the
           # daily cap, and stops admitting agencies after 35 of the job's 60 minutes.
           status=0
+          rm -f "$RUNNER_TEMP/attention.json"
           # Workers Paid includes 50 million D1 writes a month; a million a day can't
           # exceed it. The budget fits the largest agency's feed with every row renumbered.
           # Drop both D1 flags on Workers Free.
@@ -95,7 +99,11 @@ jobs:
             --seed-missing \
             --d1-budget=400000 \
             --d1-daily-cap=1000000 \
-            --deadline-minutes=35 || status=$?
+            --deadline-minutes=35 \
+            --attention="$RUNNER_TEMP/attention.json" || status=$?
+          if [ -s "$RUNNER_TEMP/attention.json" ]; then
+            echo "attention=$(cat "$RUNNER_TEMP/attention.json")" >> "$GITHUB_OUTPUT"
+          fi
           if [ "$status" -eq 3 ]; then
             echo "HELD_BACK=true" >> "$GITHUB_ENV"
           elif [ "$status" -ne 0 ]; then
@@ -159,10 +167,10 @@ jobs:
             --config="$config_dir/wrangler.json" \
             --station-data="$STATION_DATA" \
             --live-marker="$STATION_DATA/live-commit"
-      - name: Fail if a hold-back needs action
+      - name: Fail if this run held an agency back
         if: ${{ env.HELD_BACK == 'true' }}
         run: |
-          echo "A hold-back needs action; see the held back lists from the regeneration step." >&2
+          echo "The run itself held agencies back; see the held back lists from the regeneration step." >&2
           exit 1
   report:
     name: Report the result on GitHub
@@ -185,4 +193,5 @@ jobs:
           JOB_NAME: Hourly station data refresh
           JOB_RESULT: ${{ needs.station-data.result }}
           RUN_NUMBER: ${{ github.run_number }}
+          ATTENTION: ${{ needs.station-data.outputs.attention }}
         run: node scripts/report-job-result.ts

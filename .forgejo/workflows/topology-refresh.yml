@@ -23,6 +23,9 @@ jobs:
       image: node:24-bookworm
     # Every agency's feed is projected, and first regenerations add D1 peer reads.
     timeout-minutes: 120
+    outputs:
+      attention: ${{ steps.refresh.outputs.attention }}
+      attention-live: ${{ steps.routes.outputs.attention }}
     env:
       # Generated assets are sorted by locale; match the one they are authored in.
       LANG: en_US.UTF-8
@@ -45,8 +48,9 @@ jobs:
       - name: Install locked dependencies
         run: bun install --frozen-lockfile
       - name: Regenerate schedule packs, alert identities and station data
-        # Exit 3 means a hold-back needs action: publish the rest, then fail.
-        # A publisher's failed feed only warns until its calendar has ended.
+        id: refresh
+        # Exit 3 means the run is at fault for a hold-back: publish the rest, then fail.
+        # Agencies whose own data needs a person go to the report job, which lists them.
         # D1 is read here for applied feed hashes and interchange peers. Its only write is the
         # shared login of a feed that needs a temporary token.
         env:
@@ -82,6 +86,7 @@ jobs:
           mkdir -p "$station_data"
           echo "STATION_DATA=$station_data" >> "$GITHUB_ENV"
           status=0
+          rm -f "$RUNNER_TEMP/attention.json"
           # Stops admitting agencies after 75 minutes, leaving publishing and D1
           # their time inside the job's 120.
           # Workers Paid includes 50 million D1 writes a month; a million a day can't
@@ -93,7 +98,11 @@ jobs:
             --seed-missing \
             --d1-budget=400000 \
             --d1-daily-cap=1000000 \
-            --deadline-minutes=75 || status=$?
+            --deadline-minutes=75 \
+            --attention="$RUNNER_TEMP/attention.json" || status=$?
+          if [ -s "$RUNNER_TEMP/attention.json" ]; then
+            echo "attention=$(cat "$RUNNER_TEMP/attention.json")" >> "$GITHUB_OUTPUT"
+          fi
           if [ "$status" -eq 3 ]; then
             echo "HELD_BACK=true" >> "$GITHUB_ENV"
           elif [ "$status" -ne 0 ]; then
@@ -173,10 +182,15 @@ jobs:
             echo "USAGE_ALERT=true" >> "$GITHUB_ENV"
           fi
       - name: Report live routes no board knows
+        id: routes
         if: ${{ always() }}
         run: |
           set +x
-          if ! timeout 600 bun scripts/check-live-routes.ts; then
+          report="$RUNNER_TEMP/attention-live.json"
+          rm -f "$report"
+          if timeout 600 bun scripts/check-live-routes.ts --attention="$report"; then
+            echo "attention=$(cat "$report")" >> "$GITHUB_OUTPUT"
+          else
             echo "ROUTES_ALERT=true" >> "$GITHUB_ENV"
           fi
       - name: Report hub stops D1 lacks
@@ -202,20 +216,20 @@ jobs:
           ); then
             echo "HUBS_ALERT=true" >> "$GITHUB_ENV"
           fi
-      - name: Fail if a hold-back needs action
+      - name: Fail if this run held an agency back
         if: ${{ env.HELD_BACK == 'true' }}
         run: |
-          echo "A hold-back needs action; see the held back lists from the regeneration step." >&2
+          echo "The run itself held agencies back; see the held back lists from the regeneration step." >&2
           exit 1
       - name: Fail if Cloudflare usage needs attention
         if: ${{ always() && env.USAGE_ALERT == 'true' }}
         run: |
           echo "Cloudflare usage is projected past 80% of the plan, or could not be read; see the usage step." >&2
           exit 1
-      - name: Fail if live routes are unknown
+      - name: Fail if the live route check failed
         if: ${{ always() && env.ROUTES_ALERT == 'true' }}
         run: |
-          echo "A live feed names routes its agency doesn't know, or the check failed; see the route step." >&2
+          echo "The live route check did not finish; see its step." >&2
           exit 1
       - name: Fail if hubs list stops D1 lacks
         if: ${{ always() && env.HUBS_ALERT == 'true' }}
@@ -243,4 +257,7 @@ jobs:
           JOB_NAME: Nightly station data refresh
           JOB_RESULT: ${{ needs.assets.result }}
           RUN_NUMBER: ${{ github.run_number }}
+          ATTENTION: |
+            ${{ needs.assets.outputs.attention }}
+            ${{ needs.assets.outputs.attention-live }}
         run: node scripts/report-job-result.ts

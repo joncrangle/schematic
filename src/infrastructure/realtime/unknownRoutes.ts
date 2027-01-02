@@ -2,7 +2,7 @@ import type { SchematicStationIndexEntry } from "~/agencies/types";
 import { routeIdsMatch } from "~/domain/surface/routeIds";
 
 /** Below this many trips, one route the station index misses could read as a renumbering. */
-const MIN_TRIPS = 3;
+export const MIN_TRIPS = 3;
 
 /**
  * The routes of a board's live trips, when most are routes the agency doesn't know. A route

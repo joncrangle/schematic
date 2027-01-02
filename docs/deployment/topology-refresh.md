@@ -159,7 +159,7 @@ workflow files, not these settings.
 | Secret | `TOPOLOGY_WRANGLER_CONFIG` | The plain JSON configuration above, with the existing transit database's name and UUID substituted. The asset job also uses it for station data |
 | Secret | `DEPLOY_WRANGLER_CONFIG` | Asset job: your whole private `wrangler.jsonc`, as used by `bun run deploy`. Update it whenever that file changes |
 | Secret | `GH_DEPLOY_KEY` | Asset job: the private half of an ed25519 SSH deploy key with write access to the GitHub repository |
-| Secret | `GH_ISSUES_TOKEN` | Report job of every scheduled workflow: a fine-grained GitHub token for this repository alone, with Issues read and write. When a job fails it opens one public GitHub issue naming the job and run, updates it while the job keeps failing, and closes it on the next success. If the token expires, only the report job fails |
+| Secret | `GH_ISSUES_TOKEN` | Report job of every scheduled workflow: a fine-grained GitHub token for this repository alone, with Issues read and write. When a job fails it opens one public GitHub issue naming the job and run, updates it while the job keeps failing, and closes it on the next success. A second issue lists the agencies whose own data needs a person. If the token expires, only the report job fails |
 | Secret | `FEED_FLIXBUS_API_KEY` | Asset job: the key in [`.env.example`](../../.env.example), to rebuild both FlixBus schedules. Without it they are reported as failed feeds and keep their stored data |
 | Secret | `FEED_AC_TRANSIT_API_KEY` | Asset job: the key in [`.env.example`](../../.env.example), sent as a header to download AC Transit's timetable. Without it AC Transit is reported as a failed feed and keeps its stored data |
 | Secret | `FEED_WMATA_API_KEY` | Asset job: a WMATA developer key, sent as a header to download its timetables. Without it WMATA is reported as a failed feed and keeps its stored data; other agencies are unaffected |
@@ -211,8 +211,12 @@ Worker, and must move to a new feed together with that agency's D1 rows. The
    fail the size budget or integrity checks `deploy:check` runs. The log lists
    each one with the reason and calendar end date, and the other agencies still
    go through the steps below. A failed or invalid publisher feed only warns,
-   unless that agency's committed schedule calendar ended more than a week ago or
-   no attempted feed could be read. Any other hold-back fails the job after publishing.
+   until that agency's committed schedule calendar ended more than a week ago.
+   After that, and for any other hold-back, the agency is listed in the public
+   GitHub issue "Agencies whose data needs attention", which each run updates and
+   which closes when it is empty. The job itself fails, after publishing, only when
+   the fault looks like ours: no feed could be read, D1, its write budget or the
+   deadline held an agency back, or the run refused the feeds of 20 agencies.
    The same step reads D1, never writes it, for every agency with a static
    feed. When D1 or `src/generated/station-data.json` records an older feed
    hash and the new feed's first service day has begun in the agency's time
@@ -241,9 +245,13 @@ Worker, and must move to a new feed together with that agency's D1 rows. The
    An agency is held back when a new feed or roster would remove more than a
    third of a manifest index or of the stations that have platforms. Ordinary
    seasonal changes are smaller. Publishers sometimes export part of a network
-   for a night, or one that matches no station, so the first two nights only warn. From the third night it is
-   an error: reseed the agency if service really shrank, or map its stations
-   again if the operator renamed its stops. A good night starts the count again.
+   for a night, or one that matches no station, so the first two nights only warn. From the third night the
+   agency is listed: reseed it if service really shrank, or map its stations
+   again if the operator renumbered its stops. A good night starts the count again.
+
+   A stop the operator only renamed keeps its station. When a stop has the ID it
+   had, within 50 metres, under a name that isn't another station's, the step adds
+   `"stop:<stop_id>:<new name>"` to `stationAliases` in `schematic.json` and commits that with the new feed.
 
    Both FlixBus feeds are built from about 900 station-board requests. They are
    read every four days, because each read covers the next seven; the nights
@@ -379,7 +387,7 @@ same D1 state.
 `.forgejo/workflows/live-timetable-check.yml` looks for what those runs missed, once a day
 at 17:00 UTC, when every time zone is in service. For each agency it compares the live trips
 at its stations with the trips D1 holds. If D1 lacks most of them, it downloads that
-agency's published feed, and fails only when that feed has them. It writes nothing and
+agency's published feed, and lists the agency in the same GitHub issue only when that feed has them. It writes nothing and
 takes about a minute on a laptop. It needs the `assets` job's feed, Cloudflare and
 `TOPOLOGY_WRANGLER_CONFIG` secrets. It skips feeds whose key it lacks and those matched by
 time rather than trip ID, and can't see trips missing from a feed that several agencies share.
@@ -401,7 +409,8 @@ key's push, and Forgejo `main` the job token's. The job names
 
 ### What still needs a person
 
-The job reports each of these and leaves the committed data in place.
+The committed data stays in place in each case. An agency with a problem in its own data is
+listed in the GitHub issue "Agencies whose data needs attention"; the run logs have the details.
 
 | Case | Why | Action |
 | --- | --- | --- |

@@ -8,6 +8,7 @@ import {
   compileManifestIndexes,
   writesManifestIndexes,
 } from "./lib/manifest-indexes";
+import { aliasRenamedStops, type PreviousStop } from "./lib/renamed-stops";
 import { recordRouteIds } from "./lib/route-id-claims";
 import { recordRouteNames } from "./lib/route-name-catalog";
 import { minAlertTripBuckets } from "./lib/alert-identity-artifacts";
@@ -803,6 +804,25 @@ function compileStaticInterchanges(
   );
 }
 
+/** Adds `stationAliases` entries while preserving the schematic's layout. */
+function addStationAliases(source: string, aliases: Readonly<Record<string, string>>): string {
+  const entries = Object.entries(aliases).map(
+    ([alias, station]) => `${JSON.stringify(alias)}: ${JSON.stringify(station)}`,
+  );
+  if (!entries.length) return source;
+  const existing = (JSON.parse(source) as { stationAliases?: object }).stationAliases;
+  if (!existing)
+    return source.replace(
+      "{",
+      () => `{\n  "stationAliases": {\n    ${entries.join(",\n    ")}\n  },`,
+    );
+  const separator = Object.keys(existing).length ? "," : "\n  ";
+  return source.replace(
+    /^ {2}"stationAliases": \{/m,
+    (opening) => `${opening}\n    ${entries.join(",\n    ")}${separator}`,
+  );
+}
+
 /** Replaces one root-level JSON array while preserving the schematic's layout. */
 export function replaceStationIndexInSchematic(
   source: string,
@@ -871,6 +891,8 @@ export interface CompileStaticStationIndexOptions {
   readonly topology: GtfsTopology;
   /** Output override for isolated callers such as the unit tests. */
   readonly schematicPath?: string;
+  /** The stops as last applied. With these, a stop the operator renamed keeps its station. */
+  readonly readPreviousStops?: () => Promise<ReadonlyMap<string, PreviousStop>>;
 }
 
 export interface StationIndexDriftReport {
@@ -1003,7 +1025,20 @@ export async function compileStaticStationIndex(
         return rows.filter((row) => included.has(row.stopId));
       })()
     : rows;
-  const artifact = compileStationIndexArtifact(schematic, selectedRows);
+  let artifact = compileStationIndexArtifact(schematic, selectedRows);
+  const renamed = options.readPreviousStops
+    ? await aliasRenamedStops({
+        schematic,
+        compiled: artifact.stations,
+        rows: selectedRows,
+        readPreviousStops: options.readPreviousStops,
+      })
+    : {};
+  if (Object.keys(renamed).length)
+    artifact = compileStationIndexArtifact(
+      { ...schematic, stationAliases: { ...schematic.stationAliases, ...renamed } },
+      selectedRows,
+    );
   assertStopIdOverrides(provider.realtime?.feeds ?? [], rows, options.topology.stop_routes);
   // A network document can predict every rail station, including stations
   // omitted from the simplified drawing. Keep those in the geographic index
@@ -1189,8 +1224,13 @@ export async function compileStaticStationIndex(
     console.warn(warning);
   }
   decodeSchematic({ ...current, stationIndex });
-  const updated = replaceStationIndexInSchematic(source, stationIndex);
+  const updated = replaceStationIndexInSchematic(
+    addStationAliases(source, renamed),
+    stationIndex,
+  );
   if (updated !== source) writeFileSync(outputPath, updated);
+  for (const [alias, station] of Object.entries(renamed))
+    console.log(`[seed:${config.id}:station-index] Renamed stop kept: ${alias} at ${station}`);
   console.log(
     `[seed:${config.id}:station-index] Compiled ${stationIndex.length} station identities from ${rows.length} GTFS stops`,
   );

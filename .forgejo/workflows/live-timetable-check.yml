@@ -23,6 +23,8 @@ jobs:
     container:
       image: node:24-bookworm
     timeout-minutes: 30
+    outputs:
+      attention: ${{ steps.compare.outputs.attention }}
     defaults:
       run:
         shell: bash
@@ -40,6 +42,7 @@ jobs:
       - name: Install locked dependencies
         run: bun install --frozen-lockfile
       - name: Compare live trips with D1
+        id: compare
         env:
           FEED_FLIXBUS_API_KEY: ${{ secrets.FEED_FLIXBUS_API_KEY }}
           FEED_WMATA_API_KEY: ${{ secrets.FEED_WMATA_API_KEY }}
@@ -66,7 +69,11 @@ jobs:
           trap 'rm -rf "$config_dir"' EXIT
           printf '%s' "$TOPOLOGY_WRANGLER_CONFIG" > "$config_dir/wrangler.json"
           unset TOPOLOGY_WRANGLER_CONFIG
-          timeout 1200 bun scripts/check-live-routes.ts --d1-config="$config_dir/wrangler.json"
+          report="$config_dir/attention.json"
+          timeout 1200 bun scripts/check-live-routes.ts \
+            --d1-config="$config_dir/wrangler.json" \
+            --attention="$report"
+          echo "attention=$(cat "$report")" >> "$GITHUB_OUTPUT"
   report:
     name: Report the result on GitHub
     needs: live-timetables
@@ -88,4 +95,5 @@ jobs:
           JOB_NAME: Daily live timetable check
           JOB_RESULT: ${{ needs.live-timetables.result }}
           RUN_NUMBER: ${{ github.run_number }}
+          ATTENTION: ${{ needs.live-timetables.outputs.attention }}
         run: node scripts/report-job-result.ts
