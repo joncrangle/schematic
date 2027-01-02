@@ -19,6 +19,7 @@ import { useAgencySchematic } from "~/hooks/useAgencySchematic";
 import { isDevServer } from "~/lib/devFlags";
 import { DEFAULT_SURFACE_ROUTE_COLOR, followsDrawnLine } from "~/domain/surface/types";
 
+import { isDrawnInDirection } from "~/domain/surface/direction";
 import {
   normalizeStationServices,
   type BrowserAgency,
@@ -349,7 +350,7 @@ function TargetedRouteControls(props: {
   const data = () => props.tracking.data();
   const activeDirVehicles = () => {
     const d = data();
-    return d ? d.vehicles.filter((v) => v.directionId === d.shape.directionId) : [];
+    return d ? d.vehicles.filter((v) => isDrawnInDirection(v, d.shape.directionId)) : [];
   };
 
   return (

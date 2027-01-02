@@ -40,7 +40,7 @@ export {
   scheduledHeadsignDirection,
   statedCompassLabel,
 } from "./headsign";
-export { resolveDirectionId } from "./resolve";
+export { isDrawnInDirection, isVendorDirectionCode, resolveDirectionId } from "./resolve";
 export {
   applyParsedHeadsign,
   buildDirectionLabels,

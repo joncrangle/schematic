@@ -86,3 +86,21 @@ it("leaves a bus at its geographic position, in line with its own stops", () => 
   const projected = geometry.projectGeoToMapPoint(43.7, -79.48);
   expect(mount(tracking("bus", [[43.7, -79.48]])).points()).toEqual([[projected.x, projected.y]]);
 });
+
+it("draws a bus whose direction number nothing explains, but not one running the other way", () => {
+  const data = tracking("bus", [
+    [43.7, -79.48],
+    [43.71, -79.47],
+  ]);
+  const [coded, opposite] = data.vehicles;
+  const shown = {
+    ...data,
+    vehicles: [
+      { ...coded!, directionId: 14 },
+      { ...opposite!, directionId: 1 },
+    ],
+  };
+  const projected = geometry.projectGeoToMapPoint(43.7, -79.48);
+
+  expect(mount(shown).points()).toEqual([[projected.x, projected.y]]);
+});

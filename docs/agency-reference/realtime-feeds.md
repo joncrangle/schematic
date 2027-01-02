@@ -315,6 +315,32 @@ it on both feeds when they omit `route_id`: otherwise Core joins only modified
 trips, so ordinary predictions and fixes have no route, and station cards stay
 empty while the feed is live.
 
+**`tripDirectionCodes`** for a feed that numbers directions its own way, such as
+10 for inbound, and whose trip IDs can outlive the published timetable. `values`
+maps each code to GTFS direction 0 or 1. Core reads it only for a trip the
+timetable lacks, so it stops applying once the IDs match again. Station boards
+name such a trip by its last listed call, and no board lists that call as a
+departure. Needs `tripDirectionSource: "static"`; declare both on the trip and
+vehicle feeds.
+
+```json
+"tripDirectionCodes": {
+  "values": { "10": 1, "11": 0 },
+  "byLastStop": { "EXPRESS": { "1845": 0, "1983": 1 } }
+}
+```
+
+To find the values, match each live trip's stops, in order, to the published
+patterns of its route, and confirm that every trip lists its calls to the end. A
+code can mean opposite directions on two routes. Name a route you couldn't check,
+or one that differs, in `byLastStop`: route ID → last stop ID → direction, from
+the published trips. Its codes are then ignored.
+
+**Unexplained direction numbers** need no setting. When the timetable and the feed's
+settings give no meaning to a number other than 0 or 1, the bus stays listed
+without a generated direction or destination. Nearby keeps one row per number, and the
+route map draws the vehicle whichever direction is open.
+
 **`routeIdSource: "trip"`** for a feed whose `route_id` values belong to no
 published timetable while its trip IDs do. Core takes every route from the
 static trip, over the feed's own. Declare it on both feeds, and only after a

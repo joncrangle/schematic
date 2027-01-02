@@ -1,4 +1,4 @@
-import type { TripDirectionExtension } from "~/agencies/types";
+import type { TripDirectionCodes, TripDirectionExtension } from "~/agencies/types";
 import { namespaceFeedId } from "../gtfs/feedIdentity";
 import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
@@ -14,6 +14,7 @@ export function decodeTripDescriptor(
   tripRoutes?: ReadonlyMap<string, TripRoute>,
   idNamespace?: string,
   directionExtension?: TripDirectionExtension,
+  directionCodes?: TripDirectionCodes,
 ) {
   let tripId: string | undefined;
   let affectedTripId: string | undefined;
@@ -67,10 +68,16 @@ export function decodeTripDescriptor(
   routeId = routeId ? namespaceFeedId(routeId, idNamespace) : undefined;
   affectedTripId = affectedTripId ? namespaceFeedId(affectedTripId, idNamespace) : undefined;
   const joined = tripId ? tripRoutes?.get(tripId) : undefined;
+  const coded =
+    routeId && directionCodes?.byLastStop?.[routeId]
+      ? undefined
+      : directionCodes?.values[String(directionId)];
   return {
     tripId,
     routeId: joined?.replacesFeedRoute ? joined.routeId : (routeId ?? joined?.routeId),
-    directionId: joined?.directionId ?? directionId ?? extensionDirection,
+    directionId: joined?.directionId ?? coded ?? directionId ?? extensionDirection,
+    /** The timetable lacks this trip of a feed that lists each trip to its end. */
+    isUnlisted: directionCodes !== undefined && !joined,
     canceled,
     deleted,
     added,

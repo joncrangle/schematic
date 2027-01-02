@@ -36,6 +36,7 @@ export interface PredictionIdentityOptions {
   >;
   readonly routeInterpretation?: import("~/agencies/types").RouteInterpretationConfig;
   readonly tripDirectionExtension?: import("~/agencies/types").TripDirectionExtension;
+  readonly tripDirectionCodes?: import("~/agencies/types").TripDirectionCodes;
   readonly idNamespace?: string;
   readonly stopAliases?: ReadonlyMap<string, string>;
   /** Static stops a `stopJoin` feed may serve with a call it couldn't place. */
@@ -318,6 +319,23 @@ export function lastListedIndex(stopUpdates: readonly { readonly relationship: s
     last = index;
   }
   return listed > 1 ? last : -1;
+}
+
+/**
+ * Where a trip the timetable lacks ends, on a feed declaring `tripDirectionCodes`, which lists each
+ * trip to its last call. That stop also gives the direction on a route whose codes don't. A lone
+ * call may be a bus leaving, so its index is -1.
+ */
+export function unlistedTripEnd(
+  stopUpdates: readonly { readonly relationship: string; readonly stopId?: string }[],
+  trip: { readonly isUnlisted: boolean; readonly routeId?: string } | undefined,
+  { tripDirectionCodes }: PredictionIdentityOptions,
+): { readonly index: number; readonly directionId?: 0 | 1 } | undefined {
+  if (!trip?.isUnlisted) return undefined;
+  const index = lastListedIndex(stopUpdates);
+  const directionId =
+    tripDirectionCodes?.byLastStop?.[trip.routeId ?? ""]?.[stopUpdates[index]?.stopId ?? ""];
+  return { index, ...(directionId === undefined ? {} : { directionId }) };
 }
 
 /** Judged over the whole update, so no board loses a call of a kept trip and skips the next bus. */
@@ -676,6 +694,7 @@ export function prepareScheduledPredictions(
       unplacedStopIds: joined?.unplacedStopIds,
       staticTripIds: options.staticTripIds,
       tripDirectionExtension: options.tripDirectionExtension,
+      tripDirectionCodes: options.tripDirectionCodes,
       trackedTripIds,
       unstartedTripIds,
       readAt: options.readAt,
