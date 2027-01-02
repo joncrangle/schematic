@@ -83,6 +83,42 @@
     }
   },
   {
+    "id": "amtrak-ashland-bus-system-flixbus-us-ashlandamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Ashland Amtrak Station",
+        "feedStopIds": [
+          "AKY"
+        ]
+      },
+      {
+        "agencyId": "ashland-bus-system",
+        "stationName": "ABS Depot",
+        "stationId": "abs-depot",
+        "feedStopIds": [
+          "216833",
+          "216835",
+          "216949",
+          "216950",
+          "216951",
+          "216973",
+          "217247",
+          "217248",
+          "217302",
+          "217303"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Ashland Bus Station",
+        "feedStopIds": [
+          "df1ffaf6-26c3-41da-83ac-3602113796ec"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-bee-line-metro-north-newrochelleamtrak",
     "endpoints": [
       {
@@ -2012,25 +2048,6 @@
         "stationName": "Anniston (Amtrak Train Station)",
         "feedStopIds": [
           "7de66566-d8e1-484b-8a2a-a7cdf9ec0613"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "amtrak-flixbus-us-ashlandamtrak",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Ashland Amtrak Station",
-        "feedStopIds": [
-          "AKY"
-        ]
-      },
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Ashland Bus Station",
-        "feedStopIds": [
-          "df1ffaf6-26c3-41da-83ac-3602113796ec"
         ]
       }
     ]
