@@ -99,8 +99,11 @@ export async function reportAgencyAttention(
   rows = [...rows].sort((a, b) =>
     `${a.agencyId} ${a.problem}`.localeCompare(`${b.agencyId} ${b.problem}`),
   );
-  if (issue ? rows.length && JSON.stringify(rows) === JSON.stringify(before) : !rows.length)
-    return "unchanged";
+  // A run that checked few agencies can't tell that none needs attention.
+  const isKept = rows.length
+    ? issue && JSON.stringify(rows) === JSON.stringify(before)
+    : !issue || !reports.some(({ complete }) => complete);
+  if (isKept) return "unchanged";
   if (issue && !rows.length) {
     await call("POST", `/${issue.number}/comments`, { body: "Every agency updates again." });
     await call("PATCH", `/${issue.number}`, { state: "closed" });
@@ -113,7 +116,7 @@ export async function reportAgencyAttention(
       "| --- | --- | --- |",
       ...rows.map((row) => `| ${row.agencyId} | ${PROBLEMS[row.problem]} | ${row.since} |`),
     ].join("\n"),
-    "The jobs update this list and close the issue when it is empty.",
+    "The jobs update this list and close the issue when it is empty. Once an agency is fixed you can also delete its row; it returns if the problem does.",
   ].join("\n\n");
   if (issue) await call("PATCH", `/${issue.number}`, { body });
   else await call("POST", "", { title: ATTENTION_TITLE, labels: [LABEL], body });

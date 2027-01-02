@@ -76,6 +76,7 @@ it("lists agencies that need attention in one issue until each updates again", a
   expect(await report(4, ["beta"])).toBe("updated");
   expect(listed()).toHaveLength(1);
   issues[1]!.body = "Someone replaced the list.";
+  expect(await report(5, [], { complete: false })).toBe("unchanged");
   expect(await report(5, [])).toBe("closed");
   expect(issues).toHaveLength(2);
 });

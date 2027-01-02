@@ -163,7 +163,7 @@ if (d1Config) {
       },
     });
     attention.push(...outdated.map((agencyId) => ({ agencyId, problem: "outdated" as const })));
-    for (const id of [...unmatched, ...unread]) unchecked.add(id);
+    for (const id of unread) unchecked.add(id);
     found.push(
       ...outdated.map(
         (id) => `${id}: D1 lacks most live trips, and the operator's current feed has them`,

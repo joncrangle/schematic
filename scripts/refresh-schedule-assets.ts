@@ -87,8 +87,11 @@ export const ENDED_CALENDAR_GRACE_DAYS = 7;
 const DOWNLOAD_CONCURRENCY = 4;
 const DOWNLOAD_TIMEOUT_MS = 5 * 60_000;
 export const HELD_BACK_EXIT = 3;
-/** This many feeds refused in one run point at our code rather than at their operators. */
-export const REFUSED_FEEDS_LIMIT = 5;
+/**
+ * This many refused feeds point at our code rather than at their operators. A few agencies can be
+ * refused for months, and a fault that hits fewer shows as new rows in the issue.
+ */
+export const REFUSED_FEEDS_LIMIT = 20;
 /** Node's file system and process errors name the system call that failed. */
 const isRunFault = (error: unknown) =>
   error instanceof RemoteCommandError ||
@@ -699,7 +702,7 @@ export function refreshAttention(
     unchecked: [
       ...needsD1,
       ...agencies
-        .filter((a) => a.heldBack || a.nextRead || a.deferred)
+        .filter((a) => a.heldBack || a.nextRead || a.deferred || a.pending)
         .map((a) => a.agencyId)
         .filter((id) => !listed.some(({ agencyId }) => agencyId === id)),
     ],

@@ -1068,6 +1068,8 @@ export function createStationDataRefresher(options: {
         removeProjection(sqlitePath);
         record(config.id, {
           ...settled,
+          // The feed in use is unchanged, and may be the one that collapsed.
+          ...(collapsedSince ? { collapsedSince } : {}),
           pending: { feedHash: sourceHash, effective: window.from, estimatedWrites },
         });
         return {
@@ -1163,8 +1165,13 @@ export function createStationDataRefresher(options: {
           await compileStaticStationIndex(config, archives, {
             topology,
             schematicPath,
-            readPreviousStops: async () =>
-              new Map(
+            readPreviousStops: async () => {
+              // Stops of an older feed can't show what this one renamed.
+              if (committed?.feedHash && applied !== committed.feedHash)
+                throw new RunFaultError(
+                  "a station lost its stop, and D1 is not on the committed feed to tell why",
+                );
+              return new Map(
                 (await store.readTable("stops", config.id)).map((row) => [
                   String(row.id),
                   {
@@ -1174,7 +1181,8 @@ export function createStationDataRefresher(options: {
                     ...(row.parent_station ? { parentStation: String(row.parent_station) } : {}),
                   },
                 ]),
-              ),
+              );
+            },
           });
           assertNotCollapsed({
             name: "stations with platforms",

@@ -275,7 +275,7 @@ describe("agencies whose manifest holds generated indexes", () => {
     const after = readJson(file(plain.id, "schematic"));
     expect(after.stationIndex).toEqual(before.stationIndex);
     expect(after.stationAliases).toMatchObject({
-      "New name A": before.stationIndex[0].schematicId,
+      "stop:A:New name A": before.stationIndex[0].schematicId,
     });
   });
 
@@ -284,14 +284,20 @@ describe("agencies whose manifest holds generated indexes", () => {
     const before = readJson(file(plain.id, "schematic")).stationIndex;
     (await run({ [plain.id]: feed(STOPS, "08:00:00", moved(["A"])) })).writeD1();
 
-    await run({
-      [plain.id]: feed(STOPS, "08:00:00", (stop) => (stop === "A" ? "Elsewhere" : `Stop ${stop}`)),
-    });
+    (
+      await run({
+        [plain.id]: feed(STOPS, "08:00:00", (stop) =>
+          stop === "A" ? "Elsewhere" : `Stop ${stop}`,
+        ),
+      })
+    ).writeD1();
     // The same place under a third name is still the same stop.
     expect(readJson(file(plain.id, "schematic")).stationIndex).toEqual(before);
 
+    // B now has the linked name, and A is another place.
     const swapped = ["B", "A", ...STOPS.slice(2)];
-    await run({ [plain.id]: feed(swapped, "08:00:00", moved(["A"])) });
+    const name = (stop: string) => ({ A: "Plaza", B: "Elsewhere" })[stop] ?? `Stop ${stop}`;
+    await run({ [plain.id]: feed(swapped, "08:00:00", name) });
     const station = readJson(file(plain.id, "schematic")).stationIndex[0];
     expect(station.platformIds).toEqual([]);
   });
