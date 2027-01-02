@@ -1425,15 +1425,15 @@
       }
     },
     "charlottesville-area-transit": {
-      "sourceHash": "4546f6fbf12a1ac047873b8044a02fd8bd994b04f59bda0e14f4360a9efe57a0",
+      "sourceHash": "193fa1ba2a76a6cf55750e51a289f81d01d90ca84ccc98d50c6d4184399857ec",
       "serviceDates": {
         "from": "20241109",
-        "to": "20271023"
+        "to": "20271231"
       },
       "packs": [
         {
-          "hash": "036b5d7be08040649fd90c393e44081eeed549fcfee3cf0a6446816f60e014c8",
-          "bytes": 37869
+          "hash": "fb7101cb8e3d205b0ba93673c6b3e204908f887cf583608330db2b47505986e3",
+          "bytes": 37469
         }
       ],
       "routes": {
@@ -6681,15 +6681,15 @@
       }
     },
     "nyc-ferry": {
-      "sourceHash": "c11c7f85b3a585bb60efd884e90227df2fed28066b3dfaa45bd0de6aa97ccaf6",
+      "sourceHash": "caddc42bfb6d47ce3e072c9f1e7f9f92e2eae86f75a66e883f9c1938d67a7c5b",
       "serviceDates": {
-        "from": "20270101",
+        "from": "20270102",
         "to": "20281231"
       },
       "packs": [
         {
-          "hash": "a032bf627358148a3661363bc7418d8dc4d8031b06ee68f55338d625b0710ba9",
-          "bytes": 20815
+          "hash": "ce12241e0eed9192444ca820572232108882fb2477953a58d8ee4e5b83ca8129",
+          "bytes": 17995
         }
       ],
       "routes": {

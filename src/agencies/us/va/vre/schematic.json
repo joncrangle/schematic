@@ -393,11 +393,7 @@
       "lat": 38.80630314,
       "lon": -77.06188492,
       "lines": ["2", "4"],
-      "platformIds": [
-        "1E66EEF0911344ACB3B67E230A99DB81",
-        "26C502B2E36D484DA6376618E6600DAF",
-        "60ADB9309B084464BBCC2C1ABCD908E8"
-      ],
+      "platformIds": ["26C502B2E36D484DA6376618E6600DAF", "60ADB9309B084464BBCC2C1ABCD908E8"],
       "departureRouteIds": ["2", "4"]
     },
     {

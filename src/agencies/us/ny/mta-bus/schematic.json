@@ -2122,7 +2122,7 @@
       "lon": -73.977607,
       "lines": ["M15+"],
       "platformIds": ["405323"],
-      "departureRouteIds": ["M15", "M15+"]
+      "departureRouteIds": ["M15+"]
     },
     {
       "id": "405329",
@@ -2241,8 +2241,7 @@
       "lat": 40.732795,
       "lon": -73.974542,
       "lines": ["M23+"],
-      "platformIds": ["402054", "903002"],
-      "departureRouteIds": ["M23+", "M9"]
+      "platformIds": []
     },
     {
       "id": "802025",
@@ -2705,8 +2704,8 @@
       "id": "bx6-sbs-riverside-dr-west-157-10-riverside-dr",
       "schematicId": "bx6-sbs-riverside-dr-west-157-10-riverside-dr",
       "name": "Riverside Dr West / 157-10 Riverside Dr",
-      "lat": 40.836311,
-      "lon": -73.948435,
+      "lat": 40.834856,
+      "lon": -73.948889,
       "lines": ["BX6+"],
       "platformIds": ["403728", "803062"],
       "departureRouteIds": ["BX6", "BX6+"]
