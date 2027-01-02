@@ -323,7 +323,8 @@ export function lastListedIndex(stopUpdates: readonly { readonly relationship: s
 
 /**
  * Where a trip the timetable lacks ends, on a feed declaring `tripDirectionCodes`, which lists each
- * trip to its last call. That stop also gives the direction on a route whose codes don't.
+ * trip to its last call. That stop also gives the direction on a route whose codes don't. A lone
+ * call may be a bus leaving, so its index is -1.
  */
 export function unlistedTripEnd(
   stopUpdates: readonly { readonly relationship: string; readonly stopId?: string }[],
@@ -331,7 +332,7 @@ export function unlistedTripEnd(
   { tripDirectionCodes }: PredictionIdentityOptions,
 ): { readonly index: number; readonly directionId?: 0 | 1 } | undefined {
   if (!trip?.isUnlisted) return undefined;
-  const index = stopUpdates.map(({ relationship }) => relationship !== "SKIPPED").lastIndexOf(true);
+  const index = lastListedIndex(stopUpdates);
   const directionId =
     tripDirectionCodes?.byLastStop?.[trip.routeId ?? ""]?.[stopUpdates[index]?.stopId ?? ""];
   return { index, ...(directionId === undefined ? {} : { directionId }) };

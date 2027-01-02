@@ -2429,6 +2429,11 @@ it("reads a vendor's direction codes only for trips the timetable lacks, and gue
     trip("unexplained", "4", 99, 3, "mill-kerb"),
     trip("by-stop", "X", 15, 4, "depot-kerb"),
     trip("ending", "4", 14, -15, "main-kerb"),
+    townTrip(
+      concatBuffers(encodeString(1, "lone"), encodeString(5, "4"), encodeVarintField(6, 14)),
+      [["main-kerb", 3, 6]],
+      "lone",
+    ),
   ]);
   const source = createGenericStationsSource({
     agencyId: "town",
@@ -2470,6 +2475,7 @@ it("reads a vendor's direction codes only for trips the timetable lacks, and gue
     [2, "→ harbour", 0],
     [3, "→ mill", 1],
     [4, "→ depot", 0],
+    [6, "", 0],
   ]);
 });
 
