@@ -145,6 +145,15 @@
     "lineIds": ["1", "3E", "4S", "4W", "6-1", "7", "9-1", "122928"],
     "rules": [
       {
+        "priority": 620,
+        "match": {
+          "textPatterns": [
+            "^(?:route 11 - no service )+(?:route 11 will no longer operate on weekends\\. ride share codes will be offered as an alternative and can be claimed here (?:- (?:uber|lyft): https?://\\S+ ?)+ ?)+(?:[a-z_-]+)?$"
+          ]
+        },
+        "result": { "kind": "suspension", "severity": "degraded" }
+      },
+      {
         "priority": 200,
         "raisesOnly": true,
         "match": {
