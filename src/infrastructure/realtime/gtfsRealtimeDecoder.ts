@@ -6,6 +6,7 @@ import {
   placeholderOriginPrediction,
   isScheduleOnlyTrip,
   lastListedIndex,
+  unlistedTripEnd,
   canonicalFeedStopId,
   type PredictionIdentityOptions,
   staticTripField,
@@ -410,6 +411,7 @@ function decodeTripUpdate(
         options.tripRoutes,
         options.idNamespace,
         options.tripDirectionExtension,
+        options.tripDirectionCodes,
       );
       tripDescriptor = descriptor;
       tripId = descriptor.tripId ?? tripId;
@@ -444,7 +446,8 @@ function decodeTripUpdate(
   if (canceled || !normalizedTripId || !normalizedRouteId) return;
 
   const complete = completeTripPattern(stopUpdates, normalizedRouteId, options);
-  const resolvedDirectionId = directionId ?? complete?.directionId ?? 0;
+  const unlisted = unlistedTripEnd(stopUpdates, tripDescriptor, options);
+  const resolvedDirectionId = unlisted?.directionId ?? directionId ?? complete?.directionId ?? 0;
 
   const lastIndex = lastListedIndex(stopUpdates);
   const isShown =
@@ -464,12 +467,16 @@ function decodeTripUpdate(
     ) {
       outArrivals.push({
         tripId: normalizedTripId,
-        ...staticTripField(normalizedTripId, options),
+        ...(unlisted ? { staticTripId: null } : staticTripField(normalizedTripId, options)),
         routeId: normalizedRouteId,
         directionId: resolvedDirectionId,
         vehicleId: normalizedVehicleId,
         stopSequence: su.stopSequence || (complete ? index + 1 : 0),
-        ...(complete ? { isTerminalCall: index === stopUpdates.length - 1 } : {}),
+        ...(complete
+          ? { isTerminalCall: index === stopUpdates.length - 1 }
+          : unlisted
+            ? { isTerminalCall: index === unlisted.index }
+            : {}),
         ...(index === lastIndex ? { isLastListedCall: true as const } : {}),
         scheduleRelationship: su.relationship ?? "SCHEDULED",
         ...prediction,
@@ -486,7 +493,7 @@ function decodeTripUpdate(
   return {
     tripId: normalizedTripId,
     routeId: normalizedRouteId,
-    directionId: directionId ?? complete?.directionId,
+    directionId: unlisted?.directionId ?? directionId ?? complete?.directionId,
   };
 }
 
@@ -538,6 +545,7 @@ function decodeVehiclePosition(
         options.tripRoutes,
         options.idNamespace,
         options.tripDirectionExtension,
+        options.tripDirectionCodes,
       );
       tripId = descriptor.tripId;
       routeId = descriptor.routeId ?? routeId;

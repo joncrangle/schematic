@@ -1302,6 +1302,26 @@ export const TripDirectionExtensionSchema = Schema.Struct({
 });
 export type TripDirectionExtension = Schema.Schema.Type<typeof TripDirectionExtensionSchema>;
 
+const DirectionIdsSchema = Schema.Record(NonBlankStringSchema, Schema.Literals([0, 1]));
+
+/** What a vendor's own `direction_id` numbers mean, for trips the timetable lacks. */
+export const TripDirectionCodesSchema = Schema.Struct({
+  values: DirectionIdsSchema,
+  /** Route ID → last stop ID → direction, for a route whose codes don't follow `values`. */
+  byLastStop: Schema.optional(Schema.Record(NonBlankStringSchema, DirectionIdsSchema)),
+});
+export type TripDirectionCodes = Schema.Schema.Type<typeof TripDirectionCodesSchema>;
+
+const tripDirectionCodesCheck = Schema.makeFilter(
+  (feed: {
+    readonly tripDirectionCodes?: TripDirectionCodes;
+    readonly tripDirectionSource?: "static";
+  }) =>
+    feed.tripDirectionCodes && !feed.tripDirectionSource
+      ? { path: ["tripDirectionCodes"], issue: 'requires tripDirectionSource "static"' }
+      : undefined,
+);
+
 /** Each override names a static stop, never another override, so a lookup is one step. */
 const StopIdOverridesSchema = Schema.Record(NonBlankStringSchema, NonBlankStringSchema).check(
   Schema.makeFilter((overrides) => {
@@ -1361,6 +1381,11 @@ const gtfsRtFeedFields = {
    * lacks. Vehicles take a known trip's direction without it.
    */
   tripDirectionSource: Schema.optional(Schema.Literal("static")),
+  /**
+   * For a feed that numbers directions its own way. Read only for a trip the timetable lacks,
+   * which station boards then name by its last listed call. Opt-in.
+   */
+  tripDirectionCodes: Schema.optional(TripDirectionCodesSchema),
   /** Take each route from the static trip, for a feed whose `route_id` comes from another export. */
   routeIdSource: Schema.optional(Schema.Literal("trip")),
   /**
@@ -2323,6 +2348,7 @@ export const RealtimeFeedConfigSchema = Schema.Union([
      */
     stripTripIdSuffixPattern: Schema.optional(IdSuffixPatternSchema),
   }).check(
+    tripDirectionCodesCheck,
     Schema.makeFilter((feed) =>
       feed.stripTripIdSuffixPattern &&
       (feed.tripDirectionSource ||
@@ -2536,6 +2562,7 @@ export const RealtimeFeedConfigSchema = Schema.Union([
       Schema.Int.check(Schema.isBetween({ minimum: 31, maximum: 120 })),
     ),
   }).check(
+    tripDirectionCodesCheck,
     Schema.makeFilter((feed) => {
       if (feed.stopJoin && (feed.tripJoin || feed.stopIdAliases))
         return { path: ["stopJoin"], issue: "can't be combined with tripJoin or stopIdAliases" };

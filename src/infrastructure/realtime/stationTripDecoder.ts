@@ -8,6 +8,7 @@ import {
   placeUnlistedTrip,
   isScheduleOnlyTrip,
   lastListedIndex,
+  unlistedTripEnd,
   staticTripField,
   timetableCall,
   timetabledField,
@@ -216,6 +217,7 @@ function readTripUpdate(
         tripRoutes,
         options.idNamespace,
         options.tripDirectionExtension,
+        options.tripDirectionCodes,
       );
       descriptor = value;
       tripId = value.tripId ?? tripId;
@@ -279,7 +281,9 @@ function decodeTripUpdate(
   const isScheduleOnly = !placed && isScheduleOnlyTrip(stopUpdates, descriptor, options);
 
   const complete = completeTripPattern(stopUpdates, normalizedRouteId, options);
-  const resolvedDirectionId = placed?.directionId ?? directionId ?? complete?.directionId ?? 0;
+  const unlisted = placed ? undefined : unlistedTripEnd(stopUpdates, descriptor, options);
+  const resolvedDirectionId =
+    placed?.directionId ?? unlisted?.directionId ?? directionId ?? complete?.directionId ?? 0;
   const rawDirection = entityId.split("|").at(-1)?.trim().toLowerCase();
   const hasEntityDirection =
     rawDirection === "north" ||
@@ -289,9 +293,9 @@ function decodeTripUpdate(
   const directionInferred = !placed && directionId === undefined && !hasEntityDirection;
 
   // A feed with its own direction enum also numbers trips its own way and lists each to its end.
-  const listsOwnTrips = options.tripDirectionExtension !== undefined;
+  const listsOwnTrips = options.tripDirectionExtension !== undefined || unlisted !== undefined;
   const lastIndex = lastListedIndex(stopUpdates);
-  const endIndex = descriptor.added || listsOwnTrips ? lastIndex : -1;
+  const endIndex = unlisted?.index ?? (descriptor.added || listsOwnTrips ? lastIndex : -1);
   const endStopId = placed?.endStopId ?? stopUpdates[endIndex]?.stopId;
 
   // The operator calls such a trip delayed, so its timetable times no longer hold.
@@ -327,7 +331,9 @@ function decodeTripUpdate(
       stopSequence: stop.stopSequence || (complete ? index + 1 : 0),
       ...(complete || placed
         ? { isTerminalCall: !placed && index === stopUpdates.length - 1 }
-        : {}),
+        : unlisted
+          ? { isTerminalCall: index === unlisted.index }
+          : {}),
       ...(index === lastIndex ? { isLastListedCall: true as const } : {}),
       ...(endStopId ? { addedTripEnd: { stopId: endStopId, isThisCall: index === endIndex } } : {}),
       scheduleRelationship: stop.relationship,
